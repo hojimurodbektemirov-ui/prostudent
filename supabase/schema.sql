@@ -341,10 +341,17 @@ declare
   w text[] := array['olma','anor','nok','gilos','uzum','behi','kitob','qalam','daftar','robot',
                     'yulduz','quyosh','bulut','daryo','lola','burgut','lochin','sher','kema','raketa',
                     'sayyora','kompas','globus','piksel','ekran','kod','tulpor','chinor','bodom','yong''oq'];
-  b bytea := gen_random_bytes(4);
+  b bytea := gen_random_bytes(5);
 begin
   return replace(w[1 + get_byte(b, 0) % array_length(w, 1)], '''', '') || '-' ||
-         lpad(((get_byte(b, 1) * 65536 + get_byte(b, 2) * 256 + get_byte(b, 3)) % 10000)::text, 4, '0');
+         lpad(((get_byte(b, 1)::bigint * 16777216 + get_byte(b, 2) * 65536 + get_byte(b, 3) * 256 + get_byte(b, 4)) % 1000000)::text, 6, '0');
+end $$;
+
+-- O'qituvchi va adminlar uchun kuchliroq parol: "kitob-lola-482193"
+create or replace function km.gen_password_strong() returns text
+language plpgsql volatile set search_path = km, extensions, public as $$
+begin
+  return split_part(km.gen_password(), '-', 1) || '-' || km.gen_password();
 end $$;
 
 create or replace function km.unique_login(base text) returns text
@@ -396,6 +403,9 @@ begin
   if (select count(*) from km.attempts where login = l and at > now() - interval '10 minutes') >= 10 then
     return jsonb_build_object('error', 'Juda ko''p noto''g''ri urinish. 10 daqiqadan keyin qayta urinib ko''ring.');
   end if;
+  if (select count(*) from km.attempts where login = l and at > now() - interval '1 day') >= 50 then
+    return jsonb_build_object('error', 'Bu login xavfsizlik uchun vaqtincha bloklandi. O''qituvchingizdan yangi parol so''rang.');
+  end if;
   select * into v from km.users where login = l;
   if not found or v.pass_hash <> crypt(coalesce(p_password, ''), v.pass_hash) then
     insert into km.attempts(login) values (l);
@@ -419,12 +429,44 @@ begin
   return jsonb_build_object('user', km.user_json(v), 'progress', v.progress);
 end $$;
 
+create table if not exists km.completions (
+  user_id uuid not null references km.users(id) on delete cascade,
+  lesson text not null,
+  at timestamptz not null default now(),
+  primary key (user_id, lesson)
+);
+alter table km.users add column if not exists xp_win_start timestamptz;
+alter table km.users add column if not exists xp_win_base int;
+-- Bir martalik: avval tugatilgan darslarni ko'chirish (qayta ishga tushirilsa, takrorlanmaydi)
+insert into km.completions(user_id, lesson)
+select u.id, k from km.users u, jsonb_object_keys(case when jsonb_typeof(u.progress->'done') = 'object' then u.progress->'done' else '{}'::jsonb end) k
+ where u.role = 'student' and k ~ '^[a-z0-9]{1,10}-[0-9]{1,3}$'
+on conflict do nothing;
+
 create or replace function public.km_save_progress(p_token text, p_progress jsonb, p_xp int, p_done int) returns void
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token);
+declare v km.users := km.auth(p_token); ws timestamptz; wb int; nx int; quota int;
 begin
   if jsonb_typeof(p_progress) <> 'object' or octet_length(p_progress::text) > 2000000 then perform km.fail('Progress hajmi juda katta'); end if;
-  update km.users set progress = p_progress, xp = greatest(0, coalesce(p_xp, 0)), lessons_done = greatest(0, coalesce(p_done, 0)), last_seen = now()
+  -- XP: bir soatda ko'pi bilan 800 ta qo'shiladi (konsoldan XP yozib qo'yishga qarshi)
+  ws := v.xp_win_start; wb := v.xp_win_base;
+  if ws is null or ws < now() - interval '1 hour' then ws := now(); wb := coalesce(v.xp, 0); end if;
+  nx := least(greatest(0, coalesce(p_xp, 0)), wb + 800);
+  if nx < coalesce(p_xp, 0) then p_progress := jsonb_set(p_progress, '{xp}', to_jsonb(nx)); end if;
+  -- Tugatilgan darslar: 10 daqiqada ko'pi bilan 20 ta, sutkada 200 ta qayd etiladi; qolganlari keyingi saqlashda yoziladi
+  if jsonb_typeof(p_progress->'done') = 'object' then
+    quota := least(20 - (select count(*) from km.completions where user_id = v.id and at > now() - interval '10 minutes'),
+                   200 - (select count(*) from km.completions where user_id = v.id and at > now() - interval '1 day'));
+    if quota > 0 then
+      insert into km.completions(user_id, lesson)
+      select v.id, k from jsonb_object_keys(p_progress->'done') k
+       where k ~ '^[a-z0-9]{1,10}-[0-9]{1,3}$' and not exists (select 1 from km.completions c where c.user_id = v.id and c.lesson = k)
+       limit quota
+      on conflict do nothing;
+    end if;
+  end if;
+  update km.users set progress = p_progress, xp = nx, lessons_done = greatest(0, least(coalesce(p_done, 0), 5000)), last_seen = now(),
+         xp_win_start = ws, xp_win_base = wb
    where id = v.id;
 end $$;
 
@@ -552,6 +594,7 @@ begin
     pw := km.gen_password();
     update km.users set pass_hash = crypt(pw, gen_salt('bf', 8)) where id = s.id;
     delete from km.sessions where user_id = s.id;
+    delete from km.attempts where login = s.login;
     res := res || jsonb_build_array(jsonb_build_object('user', km.user_json(s), 'password', pw));
   end loop;
   return res;
@@ -701,6 +744,11 @@ begin
     g := array(select v.class_id where v.class_id is not null union select group_id from km.members where user_id = v.id);
     if not exists (select 1 from km.materials m where m.file_id = p_id and m.group_ids && g)
        and not exists (select 1 from km.submissions x where x.file_id = p_id and x.user_id = v.id) then perform km.fail('Fayl topilmadi'); end if;
+  elsif v.role = 'teacher' then
+    g := km.my_groups(v);
+    if not exists (select 1 from km.materials m where m.file_id = p_id and (m.owner_id = v.id or m.group_ids && g))
+       and not exists (select 1 from km.submissions x join km.assignments a on a.id = x.assignment_id where x.file_id = p_id and (a.owner_id = v.id or a.group_ids && g))
+       and not exists (select 1 from km.files f2 where f2.id = p_id and f2.owner_id = v.id) then perform km.fail('Fayl topilmadi'); end if;
   end if;
   select * into f from km.files where id = p_id;
   if not found then perform km.fail('Fayl topilmadi'); end if;
@@ -867,12 +915,15 @@ begin
 end $$;
 
 -- Boshlovchi: keyingi bosqich (lobby → savol → natija → keyingi savol → ... → yakun)
-create or replace function public.km_game_next(p_token text, p_game uuid) returns jsonb
+drop function if exists public.km_game_next(text, uuid);
+create or replace function public.km_game_next(p_token text, p_game uuid, p_from text default null, p_q int default null) returns jsonb
 language plpgsql security definer set search_path = km, extensions, public as $$
 declare v km.users := km.auth(p_token); g km.games;
 begin
   select * into g from km.games where id = p_game and host_id = v.id for update;
   if not found then perform km.fail('Faqat o''yinni boshlagan odam boshqara oladi'); end if;
+  -- Takroriy buyruq: boshlovchi ko'rgan bosqich allaqachon o'tgan bo'lsa, hech narsa o'zgarmaydi
+  if p_from is not null and (g.state <> p_from or g.q_index <> coalesce(p_q, g.q_index)) then return jsonb_build_object('ok', true, 'skipped', true); end if;
   if g.state = 'lobby' or (g.state = 'reveal' and g.q_index + 1 < jsonb_array_length(g.questions)) then
     update km.games set state = 'question', q_index = q_index + 1, q_started_at = now() where id = g.id;
   elsif g.state = 'question' then
@@ -1040,7 +1091,7 @@ end $$;
 -- ---------- O'qituvchilar (faqat bosh admin boshqaradi) ----------
 create or replace function public.km_admin_create_teacher(p_token text, p_name text, p_login text) returns jsonb
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password(); l text;
+declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_strong(); l text;
 begin
   if length(trim(coalesce(p_name, ''))) = 0 then perform km.fail('O''qituvchi ismini yozing'); end if;
   l := lower(trim(coalesce(nullif(p_login, ''), p_name)));
@@ -1052,7 +1103,7 @@ end $$;
 
 create or replace function public.km_admin_teacher_password(p_token text, p_id uuid) returns jsonb
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password();
+declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_strong();
 begin
   update km.users set pass_hash = crypt(pw, gen_salt('bf', 8)) where id = p_id and role = 'teacher' returning * into t;
   if not found then perform km.fail('O''qituvchi topilmadi'); end if;
@@ -1088,6 +1139,7 @@ begin
   if coalesce(p_size, 0) <= 0 or p_size > 25 * 1024 * 1024 then perform km.fail('Fayl 25 MB dan katta bo''lmasin'); end if;
   if (select count(*) from km.files where owner_id = v.id and created_at > now() - interval '1 hour') >= 60 then perform km.fail('Juda ko''p fayl yuklandi, birozdan keyin urinib ko''ring'); end if;
   nm := coalesce(nullif(regexp_replace(lower(coalesce(p_name, 'fayl')), '[^a-z0-9._-]+', '-', 'g'), ''), 'fayl');
+  if lower(coalesce(p_mime, '')) ~ '(html|svg|xml|javascript|ecmascript|xhtml)' or lower(coalesce(p_name, '')) ~ '\.(html?|svg|xhtml|xml|js|mjs)$' then p_mime := 'application/octet-stream'; end if;
   insert into km.files(name, mime, size, owner_id, state) values (left(coalesce(nullif(p_name, ''), 'fayl'), 200), left(coalesce(nullif(p_mime, ''), 'application/octet-stream'), 100), p_size, v.id, 'pending')
   returning * into f;
   update km.files set path = 'f/' || f.id || '/' || right(nm, 80) where id = f.id returning * into f;
@@ -1197,7 +1249,7 @@ end $$;
 -- Bot qo'shilgan guruhlarni topish: 1) so'rov yuboriladi, 2) bir necha soniyadan keyin javob o'qiladi
 create or replace function public.km_admin_tg_scan(p_token text) returns bigint
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'admin'); tok text := km.setting('tg_token'); rid bigint;
+declare v km.users := km.auth(p_token, 'owner'); tok text := km.setting('tg_token'); rid bigint;
 begin
   if coalesce(tok, '') = '' then perform km.fail('Avval bot tokenini saqlang'); end if;
   begin
@@ -1208,7 +1260,7 @@ end $$;
 
 create or replace function public.km_admin_tg_chats(p_token text, p_req bigint) returns jsonb
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'admin'); body text; j jsonb;
+declare v km.users := km.auth(p_token, 'owner'); body text; j jsonb;
 begin
   begin
     execute 'select content from net._http_response where id = $1' into body using p_req;
@@ -1263,11 +1315,11 @@ create or replace function public.km_cert_issue(p_token text, p_level text, p_ti
 language plpgsql security definer set search_path = km, extensions, public as $$
 declare v km.users := km.auth(p_token, 'student'); c km.certs; pre text; n int;
 begin
-  if coalesce(p_level, '') !~ '^[a-z]{2,10}-[0-9]{1,2}$' then perform km.fail('Bosqich noto''g''ri'); end if;
+  if coalesce(p_level, '') !~ '^[a-z]{2,10}-[a-z0-9]{1,10}$' then perform km.fail('Bosqich noto''g''ri'); end if;
   select * into c from km.certs where user_id = v.id and level = p_level;
   if found then return to_jsonb(c); end if;
   pre := split_part(p_level, '-', 2) || '-';
-  select count(*) into n from jsonb_object_keys(coalesce(v.progress->'done', '{}')) k where k like pre || '%';
+  select count(*) into n from km.completions where user_id = v.id and lesson like pre || '%';
   if n < greatest(1, coalesce(p_need, 1)) then perform km.fail('Bosqichdagi barcha darslarni tugating'); end if;
   insert into km.certs(code, user_id, level, title) values (upper(encode(gen_random_bytes(5), 'hex')), v.id, p_level, left(coalesce(nullif(trim(p_title), ''), p_level), 120)) returning * into c;
   return to_jsonb(c);

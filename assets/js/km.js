@@ -18,6 +18,7 @@ window.KM = {
   kurs(t) { t.kurs = true; this.tracks.push(t); this.tracks.sort((a, b) => (a.o || 0) - (b.o || 0)); },
   sinf(g) { this.grades.push(g); this.grades.sort((a, b) => a.n - b.n); },
   inf(g) { this.infGrades.push(g); this.infGrades.sort((a, b) => a.n - b.n); },
+  safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : '#'; },
   esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); },
   /* Nazariyadagi kod misoli: KM.x(`<h1>Salom</h1>`, 'html') */
   x(code, lang) { return '<pre class="ex" data-l="' + (lang || 'html') + '"><code>' + KM.esc(code.trim()) + '</code></pre>'; },

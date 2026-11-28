@@ -254,14 +254,19 @@
     return { name: f.name, mime, data: await readData(f) };
   }
   /* Faylni ochish: {name, mime, blob} */
+  /* Xavfsizlik: yuklangan fayl sayt nomidan ishga tushmasligi uchun faqat shu turlar brauzerda ochiladi */
+  const SAFE_MIME = /^(image\/(png|jpe?g|gif|webp|bmp)|application\/pdf|text\/plain|video\/(mp4|webm|ogg)|audio\/(mpeg|mp3|ogg|wav|webm|mp4|x-m4a))$/;
+  const safeFile = (name, mime, blob) => { const m = String(mime || '').toLowerCase().split(';')[0].trim(), ok = SAFE_MIME.test(m) && !/\.(html?|svg|xhtml|xml|js|mjs)$/i.test(name || '');
+    return { name, mime: ok ? m : 'application/octet-stream', blob: new Blob([blob], { type: ok ? m : 'application/octet-stream' }) }; };
   async function fileBlob(id) {
     const f = await call('km_get_file', { p_token: T(), p_id: id });
     if (f.path) {
       const r = await fetch(sbase() + '/storage/v1/object/authenticated/' + f.bucket + '/' + f.path.split('/').map(encodeURIComponent).join('/'), { headers: sh() });
       if (!r.ok) throw new ApiError("Faylni yuklab bo'lmadi (" + r.status + ')');
-      return { name: f.name, mime: f.mime, blob: await r.blob() };
+      return safeFile(f.name, f.mime, await r.blob());
     }
-    return { name: f.name, mime: f.mime, blob: await (await fetch(f.data)).blob() };
+    if (!/^data:/.test(f.data || '')) throw new ApiError("Faylni yuklab bo'lmadi");
+    return safeFile(f.name, f.mime, await (await fetch(f.data)).blob());
   }
   /* Keraksiz Storage fayllarini tozalash (admin panel ochilganda, jim) */
   async function storageCleanup() {
@@ -299,7 +304,8 @@
       join: pin => call('km_game_join', { p_token: T(), p_pin: pin }),
       state: gid => call('km_game_state', { p_token: T(), p_game: gid }),
       answer: (gid, qi, c) => call('km_game_answer', { p_token: T(), p_game: gid, p_q: qi, p_choice: c }),
-      next: gid => call('km_game_next', { p_token: T(), p_game: gid }),
+      next: (gid, from, q) => call('km_game_next', { p_token: T(), p_game: gid, p_from: from || null, p_q: q == null ? null : q })
+        .catch(x => { if (/p_from|function|schema cache|not find/i.test(x.message)) return call('km_game_next', { p_token: T(), p_game: gid }); throw x; }),
       end: gid => call('km_game_end', { p_token: T(), p_game: gid })
     },
     assignments: () => call('km_assignments', { p_token: T() }),

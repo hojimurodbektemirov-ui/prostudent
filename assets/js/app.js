@@ -428,10 +428,10 @@
     let ms; try { ms = await KM.api.materials(); } catch (x) { return notFound(); }
     const m = ms.find(x => x.id === id); if (!m) return notFound();
     let body = '';
-    if (m.kind === 'link') body = '<div class="frame-wrap"><iframe src="' + e(embedUrl(m.url)) + '" title="' + e(m.title) + '" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="muted fr-note">Sayt bu oynada ko\'rinmasa (ba\'zi saytlar boshqa sayt ichida ochilishga ruxsat bermaydi), yuqoridagi "Yangi oynada ochish" tugmasini bosing.</p>';
-    else if (m.kind === 'video') { const y = ytId(m.url); body = y ? '<div class="frame-wrap vid"><iframe src="https://www.youtube-nocookie.com/embed/' + y + '" title="' + e(m.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' : /\.(mp4|webm|ogg)(\?|$)/i.test(m.url) ? '<video class="vid-el" controls src="' + e(m.url) + '"></video>' : '<div class="frame-wrap vid"><iframe src="' + e(m.url) + '" title="' + e(m.title) + '" allowfullscreen></iframe></div>'; }
+    if (m.kind === 'link') body = '<div class="frame-wrap"><iframe src="' + e(KM.safeUrl(embedUrl(m.url))) + '" title="' + e(m.title) + '" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="muted fr-note">Sayt bu oynada ko\'rinmasa (ba\'zi saytlar boshqa sayt ichida ochilishga ruxsat bermaydi), yuqoridagi "Yangi oynada ochish" tugmasini bosing.</p>';
+    else if (m.kind === 'video') { const y = ytId(m.url); body = y ? '<div class="frame-wrap vid"><iframe src="https://www.youtube-nocookie.com/embed/' + y + '" title="' + e(m.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' : /\.(mp4|webm|ogg)(\?|$)/i.test(m.url) ? '<video class="vid-el" controls src="' + e(KM.safeUrl(m.url)) + '"></video>' : '<div class="frame-wrap vid"><iframe src="' + e(KM.safeUrl(m.url)) + '" title="' + e(m.title) + '" allowfullscreen></iframe></div>'; }
     else if (m.kind === 'file') body = '<div id="fv" class="fv"><p class="muted">Fayl yuklanmoqda…</p></div>';
-    app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#materiallar">← Materiallar</a><h1 class="lt">' + e(m.title) + '</h1>' + ((m.kind === 'link' || m.kind === 'video') ? '<a class="btn sm ghost" href="' + e(m.url) + '" target="_blank" rel="noopener">Yangi oynada ochish ↗</a>' : '') + '</div></div>' +
+    app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#materiallar">← Materiallar</a><h1 class="lt">' + e(m.title) + '</h1>' + ((m.kind === 'link' || m.kind === 'video') ? '<a class="btn sm ghost" href="' + e(KM.safeUrl(m.url)) + '" target="_blank" rel="noopener">Yangi oynada ochish ↗</a>' : '') + '</div></div>' +
       '<section class="band mat-view"><div class="wrap">' + (m.body ? '<div class="theory mat-body">' + KM.md(m.body) + '</div>' : '') + body + '</div></section>';
     if (m.kind === 'file' && m.file) {
       try {
@@ -534,28 +534,28 @@
   /* ---------- Sertifikat ---------- */
   /* Sertifikat: ikki dizayn. a = klassik (sinf kurslari), b = sertifikatsiya (alohida kurslar va AI). O'quvchi ikkinchisiga ham o'ta oladi. */
   function certA(D) {
-    return '<div class="cx cx-a"><i class="cxa-band"></i><i class="cxa-c1"></i><i class="cxa-c2"></i><img class="cxa-wm" src="assets/img/zis-emblem.png" alt="">' +
+    return '<div class="zc zc-a"><i class="cxa-band"></i><i class="cxa-c1"></i><i class="cxa-c2"></i><img class="cxa-wm" src="assets/img/zis-emblem.png" alt="">' +
       '<div class="cxa-in"><p class="cxa-k">ZIS ProStudent · Zafar International School</p><div class="cxa-mid">' +
       '<div class="cxa-tr"><img class="cxa-em" src="assets/img/zis-emblem.png" alt="ZIS"><h1 class="cxa-t">Sertifikat</h1><img class="cxa-hx" src="assets/img/zis-it-green.svg" alt="ZIS IT Department"></div>' +
       '<p class="cxa-u">Ushbu sertifikat</p><p class="cxa-n' + (D.name.length > 26 ? ' long' : '') + '">' + e(D.name) + '</p>' +
       '<p class="cxa-d">ga <b>' + e(D.course) + '</b> ni muvaffaqiyatli tamomlagani uchun beriladi.</p></div>' +
-      '<div class="cxa-ft"><div class="cx-qr"><span class="q">' + D.qr + '</span><span><b>' + e(D.code) + '</b><small>Haqiqiylik kodi. QR kodni skanerlang yoki saytda tekshiring</small></span></div>' +
+      '<div class="cxa-ft"><div class="zc-qr"><span class="q">' + D.qr + '</span><span><b>' + e(D.code) + '</b><small>Haqiqiylik kodi. QR kodni skanerlang yoki saytda tekshiring</small></span></div>' +
       '<div class="cxa-st"><div><b>' + D.lessons + ' dars</b><small>nazariya, test, amaliyot</small></div><div><b>' + D.date + '</b><small>sana</small></div></div>' +
-      '<div class="cx-sg"><img src="assets/img/imzo.png" alt="Imzo"><div class="ln"></div><b>Bektemirov Xojimurod, MSc</b><small>Head of ZIS IT Department</small></div></div></div></div>';
+      '<div class="zc-sg"><img src="assets/img/imzo.png" alt="Imzo"><div class="ln"></div><b>Bektemirov Xojimurod, MSc</b><small>Head of ZIS IT Department</small></div></div></div></div>';
   }
   function certB(D) {
-    return '<div class="cx cx-b"><i class="cxb-diag"></i><i class="cxb-diag2"></i>' +
+    return '<div class="zc zc-b"><i class="cxb-diag"></i><i class="cxb-diag2"></i>' +
       '<div class="cxb-side"><img class="cxb-zis" src="assets/img/zis-logo-white.png" alt="Zafar International School"><div class="cxb-hr"></div>' +
       '<div class="cxb-it"><img src="assets/img/zis-it-green.svg" alt=""><div class="w"><b>ZIS</b><span>IT<br>Department</span></div></div>' +
-      '<div class="cxb-badge"><svg viewBox="0 0 220 220"><defs><linearGradient id="cxbf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient><path id="cxbp" d="M110 110m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>' +
-      '<circle cx="110" cy="110" r="104" fill="none" stroke="url(#cxbf)" stroke-width="5"/><circle cx="110" cy="110" r="96" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>' +
-      '<text font-family="JetBrains Mono" font-weight="700" font-size="13" letter-spacing="4" fill="#a7f3d0"><textPath href="#cxbp">ZIS PROSTUDENT • CERTIFIED • ' + D.year + ' •</textPath></text>' +
+      '<div class="cxb-badge"><svg viewBox="0 0 220 220"><defs><linearGradient id="zcbf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient><path id="zcbp" d="M110 110m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>' +
+      '<circle cx="110" cy="110" r="104" fill="none" stroke="url(#zcbf)" stroke-width="5"/><circle cx="110" cy="110" r="96" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>' +
+      '<text font-family="JetBrains Mono" font-weight="700" font-size="13" letter-spacing="4" fill="#a7f3d0"><textPath href="#zcbp">ZIS PROSTUDENT • CERTIFIED • ' + D.year + ' •</textPath></text>' +
       '<image href="assets/img/zis-it-green.svg" x="62" y="62" width="96" height="96"/></svg></div></div>' +
       '<div class="cxb-in"><p class="cxb-k">ZIS PROSTUDENT · CERTIFICATION</p><h1 class="cxb-t">Sertifikat</h1>' +
       '<p class="cxb-p">Ushbu sertifikat egasi · This certifies that</p><p class="cxb-n' + (D.name.length > 30 ? ' long' : '') + '">' + e(D.name) + '</p>' +
       '<p class="cxb-c">' + e(D.course) + ' ni muvaffaqiyatli tamomladi</p>' +
       '<div class="cxb-meta"><div><b>' + D.lessons + ' dars</b>nazariya, test, amaliyot</div><div><b>' + D.date + '</b>berilgan sana</div><div><b>' + e(D.code) + '</b>sertifikat ID</div></div>' +
-      '<div class="cxb-bot"><div class="cx-sg"><img src="assets/img/imzo.png" alt="Imzo"><div class="ln"></div><b>Bektemirov Xojimurod, MSc</b><small>Head of ZIS IT Department</small></div>' +
+      '<div class="cxb-bot"><div class="zc-sg"><img src="assets/img/imzo.png" alt="Imzo"><div class="ln"></div><b>Bektemirov Xojimurod, MSc</b><small>Head of ZIS IT Department</small></div>' +
       '<div class="cxb-qr">' + D.qr + '<span>' + e(D.host) + '</span></div></div></div></div>';
   }
   function cert(n) {
@@ -567,17 +567,19 @@
     let view = g.kurs ? 'b' : 'a';
     document.body.classList.add('cert-page'); cleanup.push(() => document.body.classList.remove('cert-page'));
     app.innerHTML = '<section class="band cert-band"><div class="wrap"><div class="acts noprint cert-bar"><div class="cseg" role="group" aria-label="Sertifikat ko\'rinishi"><button class="btn sm" data-v="a">1-ko\'rinish</button><button class="btn sm" data-v="b">2-ko\'rinish</button></div>' +
-      '<button class="btn pri" id="pr">Chop etish yoki PDF</button><a class="btn" href="' + gHref(g) + '">Orqaga</a></div><div class="cx-wrap" id="cxw"></div>' +
+      '<button class="btn pri" id="pr">Chop etish yoki PDF</button><a class="btn" href="' + gHref(g) + '">Orqaga</a></div><div class="zc-wrap" id="zcw"></div>' +
       '<p class="muted noprint cert-tip">Chop etishda "Landshaft" (yotiq) va "Fon grafikasi" ni yoqing. PDF uchun printer o\'rniga "PDF sifatida saqlash" ni tanlang.</p></div></section>';
-    const w = $('#cxw');
+    const w = $('#zcw');
     const fit = () => { const c = w.firstChild; if (!c) return; const k = Math.min(1, w.clientWidth / 1123); c.style.transform = 'scale(' + k + ')'; w.style.height = Math.ceil(794 * k) + 'px'; };
     const draw = () => { w.innerHTML = view === 'a' ? certA(D) : certB(D); $$('.cert-bar [data-v]').forEach(b => b.classList.toggle('pri', b.dataset.v === view)); fit(); };
     $$('.cert-bar [data-v]').forEach(b => b.onclick = () => { view = b.dataset.v; draw(); });
     window.addEventListener('resize', fit); cleanup.push(() => window.removeEventListener('resize', fit));
     $('#pr').onclick = () => { try { window.print(); } catch (err) {} };
     draw();
-    if (!isAdmin()) KM.api.certIssue('kod-' + n, cn, g.lessons.length).then(c => {
-      if (!c || !c.code || !$('#cxw')) return;
+    /* Avval progress serverga yoziladi (darslar serverda qayd etilsin), keyin kod so'raladi; kerak bo'lsa bir marta qayta urinadi */
+    const issue = () => st.flush().then(() => KM.api.certIssue('kod-' + n, cn, g.lessons.length));
+    if (!isAdmin()) issue().catch(x => /tugating/.test(x.message) ? new Promise(r => setTimeout(r, 4000)).then(issue) : Promise.reject(x)).then(c => {
+      if (!c || !c.code || !$('#zcw')) return;
       const url = location.origin + location.pathname.replace(/index\.html$/, '') + '#tekshirish-' + c.code;
       D.code = c.code;
       try { const q = qrcode(0, 'M'); q.addData(url); q.make(); D.qr = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (x) {}

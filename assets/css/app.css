@@ -1076,13 +1076,13 @@ body.public #top{display:none}
 /* v11: sertifikat (2 dizayn), A4 yotiq: 1123x794 */
 .cert-bar{justify-content:flex-start;align-items:center;margin-bottom:18px}.cert-bar .cseg{display:flex;gap:6px;margin-right:auto}
 .cert-tip{margin-top:14px;font-size:14px}
-.cx-wrap{position:relative;width:100%;max-width:1123px;margin:0 auto;overflow:hidden}
-.cx{position:absolute;left:0;top:0;width:1123px;height:794px;box-sizing:border-box;overflow:hidden;background:#fff;color:#0f1b33;transform-origin:0 0;box-shadow:0 20px 50px rgba(0,0,0,.14);font-family:Manrope,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.cx p{margin:0}
-.cx-qr{display:flex;align-items:center;gap:12px;text-align:left}.cx-qr .q{width:84px;height:84px;flex:none}.cx-qr .q svg{width:84px;height:84px;display:block}
-.cx-qr b{display:block;font:700 14px 'JetBrains Mono',monospace}.cx-qr small{display:block;font-size:11.5px;line-height:1.35;margin-top:4px;opacity:.75}
-.cx-sg{text-align:center}.cx-sg img{height:112px;width:auto;display:block;margin:0 auto -8px;position:relative}.cx-sg .ln{border-top:1.5px solid #0c2b23;margin:0 10px 8px}
-.cx-sg b{display:block;font-size:16px}.cx-sg small{display:block;font-size:12.5px;letter-spacing:.04em;opacity:.8;margin-top:2px}
+.zc-wrap{position:relative;width:100%;max-width:1123px;margin:0 auto;overflow:hidden}
+.zc{position:absolute;left:0;top:0;width:1123px;height:794px;box-sizing:border-box;overflow:hidden;background:#fff;color:#0f1b33;transform-origin:0 0;box-shadow:0 20px 50px rgba(0,0,0,.14);font-family:Manrope,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zc p{margin:0}
+.zc-qr{display:flex;align-items:center;gap:12px;text-align:left}.zc-qr .q{width:84px;height:84px;flex:none}.zc-qr .q svg{width:84px;height:84px;display:block}
+.zc-qr b{display:block;font:700 14px 'JetBrains Mono',monospace}.zc-qr small{display:block;font-size:11.5px;line-height:1.35;margin-top:4px;opacity:.75}
+.zc-sg{text-align:center}.zc-sg img{height:112px;width:auto;display:block;margin:0 auto -8px;position:relative}.zc-sg .ln{border-top:1.5px solid #0c2b23;margin:0 10px 8px}
+.zc-sg b{display:block;font-size:16px}.zc-sg small{display:block;font-size:12.5px;letter-spacing:.04em;opacity:.8;margin-top:2px}
 /* a: klassik */
 .cxa-band{position:absolute;left:0;top:0;bottom:0;width:26px;background:linear-gradient(#0c2b23,#10b981)}
 .cxa-c1{position:absolute;right:-140px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.35),transparent 65%)}
@@ -1113,13 +1113,13 @@ body.public #top{display:none}
 .cxb-n{font:800 40px/1.1 Manrope,sans-serif;color:#0b1a14;margin-top:6px!important}.cxb-n.long{font-size:34px}
 .cxb-c{font:700 20px/1.4 Manrope,sans-serif;color:#047857;margin-top:18px!important}
 .cxb-meta{display:flex;gap:34px;margin-top:22px}.cxb-meta div{font:500 13px Manrope,sans-serif;color:#5b6670}.cxb-meta b{display:block;font:700 18px Manrope,sans-serif;color:#0b1a14}
-.cxb-bot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}.cxb-bot .cx-sg{text-align:left}.cxb-bot .cx-sg img{margin:0 0 -8px}.cxb-bot .cx-sg .ln{margin:0 0 8px;width:260px}
+.cxb-bot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}.cxb-bot .zc-sg{text-align:left}.cxb-bot .zc-sg img{margin:0 0 -8px}.cxb-bot .zc-sg .ln{margin:0 0 8px;width:260px}
 .cxb-qr{text-align:right;font:600 11px 'JetBrains Mono',monospace;color:#5b6670}.cxb-qr svg{width:88px;height:88px;display:block;margin:0 0 6px auto}
 @media print{
   @page{size:A4 landscape;margin:0}
   body.cert-page{background:#fff!important}
   body.cert-page .top,body.cert-page .foot,body.cert-page .noprint{display:none!important}
   body.cert-page .cert-band,body.cert-page .cert-band .wrap{padding:0!important;margin:0!important;max-width:none!important;background:#fff!important}
-  body.cert-page .cx-wrap{width:1123px!important;height:794px!important;max-width:none;overflow:visible}
-  body.cert-page .cx{transform:none!important;box-shadow:none}
+  body.cert-page .zc-wrap{width:1123px!important;height:794px!important;max-width:none;overflow:visible}
+  body.cert-page .zc{transform:none!important;box-shadow:none}
 }

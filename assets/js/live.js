@@ -96,7 +96,7 @@
   /* ---------- O'yin: boshlovchi va o'yinchi ---------- */
   function game(app, gid) {
     let st = null, timer = null, tick = null, deadline = 0, lastKey = '', busy = false, rewarded = false, sentFor = -1, adv = false, ver = 0;
-    let n = 0, pinged = false;
+    let n = 0, pinged = false, advFrom = '';
     const rt = realtime(gid, () => { lastKey = ''; poll(); });
     const stop = () => { clearInterval(timer); clearInterval(tick); rt.close(); document.body.classList.remove('lv-on'); };
     KM.onLeave(stop);
@@ -112,9 +112,11 @@
       const key = st.state + ':' + st.q_index + ':' + (st.host ? st.players + ':' + st.answered : (st.me && st.me.answered));
       if (key !== lastKey) { lastKey = key; render(); }
       if (st.host && st.state === 'question' && (st.remaining_ms <= 0 || (st.players > 0 && st.answered >= st.players))) next();
-      if (st.state === 'end') { clearInterval(timer); if (!st.host && !rewarded && st.me && !isAdmin()) { rewarded = true; const xp = Math.round(st.me.score / 100); if (xp > 0) KM.store.addXP(xp); } }
+      if (st.state === 'end') { clearInterval(timer); const S = KM.store.s; S.gx = S.gx || {}; if (!st.host && !rewarded && st.me && !isAdmin() && !S.gx[gid]) { rewarded = true; S.gx[gid] = 1; const xp = Math.min(50, Math.round(st.me.score / 100)); if (xp > 0) KM.store.addXP(xp); else KM.store.save(); } }
     }
-    async function next() { if (adv) return; adv = true; ver++; try { await Q().next(gid); rt.ping(); } catch (x) { alertMsg(x.message); } adv = false; ver++; lastKey = ''; poll(); }
+    /* Bitta bosqichdan faqat bir marta o'tiladi: aks holda taymer va poll bir vaqtda o'yinni oxirigacha haydab yuborardi */
+    async function next() { if (adv || !st) return; const k = st.state + ':' + st.q_index; if (k === advFrom) return; advFrom = k; adv = true; ver++;
+      try { await Q().next(gid, st.state, st.q_index); rt.ping(); } catch (x) { advFrom = ''; alertMsg(x.message); } adv = false; ver++; lastKey = ''; poll(); }
     function countdown() { if (st && st.host && st.state === 'question' && deadline && Date.now() > deadline + 300 && !adv) next(); const el = $('#cd'), ring = $('#cdr'); if (!el || !st || st.state !== 'question') return; const left = Math.max(0, deadline - Date.now()); el.textContent = Math.ceil(left / 1000); if (ring) ring.style.setProperty('--p', left / (st.time * 1000)); }
     function render() {
       const r = root(); if (!r) return;
