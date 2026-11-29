@@ -17,7 +17,7 @@
 - **Shifrlash** — ma'lumotni begonalar o'qiy olmasligi uchun kalit bilan o'zgartirish.
 **Simmetrik shifrlash** — bitta kalit bilan shifrlanadi va ochiladi (Sezar shifri, AES). Tez, lekin kalitni xavfsiz yetkazish muammo.
 **Asimmetrik shifrlash** — ikki kalit: **ochiq kalit** (hamma biladi, shifrlaydi) va **yopiq kalit** (faqat egasida, ochadi). RSA; https va messenjerlarda ishlatiladi.
-> Sezar shifri: har harf 3 ta suriladi: OLMA → RODP.
+> Sezar shifri: har harf 3 ta suriladi: OLMA → ROPD.
 ? Bitta kalit bilan shifrlash va ochish? | Simmetrik | Asimmetrik | Kodlash
 ? Asimmetrik shifrlashda kim ochadi? | Yopiq kalit egasi | Hamma | Hech kim
 ? https qaysi shifrlashdan foydalanadi? | Asimmetrik (va simmetrik) | Hech qanday | Faqat Sezar
