@@ -5,11 +5,20 @@
   const day = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const local = () => { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {} };
   const setStatus = t => { status = t; const el = document.getElementById('sync'); if (el) { el.textContent = t; el.className = 'sync ' + (t === 'Saqlanmadi' ? 'bad' : ''); } };
+  /* Sessiya tugasa: sahifani qayta yuklamaymiz (test yo'qolmasin), progress brauzerda qoladi; qayta kirgach serverga yuboriladi */
+  function expired() {
+    if (document.getElementById('sess-exp')) return;
+    const d = document.createElement('div'); d.id = 'sess-exp';
+    d.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);font-size:15px';
+    d.innerHTML = '<span>Sessiya tugadi. Natijangiz shu qurilmada saqlandi — qayta kiring.</span><button type="button" style="background:#fff;color:#7f1d1d;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer">Qayta kirish</button>';
+    d.querySelector('button').onclick = () => { try { KM.api.clearToken(); } catch (x) {} location.reload(); };
+    document.body.appendChild(d);
+  }
   async function push(keepalive) {
     clearTimeout(timer); timer = null;
     if (!sync) return;
     try { setStatus('Saqlanmoqda…'); await KM.api.saveProgress(s, s.xp, Object.keys(s.done).length + Object.keys(s.inf || {}).length, keepalive); setStatus('Saqlandi'); }
-    catch (e) { setStatus('Saqlanmadi'); if (e.code === 'SESSION') location.reload(); else timer = setTimeout(push, 15000); }
+    catch (e) { setStatus('Saqlanmadi'); if (e.code === 'SESSION') { sync = false; expired(); } else timer = setTimeout(push, 15000); }
   }
   const save = () => { local(); if (sync) { clearTimeout(timer); timer = setTimeout(push, 1500); } };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) push(true); });

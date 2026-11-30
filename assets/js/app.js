@@ -363,7 +363,7 @@
     const prev = g.lessons[L.idx - 1], next = g.lessons[L.idx + 1];
     app.innerHTML = '<div class="lbar st-orta"><div class="lbar-in"><a class="back" href="#inf-' + n + '">← ' + n + '-sinf</a><h1 class="lt">' + l.n + '. ' + e(l.t) + '</h1><div class="acts" style="margin:0"><button class="btn sm ghost" id="present">Sinfda ko\'rsatish</button></div></div></div>' +
       '<article class="band inf-art"><div class="wrap inf-lay"><div class="theory" id="th"><p class="crumb">' + e([l.part, l.sec].filter(Boolean).join(' · ')) + '</p><h2 class="th-h">' + e(l.t) + '</h2>' + (KM.md(l.md) || '<p class="muted">Bu dars uchun nazariya hali yozilmagan.</p>') + '</div>' +
-      '<aside class="inf-side"><div class="hw-card"><b>Uyga vazifa</b><p>' + e(l.hw || '—') + '</p></div>' + (l.quiz.length ? '<a class="btn pri wide" href="#q">Testni yechish (' + l.quiz.length + ' savol)</a>' : '') +
+      '<aside class="inf-side"><div class="hw-card"><b>Uyga vazifa</b><p>' + e(l.hw || '—') + '</p></div>' + (l.quiz.length ? '<button type="button" class="btn pri wide" onclick="document.getElementById(\'q\').scrollIntoView({behavior:\'smooth\'})">Testni yechish (' + l.quiz.length + ' savol)</button>' : '') +
       '<div class="pn">' + (prev ? '<a class="btn" href="#infdars-' + n + '-' + prev.n + '">← ' + prev.n + '-dars</a>' : '<span></span>') + (next ? '<a class="btn" href="#infdars-' + n + '-' + next.n + '">' + next.n + '-dars →</a>' : '') + '</div></aside></div></article>' +
       '<section class="band alt" id="q"><div class="wrap narrow"><h2 class="sub0">Test</h2><div id="qz"></div><div id="rd"></div></div></section>';
     $$('pre.ex', app).forEach(p => { const c = p.querySelector('code'); c.innerHTML = KM.hl(c.textContent, p.dataset.l); });
