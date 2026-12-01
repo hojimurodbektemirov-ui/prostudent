@@ -4,7 +4,7 @@
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const G = () => KM.grades, T = () => KM.tracks.filter(t => !t.sec), GA = () => KM.grades.concat(KM.tracks);
   /* Sinf yoki kurs: nomi va sahifasi */
-  const gName = g => g.kurs ? g.t : g.n + '-sinf', gHref = g => g.sec ? '#' + g.sec : (g.kurs ? '#kurs-' : '#sinf-') + g.n;
+  const gName = g => g.kurs ? g.t : g.n + '-sinf', gHref = g => g.sec ? '#' + (g.sec === g.n ? g.sec : g.sec + '-' + g.n) : (g.kurs ? '#kurs-' : '#sinf-') + g.n;
   let cleanup = [];
   KM.session = null;
   KM.onLeave = f => cleanup.push(f);
@@ -37,7 +37,7 @@
   }
   function nextHref(L) {
     if (L.i < L.g.lessons.length) return '#dars-' + L.g.n + '-' + (L.i + 1);
-    if (L.g.sec) return '#' + L.g.sec;
+    if (L.g.sec) return gHref(L.g);
     if (L.g.kurs) { const ti = T().indexOf(L.g); return T()[ti + 1] ? '#kurs-' + T()[ti + 1].n : '#dasturlash'; }
     const gi = G().indexOf(L.g);
     if (G()[gi + 1]) return '#sinf-' + G()[gi + 1].n;
@@ -82,8 +82,8 @@
     const top = $('#top'), u = me();
     top.hidden = !u; if (!u) return;
     const nav = KM.isStaff()
-      ? [['admin', 'Admin panel'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']]
-      : [['bosh', 'Bosh sahifa'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']].filter(Boolean);
+      ? [['admin', 'Admin panel'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']]
+      : [['bosh', 'Bosh sahifa'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']].filter(Boolean);
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
     $('#xp').hidden = $('#streak').hidden = KM.isStaff();
     $('#xp').textContent = TXP() + ' XP';
@@ -192,10 +192,10 @@
   function grade(n) {
     const g = GA().find(g => g.n === n); if (!g) return notFound();
     const L = g.sec ? [] : g.kurs ? T() : G(), p = gradeProg(g), gi = L.indexOf(g), pg = L[gi - 1], ng = L[gi + 1];
-    app.innerHTML = '<section class="ghead grid-bg st-' + g.stage + (g.sec ? ' sec-' + g.sec : '') + '"><div class="wrap ghead-in"><div>' + (g.sec ? '<p class="pill-tag"><i></i>' + e(g.tag || '') + '</p>' : '<a class="back" href="#dasturlash">← Dasturlash</a>') + '<h1>' + (g.sec ? e(g.t) : g.kurs ? e(g.t) + ' kursi' : g.n + '-sinf: ' + e(g.t)) + '</h1><p class="lead">' + e(g.d) + '</p></div><div class="gring">' + ring(p.p, 88) + '<span><b>' + p.d + ' / ' + p.n + '</b>dars tugatildi</span></div></div></section>' +
+    app.innerHTML = '<section class="ghead grid-bg st-' + g.stage + (g.sec ? ' sec-' + g.sec : '') + '"><div class="wrap ghead-in"><div>' + (g.sec === 'office' ? '<a class="back" href="#office">← Office dasturlari</a>' : '') + (g.sec ? '<p class="pill-tag"><i></i>' + e(g.tag || '') + '</p>' : '<a class="back" href="#dasturlash">← Dasturlash</a>') + '<h1>' + (g.sec ? e(g.t) : g.kurs ? e(g.t) + ' kursi' : g.n + '-sinf: ' + e(g.t)) + '</h1><p class="lead">' + e(g.d) + '</p></div><div class="gring">' + ring(p.p, 88) + '<span><b>' + p.d + ' / ' + p.n + '</b>dars tugatildi</span></div></div></section>' +
       (g.intro ? g.intro() : '') + '<section class="band"><div class="wrap narrow">' + (g.sec ? '<h2 class="sub0">Darslar</h2>' : '') + '<ol class="path">' + lessonsOf(g).map(x => {
         const d = isDone(x.id), u = unlocked(g, x.i), q = S().quiz[x.id];
-        const meta = x.l.min + ' daqiqa · ' + (x.l.prac.type === 'robot' ? "Robot o'yini" : x.l.prac.type === 'lab' ? 'Interaktiv mashq' : x.l.demo ? 'Loyiha' : 'Kod yozish') + (q != null ? ' · Test: ' + q + '/' + x.l.quiz.length : '') + (d && S().done[x.id].stars ? ' · ' + '★'.repeat(S().done[x.id].stars) : '');
+        const meta = x.l.min + ' daqiqa · ' + (x.l.prac.type === 'robot' ? "Robot o'yini" : OFF[x.l.prac.type] ? OFF[x.l.prac.type] + ' amaliyoti' : x.l.prac.type === 'lab' ? 'Interaktiv mashq' : x.l.demo ? 'Loyiha' : 'Kod yozish') + (q != null ? ' · Test: ' + q + '/' + x.l.quiz.length : '') + (d && S().done[x.id].stars ? ' · ' + '★'.repeat(S().done[x.id].stars) : '');
         return '<li class="ls ' + (d ? 'done' : u ? 'open' : 'lock') + '"><span class="ls-dot">' + (d ? '✓' : u ? x.i : ICON.lock) + '</span><div class="ls-b"><h3>' + e(x.l.t) + '</h3><p>' + meta + '</p></div>' + (u ? '<a class="btn' + (d ? '' : ' pri') + '" href="#dars-' + x.id + '">' + (d ? 'Takrorlash' : 'Boshlash') + '</a>' : '<span class="ls-lk">Avvalgi darsni tugating</span>') + '</li>';
       }).join('') + '</ol>' +
       (p.d === p.n && !isAdmin() ? '<div class="cert-cta"><div><h3>Tabriklaymiz! ' + e(g.kurs ? g.t : g.n + '-sinf') + ' kursi tugadi.</h3><p>Sertifikatni chop etish yoki PDF qilib saqlash mumkin.</p></div><a class="btn pri" href="#sertifikat-' + g.n + '">Sertifikatni ochish</a></div>' : '') +
@@ -266,10 +266,45 @@
   function win(box, L, xp) {
     box.innerHTML = '<div class="win" role="status"><div><b>Dars tugadi!</b>' + (xp ? '<span class="xpb">+' + xp + ' XP</span>' : '') + '</div><a class="btn pri" href="' + nextHref(L) + '">' + (L.i < L.g.lessons.length ? 'Keyingi dars →' : 'Bo\'limga qaytish') + '</a></div>';
   }
+  /* ---------- Office dasturlari ---------- */
+  const OFF = { sheet: 'Excel', doc: 'Word', slides: 'PowerPoint', db: 'Access' };
+  function officeHub() {
+    const ts = KM.tracks.filter(t => t.sec === 'office');
+    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><p class="pill-tag"><i></i>Word · Excel · PowerPoint · Access</p><h1>Office dasturlari</h1><p class="lead">Kompyuterdagi rus tilidagi Office kabi: tugma va menyu nomlari, formulalar (СУММ, ЕСЛИ, ВПР…) ruscha. Har darsda nazariya, test va amaliyot bor. Amaliyotda chapda vazifa, o\'ngda dastur turadi, natija avtomatik tekshiriladi.</p></div></div></section>' +
+      '<section class="band"><div class="wrap"><div class="of-grid">' + ts.map(t => { const p = gradeProg(t); return '<a class="of-card of-' + t.n + '" href="' + gHref(t) + '"><span class="of-ic">' + e(t.ic) + '</span><h2>' + e(t.t) + '</h2><p>' + e(t.d) + '</p><div class="of-pr"><i style="width:' + Math.round(p.p * 100) + '%"></i></div><small>' + p.d + ' / ' + p.n + ' dars tugatildi</small></a>'; }).join('') + '</div></div></section>';
+  }
+  function officePrac(v, L) {
+    const { l, id } = L, p = l.prac;
+    document.body.classList.add('full');
+    v.innerHTML = '<div class="xws"><aside class="ws-task xws-t"><h2>Vazifa</h2><div class="task">' + p.task + '</div><h3 class="tl-h">Talablar</h3><ul class="tl">' + p.checks.map((c, k) => '<li data-k="' + k + '"><i aria-hidden="true"></i><span>' + c[0] + '</span></li>').join('') + '</ul>' +
+      '<div class="acts"><button class="btn pri" id="xchk">Tekshirish</button><button class="btn" id="xrst" title="Topshiriqni boshidan boshlash">Qaytadan</button></div>' + (p.tip ? '<details class="xtip"><summary>Yordam kerakmi?</summary><div>' + p.tip + '</div></details>' : '') + '<div id="xmsg" role="status"></div><div id="donebox" class="donebox"></div></aside><section class="xapp" id="xapp"></section></div>';
+    const saved = S().code[id] && S().code[id].o;
+    let t = null, live = null, won = isDone(id);
+    const persist = () => { clearTimeout(t); t = setTimeout(() => { S().code[id] = { o: r.state() }; st.save(); }, 800); };
+    const r = KM.office[p.type]($('#xapp', v), p, saved, () => { persist(); clearTimeout(live); live = setTimeout(() => check(false), 400); });
+    function check(manual) {
+      const res = p.checks.map(c => { try { return !!c[1](r.api); } catch (x) { return false; } });
+      $$('.tl li', v).forEach((li, k) => { li.classList.toggle('pass', res[k]); li.classList.toggle('fail', !!manual && !res[k]); });
+      const n = res.filter(Boolean).length, all = n === res.length, box = $('#xmsg', v);
+      if (manual) box.innerHTML = all ? '' : '<div class="lose">' + n + ' / ' + res.length + ' talab bajarildi. Qizil belgilanganlarni tuzating.</div>';
+      if (all && !won) {
+        won = true; clearTimeout(t); S().code[id] = { o: r.state() };
+        const first = !isDone(id), xp = first ? 20 : 0;
+        if (first) { S().done[id] = { at: Date.now() }; st.addXP(xp); } else st.save();
+        win($('#donebox', v), L, xp); chips(); markSteps(id);
+        $('#donebox', v).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } else if (all && manual) win($('#donebox', v), L, 0);
+    }
+    $('#xchk', v).onclick = () => check(true);
+    $('#xrst', v).onclick = () => { if (confirm('Topshiriqni boshidan boshlaysizmi? Hozirgi ish o\'chadi.')) { r.reset(); $('#xmsg', v).innerHTML = ''; } };
+    check(false);
+    cleanup.push(() => { clearTimeout(t); clearTimeout(live); try { S().code[id] = { o: r.state() }; st.save(); } catch (x) {} if (r.stop) r.stop(); });
+  }
   function practice(v, L) {
     const { l, id } = L, p = l.prac;
     if (p.type === 'robot') return robotPrac(v, L);
     if (p.type === 'lab') return labPrac(v, L);
+    if (OFF[p.type]) return officePrac(v, L);
     document.body.classList.add('full');
     const code = Object.assign({ html: p.html || '', css: p.css || '', js: p.js || '' }, S().code[id] || {});
     const tabs = p.tabs || ['html', 'css', 'js']; let tab = p.open || tabs[0];
@@ -607,6 +642,7 @@
     else if (p[0] === 'sinf') { nav = 'dasturlash'; grade(+p[1]); }
     else if (p[0] === 'kurs') { nav = 'dasturlash'; grade(p[1]); }
     else if (p[0] === 'ai') { nav = 'ai'; grade('ai'); }
+    else if (p[0] === 'office') { nav = 'office'; p[1] ? grade(p[1]) : officeHub(); }
     else if (p[0] === 'dars') { const L = KM.lesson(p[1] + '-' + p[2]); nav = L && L.g.sec ? L.g.sec : 'dasturlash'; lesson(p[1] + '-' + p[2], p[3] || ''); }
     else if (p[0] === 'informatika') { nav = 'informatika'; infIndex(); }
     else if (p[0] === 'inf') { nav = 'informatika'; infGradePage(+p[1]); }
