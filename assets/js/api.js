@@ -125,6 +125,33 @@
       return { user: pub(u), progress: u.progress, parent_code: u.parent_code || null, attendance: att, awards: db.awards.filter(x => x.user_id === u.id).slice(-20).reverse() }; },
     /* ---------- v5 (demo: soddalashtirilgan) ---------- */
     km_admin_create_teacher: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail("O'qituvchi ismini yozing"); const pw = genPw(); const t = { id: uid(), role: 'teacher', login: uniq(a.p_login || KM.translit(n)), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, lessons_done: 0, created_at: now(), last_seen: null }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
+    km_admin_admins: a => { const me = dauth(a.p_token, 'owner'); return db.users.filter(u => u.role === 'admin').map(u => ({ id: u.id, full_name: u.full_name, login: u.login, last_seen: u.last_seen, created_at: u.created_at, me: u.id === me.id })); },
+    km_admin_create_admin: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail('Admin ismini yozing'); const l = String(a.p_login || KM.translit(n)).toLowerCase(); if (db.users.some(u => u.login === l)) fail('Bu login band'); const pw = genPw(); const t = { id: uid(), role: 'admin', login: uniq(l), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, bonus_xp: 0, lessons_done: 0, last_seen: null, created_at: now() }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
+    km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
+    km_admin_delete_admin: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'zingizni o'chira olmaysiz"); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'admin')); dsave(); },
+    km_admin_set_role: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z rolingizni o'zgartira olmaysiz"); const t = db.users.find(u => u.id === a.p_id && (u.role === 'admin' || u.role === 'teacher')); if (!t) fail('Xodim topilmadi'); t.role = a.p_role === 'admin' ? 'admin' : 'teacher'; dsave(); },
+    km_admin_stats: a => {
+      const me = dauth(a.p_token, 'admin'), days = Math.max(7, Math.min(90, a.p_days || 30)), since = Date.now() - days * 864e5;
+      const ss = me.role === 'admin' ? db.users.filter(u => u.role === 'student') : groupStudents(myStaffGroups(me));
+      const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      /* Demo: progress bo'sh bo'lsa, grafiklar bo'sh qolmasligi uchun barqaror namunaviy faollik */
+      const rnd = seed => { let x = 0; for (const ch of seed) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return () => ((x = (x * 1103515245 + 12345) >>> 0) / 4294967296); };
+      const PFX = ['5', '6', '7', 'html', 'css', 'js', 'excel', 'word', 'ppt', 'access', 'ai'];
+      const daily = {}, active = {}, add = (t, p, id) => { if (t < since) return; const k = dkey(t); daily[k + '|' + p] = (daily[k + '|' + p] || 0) + 1; (active[k] = active[k] || new Set()).add(id); };
+      const students = ss.map(u => {
+        const pr = u.progress || {}, by = {}; let inf = 0;
+        Object.entries(pr.done || {}).forEach(([k, v]) => { const p = k.split('-')[0]; by[p] = (by[p] || 0) + 1; add((v && v.at) || Date.now(), p, u.id); });
+        Object.entries(pr.inf || {}).forEach(([k, v]) => { inf++; add((v && v.at) || Date.now(), 'inf', u.id); });
+        if (!Object.keys(by).length && !inf) {
+          const r = rnd(u.id), n = Math.floor(r() * 14);
+          for (let i = 0; i < n; i++) { const p = PFX[Math.floor(r() * PFX.length)]; by[p] = (by[p] || 0) + 1; add(Date.now() - Math.floor(r() * days) * 864e5, p, u.id); }
+          inf = Math.floor(r() * 12); for (let i = 0; i < inf; i++) add(Date.now() - Math.floor(r() * days) * 864e5, 'inf', u.id);
+        }
+        const subs = db.subs.filter(x => x.user_id === u.id), graded = subs.filter(x => x.score != null);
+        return { id: u.id, n: u.full_name, cid: u.class_id, xp: (u.xp || 0) + (u.bonus_xp || 0), ls: u.last_seen, by, inf, vk: db.players.filter(x => x.user_id === u.id).reduce((t, x) => t + (x.score || 0), 0), sub: subs.length, pct: graded.length ? Math.round(graded.reduce((t, x) => { const as = db.assignments.find(y => y.id === x.assignment_id); return t + x.score * 100 / ((as && as.max_score) || 5); }, 0) / graded.length) : null };
+      });
+      return { days, students, daily: Object.entries(daily).map(([k, n]) => { const [d, p] = k.split('|'); return { d, p, n }; }), active: Object.entries(active).map(([d, set]) => ({ d, u: set.size })) };
+    },
     km_admin_teacher_password: a => { dauth(a.p_token, 'owner'); const t = db.users.find(u => u.id === a.p_id && u.role === 'teacher'); if (!t) fail("O'qituvchi topilmadi"); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
     km_admin_delete_teacher: a => { dauth(a.p_token, 'owner'); db.classes.forEach(c => c.teacher_ids = (c.teacher_ids || []).filter(x => x !== a.p_id)); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'teacher')); dsave(); },
     km_admin_set_teacher_groups: a => { dauth(a.p_token, 'owner'); db.classes.forEach(c => { const has = (c.teacher_ids || []).includes(a.p_id), want = (a.p_groups || []).includes(c.id); c.teacher_ids = (c.teacher_ids || []).filter(x => x !== a.p_id); if (want) c.teacher_ids.push(a.p_id); }); dsave(); },
@@ -332,6 +359,12 @@
       createTeacher: (name, login) => call('km_admin_create_teacher', { p_token: T(), p_name: name, p_login: login || '' }),
       teacherPassword: id => call('km_admin_teacher_password', { p_token: T(), p_id: id }),
       deleteTeacher: id => call('km_admin_delete_teacher', { p_token: T(), p_id: id }),
+      admins: () => call('km_admin_admins', { p_token: T() }),
+      createAdmin: (name, login) => call('km_admin_create_admin', { p_token: T(), p_name: name, p_login: login || '' }),
+      adminPassword: id => call('km_admin_admin_password', { p_token: T(), p_id: id }),
+      deleteAdmin: id => call('km_admin_delete_admin', { p_token: T(), p_id: id }),
+      setRole: (id, role) => call('km_admin_set_role', { p_token: T(), p_id: id, p_role: role }),
+      stats: days => call('km_admin_stats', { p_token: T(), p_days: days || 30 }),
       setTeacherGroups: (id, groups) => call('km_admin_set_teacher_groups', { p_token: T(), p_id: id, p_groups: groups }),
       attendance: (gid, from, to) => call('km_admin_attendance', { p_token: T(), p_group: gid, p_from: from, p_to: to }),
       setAttendance: (gid, day, marks) => call('km_admin_attendance_set', { p_token: T(), p_group: gid, p_day: day, p_marks: marks }),

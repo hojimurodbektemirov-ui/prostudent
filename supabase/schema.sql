@@ -1436,6 +1436,112 @@ do $$ begin
 exception when others then raise notice 'pg_net yoqilmadi: %', sqlerrm;
 end $$;
 
+-- ---------------------------------------------------------------------
+-- v6: qo'shimcha adminlar va statistika (grafiklar uchun ma'lumot)
+-- Bu blok schema.sql ichida ham bor. Faqat shu yangilanishni qo'shish uchun
+-- Supabase → SQL Editor ga shu faylni joylashtirib Run bosish kifoya.
+-- ---------------------------------------------------------------------
+
+-- Adminlar ro'yxati (faqat bosh admin)
+create or replace function public.km_admin_admins(p_token text) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'owner');
+begin
+  return coalesce((select jsonb_agg(jsonb_build_object('id', u.id, 'full_name', u.full_name, 'login', u.login,
+           'last_seen', u.last_seen, 'created_at', u.created_at, 'me', u.id = v.id) order by u.created_at)
+         from km.users u where u.role = 'admin'), '[]');
+end $$;
+
+-- Yangi admin (to'liq huquqli)
+create or replace function public.km_admin_create_admin(p_token text, p_name text, p_login text) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_strong(); l text;
+begin
+  if length(trim(coalesce(p_name, ''))) = 0 then perform km.fail('Admin ismini yozing'); end if;
+  l := lower(trim(coalesce(nullif(p_login, ''), p_name)));
+  if exists (select 1 from km.users where login = l) then perform km.fail('Bu login band'); end if;
+  if (select count(*) from km.users where role = 'admin') >= 20 then perform km.fail('Adminlar soni 20 tadan oshmasin'); end if;
+  insert into km.users(role, login, pass_hash, full_name)
+  values ('admin', km.unique_login(l), crypt(pw, gen_salt('bf', 8)), left(trim(p_name), 80)) returning * into t;
+  return jsonb_build_object('user', km.user_json(t), 'password', pw);
+end $$;
+
+-- Boshqa adminning parolini yangilash (o'z parolingiz profil orqali o'zgartiriladi)
+create or replace function public.km_admin_admin_password(p_token text, p_id uuid) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_strong();
+begin
+  if p_id = v.id then perform km.fail('O''z parolingizni «Parolni o''zgartirish» orqali almashtiring'); end if;
+  update km.users set pass_hash = crypt(pw, gen_salt('bf', 8)) where id = p_id and role = 'admin' returning * into t;
+  if not found then perform km.fail('Admin topilmadi'); end if;
+  delete from km.sessions where user_id = t.id;
+  return jsonb_build_object('user', km.user_json(t), 'password', pw);
+end $$;
+
+create or replace function public.km_admin_delete_admin(p_token text, p_id uuid) returns void
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'owner');
+begin
+  if p_id = v.id then perform km.fail('O''zingizni o''chira olmaysiz'); end if;
+  delete from km.users where id = p_id and role = 'admin';
+end $$;
+
+-- O'qituvchini admin qilish yoki adminni o'qituvchiga tushirish
+create or replace function public.km_admin_set_role(p_token text, p_id uuid, p_role text) returns void
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'owner');
+begin
+  if p_id = v.id then perform km.fail('O''z rolingizni o''zgartira olmaysiz'); end if;
+  if p_role not in ('admin', 'teacher') then perform km.fail('Rol noto''g''ri'); end if;
+  update km.users set role = p_role where id = p_id and role in ('admin', 'teacher');
+  if not found then perform km.fail('Xodim topilmadi'); end if;
+  delete from km.sessions where user_id = p_id;
+end $$;
+
+-- Statistika: o'quvchilar natijalari va kunlik faollik.
+-- Bosh admin hamma o'quvchini, o'qituvchi faqat o'z guruhlarini ko'radi.
+create or replace function public.km_admin_stats(p_token text, p_days int default 30) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'admin'); ids uuid[]; d int := greatest(7, least(coalesce(p_days, 30), 90));
+        since timestamptz := now() - make_interval(days => greatest(7, least(coalesce(p_days, 30), 90)));
+begin
+  if v.role = 'admin' then ids := array(select id from km.users where role = 'student');
+  else ids := array(select u.id from km.group_students(km.my_groups(v)) u); end if;
+  return jsonb_build_object(
+    'days', d,
+    'students', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', u.id, 'n', u.full_name, 'cid', u.class_id,
+        'xp', u.xp + u.bonus_xp, 'ls', u.last_seen,
+        'by', coalesce((select jsonb_object_agg(x.p, x.n) from (select split_part(c.lesson, '-', 1) p, count(*) n
+                         from km.completions c where c.user_id = u.id group by 1) x), '{}'),
+        'inf', case when jsonb_typeof(u.progress->'inf') = 'object' then (select count(*) from jsonb_object_keys(u.progress->'inf')) else 0 end,
+        'vk', coalesce((select sum(gp.score) from km.game_players gp where gp.user_id = u.id), 0),
+        'sub', (select count(*) from km.submissions s where s.user_id = u.id and s.submitted_at is not null),
+        'pct', (select round(avg(s.score * 100.0 / nullif(a.max_score, 0))) from km.submissions s join km.assignments a on a.id = s.assignment_id
+                 where s.user_id = u.id and s.score is not null)))
+      from km.users u where u.id = any(ids)), '[]'),
+    'daily', coalesce((select jsonb_agg(jsonb_build_object('d', q.dd, 'p', q.p, 'n', q.n)) from (
+        select r.dd, r.p, count(*) n from (
+          select (c.at at time zone 'Asia/Tashkent')::date dd, split_part(c.lesson, '-', 1) p, c.user_id uid
+            from km.completions c where c.user_id = any(ids) and c.at > since
+          union all
+          select (to_timestamp((e.value->>'at')::bigint / 1000.0) at time zone 'Asia/Tashkent')::date, 'inf', u.id
+            from km.users u, jsonb_each(case when jsonb_typeof(u.progress->'inf') = 'object' then u.progress->'inf' else '{}'::jsonb end) e
+           where u.id = any(ids) and jsonb_typeof(e.value) = 'object' and (e.value->>'at') ~ '^[0-9]{10,14}$'
+             and (e.value->>'at')::bigint > extract(epoch from since) * 1000) r
+        group by 1, 2) q), '[]'),
+    'active', coalesce((select jsonb_agg(jsonb_build_object('d', q.dd, 'u', q.uu)) from (
+        select r.dd, count(distinct r.uid) uu from (
+          select (c.at at time zone 'Asia/Tashkent')::date dd, c.user_id uid from km.completions c where c.user_id = any(ids) and c.at > since
+          union all
+          select (to_timestamp((e.value->>'at')::bigint / 1000.0) at time zone 'Asia/Tashkent')::date, u.id
+            from km.users u, jsonb_each(case when jsonb_typeof(u.progress->'inf') = 'object' then u.progress->'inf' else '{}'::jsonb end) e
+           where u.id = any(ids) and jsonb_typeof(e.value) = 'object' and (e.value->>'at') ~ '^[0-9]{10,14}$'
+             and (e.value->>'at')::bigint > extract(epoch from since) * 1000) r
+        group by 1) q), '[]'));
+end $$;
+
+
 -- Faqat km_* funksiyalari tashqaridan chaqiriladi; ichki km.* funksiyalar yopiq
 revoke all on all functions in schema km from public;
 
