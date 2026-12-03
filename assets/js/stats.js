@@ -53,7 +53,7 @@
     const { R, D } = cache, f = inGroup(D, state.g), S = R.students.filter(f), ids = new Set(S.map(s => s.id));
     const groups = D.classes.slice().sort((a, b) => (a.kind > b.kind ? 1 : -1) || a.grade - b.grade || a.name.localeCompare(b.name));
     const now = Date.now(), seen = s => s.ls ? (now - new Date(s.ls).getTime()) / 864e5 : Infinity;
-    const totals = S.map(s => Object.assign({ s, xp: s.xp || 0, vk: s.vk || 0, pct: s.pct }, per(s)));
+    const totals = S.map(s => Object.assign({ s, xp: s.xp || 0, vk: s.vk || 0, gs: s.gs != null ? s.gs : Object.values(s.gb || {}).reduce((t, v) => t + v, 0), pct: s.pct }, per(s)));
     // kunlik ma'lumot: guruh filtri faqat o'quvchilar ro'yxatiga ta'sir qiladi; kunlik grafik umumiy bo'lsa ham ko'rsatiladi
     const days = []; for (let i = R.days - 1; i >= 0; i--) days.push(dayKey(new Date(now - i * 864e5)));
     const daily = {}; days.forEach(d => { daily[d] = { dast: 0, inf: 0, off: 0, ai: 0 }; });
@@ -63,7 +63,8 @@
     const share = COURSES.map(c => ({ c, n: totals.reduce((t, x) => t + x[c.k], 0) }));
     const act = [['Bugun', seen => seen < 1], ['2–7 kun', s => s >= 1 && s < 7], ['8–30 kun', s => s >= 7 && s < 30], ['30 kundan ko\'p / kirmagan', s => s >= 30]].map(([t, fn]) => ({ t, n: S.filter(s => fn(seen(s))).length }));
     const gstats = groups.map(g => { const fn = inGroup(D, g.id), ss = totals.filter(x => fn(x.s)); return { g, n: ss.length, xp: ss.length ? Math.round(ss.reduce((t, x) => t + x.xp, 0) / ss.length) : 0, ls: ss.length ? Math.round(ss.reduce((t, x) => t + x.dast + x.inf + x.off + x.ai, 0) / ss.length * 10) / 10 : 0 }; }).filter(x => x.n);
-    const TABS = [['xp', 'Umumiy XP', null], ['dast', 'Dasturlash', '--c1'], ['inf', 'Informatika', '--c2'], ['off', 'Office', '--c3'], ['ai', 'AI', '--c4'], ['vk', 'Viktorina', null], ['pct', 'Topshiriqlar (%)', null]];
+    const games = KM.games ? KM.games.list.map(g => { let n = 0, pl = 0; S.forEach(s => { const v = (s.gb || {})[g.id] || 0; n += v; if (v) pl++; }); return { t: g.t, ic: g.ic, n, p: pl, band: ({ b: '1–4-sinf', o: '5–7-sinf', y: '8–11-sinf' })[g.band] }; }).sort((a, b) => b.n - a.n) : [];
+    const TABS = [['xp', 'Umumiy XP', null], ['dast', 'Dasturlash', '--c1'], ['inf', 'Informatika', '--c2'], ['off', 'Office', '--c3'], ['ai', 'AI', '--c4'], ['gs', 'O\'yinlar ⭐', null], ['vk', 'Viktorina', null], ['pct', 'Topshiriqlar (%)', null]];
     app.innerHTML = head('Statistika', 'O\'quvchilar faolligi va natijalari grafiklarda: kim eng faol, qaysi kurs ko\'proq o\'qilmoqda, kim yordamga muhtoj.') +
       '<section class="band st"><div class="wrap">' +
       '<div class="st-filters" role="group" aria-label="Filtrlar"><label><span>Guruh</span><select class="inp sm" id="stg"><option value="">Barcha o\'quvchilar</option>' + groups.map(g => '<option value="' + e(g.id) + '"' + (g.id === state.g ? ' selected' : '') + '>' + e(g.name) + (g.kind === 'togarak' ? ' (to\'garak)' : '') + '</option>').join('') + '</select></label>' +
@@ -75,6 +76,7 @@
       '<article class="panel st-card"><div class="st-h"><h2>Kim qachon kirgan</h2><span class="muted">Oxirgi kirish bo\'yicha o\'quvchilar</span></div><div id="ch-act"></div></article>' +
       '</div>' +
       '<article class="panel st-card st-rank"><div class="st-h"><h2>Reyting</h2><span class="muted">Kim birinchi, kim oxirgi</span></div><div class="st-tabs" role="tablist">' + TABS.map(t => '<button role="tab" class="st-tab' + (state.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + (t[2] ? '<i style="background:var(' + t[2] + ')"></i>' : '') + t[1] + '</button>').join('') + '</div><div id="rank"></div></article>' +
+      (games.length ? '<article class="panel st-card"><div class="st-h"><h2>O\'yinlar: yulduzlar</h2><span class="muted">Har bir o\'yinda to\'plangan yulduzlar va o\'ynaganlar soni</span></div><div id="ch-games"></div></article>' : '') +
       (gstats.length > 1 && !state.g ? '<article class="panel st-card"><div class="st-h"><h2>Guruhlarni taqqoslash</h2><span class="muted">O\'rtacha XP (bir o\'quvchiga)</span></div><div id="ch-groups"></div></article>' : '') +
       '</div></section>';
     $('#stg').onchange = ev => { state.g = ev.target.value; state.all = false; remember(); draw(app); };
@@ -84,6 +86,7 @@
       stacked($('#ch-daily'), days, daily);
       donut($('#ch-share'), share);
       hbars($('#ch-act'), act.map((a, i) => ({ t: a.t, n: a.n, v: '--c' + (i === 3 ? 'm' : '1'), op: [1, .75, .5, 1][i] })), { unit: 'o\'quvchi' });
+      if ($('#ch-games')) hbars($('#ch-games'), games.map(x => ({ t: x.ic + ' ' + x.t, n: x.n, v: '--c4', sub: x.p + ' o\'quvchi o\'ynagan · ' + x.band })), { unit: 'yulduz' });
       if ($('#ch-groups')) hbars($('#ch-groups'), gstats.sort((a, b) => b.xp - a.xp).map(x => ({ t: x.g.name, n: x.xp, v: '--c1', sub: x.n + ' o\'quvchi · o\'rtacha ' + x.ls + ' dars' })), { unit: 'XP' });
     };
     render(); rank(totals, TABS);
@@ -144,7 +147,7 @@
   /* Reyting: shohsupa (1–3), hammasi ustunli ro'yxatda, oxirgi o'rin alohida */
   function rank(totals, TABS) {
     const host = $('#rank'), k = state.tab, tb = TABS.find(t => t[0] === k), color = tb[2] || '--c1';
-    const unit = k === 'xp' ? 'XP' : k === 'vk' ? 'ball' : k === 'pct' ? '%' : 'dars';
+    const unit = k === 'xp' ? 'XP' : k === 'gs' ? 'yulduz' : k === 'vk' ? 'ball' : k === 'pct' ? '%' : 'dars';
     const val = x => k === 'pct' ? x.pct : x[k];
     const list = totals.filter(x => val(x) != null).sort((a, b) => val(b) - val(a) || a.s.n.localeCompare(b.s.n));
     if (!list.length) { host.innerHTML = '<p class="muted st-empty">' + (k === 'pct' ? 'Hali baholangan topshiriq yo\'q.' : 'Ma\'lumot yo\'q.') + '</p>'; return; }

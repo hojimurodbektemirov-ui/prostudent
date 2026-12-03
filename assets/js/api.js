@@ -163,7 +163,7 @@
           inf = Math.floor(r() * 12); for (let i = 0; i < inf; i++) add(Date.now() - Math.floor(r() * days) * 864e5, 'inf', u.id);
         }
         const subs = db.subs.filter(x => x.user_id === u.id), graded = subs.filter(x => x.score != null);
-        return { id: u.id, n: u.full_name, cid: u.class_id, xp: (u.xp || 0) + (u.bonus_xp || 0), ls: u.last_seen, by, inf, vk: db.players.filter(x => x.user_id === u.id).reduce((t, x) => t + (x.score || 0), 0), sub: subs.length, pct: graded.length ? Math.round(graded.reduce((t, x) => { const as = db.assignments.find(y => y.id === x.assignment_id); return t + x.score * 100 / ((as && as.max_score) || 5); }, 0) / graded.length) : null };
+        return { id: u.id, n: u.full_name, cid: u.class_id, xp: (u.xp || 0) + (u.bonus_xp || 0), ls: u.last_seen, by, inf, vk: db.players.filter(x => x.user_id === u.id).reduce((t, x) => t + (x.score || 0), 0), gb: (() => { const o = {}, G = pr.games || {}; Object.keys(G).forEach(k => { o[k] = Object.values(G[k] || {}).reduce((t, v) => t + Math.min(3, +v || 0), 0); }); if (!Object.keys(o).length) { const r = rnd(u.id + 'g'); ['robot', 'binar', 'xotira', 'klav', 'mantiq', 'xavf', 'sanoq', 'bug'].forEach(k => { if (r() < .6) o[k] = Math.floor(r() * 13); }); } return o; })(), sub: subs.length, pct: graded.length ? Math.round(graded.reduce((t, x) => { const as = db.assignments.find(y => y.id === x.assignment_id); return t + x.score * 100 / ((as && as.max_score) || 5); }, 0) / graded.length) : null };
       });
       return { days, students, daily: Object.entries(daily).map(([k, n]) => { const [d, p] = k.split('|'); return { d, p, n }; }), active: Object.entries(active).map(([d, set]) => ({ d, u: set.size })) };
     },

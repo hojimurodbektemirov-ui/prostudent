@@ -77,6 +77,14 @@ begin
         'by', coalesce((select jsonb_object_agg(x.p, x.n) from (select split_part(c.lesson, '-', 1) p, count(*) n
                          from km.completions c where c.user_id = u.id group by 1) x), '{}'),
         'inf', case when jsonb_typeof(u.progress->'inf') = 'object' then (select count(*) from jsonb_object_keys(u.progress->'inf')) else 0 end,
+        'gs', coalesce((select sum(least(3, greatest(0, (l.value #>> '{}')::numeric)))::int
+                 from jsonb_each(case when jsonb_typeof(u.progress->'games') = 'object' then u.progress->'games' else '{}'::jsonb end) g,
+                      jsonb_each(case when jsonb_typeof(g.value) = 'object' then g.value else '{}'::jsonb end) l
+                where jsonb_typeof(l.value) = 'number' and g.key ~ '^[a-z0-9]{1,20}$'), 0),
+        'gb', coalesce((select jsonb_object_agg(x.k, x.n) from (select g.key k, sum(least(3, greatest(0, (l.value #>> '{}')::numeric)))::int n
+                 from jsonb_each(case when jsonb_typeof(u.progress->'games') = 'object' then u.progress->'games' else '{}'::jsonb end) g,
+                      jsonb_each(case when jsonb_typeof(g.value) = 'object' then g.value else '{}'::jsonb end) l
+                where jsonb_typeof(l.value) = 'number' and g.key ~ '^[a-z0-9]{1,20}$' group by g.key) x), '{}'),
         'vk', coalesce((select sum(gp.score) from km.game_players gp where gp.user_id = u.id), 0),
         'sub', (select count(*) from km.submissions s where s.user_id = u.id and s.submitted_at is not null),
         'pct', (select round(avg(s.score * 100.0 / nullif(a.max_score, 0))) from km.submissions s join km.assignments a on a.id = s.assignment_id
