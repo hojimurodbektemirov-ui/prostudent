@@ -140,6 +140,7 @@
       u.login_streak = st; u.login_last = today; u.login_best = Math.max(u.login_best, st); u.lives = Math.min(9, u.lives - used + (life ? 1 : 0)); u.bonus_xp = (u.bonus_xp || 0) + xp; dsave();
       return { claimed: true, day, streak: st, xp, lives: u.lives, life, used, best: u.login_best, reset: gap > 1 && !used, bonus_xp: u.bonus_xp };
     },
+    km_admin_photos: a => { dauth(a.p_token, 'admin'); const o = {}; db.users.forEach(u => { if ((a.p_ids || []).includes(u.id) && u.role === 'student' && u.photo) o[u.id] = u.photo; }); return o; },
     km_admin_admins: a => { const me = dauth(a.p_token, 'owner'); return db.users.filter(u => u.role === 'admin').map(u => ({ id: u.id, full_name: u.full_name, login: u.login, last_seen: u.last_seen, created_at: u.created_at, me: u.id === me.id })); },
     km_admin_create_admin: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail('Admin ismini yozing'); const l = String(a.p_login || KM.translit(n)).toLowerCase(); if (db.users.some(u => u.login === l)) fail('Bu login band'); const pw = genPw(); const t = { id: uid(), role: 'admin', login: uniq(l), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, bonus_xp: 0, lessons_done: 0, last_seen: null, created_at: now() }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
     km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
@@ -263,7 +264,10 @@
   };
 
   const mode = cfg.supabaseUrl && cfg.supabaseKey ? 'supabase' : 'demo';
+  /* Admin ma'lumotini o'zgartiradigan so'rovdan keyin admin keshi yangilanadi */
+  const WRITE = /^km_admin_.*(save|create|delete|set|move|reset|award|grade|announce|restore|password|role|members|parent_code|import|add|remove|open|cleanup)/;
   const call = async (fn, args, opt) => {
+    if (WRITE.test(fn)) KM._adminDirty = true;
     if (mode === 'supabase') return rpc(fn, args, opt);
     await new Promise(r => setTimeout(r, 60)); db = null;
     return JSON.parse(JSON.stringify(demo[fn](JSON.parse(JSON.stringify(args || {}))) || null));
@@ -381,6 +385,7 @@
       deleteAdmin: id => call('km_admin_delete_admin', { p_token: T(), p_id: id }),
       setRole: (id, role) => call('km_admin_set_role', { p_token: T(), p_id: id, p_role: role }),
       stats: days => call('km_admin_stats', { p_token: T(), p_days: days || 30 }),
+      photos: ids => call('km_admin_photos', { p_token: T(), p_ids: ids }),
       setTeacherGroups: (id, groups) => call('km_admin_set_teacher_groups', { p_token: T(), p_id: id, p_groups: groups }),
       attendance: (gid, from, to) => call('km_admin_attendance', { p_token: T(), p_group: gid, p_from: from, p_to: to }),
       setAttendance: (gid, day, marks) => call('km_admin_attendance_set', { p_token: T(), p_group: gid, p_day: day, p_marks: marks }),

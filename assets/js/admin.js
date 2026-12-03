@@ -28,15 +28,45 @@
     app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Ma\'lumot yuklanmadi</h1><p>' + e(x.message) + '</p><button class="btn pri" onclick="KM.route()">Qayta urinish</button></div></section>';
   }
   const studentsOf = c => c === 'yoq' ? D.students.filter(s => !s.class_id) : c.kind === 'togarak' ? D.students.filter(s => (c.member_ids || []).includes(s.id)) : D.students.filter(s => s.class_id === c.id);
-  const reload = async () => { D = await api.overview(); KM._allGroups = D.classes; };
+  /* Tezlik: ma'lumot 3 daqiqa eslab qolinadi (o'zgartirish bo'lsa darhol yangilanadi), rasmlar alohida va brauzerda saqlanadi */
+  let loadedAt = 0;
+  const fresh = () => D && !KM._adminDirty && Date.now() - loadedAt < 180000;
+  const reload = async () => { const x = await api.overview(); D = x; KM._allGroups = D.classes; KM._adminDirty = false; loadedAt = Date.now(); photos.apply(); photos.fetch(); };
+  KM.adminInvalidate = () => { KM._adminDirty = true; };
+  const photos = (() => {
+    const PH = new Map(); let db = null, ready = null, busy = false;
+    const open = () => ready || (ready = new Promise(res => { try { const r = indexedDB.open('km-cache', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => { db = r.result; const t = db.transaction('photos').objectStore('photos').openCursor(); t.onsuccess = ev => { const c = ev.target.result; if (c) { PH.set(c.key, c.value); c.continue(); } else res(); }; t.onerror = () => res(); }; r.onerror = () => res(); } catch (x) { res(); } }));
+    const put = (id, v) => { PH.set(id, v); try { if (db) db.transaction('photos', 'readwrite').objectStore('photos').put(v, id); } catch (x) {} };
+    open();
+    return {
+      apply() { if (!D) return; D.students.forEach(s => { if (s.photo_v) { const c = PH.get(s.id); if (c && c.v === s.photo_v) s.photo = c.p; } }); },
+      async fetch() {
+        if (!D || busy || !api.photos) return; await open(); this.apply();
+        const need = D.students.filter(s => s.photo_v && !s.photo).map(s => s.id); if (!need.length) return;
+        busy = true;
+        try {
+          for (let i = 0; i < need.length; i += 150) {
+            const got = await api.photos(need.slice(i, i + 150)) || {};
+            D.students.forEach(s => { if (got[s.id]) { put(s.id, { v: s.photo_v, p: got[s.id] }); s.photo = got[s.id]; } });
+          }
+          const h = decodeURIComponent(location.hash.slice(1));
+          if (/^admin/.test(h) && !document.querySelector('#app input:focus, #app textarea:focus, #app select:focus')) render(h, document.getElementById('app'));
+        } catch (x) {} finally { busy = false; }
+      }
+    };
+  })();
 
   async function route(h, app) {
     const my = ++seq;
     if (h === 'admin-dastur') { app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#admin">← Admin panel</a><h1>Dasturlash kursi tarkibi</h1><p class="lead">1–11-daraja darslari va yangi dars qo\'shish tartibi.</p></div></section><section class="band"><div class="wrap narrow">' + KM.curriculum() + '</div></section>'; return; }
     if (h === 'admin-kartochkalar') return cards(app);
-    if (!D) app.innerHTML = '<div class="splash grid-bg"><span class="caret"></span></div>';
+    if (fresh()) { render(h, app); if (Date.now() - loadedAt > 30000) reload().catch(() => {}); return; }
+    app.innerHTML = '<section class="band"><div class="wrap"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     try { await reload(); } catch (x) { return fail(app, x); }
     if (my !== seq) return;
+    render(h, app);
+  }
+  function render(h, app) {
     if (KM.work.admin(h, app, D) !== false) return;
     if (KM.staff.route(h, app, D)) return;
     if (!cleaned) { cleaned = true; KM.api.storageCleanup(); }

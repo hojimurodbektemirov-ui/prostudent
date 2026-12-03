@@ -339,6 +339,13 @@ language sql stable set search_path = km, public as $$
                         from km.classes g where g.id = v.class_id or g.id in (select m.group_id from km.members m where m.user_id = v.id)), '[]'))
 $$;
 
+-- Rasmsiz foydalanuvchi: rasm o'rniga uning qisqa «versiyasi» (photo_v)
+create or replace function km.user_lite(v km.users) returns jsonb
+language sql stable set search_path = km, public as $$
+  select (km.user_json(v) - 'photo') || jsonb_build_object('photo_v', case when v.photo is null then null else left(md5(v.photo), 12) end)
+$$;
+
+
 -- Bolalar oson eslab qoladigan parol: "kitob-4821"
 create or replace function km.gen_password() returns text
 language plpgsql volatile set search_path = km, extensions, public as $$
@@ -511,7 +518,7 @@ begin
                                else (select count(*) from km.members m where m.group_id = c.id) end,
                  'member_ids', case when c.kind = 'togarak' then coalesce((select jsonb_agg(m.user_id) from km.members m where m.group_id = c.id), '[]') else '[]' end)
                  order by c.kind, c.grade, c.name) from km.classes c where c.id = any(mg)), '[]'),
-    'students', coalesce((select jsonb_agg(km.user_json(u) order by u.full_name) from km.users u where u.role = 'student'), '[]'));
+    'students', coalesce((select jsonb_agg(km.user_lite(u) order by u.full_name) from km.users u where u.role = 'student'), '[]'));
 end $$;
 
 create or replace function public.km_admin_save_class(p_token text, p_id uuid, p_name text, p_grade int) returns jsonb
@@ -1586,6 +1593,18 @@ begin
   return jsonb_build_object('claimed', true, 'day', cday, 'streak', st, 'xp', gain, 'lives', v.lives,
     'life', got_life, 'used', used, 'best', v.login_best, 'reset', gap is not null and gap > 1 and used = 0 and v.login_streak = 1,
     'bonus_xp', v.bonus_xp);
+end $$;
+
+
+-- ---------- v8: admin panel tezligi (rasmlar alohida) ----------
+-- Faqat so'ralgan o'quvchilarning rasmlari (bir martada ko'pi bilan 200 ta)
+create or replace function public.km_admin_photos(p_token text, p_ids uuid[]) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'admin');
+begin
+  if coalesce(array_length(p_ids, 1), 0) > 200 then perform km.fail('Bir martada ko''pi bilan 200 ta rasm'); end if;
+  return coalesce((select jsonb_object_agg(u.id, u.photo) from km.users u
+                    where u.id = any(coalesce(p_ids, '{}')) and u.role = 'student' and u.photo is not null), '{}');
 end $$;
 
 

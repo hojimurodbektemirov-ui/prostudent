@@ -141,7 +141,7 @@
     KM.session = { user }; KM._needSetup = false; st.bind(user, progress); KM.saveMe(user); header();
     if (!quiet && KM.daily) setTimeout(() => KM.daily.claim(), 700);
   }
-  async function logout() { await st.flush(); try { await KM.api.logout(); } catch (x) {} KM.session = null; st.unbind(); dropMe(); location.hash = 'kirish'; route(); }
+  async function logout() { await st.flush(); try { await KM.api.logout(); } catch (x) {} KM.session = null; KM._adminDirty = true; st.unbind(); dropMe(); location.hash = 'kirish'; route(); }
   KM.logout = logout;
   KM.refreshMe = u => { KM.session.user = Object.assign(KM.session.user, u); header(); };
 
