@@ -26,7 +26,7 @@
 
   /* ---------- O'quvchi ---------- */
   async function list(app) {
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><p class="pill-tag"><i></i>Uyga vazifa va topshiriqlar</p><h1>Topshiriqlar</h1><p class="lead">O\'qituvchi bergan vazifalar. Javobni yozing, havola qo\'ying yoki fayl yuklang (Word, Paint rasm, PDF…). Baho va izoh shu yerda chiqadi.</p></div></section><section class="band"><div class="wrap narrow" id="tl"><p class="muted">Yuklanmoqda…</p></div></section>';
+    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><p class="pill-tag"><i></i>Uyga vazifa va topshiriqlar</p><h1>Topshiriqlar</h1><p class="lead">O\'qituvchi bergan vazifalar. Javobni yozing, havola qo\'ying yoki fayl yuklang (Word, Paint rasm, PDF…). Baho va izoh shu yerda chiqadi.</p></div></section><section class="band"><div class="wrap narrow" id="tl"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     let xs; try { xs = await api.assignments(); } catch (x) { $('#tl').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
     const el = $('#tl'); if (!el) return;
     el.innerHTML = xs.length ? '<div class="tk-list">' + xs.map(a => { const [k, t] = status(a, a.sub); return '<a class="tk ' + k + '" href="#topshiriq-' + e(a.id) + '"><span class="tk-s">' + t + '</span><b>' + e(a.title) + '</b><span class="muted">' + (a.due_at ? 'Muddat: ' + fmt(a.due_at) : 'Muddatsiz') + ' · ' + a.max_score + ' ball</span></a>'; }).join('') + '</div>'
@@ -57,7 +57,7 @@
 
   /* ---------- O'qituvchi ---------- */
   async function adminList(app, D) {
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><a class="back" href="#admin">← Admin panel</a><h1>Topshiriqlar</h1><p class="lead">Vazifa bering, o\'quvchilar topshiradi, siz baholaysiz. Baholar jurnalga avtomatik tushadi.</p></div><div class="acts"><a class="btn pri" href="#admin-topshiriq-yangi-hammasi">+ Yangi topshiriq</a></div></div></section><section class="band"><div class="wrap" id="al"><p class="muted">Yuklanmoqda…</p></div></section>';
+    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><a class="back" href="#admin">← Admin panel</a><h1>Topshiriqlar</h1><p class="lead">Vazifa bering, o\'quvchilar topshiradi, siz baholaysiz. Baholar jurnalga avtomatik tushadi.</p></div><div class="acts"><a class="btn pri" href="#admin-topshiriq-yangi-hammasi">+ Yangi topshiriq</a></div></div></section><section class="band"><div class="wrap" id="al"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     const xs = await api.assignments(), gn = id => (D.classes.find(c => c.id === id) || {}).name;
     $('#al').innerHTML = xs.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Topshiriq</th><th>Kimga</th><th>Muddat</th><th class="r">Topshirdi</th><th class="r">Baholandi</th></tr></thead><tbody>' + xs.map(a => '<tr><td><a href="#admin-topshiriq-' + e(a.id) + '"><b>' + e(a.title) + '</b></a></td><td>' + (a.group_ids.map(gn).filter(Boolean).map(n => '<span class="tagg">' + e(n) + '</span>').join(' ') || '—') + '</td><td>' + (a.due_at ? fmt(a.due_at) : '—') + '</td><td class="r">' + a.submitted + ' / ' + a.total + '</td><td class="r">' + a.graded + '</td></tr>').join('') + '</tbody></table></div>'
       : '<div class="empty-s"><p>Hali topshiriq yo\'q. Informatika darsidagi uyga vazifani bir bosishda topshiriqqa aylantirish mumkin: "Yangi topshiriq" → "Darsdan olish".</p></div>';

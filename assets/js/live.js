@@ -11,7 +11,7 @@
   async function hub(app) {
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap lv-hub"><div><p class="pill-tag"><i></i>Jonli viktorina</p><h1>Kim tez va <span class="hl">to\'g\'ri?</span></h1><p class="lead">O\'qituvchi yoki sinfdoshingiz viktorinani boshlaydi, ekranda PIN chiqadi. Siz shu PIN bilan kirasiz va hamma bir vaqtda javob beradi. Tez va to\'g\'ri javob ko\'proq ball beradi.</p></div>' +
       '<form class="pin-card" id="pf"><label for="pin">O\'yin PIN-kodi</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456"><button class="btn pri big wide">Kirish</button><p class="msg" id="pm" role="alert"></p></form></div></section>' +
-      '<section class="band"><div class="wrap"><div class="sec-h"><h2>Mening viktorinalarim</h2><div class="acts" style="margin:0"><a class="btn pri" href="#viktorina-yangi">+ Yangi viktorina</a></div></div><div class="qz-grid" id="ql"><p class="muted">Yuklanmoqda…</p></div></div></section>';
+      '<section class="band"><div class="wrap"><div class="sec-h"><h2>Mening viktorinalarim</h2><div class="acts" style="margin:0"><a class="btn pri" href="#viktorina-yangi">+ Yangi viktorina</a></div></div><div class="qz-grid" id="ql"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></div></section>';
     $('#pin').oninput = ev => { const d = ev.target.value.replace(/\D/g, '').slice(0, 6); ev.target.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; };
     $('#pf').onsubmit = async ev => {
       ev.preventDefault(); const pin = $('#pin').value.replace(/\D/g, '');

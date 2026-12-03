@@ -14,8 +14,11 @@
     if (/^eyJ/.test(cfg.supabaseKey)) h.Authorization = 'Bearer ' + cfg.supabaseKey;
     const base = String(cfg.supabaseUrl).trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
     let r;
-    try { r = await fetch(base + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args || {}), keepalive: !!(opt && opt.keepalive) }); }
-    catch (e) { throw new ApiError("Serverga ulanib bo'lmadi. Internetni tekshiring.", 'NET'); }
+    /* Internet juda sust bo'lsa sahifa cheksiz kutib qolmasin: 25 soniyadan keyin to'xtatamiz */
+    const ac = typeof AbortController === 'function' && !(opt && opt.keepalive) ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), (opt && opt.timeout) || 25000) : 0;
+    try { r = await fetch(base + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args || {}), keepalive: !!(opt && opt.keepalive), signal: ac ? ac.signal : undefined }); }
+    catch (e) { clearTimeout(tm); throw new ApiError(e && e.name === 'AbortError' ? "Server javob bermadi (internet sust). Birozdan keyin qayta urinib ko'ring." : "Serverga ulanib bo'lmadi. Internetni tekshiring.", 'NET'); }
+    clearTimeout(tm);
     const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
     if (!r.ok) { const m = (j && (j.message || j.msg || j.error)) || ('Server xatosi (' + r.status + ')'); const er = new ApiError(m === 'SESSION' ? 'Sessiya tugagan, qayta kiring' : m, m === 'SESSION' ? 'SESSION' : 'ERR'); er.status = r.status; throw er; }
     return j;
@@ -69,7 +72,7 @@
   const dsave = () => { try { localStorage.setItem(DK, JSON.stringify(db)); } catch (e) { throw new ApiError("Brauzer xotirasi to'ldi (demo rejim). Kichikroq fayl tanlang."); } };
   const fail = m => { throw new ApiError(m, m === 'SESSION' ? 'SESSION' : 'ERR'); };
   const groupsOf = u => db.classes.filter(c => c.id === u.class_id || db.members.some(m => m.group_id === c.id && m.user_id === u.id)).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name)).map(c => ({ id: c.id, name: c.name, grade: c.grade, kind: c.kind, courses: c.courses, inf_open: c.inf_open == null ? null : c.inf_open }));
-  const pub = u => { const c = dload().classes.find(c => c.id === u.class_id); return { id: u.id, role: u.role, login: u.login, full_name: u.full_name, class_id: u.class_id, class_name: c ? c.name : null, grade: c ? c.grade : null, photo: u.photo, photo_kind: u.photo_kind || null, stickers: u.stickers, xp: u.xp, bonus_xp: u.bonus_xp || 0, lessons_done: u.lessons_done, last_seen: u.last_seen, created_at: u.created_at, groups: groupsOf(u) }; };
+  const pub = u => { const c = dload().classes.find(c => c.id === u.class_id); return { id: u.id, role: u.role, login: u.login, full_name: u.full_name, class_id: u.class_id, class_name: c ? c.name : null, grade: c ? c.grade : null, photo: u.photo, photo_kind: u.photo_kind || null, stickers: u.stickers, xp: u.xp, bonus_xp: u.bonus_xp || 0, lessons_done: u.lessons_done, last_seen: u.last_seen, login_streak: u.login_streak || 0, login_best: u.login_best || 0, login_last: u.login_last || null, lives: u.lives || 0, created_at: u.created_at, groups: groupsOf(u) }; };
   const dauth = (t, role) => { const id = dload().sessions[t], u = db.users.find(u => u.id === id); if (!u) fail('SESSION');
     if (role === 'owner') { if (u.role !== 'admin') fail('Bu amalni faqat bosh admin bajara oladi'); }
     else if (role === 'admin') { if (u.role !== 'admin' && u.role !== 'teacher') fail("Bu amal uchun ruxsat yo'q"); }
@@ -125,6 +128,18 @@
       return { user: pub(u), progress: u.progress, parent_code: u.parent_code || null, attendance: att, awards: db.awards.filter(x => x.user_id === u.id).slice(-20).reverse() }; },
     /* ---------- v5 (demo: soddalashtirilgan) ---------- */
     km_admin_create_teacher: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail("O'qituvchi ismini yozing"); const pw = genPw(); const t = { id: uid(), role: 'teacher', login: uniq(a.p_login || KM.translit(n)), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, lessons_done: 0, created_at: now(), last_seen: null }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
+    km_daily_claim: a => {
+      const u = dauth(a.p_token), dk = t => { const d = new Date(t + (new Date().getTimezoneOffset() + 300) * 6e4); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      const today = dk(Date.now()), cy = n => n > 0 ? ((n - 1) % 30) + 1 : 0;
+      u.login_streak = u.login_streak || 0; u.lives = u.lives || 0; u.login_best = u.login_best || 0;
+      if (u.role !== 'student') return { claimed: false, streak: u.login_streak, lives: u.lives, day: 0 };
+      if (u.login_last === today) return { claimed: false, streak: u.login_streak, lives: u.lives, day: cy(u.login_streak), best: u.login_best };
+      const gap = u.login_last ? Math.round((Date.parse(today) - Date.parse(u.login_last)) / 864e5) : null; let st, used = 0;
+      if (gap === 1) st = u.login_streak + 1; else if (gap > 1 && u.login_streak > 0 && gap - 1 <= u.lives) { used = gap - 1; st = u.login_streak + 1; } else st = 1;
+      const day = cy(st), xp = day * 10, life = day === 30;
+      u.login_streak = st; u.login_last = today; u.login_best = Math.max(u.login_best, st); u.lives = Math.min(9, u.lives - used + (life ? 1 : 0)); u.bonus_xp = (u.bonus_xp || 0) + xp; dsave();
+      return { claimed: true, day, streak: st, xp, lives: u.lives, life, used, best: u.login_best, reset: gap > 1 && !used, bonus_xp: u.bonus_xp };
+    },
     km_admin_admins: a => { const me = dauth(a.p_token, 'owner'); return db.users.filter(u => u.role === 'admin').map(u => ({ id: u.id, full_name: u.full_name, login: u.login, last_seen: u.last_seen, created_at: u.created_at, me: u.id === me.id })); },
     km_admin_create_admin: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail('Admin ismini yozing'); const l = String(a.p_login || KM.translit(n)).toLowerCase(); if (db.users.some(u => u.login === l)) fail('Bu login band'); const pw = genPw(); const t = { id: uid(), role: 'admin', login: uniq(l), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, bonus_xp: 0, lessons_done: 0, last_seen: null, created_at: now() }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
     km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
@@ -313,6 +328,7 @@
     async login(login, password) { const r = await call('km_login', { p_login: login, p_password: password }); if (r.error) throw new ApiError(r.error); setToken(r.token); return r; },
     async logout() { const t = T(); setToken(''); if (t) { try { await call('km_logout', { p_token: t }); } catch (e) {} } },
     me: () => call('km_me', { p_token: T() }),
+    daily: () => call('km_daily_claim', { p_token: T() }, { timeout: 15000 }),
     saveProgress: (p, xp, done, keepalive) => call('km_save_progress', { p_token: T(), p_progress: p, p_xp: xp, p_done: done }, { keepalive }),
     setMyStickers: s => call('km_set_my_stickers', { p_token: T(), p_stickers: s }),
     setMyAvatar: p => call('km_set_my_avatar', { p_token: T(), p_photo: p }),

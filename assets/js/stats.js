@@ -38,7 +38,7 @@
   const remember = () => { try { localStorage.setItem('km-stats', JSON.stringify({ g: state.g, days: state.days, tab: state.tab })); } catch (x) {} };
   let cache = null, curRO = null;
   async function page(app, D) {
-    app.innerHTML = head('Statistika', 'O\'quvchilar faolligi va natijalari grafiklarda: kim eng faol, qaysi kurs ko\'proq o\'qilmoqda, kim yordamga muhtoj.') + '<section class="band"><div class="wrap"><p class="muted">Yuklanmoqda…</p></div></section>';
+    app.innerHTML = head('Statistika', 'O\'quvchilar faolligi va natijalari grafiklarda: kim eng faol, qaysi kurs ko\'proq o\'qilmoqda, kim yordamga muhtoj.') + '<section class="band"><div class="wrap"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     let R;
     try { R = await api().stats(state.days); } catch (x) { app.innerHTML = head('Statistika', '') + '<section class="band"><div class="wrap">' + (needSql(x) ? sqlHint : '<div class="panel"><p>' + e(x.message) + '</p></div>') + '</div></section>'; return; }
     cache = { R, D }; draw(app);

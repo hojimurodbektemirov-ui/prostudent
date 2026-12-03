@@ -14,19 +14,38 @@
     d.querySelector('button').onclick = () => { try { KM.api.clearToken(); } catch (x) {} location.reload(); };
     document.body.appendChild(d);
   }
+  /* Serverga yuborish: bir vaqtda faqat bitta so'rov, o'zgarmagan bo'lsa yubormaymiz, xatoda tobora kechroq qayta urinamiz */
+  let inflight = null, again = false, lastSent = '', fails = 0;
   async function push(keepalive) {
     clearTimeout(timer); timer = null;
     if (!sync) return;
-    try { setStatus('Saqlanmoqda…'); await KM.api.saveProgress(s, s.xp, Object.keys(s.done).length + Object.keys(s.inf || {}).length, keepalive); setStatus('Saqlandi'); }
-    catch (e) { setStatus('Saqlanmadi'); if (e.code === 'SESSION') { sync = false; expired(); } else timer = setTimeout(push, 15000); }
+    if (inflight) { again = true; return inflight; }
+    const body = JSON.stringify(s);
+    if (body === lastSent) { setStatus('Saqlandi'); return; }
+    setStatus('Saqlanmoqda…');
+    inflight = (async () => {
+      try {
+        await KM.api.saveProgress(s, s.xp, Object.keys(s.done).length + Object.keys(s.inf || {}).length, keepalive && body.length < 60000);
+        lastSent = body; fails = 0; setStatus('Saqlandi');
+      } catch (e) {
+        setStatus('Saqlanmadi');
+        if (e.code === 'SESSION') { sync = false; expired(); }
+        else { fails++; timer = setTimeout(push, Math.min(120000, 10000 * Math.pow(2, fails - 1))); }
+      } finally {
+        inflight = null;
+        if (again && sync) { again = false; clearTimeout(timer); timer = setTimeout(push, 800); }
+      }
+    })();
+    return inflight;
   }
-  const save = () => { local(); if (sync) { clearTimeout(timer); timer = setTimeout(push, 1500); } };
+  const save = () => { local(); if (sync) { clearTimeout(timer); timer = setTimeout(push, 2500); } };
+  window.addEventListener('online', () => { if (sync && status === 'Saqlanmadi') push(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) push(true); });
   KM.store = {
     get s() { return s; },
     get status() { return status; },
     save,
-    flush: () => timer ? push() : Promise.resolve(),
+    flush: () => timer || inflight ? Promise.resolve(inflight).then(() => push()) : Promise.resolve(),
     /* Kirgandan keyin: shu foydalanuvchi progressini ulaydi. Serverdagisi asosiy; brauzerda ko'proq bo'lsa, o'shani yuboradi */
     bind(user, server) {
       key = 'kodmaktab-v2-' + user.id; sync = user.role === 'student';
@@ -39,7 +58,7 @@
       if (sync && loc && srv && (loc.xp || 0) > (srv.xp || 0)) push();
       setStatus(sync ? 'Saqlandi' : '');
     },
-    unbind() { s = def(); key = 'kodmaktab-v2-guest'; sync = false; clearTimeout(timer); timer = null; },
+    unbind() { s = def(); key = 'kodmaktab-v2-guest'; sync = false; clearTimeout(timer); timer = null; lastSent = ''; again = false; },
     touch() {
       const t = day(new Date()), y = day(new Date(Date.now() - 864e5));
       if (s.streak.last === t) return;

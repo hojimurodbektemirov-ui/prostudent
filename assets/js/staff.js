@@ -127,7 +127,7 @@
   async function attendance(app, D, gid) {
     const c = D.classes.find(c => c.id === gid); if (!c) return KM.notFound();
     app.innerHTML = head('admin-sinf-' + gid, c.name, 'Davomat: ' + e(c.name), 'Har dars boshida belgilang. Ota-onalar havolasida ham ko\'rinadi.', '<button class="btn ghost" id="acsv">Excel\'ga yuklab olish</button>') +
-      '<section class="band"><div class="wrap" id="av"><p class="muted">Yuklanmoqda…</p></div></section>';
+      '<section class="band"><div class="wrap" id="av"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     let day = today(), A;
     const load = async () => { A = await api().attendance(gid, daysAgo(60), today()); draw(); };
     const mark = (u, d) => (A.marks.find(m => m.u === u && m.day === d) || {}).s || '';
@@ -159,7 +159,7 @@
   /* ---------- Hisobot ---------- */
   async function report(app) {
     app.innerHTML = head('admin', 'Admin panel', 'Hisobot', 'Sinf va to\'garaklar bo\'yicha o\'zlashtirish, faollik va davomat. Ma\'muriyatga ko\'rsatish uchun.', '<button class="btn ghost" id="rcsv">Excel\'ga yuklab olish</button><button class="btn ghost" id="rpr">Chop etish</button>') +
-      '<section class="band"><div class="wrap" id="rv"><p class="muted">Yuklanmoqda…</p></div></section>';
+      '<section class="band"><div class="wrap" id="rv"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     let R;
     try { R = await api().report(); } catch (x) { $('#rv').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
     const pct = (a, b) => b ? Math.round(a * 100 / b) : null;

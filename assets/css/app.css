@@ -1549,3 +1549,60 @@ select.ac-in{min-width:130px}
 @media(prefers-reduced-motion:reduce){.gm-card-l,.gm-tgt,.gr-bot,.gc-c>span{transition:none}}
 .gd-l code{border:0!important;padding:0!important;box-shadow:none!important;color:#d4d4d4!important}.gx-code code{border:0;background:none;padding:0}.gl-svg code,.gn-b code{border:0}
 @media(min-width:761px) and (max-width:1500px){.top nav{gap:0}.top nav a{padding:8px 8px;font-size:14px}}
+/* Unumdorlik: doimiy animatsiya va blur kuchsiz kompyuterlarni sekinlashtiradi */
+.dev,.dev-t b{animation-play-state:paused}
+.dev:hover,.dev:focus-visible,.dev:hover .dev-t b,.dev:focus-visible .dev-t b{animation-play-state:running}
+.grid-bg .term{backdrop-filter:none;background:rgba(6,26,21,.94)}
+.gm-res{backdrop-filter:none;background:color-mix(in srgb,var(--card) 96%,transparent)}
+/* ---------- Kunlik mukofot ---------- */
+.dl-chip{border:0;color:#fff;cursor:pointer;gap:5px;font:inherit;font-weight:700;font-size:14px}
+.dl-chip:hover{background:rgba(255,255,255,.16)}.dl-chip:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.dl-chip::before{display:none}.dl-sep{width:1px;height:14px;background:rgba(255,255,255,.25);margin:0 3px}
+.dl-fire{display:inline-block;transform-origin:50% 90%;animation:dlfire 2.4s ease-in-out 3}.dl-fire.off{filter:grayscale(1);opacity:.6;animation:none}
+@keyframes dlfire{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.12) rotate(-5deg)}60%{transform:scale(.96) rotate(4deg)}}
+.dl-card{margin-top:16px;max-width:520px;border-radius:20px;padding:16px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e6edf7}
+.dl-card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dl-big{display:flex;align-items:center;gap:10px}.dl-big .dl-fire{font-size:34px}.dl-big b{display:block;font:800 22px/1 var(--hf);color:#fff}.dl-big small,.dl-lives small{color:#a9b8d6;font-size:12.5px}
+.dl-lives{display:grid;justify-items:end;gap:2px}.dl-hearts{font-size:18px;letter-spacing:1px}.dl-hearts small{font-size:13px;margin-left:3px}.dl-hearts.empty{opacity:.6}
+.dl-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.dl-track li{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 10px var(--mono);color:#8fa3c5}
+.dl-track li.done{background:linear-gradient(135deg,#f59e0b,#f97316);border-color:transparent;color:#fff}
+.dl-track li.now{background:#fff;color:#c2410c;border:2px solid #f97316;box-shadow:0 0 0 3px rgba(249,115,22,.3)}
+.dl-track li.life{background:rgba(244,63,94,.18);border-color:rgba(244,63,94,.5);font-size:11px}.dl-track li.life.done{background:linear-gradient(135deg,#f43f5e,#ec4899)}
+.dl-note{margin:10px 0 0;font-size:13.5px;color:#c3cde0}.dl-note b{color:#ffd166}
+.dl-modal{position:fixed;inset:0;z-index:10000;background:rgba(5,12,30,.62);display:grid;place-items:center;padding:16px;animation:dlin .2s ease-out}
+.dl-modal.out{opacity:0;transition:opacity .2s}
+@keyframes dlin{from{opacity:0}}
+.dl-box{position:relative;width:min(460px,100%);background:var(--card);color:var(--ink);border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;animation:dlpop .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes dlpop{from{transform:scale(.85);opacity:0}}
+.dl-box h2{font:800 24px/1.2 var(--hf);margin:6px 0 4px}
+.dl-flame{font-size:64px;line-height:1;animation:dlfire 1.6s ease-in-out 2}
+.dl-xp{font:800 44px/1 var(--hf);color:#ea580c;margin:6px 0 12px}
+.dl-sub{color:var(--mut);margin:4px 0 14px}
+.dl-save{background:#ffe4e6;color:#9f1239;border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.dl-reset{background:var(--zone);color:var(--mut);border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.dl-box .dl-track{grid-template-columns:repeat(10,1fr);gap:6px;margin:8px 0 16px}
+.dl-box .dl-track li{background:var(--zone);border-color:var(--line);color:var(--mut);font-size:11px}
+.dl-box .dl-track li.life{background:#ffe4e6;border-color:#fda4af}
+.dl-box .dl-track li.done{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-color:transparent}
+.dl-box .dl-track li.life.done{background:linear-gradient(135deg,#f43f5e,#ec4899)}
+.dl-box .dl-track li.now{background:var(--card);color:#c2410c}
+.dl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}.dl-foot>div{display:grid;gap:2px}.dl-foot small{color:var(--mut);font-size:12px;max-width:230px}
+.dl-burst{position:absolute;left:50%;top:62px;width:0;height:0;pointer-events:none}
+.dl-burst i{position:absolute;width:6px;height:16px;border-radius:3px;background:#f59e0b;transform:rotate(var(--a)) translateY(-30px);opacity:0;animation:dlray .9s ease-out .1s}
+.dl-burst i:nth-child(odd){background:#f43f5e}
+@keyframes dlray{0%{opacity:1;transform:rotate(var(--a)) translateY(-30px)}100%{opacity:0;transform:rotate(var(--a)) translateY(-110px)}}
+@media(max-width:560px){.dl-track{grid-template-columns:repeat(10,1fr)}.dl-foot{flex-direction:column;align-items:stretch;text-align:center}.dl-foot>div{justify-items:center}}
+@media(prefers-reduced-motion:reduce){.dl-fire,.dl-flame,.dl-box,.dl-burst i{animation:none}}
+@media(min-width:761px) and (max-width:1500px){#who{display:none}.top .me{padding-right:4px}}
+@media(min-width:761px) and (max-width:1340px){.top>.logo>span{display:none}}
+
+/* Sahifa almashganda yumshoq paydo bo'lish va yuklanish skeleti */
+.pg-in{animation:pgin .22s ease-out}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}}
+.skel{display:grid;gap:10px;width:100%}
+.skel i{display:block;height:58px;border-radius:16px;background:linear-gradient(90deg,var(--zone) 0%,var(--card) 50%,var(--zone) 100%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+.skel i:nth-child(2){opacity:.75}.skel i:nth-child(3){opacity:.5}
+@keyframes skel{from{background-position:100% 0}to{background-position:-100% 0}}
+.stats4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+@media(prefers-reduced-motion:reduce){.pg-in,.skel i{animation:none}}
