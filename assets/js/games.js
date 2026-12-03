@@ -124,5 +124,5 @@
     if (m) page(app, m[1], m[2] ? +m[2] : 0); else hub(app);
   }
 
-  KM.games = { public: false, add: g => G.push(g), list: G, route, canSee, U, SND };
+  KM.games = { public: true, add: g => G.push(g), list: G, route, canSee, U, SND };
 })();
