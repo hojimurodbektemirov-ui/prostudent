@@ -146,6 +146,27 @@
     km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
     km_admin_delete_admin: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'zingizni o'chira olmaysiz"); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'admin')); dsave(); },
     km_admin_set_role: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z rolingizni o'zgartira olmaysiz"); const t = db.users.find(u => u.id === a.p_id && (u.role === 'admin' || u.role === 'teacher')); if (!t) fail('Xodim topilmadi'); t.role = a.p_role === 'admin' ? 'admin' : 'teacher'; dsave(); },
+    km_admin_activity: a => {
+      const me = dauth(a.p_token, 'admin'), days = Math.max(1, Math.min(60, a.p_days || 7)), now = Date.now(), since = now - days * 864e5;
+      const ss = me.role === 'admin' ? db.users.filter(u => u.role === 'student') : groupStudents(myStaffGroups(me));
+      /* Demo: vaqt yozilmagan bo'lsa, o'quvchi oxirgi kirgan vaqt atrofida barqaror namunaviy vaqt */
+      const rnd = seed => { let x = 0; for (const ch of seed) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return () => ((x = (x * 1103515245 + 12345) >>> 0) / 4294967296); };
+      const feed = [], iso = t => new Date(t).toISOString();
+      const students = ss.map(u => {
+        const pr = u.progress || {}, ls = u.last_seen ? Date.parse(u.last_seen) : null, r = rnd(u.id), base = ls || now - 20 * 864e5;
+        let done = 0;
+        Object.entries(pr.done || {}).forEach(([k, v]) => { const t = (v && v.at) || base - Math.floor(r() * 5 * 864e5); if (t > since) { feed.push({ u: u.id, t: 'done', l: k, s: null, at: iso(t) }); done++; } });
+        Object.entries(pr.inf || {}).forEach(([k, v]) => { const t = (v && v.at) || base - Math.floor(r() * 6 * 864e5); if (t > since) feed.push({ u: u.id, t: 'infdone', l: k, s: null, at: iso(t) }); });
+        (Array.isArray(pr.acts) ? pr.acts : []).forEach(x => { if (x && x.at > since && x.at < now + 36e5) feed.push({ u: u.id, t: 'open', l: x.k + ':' + x.id, s: x.s || null, at: iso(x.at) }); });
+        if (!(pr.acts || []).length && ls) { const pick = ['dars:excel-' + (1 + Math.floor(r() * 12)), 'oyin:robot', 'dars:' + (pr.last || '6-1'), 'inf:7-' + (1 + Math.floor(r() * 9))][Math.floor(r() * 4)]; feed.push({ u: u.id, t: 'open', l: pick, s: pick.startsWith('dars') ? 'amaliyot' : '2', at: iso(ls - Math.floor(r() * 30) * 6e4) }); }
+        db.subs.filter(x => x.user_id === u.id && x.submitted_at && Date.parse(x.submitted_at) > since).forEach(x => { const as = db.assignments.find(y => y.id === x.assignment_id); feed.push({ u: u.id, t: 'sub', l: as ? as.title : 'Topshiriq', s: null, at: x.submitted_at }); });
+        db.players.filter(x => x.user_id === u.id && Date.parse(x.joined_at) > since).forEach(x => { const g = db.games.find(y => y.id === x.game_id); feed.push({ u: u.id, t: 'vik', l: g ? g.title : 'Viktorina', s: String(x.score || 0), at: x.joined_at }); });
+        if (ls && ls > since) feed.push({ u: u.id, t: 'seen', l: null, s: null, at: u.last_seen });
+        return { id: u.id, n: u.full_name, cid: u.class_id, ls: u.last_seen, st: u.login_streak || 0, done };
+      });
+      feed.sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
+      return { days, now: iso(now), students, feed: feed.slice(0, 600) };
+    },
     km_admin_stats: a => {
       const me = dauth(a.p_token, 'admin'), days = Math.max(7, Math.min(90, a.p_days || 30)), since = Date.now() - days * 864e5;
       const ss = me.role === 'admin' ? db.users.filter(u => u.role === 'student') : groupStudents(myStaffGroups(me));
@@ -386,6 +407,7 @@
       setRole: (id, role) => call('km_admin_set_role', { p_token: T(), p_id: id, p_role: role }),
       stats: days => call('km_admin_stats', { p_token: T(), p_days: days || 30 }),
       photos: ids => call('km_admin_photos', { p_token: T(), p_ids: ids }),
+      activity: days => call('km_admin_activity', { p_token: T(), p_days: days || 7 }),
       setTeacherGroups: (id, groups) => call('km_admin_set_teacher_groups', { p_token: T(), p_id: id, p_groups: groups }),
       attendance: (gid, from, to) => call('km_admin_attendance', { p_token: T(), p_group: gid, p_from: from, p_to: to }),
       setAttendance: (gid, day, marks) => call('km_admin_attendance_set', { p_token: T(), p_group: gid, p_day: day, p_marks: marks }),

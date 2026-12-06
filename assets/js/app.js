@@ -218,6 +218,7 @@
     const { g, l, i } = L;
     if (!unlocked(g, i)) { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Bu dars hali yopiq</h1><p>Avval ' + e(gName(g)) + ': ' + (i - 1) + '-darsni tugating.</p><a class="btn pri" href="#dars-' + g.n + '-' + (i - 1) + '">' + (i - 1) + '-darsga o\'tish</a></div></section>'; return; }
     if (S().last !== id) { S().last = id; st.save(); }
+    st.act('dars', id, step || 'nazariya');
     const steps = [['', 'Nazariya'], ['test', 'Test'], ['amaliyot', 'Amaliyot']];
     app.innerHTML = '<div class="lbar st-' + g.stage + '"><div class="lbar-in"><a class="back" href="' + gHref(g) + '">← ' + e(gName(g)) + '</a><h1 class="lt">' + i + '. ' + e(l.t) + '</h1><nav class="steps" aria-label="Dars qadamlari">' +
       steps.map((s, j) => '<a href="#dars-' + id + (s[0] ? '-' + s[0] : '') + '" data-s="' + s[0] + '" class="' + (s[0] === step ? 'on' : '') + '"' + (s[0] === step ? ' aria-current="step"' : '') + '><i>' + (j + 1) + '</i>' + s[1] + '</a>').join('') + '</nav></div></div><div id="lv"></div>';
@@ -404,6 +405,7 @@
     const L = KM.infLesson(id); if (!L) return notFound();
     const { g, l } = L, n = g.n;
     if (!isAdmin() && infGradeOf() !== n) { location.replace('#informatika'); return; }
+    st.act('inf', id, '');
     if (infOpen(n) != null && l.n > infOpen(n)) { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Bu dars hali yopiq</h1><p>O\'qituvchingiz darsda shu mavzuga yetganda ochadi.</p><a class="btn pri" href="#inf-' + n + '">Sinf darslari</a></div></section>'; return; }
     const prev = g.lessons[L.idx - 1], next = g.lessons[L.idx + 1];
     app.innerHTML = '<div class="lbar st-orta"><div class="lbar-in"><a class="back" href="#inf-' + n + '">← ' + n + '-sinf</a><h1 class="lt">' + l.n + '. ' + e(l.t) + '</h1><div class="acts" style="margin:0"><button class="btn sm ghost" id="present">Sinfda ko\'rsatish</button></div></div></div>' +
@@ -502,6 +504,7 @@
   }
   /* ---------- Python maydoni ---------- */
   function pythonPage() {
+    st.act('python', '', '');
     const st = KM.store, D0 = '# Python maydoni: kod yozing va "Ishga tushirish" ni bosing (Ctrl+Enter)\nism = input("Ismingiz: ")\nprint("Salom,", ism + "!")\n\nfor i in range(1, 6):\n    print(i, "x", i, "=", i * i)\n';
     app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#maydon">← Kod maydoni</a><h1 class="lt">Python maydoni</h1><div class="acts" style="margin:0"><button class="btn sm ghost" id="pyreset">Namunaga qaytarish</button></div></div></div><section class="band py-page"><div class="wrap" id="pyh"></div></section>';
     let t = null;
@@ -519,6 +522,7 @@
     $$('.tpl').forEach(b => b.onclick = () => { const t = TPL[b.dataset.k]; location.hash = 'maydon-' + newProject(t.name, t).id; });
   }
   function maydonEd(pid) {
+    st.act('maydon', pid, '');
     const pr = S().projects.find(p => p.id === pid); if (!pr) return notFound();
     document.body.classList.add('full');
     let tab = 'html';

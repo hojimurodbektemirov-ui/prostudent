@@ -83,6 +83,7 @@
     $('#gmute').onclick = () => { ls('km-g-mute', muted() ? '0' : '1'); $('#gmute').textContent = muted() ? '🔇' : '🔊'; $('#gmute').setAttribute('aria-pressed', muted()); if (muted() && 'speechSynthesis' in window) speechSynthesis.cancel(); };
     if ($('#gmvoice')) $('#gmvoice').onclick = () => speak($('#gmsay').textContent);
     function run() {
+      if (KM.store.act) KM.store.act('oyin', g.id, String(lv));
       if (stop) { try { stop(); } catch (x) {} stop = null; }
       pills();
       const stage = $('#gmstage'), res = $('#gmres'); res.hidden = true; res.innerHTML = ''; stage.innerHTML = ''; stage.className = 'gm-stage gm-' + g.id;

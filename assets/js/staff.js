@@ -20,6 +20,7 @@
   function route(h, app, D) {
     if (h === 'admin-oqituvchilar') { teachers(app, D); return true; }
     if (h === 'admin-statistika') { KM.stats.page(app, D); return true; }
+    if (h === 'admin-faollik') { KM.activity.page(app, D); return true; }
     if (h === 'admin-adminlar') { KM.stats.admins(app, D); return true; }
     if (h === 'admin-sozlamalar') { settings(app, D); return true; }
     if (h === 'admin-hisobot') { report(app, D); return true; }

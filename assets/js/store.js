@@ -66,6 +66,16 @@
       s.streak.last = t;
     },
     addXP(n) { s.xp += n; const d = new Date().toDateString(); if (!s.day || s.day.d !== d) s.day = { d, xp: 0 }; s.day.xp += n; this.touch(); save(); },
-    level() { return KM.quiz ? KM.quiz.level(s.xp).lv : 1; }
+    level() { return KM.quiz ? KM.quiz.level(s.xp).lv : 1; },
+    /* Faollik tarixi (o'qituvchi «So'nggi faollik»da ko'radi): nima ochildi va qachon. Oxirgi 30 tasi saqlanadi */
+    act(k, id, st) {
+      if (!sync) return;
+      const now = Date.now(); s.acts = Array.isArray(s.acts) ? s.acts : [];
+      const a = s.acts[0], sv = String(st || '');
+      if (a && a.k === k && a.id === String(id) && a.s === sv && now - a.at < 15 * 60e3) a.at = now;
+      else s.acts.unshift({ k, id: String(id), s: sv, at: now });
+      if (s.acts.length > 30) s.acts.length = 30;
+      save();
+    }
   };
 })();
