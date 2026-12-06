@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /supabase/
+Disallow: /tools/
+
+Host: https://prostudent.uz
+Sitemap: https://prostudent.uz/sitemap.xml
