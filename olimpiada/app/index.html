@@ -240,7 +240,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px sol
 const GQ = Math.min(11, Math.max(5, +(new URLSearchParams(location.search).get("g")) || 6));
 function LOADJS(list, done) {
   if (!list.length) return done();
-  const s = document.createElement("script"); s.src = list[0];
+  const s = document.createElement("script"); s.src = list[0] + "?v=" + (new URLSearchParams(location.search).get("v") || "1");
   s.onload = () => LOADJS(list.slice(1), done);
   s.onerror = () => document.body.insertAdjacentHTML("afterbegin", '<p style="padding:16px;background:#ff5a5f;color:#fff;font-weight:800">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</p>');
   document.head.appendChild(s);
@@ -250,10 +250,22 @@ const GR = window.GRADE;
 document.title = GR.title + " · " + GQ + "-sinf";
 document.getElementById("gTitle").textContent = GR.title;
 document.getElementById("gSub").textContent = "ZIS ProStudent · " + GQ + "-sinf · " + GR.sub;
+const SK = window.SKINS && window.SKINS[GQ];
+if (SK) { GR.sea = SK.sea; GR.sea2 = SK.sea2; }
 if (GR.sea) { document.documentElement.style.setProperty("--sea", GR.sea); document.documentElement.style.setProperty("--sea2", GR.sea2 || GR.sea); }
+if (SK) {
+  document.head.insertAdjacentHTML("beforeend", "<style>" + window.SKIN_CSS + SK.css.replace(/\.top\b/g, "header.band.top") + "</style>");
+  const lg = document.querySelector(".logo svg"); if (lg) lg.outerHTML = SK.logo;
+  document.getElementById("gSub").textContent += " · " + SK.model;
+  const stem = SK.noun, fix = t => t.replace(/\b([Oo])rol/g, (m, o) => (o === "O" ? stem[0].toUpperCase() : stem[0]) + stem.slice(1));
+  const walk = n => { if (n.nodeType === 3) { if (/\b[Oo]rol/.test(n.data)) n.data = fix(n.data); } else if (n.nodeType === 1 && n.tagName !== "SCRIPT" && n.tagName !== "STYLE") { n.childNodes.forEach(walk); if (n.title && /\b[Oo]rol/.test(n.title)) n.title = fix(n.title); } };
+  walk(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.type === "characterData" ? walk(m.target) : m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const W = window.WORLDS, QB = window.QB, KEYS = ["A", "B", "C", "D"];
+if (SK) W.forEach(w => { w.name = w.short + " " + SK.poss; });
 const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 const LEVELS = [[0, "Yangi boshlovchi"], [150, "Izlanuvchi"], [400, "Masala yechuvchi"], [800, "Algoritmchi"], [1300, "Maktab g'olibi"], [2000, "Tuman g'olibi"], [3000, "Viloyat g'olibi"], [4300, "Respublika finalchisi"], [6000, "Respublika g'olibi"], [8000, "IOI afsonasi"]];
 const ICON = { comp: "🖥️", info: "💾", bin: "💡", scratch: "🐱", bases: "🔢", infoq: "💾", logic: "🧠", puzzle: "🧩", algo: "🤖", graph: "🗺️", comb: "🎲", py: "🐍", str: "🔤", rec: "🗼", sort: "📊", search: "🔍", num: "➗", cx: "⏱️", greedy: "💰", ds: "📚", dp: "🧮", bits: "💡", net: "🌐", olymp: "🏆" };
@@ -387,8 +399,9 @@ $("#snd").addEventListener("click", () => { S.sound = !S.sound; save(); hud(); }
 const POS = [[90, 290], [240, 120], [390, 280], [545, 115], [700, 275], [855, 120], [1000, 280], [1125, 140]];
 function stars(n) { return "★".repeat(n) + `<i>${"★".repeat(3 - n)}</i>`; }
 function drawMap() {
-  const path = POS.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
   const nextI = W.findIndex(w => (S.stars[w.id] || 0) < 3);
+  if (SK) $("#map").innerHTML = SK.map({ W, S, ICON, esc, nextI }); else {
+  const path = POS.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
   let isl = W.map((w, i) => { const [x, y] = POS[i], s = S.stars[w.id] || 0;
     return `<g class="isl" tabindex="0" role="button" aria-label="${w.n}. ${esc(w.name)}, ${s} yulduz" data-w="${w.id}"><g class="top-g">
       <ellipse cx="${x}" cy="${y + 34}" rx="78" ry="20" fill="#0b3d91" opacity=".35"/>
@@ -416,6 +429,7 @@ function drawMap() {
     <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea2)"/><stop offset="1" stop-color="var(--sea)"/></linearGradient></defs>
     <rect width="1220" height="420" rx="28" fill="url(#sea)"/>${waves}
     <path d="${path}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round" opacity=".85" transform="translate(0 10)"/>${isl}</svg>`;
+  }
   $$("#map .isl").forEach(g => { const go = () => g.dataset.w === "exam" ? show("chempion") : openWorld(g.dataset.w);
     g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
   $("#worlds").innerHTML = W.map(w => { const s = S.stars[w.id] || 0;
@@ -785,7 +799,7 @@ addEventListener("hashchange", () => show(location.hash.slice(1), true));
 checkBadges(); checkQuests(); hud(); drawMap(); show(location.hash.slice(1) || "orollar", true);
 }
 if (GQ === 5) LOADJS(["bank.js", "labs2.js", "../5/grade.js", "../5/lessons.js", "../5/questions.js", "../5/five.js"], START);
-else LOADJS(["bank.js", "more.js", "labs2.js", "../" + GQ + "/grade.js"], () => { window.OLY_BUILD(window.GRADE); START(); });
+else LOADJS(["bank.js", "more.js", "labs2.js", "skins.js", "../" + GQ + "/grade.js"], () => { window.OLY_BUILD(window.GRADE); START(); });
 </script>
 </body>
 </html>
