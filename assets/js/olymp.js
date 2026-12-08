@@ -4,7 +4,7 @@
   const e = KM.esc;
   const S = () => KM.store.s;
   const GR = [
-    { n: 5, ready: true, t: 'Kod Qahramoni', d: '7 orol: kompyuter, axborot, ikkilik sanoq, algoritm, mantiq, Scratch va Python. Trening, chempion testi va yutuqlar.', c: '#1f6feb', ic: '🏝️' },
+    { n: 5, ready: true, t: 'Kod Qahramoni', d: '7 orol: kompyuter, axborot, ikkilik sanoq, algoritm, mantiq, Scratch va Python. Kunlik vazifalar, toj sinovlari va chempion testi.', c: '#1f6feb', ic: '🏝️' },
     { n: 6, ready: true, t: 'Algoritm ustasi', d: 'Sanoq tizimlari, axborot hajmi, mantiq, Bebras jumboqlari, ijrochi, graflar va Python.', c: '#ff8a1f', ic: '🧭' },
     { n: 7, ready: true, t: 'Mantiq va kod', d: 'XOR va implikatsiya, kombinatorika, dasturlar soni, graflar, Python va olimpiada masalalari.', c: '#2ec4b6', ic: '🧩' },
     { n: 8, ready: true, t: 'Python olimpiadasi', d: 'Satrlar, rekursiya, saralash, ikkilik qidiruv, sonlar nazariyasi va mantiq.', c: '#9b5de5', ic: '🐍' },
@@ -50,7 +50,7 @@
     }
     document.body.classList.add('full');
     app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#olimpiada">← Olimpiada</a><h1 class="lt">' + n + '-sinf: ' + e(g.t) + '</h1><span id="olc" class="ol-cert" data-r="' + (ready(data(n)) ? '1' : '') + '">' + certBox(n) + '</span></div></div>' +
-      '<iframe class="ol-frame" src="' + (n === 5 ? 'olimpiada/5/index.html?v=' : 'olimpiada/app/index.html?g=' + n + '&v=') + KM.olymp.v + '" title="' + n + '-sinf olimpiadaga tayyorlov"></iframe>';
+      '<iframe class="ol-frame" src="' + 'olimpiada/app/index.html?g=' + n + '&v=' + KM.olymp.v + '" title="' + n + '-sinf olimpiadaga tayyorlov"></iframe>';
     if (KM.store.act) KM.store.act('olimp', n, '');
   }
   function route(h, app) {
@@ -92,5 +92,5 @@
   }
   function name() { const u = KM.session && KM.session.user; return u ? u.full_name.split(' ')[0] : ''; }
 
-  KM.olymp = { v: '3', grades: GR, route, section, load, save, name, cert };
+  KM.olymp = { v: '4', grades: GR, route, section, load, save, name, cert };
 })();

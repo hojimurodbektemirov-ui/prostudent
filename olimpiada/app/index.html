@@ -237,7 +237,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px sol
 
 <script>
 /* Umumiy dvigatel: sinf ?g=6..11. Mavzular banki (bank.js), laboratoriyalar (labs2.js) va sinf sozlamasi (../<sinf>/grade.js) yuklanadi */
-const GQ = Math.min(11, Math.max(6, +(new URLSearchParams(location.search).get("g")) || 6));
+const GQ = Math.min(11, Math.max(5, +(new URLSearchParams(location.search).get("g")) || 6));
 function LOADJS(list, done) {
   if (!list.length) return done();
   const s = document.createElement("script"); s.src = list[0];
@@ -256,7 +256,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const W = window.WORLDS, QB = window.QB, KEYS = ["A", "B", "C", "D"];
 const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 const LEVELS = [[0, "Yangi boshlovchi"], [150, "Izlanuvchi"], [400, "Masala yechuvchi"], [800, "Algoritmchi"], [1300, "Maktab g'olibi"], [2000, "Tuman g'olibi"], [3000, "Viloyat g'olibi"], [4300, "Respublika finalchisi"], [6000, "Respublika g'olibi"], [8000, "IOI afsonasi"]];
-const ICON = { bases: "🔢", infoq: "💾", logic: "🧠", puzzle: "🧩", algo: "🤖", graph: "🗺️", comb: "🎲", py: "🐍", str: "🔤", rec: "🗼", sort: "📊", search: "🔍", num: "➗", cx: "⏱️", greedy: "💰", ds: "📚", dp: "🧮", bits: "💡", net: "🌐", olymp: "🏆" };
+const ICON = { comp: "🖥️", info: "💾", bin: "💡", scratch: "🐱", bases: "🔢", infoq: "💾", logic: "🧠", puzzle: "🧩", algo: "🤖", graph: "🗺️", comb: "🎲", py: "🐍", str: "🔤", rec: "🗼", sort: "📊", search: "🔍", num: "➗", cx: "⏱️", greedy: "💰", ds: "📚", dp: "🧮", bits: "💡", net: "🌐", olymp: "🏆" };
 
 /* ---------- holat ---------- */
 const def = () => ({ name: "Azizbek", xp: 0, stars: {}, ts: {}, combo: 0, best: 0, correct: 0, day: todayStr(), dayN: 0, mist: [], badges: [], exams: [], bulbs: 0, robot: [], sound: true, read: {}, crowns: {}, streak: 0, lastDay: "", d: {}, qdone: [], chests: 0, dq: null, dqn: 0, fixed: 0, labn: 0 });
@@ -319,6 +319,8 @@ const BADGES = [
   ["silver", "Kumush", "Chempion testida 22+ ball", s => s.exams.some(e => e.s >= 22)],
   ["gold", "Oltin chempion", "Chempion testida 27+ ball", s => s.exams.some(e => e.s >= 27)]
 ];
+if (W.some(w => w.lab === "bulbs")) BADGES.splice(14, 0, ["bin", "Ikkilik ustasi", "Chiroqlarda 5 ta sonni yasash", s => (s.bulbs || 0) >= 5]);
+if (W.some(w => w.lab === "robot")) BADGES.splice(14, 0, ["rob", "Robot boshqaruvchi", "Robotning 4 ta topshirig'i", s => (s.robot || []).length >= 4]);
 const totalStars = () => Object.values(S.stars).reduce((a, b) => a + b, 0);
 function addXP(n, el) {
   const oldL = levelOf(S.xp); S.xp += n; const nl = levelOf(S.xp);
@@ -525,7 +527,7 @@ const LABS = {
       el.querySelectorAll(".chip").forEach(c => c.onclick = () => { sel = +c.dataset.i; draw(); });
       el.querySelectorAll(".bucket").forEach(b => b.onclick = () => { if (sel === null) return toast("Avval qurilmani tanla");
         const it = left[sel], j = +b.dataset.j;
-        if (it[1] === j) { placed[j].push(it[0]); left.splice(sel, 1); sel = null; beep(true); if (!left.length) { addXP(15, el); burst(el); } draw(); }
+        if (it[1] === j) { placed[j].push(it[0]); left.splice(sel, 1); sel = null; beep(true); if (!left.length) { S.labn = (S.labn || 0) + 1; dInc("lab"); addXP(15, el); burst(el); } draw(); }
         else { err++; beep(false); const c = el.querySelector(`.chip[data-i="${sel}"]`); draw(); const c2 = el.querySelector(`.chip[data-i="${sel}"]`); if (c2) c2.classList.add("shake"); } });
     }; draw();
   },
@@ -556,7 +558,7 @@ const LABS = {
       el.querySelector("#bsum").textContent = s.length ? s.join(" + ") + " = " + n : "Hamma chiroq o'chiq: 0";
       el.querySelectorAll(".bulb").forEach(b => b.onclick = () => { on[+b.dataset.i] ^= 1; draw(); check(); });
     };
-    const check = () => { const n = on.reduce((a, b, i) => a + b * V[i], 0); if (n === target && !hit) { hit = true; S.bulbs++; beep(true); burst(el.querySelector("#bv")); addXP(5); toast(`Topding! ${target} = ${target.toString(2)}`); } };
+    const check = () => { const n = on.reduce((a, b, i) => a + b * V[i], 0); if (n === target && !hit) { hit = true; S.bulbs++; S.labn = (S.labn || 0) + 1; dInc("lab"); beep(true); burst(el.querySelector("#bv")); addXP(5); toast(`Topding! ${target} = ${target.toString(2)}`); } };
     el.querySelector("#nt").onclick = () => { target = 1 + Math.floor(Math.random() * (S.bulbs > 3 ? 255 : 31)); hit = false; draw(); };
     el.querySelector("#cl").onclick = () => { on = on.map(() => 0); draw(); };
     draw();
@@ -589,7 +591,7 @@ const LABS = {
       reset(); run = true; const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const step = () => {
         now++; if (now >= prog.length) { run = false; const l = LV[li];
-          if (rb.x === l.g[0] && rb.y === l.g[1]) { beep(true); burst(el); if (!S.robot.includes(li)) { S.robot.push(li); addXP(10); } draw(`Yulduz olindi! ${prog.length} ta buyruq bilan.`); }
+          if (rb.x === l.g[0] && rb.y === l.g[1]) { beep(true); burst(el); if (!S.robot.includes(li)) { S.robot.push(li); S.labn = (S.labn || 0) + 1; dInc("lab"); addXP(10); } draw(`Yulduz olindi! ${prog.length} ta buyruq bilan.`); }
           else { beep(false); draw(`Robot (${rb.x}; ${rb.y}) da to'xtadi — yulduz (${l.g[0]}; ${l.g[1]}) da. Dasturni tuzat (debugging!).`); } return; }
         const c = prog[now], l = LV[li];
         if (c === "R") rb.h = (rb.h + 1) % 4; else if (c === "L") rb.h = (rb.h + 3) % 4;
@@ -675,7 +677,7 @@ const LABS = {
         <p class="note">${esc(cs.note)}</p><b>Ekran</b><div class="out">${esc(cs.out)}</div>
         <div class="row"><button class="btn alt" id="st" ${p >= steps.length - 1 ? "disabled" : ""}>Qadam ▶</button><button class="btn ghost" id="ra">Boshidan</button><span class="mut">${Math.max(0, p + 1)} / ${steps.length}</span></div></div></div>`;
       el.querySelectorAll(".tsel button").forEach(b => b.onclick = () => { si = +b.dataset.i; build(); draw(); });
-      el.querySelector("#st").onclick = () => { p++; if (p === steps.length - 1) { beep(true); addXP(3); } draw(); };
+      el.querySelector("#st").onclick = () => { p++; if (p === steps.length - 1) { beep(true); S.labn = (S.labn || 0) + 1; dInc("lab"); addXP(5); } draw(); };
       el.querySelector("#ra").onclick = () => { p = -1; draw(); };
     };
     build(); draw();
@@ -782,7 +784,8 @@ $$(".tabs button").forEach(b => b.onclick = () => { if (b.dataset.v === "orollar
 addEventListener("hashchange", () => show(location.hash.slice(1), true));
 checkBadges(); checkQuests(); hud(); drawMap(); show(location.hash.slice(1) || "orollar", true);
 }
-LOADJS(["bank.js", "more.js", "labs2.js", "../" + GQ + "/grade.js"], () => { window.OLY_BUILD(window.GRADE); START(); });
+if (GQ === 5) LOADJS(["bank.js", "labs2.js", "../5/grade.js", "../5/lessons.js", "../5/questions.js", "../5/five.js"], START);
+else LOADJS(["bank.js", "more.js", "labs2.js", "../" + GQ + "/grade.js"], () => { window.OLY_BUILD(window.GRADE); START(); });
 </script>
 </body>
 </html>
