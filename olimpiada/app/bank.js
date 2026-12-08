@@ -465,19 +465,19 @@
     const lv = {};
     window.WORLDS = GR.worlds.map((w, i) => { lv[w.id] = w.lv || 1; return {
       id: w.id, n: i + 1, name: w.name, short: w.short || NAMES[w.id], color: w.color, lab: w.lab, goal: w.goal,
-      cards: (CARDS[w.id] || []).filter(c => !c.lv || c.lv <= (w.lv || 1)).concat(w.cards || [])
+      cards: (CARDS[w.id] || []).filter(c => (!c.lv || c.lv <= (w.lv || 1)) && (!c.mx || (w.lv || 1) <= c.mx)).concat(w.cards || [])
     }; });
     const TOPICS = {}; GR.worlds.forEach(w => { TOPICS[w.id] = w.short || NAMES[w.id]; });
-    function gen(topic) {
-      const t = topic && G[topic] && TOPICS[topic] ? topic : pick(Object.keys(TOPICS));
-      for (let i = 0; i < 40; i++) { TOP = t; let q = null; try { q = pick(G[t])(lv[t]); } catch (e) { q = null; }
+    function gen(topic, up) {
+      const t = topic && G[topic] && TOPICS[topic] ? topic : pick(Object.keys(TOPICS)), L = Math.min(3, lv[t] + (up || 0));
+      for (let i = 0; i < 40; i++) { TOP = t; let q = null; try { q = pick(G[t])(L); } catch (e) { q = null; }
         if (q && q.opts.length === 4 && new Set(q.opts).size === 4 && q.a >= 0) return q; }
       TOP = t; return mk("Tayyormisan? Keyingi savolga o'tamiz.", "Ha", ["Yo'q", "Keyinroq", "Bilmayman"], "");
     }
-    function set(topic, n) { const out = [], seen = new Set(); let g = 0; while (out.length < n && g++ < n * 25) { const q = gen(topic), k = q.q + q.code; if (!seen.has(k)) { seen.add(k); out.push(q); } } return out; }
+    function set(topic, n, up) { const out = [], seen = new Set(); let g = 0; while (out.length < n && g++ < n * 25) { const q = gen(topic, up), k = q.q + q.code; if (!seen.has(k)) { seen.add(k); out.push(q); } } return out; }
     const PLAN = GR.plan || (() => { const p = {}; GR.worlds.forEach((w, i) => { p[w.id] = i < 2 ? 5 : 4; }); return p; })();
     function exam() { let out = []; for (const t in PLAN) out = out.concat(set(t, PLAN[t])); return out.slice(0, 30); }
-    window.QB = { gen, set, exam, TOPICS, PLAN, G };
+    window.QB = { gen, set, exam, TOPICS, PLAN, G, LV: lv };
   };
-  window.OLY_BANK = { G, CARDS, NAMES };
+  window.OLY_BANK = { G, CARDS, NAMES, H: { R, pick, shuffle, wrongs, mk: (...x) => mk(...x), setTop: t => { TOP = t; }, SUB, toB, gcd, fact, C, isPrime, inv, DAYS } };
 })();

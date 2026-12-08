@@ -56,7 +56,7 @@ code,pre{font-family:"JetBrains Mono",monospace}pre{overflow-x:auto}
    <div class="player" aria-label="O'yinchi">
     <div class="prow"><label class="pname">Qahramon: <input id="pname" maxlength="20" value="Azizbek" aria-label="Ism"></label><span class="lvl" id="lvl">1-daraja</span></div>
     <div class="xpbar" aria-hidden="true"><span id="xpfill" style="width:0"></span></div>
-    <div class="prow"><div class="stats"><span>XP <b id="xp">0</b></span><span>Yulduz <b id="starsN">0</b>/21</span><span>Bugun <b id="today">0</b>/30</span><span>Rekord seriya <b id="best">0</b></span></div><button class="ibtn" id="snd" aria-pressed="true" title="Ovoz">Ovoz</button></div>
+    <div class="prow"><div class="stats"><span>XP <b id="xp">0</b></span><span>Yulduz <b id="starsN">0</b>/21</span><span>Bugun <b id="today">0</b>/30</span><span>🔥 <b id="streak">1</b> kun</span><span>👑 <b id="crN">0</b>/7</span><span>Rekord seriya <b id="best">0</b></span></div><button class="ibtn" id="snd" aria-pressed="true" title="Ovoz">Ovoz</button></div>
    </div>
   </div>
   <div class="map" id="map"></div>
@@ -107,8 +107,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px sol
 <main class="band"><div class="wrap">
 <section class="view on" id="v-orollar">
  <div id="wlist">
-  <h2>Sarguzasht: 7 orol, 1 oltin kubok</h2>
-  <p class="mut">Har bir orolda: kartochkalar bilan o'rgan → laboratoriyada o'zing sinab ko'r → 6 savollik sinovdan o'tib 3 ta yulduz yig'. Hammasini tugatsang — Chempion testiga tayyorsan.</p>
+  <div class="dash"><div class="card" id="quests"></div><div class="card" id="daily"></div></div>
+  <h2>Sarguzasht: 7 orol, 7 toj, 1 oltin kubok</h2>
+  <p class="mut">Har bir orolda: darslarni o'qi va tezkor savollar bilan mustahkamla → laboratoriyada o'zing sinab ko'r → 8 savollik sinovda 3 yulduz yig' → qiyinroq toj sinovida 👑 ol. Hammasini tugatsang — Chempion testiga tayyorsan.</p>
   <div class="worlds" id="worlds"></div>
  </div>
  <div id="wview" hidden></div>
@@ -165,9 +166,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px sol
 <style>
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
 .bd{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px}
-.bd svg{width:56px;height:56px}.bd.off{opacity:.45;filter:grayscale(1)}.bd b{display:block}.bd small{color:var(--mut);font-size:14px}
+.bd svg{width:56px;height:56px}.lpath{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}.lpath div{border:2px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:2px;text-align:center}.lpath b{font:800 22px "Baloo 2",system-ui,sans-serif}.lpath span{font-weight:800;font-size:14px;line-height:1.2}.lpath small{color:var(--mut)}.lpath .ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:var(--ok)}.lpath .cur{border-color:var(--sand);background:color-mix(in srgb,var(--sand) 25%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--sand) 40%,transparent)}.bd.off{opacity:.45;filter:grayscale(1)}.bd b{display:block}.bd small{color:var(--mut);font-size:14px}
 </style>
-<section class="view" id="v-yutuqlar"><h2>Yutuqlar</h2><p class="mut">Nishonlarni yig' — har biri oltin medal sari bir qadam.</p><div class="badges" id="badges"></div>
+<section class="view" id="v-yutuqlar"><h2>Yutuqlar</h2><p class="mut" id="bsum">Nishonlarni yig' — har biri oltin medal sari bir qadam.</p><div class="card" id="lvpath" style="margin:12px 0 18px"></div><div class="badges" id="badges"></div>
  <div class="card" style="margin-top:20px"><h3>Chempion testlari tarixi</h3><div id="hist" class="mut" style="margin-top:8px">Hali chempion testi yechilmagan.</div>
  <div class="row"><button class="btn ghost" id="reset">Hamma natijani o'chirish</button><span id="resetMsg" class="mut"></span></div></div>
 </section>
@@ -207,6 +208,31 @@ nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px sol
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;z-index:60;max-width:90vw;text-align:center}
 </style>
+<style>
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-bottom:28px}@media(max-width:820px){.dash{grid-template-columns:minmax(0,1fr)}}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.qh .mut{font-size:14px}
+.qrow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.qrow .qi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800}.qrow.ok .qi{background:var(--ok);color:#fff}
+.qrow b{font-size:16px;display:block}.qrow.ok b{color:var(--mut);text-decoration:line-through}.qrow em{font-style:normal;font-weight:800;color:var(--mut)}.qrow.ok em{color:var(--ok)}
+.qb{display:block;height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.qb span{display:block;height:100%;background:linear-gradient(90deg,var(--sea2),var(--mint));transition:width .5s}
+.chest{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--sand) 22%,transparent)}.chest svg{width:56px;height:46px;flex:none}.chest.open{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.dqb{background:var(--coral);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.opts.sm .opt{min-height:48px;font-size:16px;padding:8px 12px}.opts.sm .opt .k{width:28px;height:28px}
+.wc{position:relative;overflow:hidden;grid-template-rows:auto auto auto}.wc .num{font-size:28px}.wmeta{font-size:15px}.wbar{grid-column:1/-1;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.wbar span{display:block;height:100%;background:var(--wc)}
+.wc:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px var(--wc)}.wc{transition:transform .15s,box-shadow .15s}
+.wprog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:0 0 14px}.wprog span{display:block;height:100%;transition:width .4s}
+.lmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.lmeta span{color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}.lmeta .lvt{background:var(--ink);color:var(--bg)}
+.mini{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+.qdots{display:flex;gap:6px;margin-bottom:12px}.qdots span{flex:1;height:8px;border-radius:5px;background:var(--line)}.qdots .ok{background:var(--ok)}.qdots .no{background:var(--bad)}.qdots .cur{background:var(--sea2)}
+.opt{position:relative}.fxp{position:absolute;right:14px;top:4px;font:800 18px "Baloo 2",system-ui,sans-serif;color:var(--ok);animation:fxp 1.1s ease-out forwards;pointer-events:none}
+@keyframes fxp{to{transform:translateY(-34px);opacity:0}}
+.pulse{animation:pls 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pls{50%{transform:scale(1.18);opacity:.35}}
+.lvup{position:fixed;inset:0;background:#0b1a3acc;display:grid;place-items:center;z-index:70;padding:16px}
+.lvbox{background:var(--card);border-radius:28px;padding:28px 32px;text-align:center;max-width:420px;width:100%;animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
+.lvbox h2{margin:6px 0 10px}.lvn{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:800 56px "Baloo 2",system-ui,sans-serif;color:#3b2a00;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--sand) 45%,#f5b700);box-shadow:0 0 0 8px color-mix(in srgb,var(--sand) 35%,transparent)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.bd{transition:transform .15s}.bd:not(.off):hover{transform:translateY(-2px)}
+</style>
 <div id="toastBox" aria-live="polite"></div>
 
 <script>
@@ -229,16 +255,21 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const W = window.WORLDS, QB = window.QB, KEYS = ["A", "B", "C", "D"];
 const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
-const LEVELS = [[0, "Yangi boshlovchi"], [150, "Kod o'quvchisi"], [400, "Blok ustasi"], [800, "Algoritm ritsari"], [1300, "Python sehrgari"], [2000, "Oltin chempion"]];
+const LEVELS = [[0, "Yangi boshlovchi"], [150, "Izlanuvchi"], [400, "Masala yechuvchi"], [800, "Algoritmchi"], [1300, "Maktab g'olibi"], [2000, "Tuman g'olibi"], [3000, "Viloyat g'olibi"], [4300, "Respublika finalchisi"], [6000, "Respublika g'olibi"], [8000, "IOI afsonasi"]];
+const ICON = { bases: "🔢", infoq: "💾", logic: "🧠", puzzle: "🧩", algo: "🤖", graph: "🗺️", comb: "🎲", py: "🐍", str: "🔤", rec: "🗼", sort: "📊", search: "🔍", num: "➗", cx: "⏱️", greedy: "💰", ds: "📚", dp: "🧮", bits: "💡", net: "🌐", olymp: "🏆" };
 
 /* ---------- holat ---------- */
-const def = () => ({ name: "Azizbek", xp: 0, stars: {}, ts: {}, combo: 0, best: 0, correct: 0, day: todayStr(), dayN: 0, mist: [], badges: [], exams: [], bulbs: 0, robot: [], sound: true, read: {} });
+const def = () => ({ name: "Azizbek", xp: 0, stars: {}, ts: {}, combo: 0, best: 0, correct: 0, day: todayStr(), dayN: 0, mist: [], badges: [], exams: [], bulbs: 0, robot: [], sound: true, read: {}, crowns: {}, streak: 0, lastDay: "", d: {}, qdone: [], chests: 0, dq: null, dqn: 0, fixed: 0, labn: 0 });
 let S = def();
 /* Sayt ichida ochilganda progress o'quvchi hisobida saqlanadi */
 const BR = (() => { try { return window.parent !== window && window.parent.KM && window.parent.KM.olymp ? window.parent.KM.olymp : null; } catch (e) { return null; } })();
 try { const r = BR ? BR.load(GQ) : JSON.parse(localStorage.getItem("kodq-" + GQ) || "null"); if (r) S = Object.assign(def(), r); } catch (e) {}
 if (BR && BR.name() && (!S.name || S.name === "Azizbek")) S.name = BR.name();
-if (S.day !== todayStr()) { S.day = todayStr(); S.dayN = 0; }
+if (S.day !== todayStr()) { S.day = todayStr(); S.dayN = 0; S.d = {}; S.qdone = []; }
+S.d = S.d || {}; S.crowns = S.crowns || {}; S.qdone = S.qdone || [];
+if (S.lastDay !== todayStr()) { const y = new Date(); y.setDate(y.getDate() - 1); const ys = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate();
+  S.streak = S.lastDay === ys ? (S.streak || 0) + 1 : 1; S.lastDay = todayStr(); }
+const dInc = (k, n) => { S.d[k] = (S.d[k] || 0) + (n || 1); };
 const save = () => { if (BR) { try { BR.save(GQ, S); } catch (e) {} return; } try { localStorage.setItem("kodq-" + GQ, JSON.stringify(S)); } catch (e) {} };
 
 /* ---------- ovoz va effektlar ---------- */
@@ -266,37 +297,83 @@ const BADGES = [
   ["first", "Birinchi qadam", "Birinchi to'g'ri javob", s => s.correct >= 1],
   ["c5", "Olov seriyasi", "5 ta ketma-ket to'g'ri", s => s.best >= 5],
   ["c15", "To'xtatib bo'lmas", "15 ta ketma-ket to'g'ri", s => s.best >= 15],
+  ["c30", "Mashina", "30 ta ketma-ket to'g'ri", s => s.best >= 30],
   ["w1", "Birinchi orol", "Bitta orol sinovidan o'tish", s => Object.keys(s.stars).length >= 1],
   ["w7", "Kashfiyotchi", "7 ta orolning hammasidan o'tish", s => Object.keys(s.stars).length >= 7],
   ["s21", "Yulduzlar ovchisi", "21 ta yulduzning hammasi", s => totalStars() >= 21],
+  ["cr1", "Birinchi toj", "Bitta orolda toj sinovidan o'tish", s => Object.keys(s.crowns || {}).length >= 1],
+  ["cr7", "Toj sohibi", "7 ta orolning hammasida toj", s => Object.keys(s.crowns || {}).length >= 7],
   ["h100", "Yuzlik", "100 ta to'g'ri javob", s => s.correct >= 100],
   ["h300", "Mashq qiroli", "300 ta to'g'ri javob", s => s.correct >= 300],
-  ["bin", "Ikkilik ustasi", "Chiroqlarda 5 ta sonni yasash", s => s.bulbs >= 5],
-  ["rob", "Robot boshqaruvchi", "Robotning 4 ta topshirig'i", s => s.robot.length >= 4],
+  ["h1000", "Mingta!", "1000 ta to'g'ri javob", s => s.correct >= 1000],
+  ["lab5", "Laboratoriya ustasi", "Laboratoriyalarda 5 ta topshiriq", s => (s.labn || 0) >= 5],
+  ["lab20", "Tadqiqotchi", "Laboratoriyalarda 20 ta topshiriq", s => (s.labn || 0) >= 20],
   ["day", "Kunlik qahramon", "Bir kunda 30 ta savol", s => s.dayN >= 30],
+  ["st3", "Uch kun ketma-ket", "3 kun ketma-ket kirish", s => (s.streak || 0) >= 3],
+  ["st7", "Haftalik olov", "7 kun ketma-ket kirish", s => (s.streak || 0) >= 7],
+  ["ch1", "Sandiq ochildi", "Kunlik 3 vazifani bajarish", s => (s.chests || 0) >= 1],
+  ["ch10", "Xazinachi", "10 ta kunlik sandiq", s => (s.chests || 0) >= 10],
+  ["dq5", "Kunlik masala", "5 ta kunlik masalani yechish", s => (s.dqn || 0) >= 5],
+  ["fix20", "Xatolar ustasi", "20 ta xatoni tuzatish", s => (s.fixed || 0) >= 20],
+  ["bronze", "Bronza", "Chempion testida 18+ ball", s => s.exams.some(e => e.s >= 18)],
+  ["silver", "Kumush", "Chempion testida 22+ ball", s => s.exams.some(e => e.s >= 22)],
   ["gold", "Oltin chempion", "Chempion testida 27+ ball", s => s.exams.some(e => e.s >= 27)]
 ];
-if (!W.some(w => w.lab === "bulbs")) BADGES[8] = ["lab5", "Laboratoriya ustasi", "Laboratoriyalarda 5 ta topshiriq", s => (s.labn || 0) >= 5];
-if (!W.some(w => w.lab === "robot")) BADGES[9] = ["lab12", "Tadqiqotchi", "Laboratoriyalarda 12 ta topshiriq", s => (s.labn || 0) >= 12];
 const totalStars = () => Object.values(S.stars).reduce((a, b) => a + b, 0);
 function addXP(n, el) {
   const oldL = levelOf(S.xp); S.xp += n; const nl = levelOf(S.xp);
-  if (nl > oldL) { toast(`Yangi daraja: ${LEVELS[nl][1]}!`); burst(el); }
-  checkBadges(); save(); hud();
+  if (nl > oldL) lvlUp(nl);
+  checkBadges(); checkQuests(); save(); hud();
+}
+function lvlUp(l) {
+  const o = document.createElement("div"); o.className = "lvup"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Yangi daraja");
+  o.innerHTML = `<div class="lvbox"><div class="lvn">${l + 1}</div><p class="mut" style="margin:0">Yangi daraja</p><h2>${esc(LEVELS[l][1])}</h2><p>${LEVELS[l + 1] ? `Keyingisi: ${esc(LEVELS[l + 1][1])} — ${LEVELS[l + 1][0]} XP` : "Eng yuqori daraja! Siz afsonasiz."}</p><button class="btn" id="lvok">Davom etamiz!</button></div>`;
+  document.body.appendChild(o); beep(true); setTimeout(() => beep(true), 180); burst(o.querySelector(".lvn")); setTimeout(() => burst(o.querySelector(".lvn")), 300);
+  const cl = () => o.remove(); o.querySelector("#lvok").onclick = cl; o.onclick = e => { if (e.target === o) cl(); }; o.querySelector("#lvok").focus();
+}
+/* Kunlik vazifalar: har kuni 3 tasi, hammasi bajarilsa — sandiq */
+const QUESTS = [
+  ["c", 10, "10 ta to'g'ri javob ber", 30], ["n", 25, "25 ta savol yech", 30], ["b", 5, "5 ta ketma-ket to'g'ri javob", 25],
+  ["lab", 1, "Laboratoriyada 1 topshiriqni bajar", 20], ["quiz", 1, "Bitta orol sinovini topshir", 30], ["read", 3, "3 ta kartochka o'qi", 15], ["fix", 2, "Xatolardan 2 tasini tuzat", 25]
+];
+function todayQuests() { const d = todayStr(); let h = GQ * 7; for (const c of d) h = (h * 31 + c.charCodeAt(0)) % 9973; const a = QUESTS.map((q, i) => i); const out = [];
+  while (out.length < 3) { h = (h * 17 + 11) % 9973; const k = a.splice(h % a.length, 1)[0]; out.push(QUESTS[k]); } return out; }
+const qVal = q => q[0] === "n" ? S.dayN : S.d[q[0]] || 0;
+function checkQuests() {
+  const qs = todayQuests(); let got = 0;
+  qs.forEach(q => { if (!S.qdone.includes(q[0]) && qVal(q) >= q[1]) { S.qdone.push(q[0]); got += q[3]; setTimeout(() => toast(`Vazifa bajarildi: ${q[2]} · +${q[3]} XP`), 700); } });
+  if (got) { if (qs.every(q => S.qdone.includes(q[0])) && !S.qdone.includes("chest")) { S.qdone.push("chest"); S.chests = (S.chests || 0) + 1; got += 50; setTimeout(() => { toast("Kunlik sandiq ochildi! +50 XP"); burst($("#quests")); }, 2400); }
+    S.xp += got; const l = levelOf(S.xp); if (l > levelOf(S.xp - got)) lvlUp(l); checkBadges(); drawQuests(); save(); if ($("#xp")) hud(); }
+}
+function drawQuests() {
+  const b = $("#quests"); if (!b) return; const qs = todayQuests(), all = S.qdone.includes("chest");
+  b.innerHTML = `<div class="qh"><h3>Bugungi vazifalar</h3><span class="mut">Har kuni yangilanadi</span></div>${qs.map(q => { const v = Math.min(qVal(q), q[1]), ok = S.qdone.includes(q[0]);
+    return `<div class="qrow ${ok ? "ok" : ""}"><span class="qi">${ok ? "✓" : "•"}</span><div><b>${q[2]}</b><span class="qb"><span style="width:${v / q[1] * 100}%"></span></span></div><em>${ok ? "+" + q[3] : v + "/" + q[1]}</em></div>`; }).join("")}
+    <div class="chest ${all ? "open" : ""}"><svg viewBox="0 0 64 52" aria-hidden="true"><rect x="6" y="22" width="52" height="26" rx="5" fill="#b8792a"/><path d="M6 24c0-14 10-20 26-20s26 6 26 20z" fill="${all ? "#f5b700" : "#d0913a"}" ${all ? 'transform="rotate(-18 6 24)"' : ""}/><rect x="28" y="20" width="8" height="12" rx="2" fill="#ffd166"/>${all ? '<circle cx="32" cy="16" r="6" fill="#fff6" />' : ""}</svg><div><b>${all ? "Sandiq ochildi!" : "Kunlik sandiq"}</b><br><span class="mut">${all ? "+50 XP olindi. Ertaga yangi vazifalar." : "3 vazifani bajar → +50 XP"}</span></div></div>`;
+}
+/* Kunlik masala: kuniga bitta qiyinroq savol, +40 XP */
+function drawDaily() {
+  const b = $("#daily"); if (!b) return;
+  if (!S.dq || S.dq.d !== todayStr()) { S.dq = { d: todayStr(), q: QB.gen("", 1), done: 0 }; save(); }
+  const q = S.dq.q;
+  if (S.dq.done) { b.innerHTML = `<div class="qh"><h3>Kunlik masala</h3><span class="dqb">${S.dq.done === 1 ? "+40 XP" : "Ertaga yana"}</span></div><p class="mut" style="margin:0">${S.dq.done === 1 ? "Barakalla! Bugungi masala yechildi." : "Bugun chiqmadi — yechimini o'qib oling, ertaga yangi masala."}</p><p style="margin:8px 0 0">${esc(q.ex)}</p>`; return; }
+  b.innerHTML = `<div class="qh"><h3>Kunlik masala</h3><span class="dqb">+40 XP · 1 urinish</span></div><p class="qt" style="font-size:17px;margin:4px 0 8px">${esc(q.q)}</p>${q.code ? `<pre>${esc(q.code)}</pre>` : ""}<div class="opts sm">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  b.querySelectorAll(".opt").forEach(x => x.onclick = () => { const ok = +x.dataset.k === q.a; S.dq.done = ok ? 1 : 2; record(q, ok); beep(ok);
+    if (ok) { S.dqn = (S.dqn || 0) + 1; burst(x); addXP(40); } else save(); drawDaily(); hud(); });
 }
 function levelOf(x) { let l = 0; LEVELS.forEach((v, i) => { if (x >= v[0]) l = i; }); return l; }
 function checkBadges() { BADGES.forEach(b => { if (!S.badges.includes(b[0]) && b[3](S)) { S.badges.push(b[0]); setTimeout(() => toast(`Yangi nishon: ${b[1]}`), 400); } }); }
 function record(q, ok) {
   const t = S.ts[q.topic] || (S.ts[q.topic] = [0, 0]); t[1]++; if (ok) t[0]++;
   S.dayN++;
-  if (ok) { S.correct++; S.combo++; S.best = Math.max(S.best, S.combo); }
+  if (ok) { S.correct++; S.combo++; S.best = Math.max(S.best, S.combo); dInc("c"); S.d.b = Math.max(S.d.b || 0, S.combo); }
   else { S.combo = 0; if (!S.mist.some(m => m.q === q.q && m.code === q.code)) { S.mist.unshift(q); S.mist = S.mist.slice(0, 60); } }
 }
 function hud() {
   const l = levelOf(S.xp), lo = LEVELS[l][0], hi = (LEVELS[l + 1] || [S.xp + 1])[0];
   $("#lvl").textContent = `${l + 1}-daraja · ${LEVELS[l][1]}`; $("#xp").textContent = S.xp;
   $("#xpfill").style.width = Math.min(100, (S.xp - lo) / (hi - lo) * 100) + "%";
-  $("#starsN").textContent = totalStars(); $("#today").textContent = S.dayN; $("#best").textContent = S.best;
+  $("#starsN").textContent = totalStars(); $("#streak").textContent = S.streak || 1; $("#crN").textContent = Object.keys(S.crowns).length; $("#today").textContent = S.dayN; $("#best").textContent = S.best;
   $("#errN").textContent = S.mist.length ? `(${S.mist.length})` : "";
   $("#snd").setAttribute("aria-pressed", S.sound); $("#snd").textContent = S.sound ? "Ovoz yoqiq" : "Ovoz o'chiq";
 }
@@ -309,14 +386,19 @@ const POS = [[90, 290], [240, 120], [390, 280], [545, 115], [700, 275], [855, 12
 function stars(n) { return "★".repeat(n) + `<i>${"★".repeat(3 - n)}</i>`; }
 function drawMap() {
   const path = POS.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+  const nextI = W.findIndex(w => (S.stars[w.id] || 0) < 3);
   let isl = W.map((w, i) => { const [x, y] = POS[i], s = S.stars[w.id] || 0;
     return `<g class="isl" tabindex="0" role="button" aria-label="${w.n}. ${esc(w.name)}, ${s} yulduz" data-w="${w.id}"><g class="top-g">
       <ellipse cx="${x}" cy="${y + 34}" rx="78" ry="20" fill="#0b3d91" opacity=".35"/>
       <ellipse class="ring" cx="${x}" cy="${y + 18}" rx="72" ry="34" fill="#ffd166" stroke="#fff3c4" stroke-width="4"/>
       <ellipse cx="${x}" cy="${y + 6}" rx="52" ry="24" fill="${w.color}"/>
       <path d="M${x - 30} ${y + 2} q30 -26 60 0" fill="#ffffff33"/>
-      <circle cx="${x}" cy="${y - 30}" r="28" fill="#fff" stroke="${w.color}" stroke-width="6"/>
-      <text x="${x}" y="${y - 18}" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="36" fill="#10224a">${w.n}</text>
+      ${i === nextI ? `<circle class="pulse" cx="${x}" cy="${y - 30}" r="36" fill="none" stroke="#ffd166" stroke-width="5"/>` : ""}
+      <circle cx="${x}" cy="${y - 30}" r="30" fill="#fff" stroke="${w.color}" stroke-width="6"/>
+      <text x="${x}" y="${y - 19}" text-anchor="middle" font-size="30">${ICON[w.id] || w.n}</text>
+      <circle cx="${x + 26}" cy="${y - 52}" r="14" fill="${w.color}" stroke="#fff" stroke-width="3"/><text x="${x + 26}" y="${y - 46}" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="17" fill="#fff">${w.n}</text>
+      ${S.crowns[w.id] ? `<text x="${x - 26}" y="${y - 44}" text-anchor="middle" font-size="26">👑</text>` : ""}
+      ${i === nextI ? `<g><rect x="${x - 40}" y="${y - 96}" width="80" height="26" rx="13" fill="#ffd166"/><text x="${x}" y="${y - 78}" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-weight="800" font-size="15" fill="#3b2a00">Keyingi</text></g>` : ""}
       <text x="${x}" y="${y + 70}" text-anchor="middle" font-size="26" fill="#ffd166" letter-spacing="2">${"★".repeat(s)}<tspan fill="#ffffff55">${"★".repeat(3 - s)}</tspan></text>
       <text class="nm" x="${x}" y="${y + 98}" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-weight="800" font-size="20" fill="#fff">${esc(w.short)}</text></g></g>`; }).join("");
   const [cx, cy] = POS[7];
@@ -335,7 +417,9 @@ function drawMap() {
   $$("#map .isl").forEach(g => { const go = () => g.dataset.w === "exam" ? show("chempion") : openWorld(g.dataset.w);
     g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
   $("#worlds").innerHTML = W.map(w => { const s = S.stars[w.id] || 0;
-    return `<button class="wc" data-w="${w.id}"><span class="num" style="background:${w.color}">${w.n}</span><b>${esc(w.name)}</b><span class="st" aria-label="${s} yulduz">${stars(s)}</span></button>`; }).join("");
+    const rd = w.cards.filter((c, i) => S.read[w.id + i]).length;
+    return `<button class="wc" data-w="${w.id}" style="--wc:${w.color}"><span class="num" style="background:${w.color}">${ICON[w.id] || w.n}</span><b>${w.n}. ${esc(w.name)}</b><span class="wmeta"><span class="st" aria-label="${s} yulduz">${stars(s)}</span>${S.crowns[w.id] ? " 👑" : ""}<span class="mut"> · ${rd}/${w.cards.length} dars</span></span><span class="wbar"><span style="width:${(rd / w.cards.length * 40 + s / 3 * 45 + (S.crowns[w.id] ? 15 : 0))}%"></span></span></button>`; }).join("");
+  drawQuests(); drawDaily();
   $$("#worlds .wc").forEach(b => b.addEventListener("click", () => openWorld(b.dataset.w)));
 }
 
@@ -352,7 +436,7 @@ function answer(box, q, k, after) {
   record(q, ok); beep(ok);
   let gain = 0; if (ok) { gain = 10 + Math.min(S.combo, 10); burst(box.querySelector(".opt.ok")); }
   box.querySelector(".fbx").innerHTML = `<div class="fb ${ok ? "ok" : "no"}"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] + ` +${gain} XP` : "Hechqisi yo'q, o'rganamiz!"}</b><br>${esc(q.ex)}</div>`;
-  if (ok) addXP(gain, box); else { save(); hud(); }
+  if (ok) { addXP(gain, box); const o = box.querySelector(".opt.ok"); if (o) { const f = document.createElement("span"); f.className = "fxp"; f.textContent = "+" + gain + " XP"; o.appendChild(f); setTimeout(() => f.remove(), 1100); } } else { save(); hud(); }
   after(ok);
 }
 function bindKeys(box, onKey) { box._k = onKey; }
@@ -369,48 +453,63 @@ function openWorld(id) {
   $("#wlist").hidden = true; $("#wview").hidden = false; renderWorld(); window.scrollTo({ top: $("nav").offsetTop, behavior: "smooth" });
 }
 function renderWorld() {
-  const { w, step } = cur, n = w.cards.length, labI = n, quizI = n + 1;
-  const names = [...w.cards.map((c, i) => `${i + 1}`), "Laboratoriya", "Sinov"];
+  const { w, step } = cur, n = w.cards.length, labI = n, quizI = n + 1, crI = n + 2;
+  const names = [...w.cards.map((c, i) => `${i + 1}`), "Laboratoriya", "Sinov", (S.stars[w.id] || 0) >= 3 ? "👑 Toj sinovi" : "🔒 Toj sinovi"];
   const v = $("#wview");
   v.innerHTML = `<div class="wv-head"><div><button class="btn ghost" id="back">← Xarita</button></div>
-    <div style="flex:1;min-width:200px"><h2 style="color:${w.color}">${w.n}. ${esc(w.name)}</h2></div><span class="st" style="font-size:24px">${stars(S.stars[w.id] || 0)}</span></div>
-    <div class="steps">${names.map((nm, i) => `<button data-s="${i}" class="${i === step ? "on" : ""} ${(i < n && S.read[w.id + i]) || (i === quizI && S.stars[w.id]) ? "done" : ""}">${nm}</button>`).join("")}</div>
+    <div style="flex:1;min-width:200px"><h2 style="color:${w.color}">${w.n}. ${esc(w.name)}</h2></div><span class="st" style="font-size:24px">${stars(S.stars[w.id] || 0)}${S.crowns[w.id] ? " 👑" : ""}</span></div>
+    <div class="wprog"><span style="width:${(step + 1) / names.length * 100}%;background:${w.color}"></span></div>
+    <div class="steps">${names.map((nm, i) => `<button data-s="${i}" class="${i === step ? "on" : ""} ${(i < n && S.read[w.id + i]) || (i === quizI && S.stars[w.id]) || (i === crI && S.crowns[w.id]) ? "done" : ""}">${nm}</button>`).join("")}</div>
     <div id="wbody" style="margin-top:18px"></div>`;
   $("#back").onclick = () => { $("#wview").hidden = true; $("#wlist").hidden = false; drawMap(); };
   v.querySelectorAll(".steps button").forEach(b => b.onclick = () => { cur.step = +b.dataset.s; renderWorld(); });
   const body = $("#wbody");
   if (step < n) {
-    const c = w.cards[step]; if (!S.read[w.id + step]) { S.read[w.id + step] = 1; addXP(2); }
-    body.innerHTML = `<div class="card lesson">${step === 0 ? `<div class="goal">Bu orolda: ${esc(w.goal)}</div>` : ""}<h3>${c.h}</h3>${c.b}
+    const c = w.cards[step]; if (!S.read[w.id + step]) { S.read[w.id + step] = 1; dInc("read"); addXP(5); }
+    body.innerHTML = `<div class="card lesson"><div class="lmeta"><span style="background:${w.color}">${ICON[w.id] || ""} Dars ${step + 1}/${n}</span>${c.lv >= 3 ? '<span class="lvt">Olimpiada darajasi</span>' : c.lv >= 2 ? '<span class="lvt">Chuqurlashtirilgan</span>' : ""}</div>${step === 0 ? `<div class="goal">Bu orolda: ${esc(w.goal)}</div>` : ""}<h3>${c.h}</h3>${c.b}
+      <div class="mini" id="mini"><button class="btn ghost" id="miniGo">⚡ Tezkor savol: o'zingni sinab ko'r (+5 XP)</button></div>
       <div class="row">${step > 0 ? `<button class="btn ghost" id="prev">← Oldingi</button>` : ""}<button class="btn alt" id="next">${step < n - 1 ? "Keyingi kartochka →" : "Laboratoriyaga →"}</button></div></div>`;
     $("#next").onclick = () => { cur.step++; renderWorld(); }; if ($("#prev")) $("#prev").onclick = () => { cur.step--; renderWorld(); };
+    const miniQ = () => { const q = QB.gen(w.id), m = $("#mini"); m.classList.add("q");
+      m.innerHTML = `<p class="qt" style="font-size:18px">${esc(q.q)}</p>${q.code ? `<pre>${esc(q.code)}</pre>` : ""}<div class="opts sm">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${KEYS[k]}</span><span>${esc(o)}</span></button>`).join("")}</div><div class="fbx"></div>`;
+      m.querySelectorAll(".opt").forEach(b => b.onclick = () => { const k = +b.dataset.k, ok = k === q.a; m.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add("ok"); else if (j === k) x.classList.add("no"); });
+        record(q, ok); beep(ok); m.querySelector(".fbx").innerHTML = `<div class="fb ${ok ? "ok" : "no"}"><b>${ok ? "To'g'ri! +5 XP" : "Hechqisi yo'q!"}</b><br>${esc(q.ex)}</div><div class="row"><button class="btn ghost" id="miniGo2">Yana bitta savol</button></div>`;
+        if (ok) { burst(b); addXP(5); } else { save(); hud(); } $("#miniGo2").onclick = miniQ; }); };
+    $("#miniGo").onclick = miniQ;
   } else if (step === labI) {
     body.innerHTML = `<div class="lab" id="labBox"></div><div class="row"><button class="btn alt" id="toQuiz">Sinovga o'tish →</button></div>`;
     LABS[w.lab]($("#labBox")); $("#toQuiz").onclick = () => { cur.step++; renderWorld(); };
-  } else worldQuiz(body, w);
+  } else if (step === quizI) worldQuiz(body, w);
+  else crownQuiz(body, w);
 }
-function worldQuiz(body, w) {
-  const qs = QB.set(w.id, 6); let i = 0, right = 0;
+function crownQuiz(body, w) {
+  if ((S.stars[w.id] || 0) < 3) { body.innerHTML = `<div class="card medal"><div style="font-size:72px">🔒</div><div><h3>Toj sinovi hali yopiq</h3><p class="mut">Avval orol sinovida 3 yulduz ol. Toj sinovida savollar bir daraja qiyinroq bo'ladi: 8 tadan 7 ta to'g'ri — 👑 va +60 XP.</p><button class="btn alt" id="toQ">Orol sinoviga →</button></div></div>`; $("#toQ").onclick = () => { cur.step--; renderWorld(); }; return; }
+  quiz(body, w, QB.set(w.id, 8, 1), right => {
+    const ok = right >= 7, had = !!S.crowns[w.id]; if (ok && !had) { S.crowns[w.id] = 1; addXP(60, body); burst(body); }
+    return `<div class="medal"><div class="big">${right}/8</div><div><h3>${ok ? (had ? "Toj sizda bor — zo'r natija!" : "Toj olindi! 👑 +60 XP") : "Toj uchun 7/8 kerak. Yana urinib ko'r!"}</h3><p style="font-size:56px;margin:0">${ok || had ? "👑" : "🔒"}</p><p class="mut">Toj savollari orol darajasidan bir pog'ona qiyin — haqiqiy olimpiadaga eng yaqin mashq.</p></div></div>`; });
+}
+function quiz(body, w, qs, fin) {
+  let i = 0, right = 0; const N = qs.length;
   body.innerHTML = `<div class="card q" id="wq" data-live></div>`; const box = $("#wq");
   const draw = () => {
-    if (i >= qs.length) return finish();
-    box.innerHTML = qHTML(qs[i], i, qs.length, `<span class="combo">${S.combo >= 3 ? "Seriya: " + S.combo : ""}</span>`);
+    if (i >= N) { dInc("quiz"); const html = fin(right); save(); hud();
+      box.innerHTML = html + `<div class="row"><button class="btn" id="again">Qayta urinish</button><button class="btn alt" id="nextW">${w.n < 7 ? "Keyingi orol →" : "Chempion testiga →"}</button><button class="btn ghost" id="toCards">Darslarni qayta o'qish</button></div>`;
+      $("#again").onclick = () => renderWorld(); $("#toCards").onclick = () => { cur.step = 0; renderWorld(); };
+      $("#nextW").onclick = () => w.n < 7 ? openWorld(W[w.n].id) : show("chempion"); checkQuests(); return; }
+    box.innerHTML = `<div class="qdots">${qs.map((_, k) => `<span class="${k < i ? (qs[k]._ok ? "ok" : "no") : k === i ? "cur" : ""}"></span>`).join("")}</div>` + qHTML(qs[i], i, N, `<span class="combo">${S.combo >= 3 ? "🔥 Seriya: " + S.combo : ""}</span>`);
     let done = false;
     const pickK = k => { if (done) { if (k === "next") { i++; draw(); } return; } if (typeof k !== "number") return; done = true;
-      answer(box, qs[i], k, ok => { if (ok) right++; box.querySelector(".fbx").insertAdjacentHTML("beforeend", `<div class="row"><button class="btn alt" id="nx">${i < qs.length - 1 ? "Keyingi savol →" : "Natijani ko'rish"}</button></div>`); $("#nx").onclick = () => { i++; draw(); }; $("#nx").focus(); }); };
+      answer(box, qs[i], k, ok => { qs[i]._ok = ok; if (ok) right++; box.querySelector(".fbx").insertAdjacentHTML("beforeend", `<div class="row"><button class="btn alt" id="nx">${i < N - 1 ? "Keyingi savol →" : "Natijani ko'rish"}</button></div>`); $("#nx").onclick = () => { i++; draw(); }; $("#nx").focus(); }); };
     box.querySelectorAll(".opt").forEach(b => b.onclick = () => pickK(+b.dataset.k)); bindKeys(box, pickK);
   };
-  const finish = () => {
-    const st = right >= 6 ? 3 : right >= 5 ? 2 : right >= 4 ? 1 : 0, old = S.stars[w.id] || 0;
-    if (st > old) { S.stars[w.id] = st; addXP((st - old) * 20, box); burst(box); }
-    save(); hud();
-    box.innerHTML = `<div class="medal"><div class="big">${right}/6</div><div><h3>${st === 3 ? "Uchta yulduz! Orol zabt etildi!" : st ? `${st} ta yulduz. 3 tasi uchun 6/6 kerak.` : "Yulduz uchun kamida 4 ta to'g'ri kerak."}</h3>
-      <p class="st" style="font-size:30px">${stars(Math.max(st, old))}</p><p class="mut">Har safar savollar yangidan tuziladi — qayta urinish foydali.</p></div></div>
-      <div class="row"><button class="btn" id="again">Qayta urinish</button><button class="btn alt" id="nextW">${w.n < 7 ? "Keyingi orol →" : "Chempion testiga →"}</button><button class="btn ghost" id="toCards">Kartochkalarni qayta o'qish</button></div>`;
-    $("#again").onclick = () => worldQuiz(body, w); $("#toCards").onclick = () => { cur.step = 0; renderWorld(); };
-    $("#nextW").onclick = () => w.n < 7 ? openWorld(W[w.n].id) : show("chempion");
-  };
   draw();
+}
+function worldQuiz(body, w) {
+  quiz(body, w, QB.set(w.id, 8), right => {
+    const st = right >= 7 ? 3 : right >= 6 ? 2 : right >= 5 ? 1 : 0, old = S.stars[w.id] || 0;
+    if (st > old) { S.stars[w.id] = st; addXP((st - old) * 25, $("#wq")); burst($("#wq")); }
+    return `<div class="medal"><div class="big">${right}/8</div><div><h3>${st === 3 ? "Uchta yulduz! Orol zabt etildi! Endi 👑 toj sinovi ochildi." : st ? `${st} ta yulduz. 3 tasi uchun 7/8 kerak.` : "Yulduz uchun kamida 5 ta to'g'ri kerak."}</h3>
+      <p class="st" style="font-size:30px">${stars(Math.max(st, old))}</p><p class="mut">Har safar savollar yangidan tuziladi — qayta urinish foydali.</p></div></div>`; });
 }
 
 /* ---------- laboratoriyalar ---------- */
@@ -582,7 +681,7 @@ const LABS = {
     build(); draw();
   }
 };
-function labWin(msg, xp) { S.labn = (S.labn || 0) + 1; beep(true); addXP(xp || 5); if (msg) toast(msg); }
+function labWin(msg, xp) { S.labn = (S.labn || 0) + 1; dInc("lab"); beep(true); addXP((xp || 5) * 2); if (msg) toast(msg + ` · +${(xp || 5) * 2} XP`); }
 if (window.LABS2) Object.assign(LABS, window.LABS2({ beep, burst, addXP, toast, esc, win: labWin, S: () => S }));
 
 /* ---------- trening ---------- */
@@ -651,13 +750,16 @@ function errors() {
   const q = S.mist[0]; let done = false;
   box.innerHTML = qHTML(q, 0, 0, `<span>Qoldi: ${S.mist.length}</span>`);
   const pickK = k => { if (done) { if (k === "next") errors(); return; } if (typeof k !== "number") return; done = true;
-    answer(box, q, k, ok => { S.mist.shift(); if (!ok) S.mist.push(q); save(); hud();
+    answer(box, q, k, ok => { S.mist.shift(); if (!ok) S.mist.push(q); else { S.fixed = (S.fixed || 0) + 1; dInc("fix"); checkQuests(); } save(); hud();
       box.querySelector(".fbx").insertAdjacentHTML("beforeend", `<div class="row"><button class="btn alt" id="en">${ok ? "O'chirildi! Keyingisi →" : "Oxiriga qo'yildi. Keyingisi →"}</button></div>`); $("#en").onclick = errors; $("#en").focus(); }); };
   box.querySelectorAll(".opt").forEach(b => b.onclick = () => pickK(+b.dataset.k)); bindKeys(box, pickK);
 }
 
 /* ---------- yutuqlar ---------- */
 function badges() {
+  const l = levelOf(S.xp);
+  $("#bsum").textContent = `${S.badges.length} / ${BADGES.length} nishon · ${Object.keys(S.crowns).length}/7 toj · ${S.chests || 0} ta sandiq · ${S.streak || 1} kunlik olov`;
+  $("#lvpath").innerHTML = `<h3>Olimpiada yo'li</h3><div class="lpath">${LEVELS.map((v, i) => `<div class="${i < l ? "ok" : i === l ? "cur" : ""}"><b>${i + 1}</b><span>${esc(v[1])}</span><small>${v[0]} XP</small></div>`).join("")}</div>`;
   const ic = (on, i) => `<svg viewBox="0 0 56 56"><path d="M28 3l7 6 9-1 2 9 7 6-4 8 2 9-9 3-4 8-8-4-8 4-4-8-9-3 2-9-4-8 7-6 2-9 9 1z" fill="${on ? ["#ffd166", "#ff5a5f", "#2ec4b6", "#4aa3ff", "#9b5de5"][i % 5] : "#9aa8c9"}"/><circle cx="28" cy="28" r="13" fill="#fff"/><path d="M21 28l5 5 9-10" stroke="#10224a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
   $("#badges").innerHTML = BADGES.map((b, i) => { const on = S.badges.includes(b[0]); return `<div class="bd ${on ? "" : "off"}">${ic(on, i)}<div><b>${b[1]}</b><small>${b[2]}</small></div></div>`; }).join("");
   $("#hist").innerHTML = S.exams.length ? S.exams.map(e => `<div class="meter"><span>${esc(e.d)}</span><span class="b"><span style="width:${e.s / 30 * 100}%;background:${e.s >= 27 ? "var(--gold)" : "var(--sea2)"}"></span></span><em>${e.s}/30</em></div>`).join("") : "Hali chempion testi yechilmagan.";
@@ -678,9 +780,9 @@ function show(v, noHash) {
 }
 $$(".tabs button").forEach(b => b.onclick = () => { if (b.dataset.v === "orollar") { $("#wview").hidden = true; $("#wlist").hidden = false; } show(b.dataset.v); });
 addEventListener("hashchange", () => show(location.hash.slice(1), true));
-checkBadges(); hud(); drawMap(); show(location.hash.slice(1) || "orollar", true);
+checkBadges(); checkQuests(); hud(); drawMap(); show(location.hash.slice(1) || "orollar", true);
 }
-LOADJS(["bank.js", "labs2.js", "../" + GQ + "/grade.js"], () => { window.OLY_BUILD(window.GRADE); START(); });
+LOADJS(["bank.js", "more.js", "labs2.js", "../" + GQ + "/grade.js"], () => { window.OLY_BUILD(window.GRADE); START(); });
 </script>
 </body>
 </html>

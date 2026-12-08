@@ -92,5 +92,5 @@
   }
   function name() { const u = KM.session && KM.session.user; return u ? u.full_name.split(' ')[0] : ''; }
 
-  KM.olymp = { v: '2', grades: GR, route, section, load, save, name, cert };
+  KM.olymp = { v: '3', grades: GR, route, section, load, save, name, cert };
 })();
