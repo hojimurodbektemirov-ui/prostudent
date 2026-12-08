@@ -127,7 +127,7 @@
   /* ---------- Davomat ---------- */
   async function attendance(app, D, gid) {
     const c = D.classes.find(c => c.id === gid); if (!c) return KM.notFound();
-    app.innerHTML = head('admin-sinf-' + gid, c.name, 'Davomat: ' + e(c.name), 'Har dars boshida belgilang. Ota-onalar havolasida ham ko\'rinadi.', '<button class="btn ghost" id="acsv">Excel\'ga yuklab olish</button>') +
+    app.innerHTML = head('admin-sinf-' + gid, e(c.name), 'Davomat: ' + e(c.name), 'Har dars boshida belgilang. Ota-onalar havolasida ham ko\'rinadi.', '<button class="btn ghost" id="acsv">Excel\'ga yuklab olish</button>') +
       '<section class="band"><div class="wrap" id="av"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     let day = today(), A;
     const load = async () => { A = await api().attendance(gid, daysAgo(60), today()); draw(); };
@@ -152,7 +152,7 @@
     $('#acsv').onclick = () => {
       if (!A) return; const days = [...new Set(A.marks.map(m => m.day))].sort();
       const rows = [['O\'quvchi', ...days]].concat(A.students.map(u => [u.full_name, ...days.map(d => { const s = mark(u.id, d); return s ? ST[s][0] : ''; })]));
-      KM.ui.download('davomat-' + c.name.replace(/[^\w-]+/g, '_') + '-' + today() + '.csv', '﻿' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+      KM.ui.download('davomat-' + c.name.replace(/[^\w-]+/g, '_') + '-' + today() + '.csv', '﻿' + rows.map(r => r.map(KM.csvCell).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
     };
     try { await load(); } catch (x) { $('#av').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; }
   }
@@ -176,7 +176,7 @@
     $('#rcsv').onclick = () => {
       const t = [['Guruh', 'Turi', 'O\'quvchilar', 'Shu hafta faol', 'O\'rtacha dars', 'O\'rtacha XP', 'Topshiriqlar', 'Topshirilgan %', 'O\'rtacha baho %', 'Davomat %']]
         .concat(rows.map(({ g, sub, att, act }) => [g.name, g.kind === 'togarak' ? 'To\'garak' : 'Sinf', g.students, g.active7, g.avg_lessons == null ? '' : g.avg_lessons, g.avg_xp == null ? '' : g.avg_xp, g.assignments, sub == null ? '' : sub, g.avg_pct == null ? '' : g.avg_pct, att == null ? '' : att]));
-      KM.ui.download('hisobot-' + today() + '.csv', '﻿' + t.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+      KM.ui.download('hisobot-' + today() + '.csv', '﻿' + t.map(r => r.map(KM.csvCell).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
     };
   }
 

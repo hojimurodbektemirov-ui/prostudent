@@ -112,7 +112,7 @@
       r.students.map((u, i) => '<tr><td>' + (i + 1) + '</td><td><a href="#admin-oquvchi-' + e(u.id) + '">' + e(u.full_name) + '</a></td>' + r.assignments.map(a => '<td class="r">' + cell(a, u) + '</td>').join('') + '<td class="r"><b>' + avg(u) + '</b></td><td class="r">' + u.lessons_done + '</td><td class="r">' + u.xp + '</td></tr>').join('') + '</tbody></table></div>' +
       (r.students.length ? '' : '<div class="empty-s"><p>Bu guruhda o\'quvchi yo\'q.</p></div>') + '</div></section>';
     $('#csv').onclick = () => {
-      const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const q = KM.csvCell;
       const head = ['#', 'O\'quvchi', 'Login', ...r.assignments.map(a => a.title + ' (/' + a.max_score + ')'), 'O\'rtacha (5 ballik)', 'Darslar', 'XP'];
       const rows = r.students.map((u, i) => [i + 1, u.full_name, u.login, ...r.assignments.map(a => cell(a, u)), avg(u).replace('.', ','), u.lessons_done, u.xp]);
       const csv = '﻿' + [head, ...rows].map(row => row.map(q).join(';')).join('\r\n');

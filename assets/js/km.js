@@ -18,6 +18,8 @@ window.KM = {
   kurs(t) { t.kurs = true; this.tracks.push(t); this.tracks.sort((a, b) => (a.o || 0) - (b.o || 0)); },
   sinf(g) { this.grades.push(g); this.grades.sort((a, b) => a.n - b.n); },
   inf(g) { this.infGrades.push(g); this.infGrades.sort((a, b) => a.n - b.n); },
+  /* CSV katagi: Excel formulasi sifatida bajarilmasin (=, +, -, @ bilan boshlansa) */
+  csvCell(x) { x = String(x == null ? '' : x); if (/^[=+\-@\t\r]/.test(x) && !/^-?\d+([.,]\d+)?$/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; },
   safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : '#'; },
   esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); },
   /* Nazariyadagi kod misoli: KM.x(`<h1>Salom</h1>`, 'html') */
