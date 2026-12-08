@@ -5,12 +5,12 @@
   const S = () => KM.store.s;
   const GR = [
     { n: 5, ready: true, t: 'Kod Qahramoni', d: '7 orol: kompyuter, axborot, ikkilik sanoq, algoritm, mantiq, Scratch va Python. Trening, chempion testi va yutuqlar.', c: '#1f6feb', ic: '🏝️' },
-    { n: 6, t: 'Algoritm ustasi', d: 'Blok-sxemalar, sanoq tizimlari, mantiqiy masalalar, Scratch va Python asoslari.', c: '#ff8a1f', ic: '🧭' },
-    { n: 7, t: 'Mantiq va kod', d: 'Mantiq algebra, kombinatorika, Python: shartlar va sikllar, olimpiada masalalari.', c: '#2ec4b6', ic: '🧩' },
-    { n: 8, t: 'Python olimpiadasi', d: 'Ro\'yxatlar, satrlar, funksiyalar, saralash va qidiruv algoritmlari.', c: '#9b5de5', ic: '🐍' },
-    { n: 9, t: 'Algoritmlar', d: 'Murakkablik, rekursiya, ikkilik qidiruv, tub sonlar, EKUB va EKUK.', c: '#e5484d', ic: '⚙️' },
-    { n: 10, t: 'Ma\'lumotlar tuzilmasi', d: 'Stek, navbat, graflar, BFS/DFS, dinamik dasturlash asoslari.', c: '#16a34a', ic: '🌐' },
-    { n: 11, t: 'Respublika bosqichi', d: 'Olimpiada formatidagi to\'liq masalalar, vaqtga ishlash va murakkab algoritmlar.', c: '#f5b700', ic: '🏆' }
+    { n: 6, ready: true, t: 'Algoritm ustasi', d: 'Sanoq tizimlari, axborot hajmi, mantiq, Bebras jumboqlari, ijrochi, graflar va Python.', c: '#ff8a1f', ic: '🧭' },
+    { n: 7, ready: true, t: 'Mantiq va kod', d: 'XOR va implikatsiya, kombinatorika, dasturlar soni, graflar, Python va olimpiada masalalari.', c: '#2ec4b6', ic: '🧩' },
+    { n: 8, ready: true, t: 'Python olimpiadasi', d: 'Satrlar, rekursiya, saralash, ikkilik qidiruv, sonlar nazariyasi va mantiq.', c: '#9b5de5', ic: '🐍' },
+    { n: 9, ready: true, t: 'Algoritmlar', d: 'Murakkablik, sonlar nazariyasi, rekursiya, saralash, ochko\'z algoritmlar, tarmoqlar.', c: '#e5484d', ic: '⚙️' },
+    { n: 10, ready: true, t: 'Ma\'lumotlar tuzilmasi', d: 'Stek va navbat, graflar, dinamik dasturlash, ochko\'z usul, qidiruv, bitlar va satrlar.', c: '#16a34a', ic: '🌐' },
+    { n: 11, ready: true, t: 'Respublika bosqichi', d: 'DP (LCS, ryukzak), graflar, modul arifmetika, ma\'lumotlar tuzilmalari va IOI g\'oyalari.', c: '#f5b700', ic: '🏆' }
   ];
   const data = n => (S().olymp || {})[n] || null;
   const starsOf = d => d && d.stars ? Object.values(d.stars).reduce((a, b) => a + (+b || 0), 0) : 0;
@@ -50,7 +50,7 @@
     }
     document.body.classList.add('full');
     app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#olimpiada">← Olimpiada</a><h1 class="lt">' + n + '-sinf: ' + e(g.t) + '</h1><span id="olc" class="ol-cert" data-r="' + (ready(data(n)) ? '1' : '') + '">' + certBox(n) + '</span></div></div>' +
-      '<iframe class="ol-frame" src="olimpiada/' + n + '/index.html?v=' + KM.olymp.v + '" title="' + n + '-sinf olimpiadaga tayyorlov"></iframe>';
+      '<iframe class="ol-frame" src="' + (n === 5 ? 'olimpiada/5/index.html?v=' : 'olimpiada/app/index.html?g=' + n + '&v=') + KM.olymp.v + '" title="' + n + '-sinf olimpiadaga tayyorlov"></iframe>';
     if (KM.store.act) KM.store.act('olimp', n, '');
   }
   function route(h, app) {
@@ -92,5 +92,5 @@
   }
   function name() { const u = KM.session && KM.session.user; return u ? u.full_name.split(' ')[0] : ''; }
 
-  KM.olymp = { v: '1', grades: GR, route, section, load, save, name, cert };
+  KM.olymp = { v: '2', grades: GR, route, section, load, save, name, cert };
 })();
