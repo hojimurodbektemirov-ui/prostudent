@@ -82,8 +82,8 @@
     const top = $('#top'), u = me();
     top.hidden = !u; if (!u) return;
     const nav = KM.isStaff()
-      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']]
-      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], KM.games && KM.games.public && ['oyinlar', 'O\'yinlar'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']].filter(Boolean);
+      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']]
+      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], KM.games && KM.games.public && ['oyinlar', 'O\'yinlar'], ['olimpiada', 'Olimpiada'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']].filter(Boolean);
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
     $('#xp').hidden = $('#streak').hidden = KM.isStaff();
     $('#xp').textContent = TXP() + ' XP';
@@ -176,12 +176,7 @@
         const links = (g.courses || []).map(c => c === 'informatika' && g.kind === 'sinf' && KM.infGrades.some(x => x.n === g.grade) ? '<a class="btn sm" href="#inf-' + g.grade + '">Informatika</a>' : c === 'dasturlash' ? '<a class="btn sm" href="#dasturlash">Dasturlash</a>' : '').join('');
         return '<div class="grp ' + g.kind + '"><span class="grp-k">' + (g.kind === 'sinf' ? 'Sinf' : 'To\'garak') + '</span><b>' + e(g.name) + '</b><span class="muted">' + (g.kind === 'sinf' ? g.grade + '-sinf dasturi' : g.grade + '-daraja') + '</span><div class="acts">' + links + '<a class="btn sm" href="#materiallar-' + e(g.id) + '">Materiallar</a></div></div>';
       }).join('') : '<div class="empty-s"><p>Siz hali hech qaysi sinf yoki to\'garakka biriktirilmagansiz. O\'qituvchingizga ayting.</p></div>') + '</div>' +
-      '<div class="sec-h" style="margin-top:36px"><h2 class="sub0">Topshiriqlar</h2><a class="btn" href="#topshiriqlar">Hammasi</a></div><div class="tk-list" id="hometasks"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div>' +
-      '<div class="sec-h" style="margin-top:36px"><h2 class="sub0">Yangi materiallar</h2><a class="btn" href="#materiallar">Hammasi</a></div><div class="mat-grid" id="newmats"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></div></section>';
-    KM.api.assignments().then(xs => { const el = $('#hometasks'); if (!el) return; const todo = xs.filter(a => !(a.sub && a.sub.submitted_at)).slice(0, 3), graded = xs.filter(a => a.sub && a.sub.score != null).slice(0, 2);
-      const card = a => { const [k, t] = KM.work.status(a, a.sub); return '<a class="tk ' + k + '" href="#topshiriq-' + e(a.id) + '"><span class="tk-s">' + t + '</span><b>' + e(a.title) + '</b><span class="muted">' + (a.due_at ? 'Muddat: ' + KM.work.fmt(a.due_at) : 'Muddatsiz') + '</span></a>'; };
-      el.innerHTML = todo.length || graded.length ? todo.concat(graded).map(card).join('') : '<div class="empty-s"><p>Bajarilmagan topshiriq yo\'q. Barakalla!</p></div>'; }, () => {});
-    KM.api.materials().then(ms => { const el = $('#newmats'); if (el) el.innerHTML = ms.length ? ms.slice(0, 4).map(matCard).join('') : '<div class="empty-s"><p>Hozircha material yo\'q.</p></div>'; }, () => { const el = $('#newmats'); if (el) el.innerHTML = '<p class="muted">Materiallarni yuklab bo\'lmadi.</p>'; });
+      KM.olymp.section() + '</div></section>';
   }
   /* Dasturlash kursi: 1–11 darajalar xaritasi */
   function codingHome() {
@@ -657,6 +652,7 @@
     else if (p[0] === 'kurs') { nav = 'dasturlash'; grade(p[1]); }
     else if (p[0] === 'ai') { nav = 'ai'; grade('ai'); }
     else if (p[0] === 'oyinlar') { nav = 'oyinlar'; KM.games.route(h, app); }
+    else if (p[0] === 'olimpiada') { nav = 'olimpiada'; KM.olymp.route(h, app); }
     else if (p[0] === 'office') { nav = 'office'; p[1] ? grade(p[1]) : officeHub(); }
     else if (p[0] === 'dars') { const L = KM.lesson(p[1] + '-' + p[2]); nav = L && L.g.sec ? L.g.sec : 'dasturlash'; lesson(p[1] + '-' + p[2], p[3] || ''); }
     else if (p[0] === 'informatika') { nav = 'informatika'; infIndex(); }
