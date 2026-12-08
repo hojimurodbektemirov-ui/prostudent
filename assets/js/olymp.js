@@ -14,11 +14,20 @@
   ];
   const data = n => (S().olymp || {})[n] || null;
   const starsOf = d => d && d.stars ? Object.values(d.stars).reduce((a, b) => a + (+b || 0), 0) : 0;
+  const best = d => d && Array.isArray(d.exams) ? Math.max(0, ...d.exams.map(x => +x.s || 0)) : 0;
+  const ready = d => starsOf(d) >= 21 && best(d) >= 18;
+  const medal = sc => sc >= 27 ? 'Oltin medal' : sc >= 22 ? 'Kumush medal' : 'Bronza medal';
+  /* Sertifikat sharti: 7 orol × 3 yulduz va chempion testi 18+ ball */
+  function certBox(n) {
+    const d = data(n), st = starsOf(d), ex = best(d);
+    if (ready(d)) return '<a class="btn pri sm" href="#sertifikat-olimp-' + n + '">🏅 Sertifikatni olish</a>';
+    return '<span class="ol-req" title="Sertifikat uchun: 21 ta yulduz va chempion testida 18+ ball">Sertifikat: ★ ' + st + '/21 · test ' + ex + '/18</span>';
+  }
   const myGrade = () => { const u = KM.session && KM.session.user; const g = u && (u.grade || parseInt(u.class_name, 10)); return g >= 5 && g <= 11 ? +g : 0; };
 
   function card(g, small) {
     const d = data(g.n), st = starsOf(d), mine = myGrade() === g.n;
-    const meta = g.ready ? (d ? '★ ' + st + ' / 21 · ' + (d.xp || 0) + ' XP' : 'Boshlash uchun bosing') : 'Tez orada';
+    const meta = g.ready ? (ready(d) ? '🏅 Sertifikat ochildi · ★ ' + st + ' / 21' : d ?'★ ' + st + ' / 21 · ' + (d.xp || 0) + ' XP' : 'Boshlash uchun bosing') : 'Tez orada';
     return '<a class="ol-card' + (g.ready ? '' : ' soon') + (mine ? ' mine' : '') + (small ? ' sm' : '') + '" href="#olimpiada-' + g.n + '" style="--oc:' + g.c + '">' +
       '<span class="ol-n">' + g.n + '<small>-sinf</small></span>' + (mine ? '<em class="ol-me">Sizning sinfingiz</em>' : '') +
       '<span class="ol-ic" aria-hidden="true">' + g.ic + '</span><b>' + e(g.t) + '</b>' + (small ? '' : '<span class="muted">' + e(g.d) + '</span>') +
@@ -29,7 +38,7 @@
       '<div class="ol-grid sm">' + GR.map(g => card(g, true)).join('') + '</div>';
   }
   function hub(app) {
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><p class="pill-tag"><i></i>Informatika va dasturlash</p><h1>Olimpiadaga tayyorlov</h1><p class="lead">Har bir sinf uchun alohida tayyorlov dasturi: konspektlar, o\'yinlar, laboratoriyalar, cheksiz trening va haqiqiy olimpiada formatidagi chempion testi.</p></div></div></section>' +
+    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><p class="pill-tag"><i></i>Informatika va dasturlash</p><h1>Olimpiadaga tayyorlov</h1><p class="lead">Har bir sinf uchun alohida tayyorlov dasturi: konspektlar, o\'yinlar, laboratoriyalar, cheksiz trening va haqiqiy olimpiada formatidagi chempion testi. Hamma orollarni 3 yulduz bilan o\'tib, chempion testida 18+ ball olgan o\'quvchiga QR kodli sertifikat beriladi.</p></div></div></section>' +
       '<section class="band"><div class="wrap"><div class="ol-grid">' + GR.map(g => card(g)).join('') + '</div></div></section>';
   }
   function page(app, n) {
@@ -40,7 +49,7 @@
       return;
     }
     document.body.classList.add('full');
-    app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#olimpiada">← Olimpiada</a><h1 class="lt">' + n + '-sinf: ' + e(g.t) + '</h1></div></div>' +
+    app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#olimpiada">← Olimpiada</a><h1 class="lt">' + n + '-sinf: ' + e(g.t) + '</h1><span id="olc" class="ol-cert" data-r="' + (ready(data(n)) ? '1' : '') + '">' + certBox(n) + '</span></div></div>' +
       '<iframe class="ol-frame" src="olimpiada/' + n + '/index.html?v=' + KM.olymp.v + '" title="' + n + '-sinf olimpiadaga tayyorlov"></iframe>';
     if (KM.store.act) KM.store.act('olimp', n, '');
   }
@@ -59,8 +68,29 @@
     s.olymp[n] = c;
     const gain = (c.xp || 0) - prev;
     if (gain > 0 && gain < 1000) KM.store.addXP(gain); else KM.store.save();
+    const box = document.getElementById('olc');
+    if (box) { const was = box.dataset.r === '1', now = ready(c); box.innerHTML = certBox(n); box.dataset.r = now ? '1' : ''; if (now && !was) toast('🏅 Tabriklaymiz! Sertifikat ochildi — tepadagi tugmani bosing.'); }
+  }
+  function toast(t) {
+    const d = document.createElement('div'); d.className = 'ol-toast'; d.setAttribute('role', 'status'); d.textContent = t;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 6000); window.addEventListener('hashchange', () => d.remove(), { once: true });
+  }
+  /* Sertifikat sahifasi */
+  function cert(n) {
+    const app = document.getElementById('app'), g = GR.find(x => x.n === n && x.ready), d = data(n);
+    if (!g) { location.hash = 'olimpiada'; return; }
+    if (!ready(d)) {
+      app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Sertifikat hali tayyor emas</h1><p>Sertifikat uchun hamma 7 orolni 3 yulduz bilan o\'ting va chempion testida kamida 18 ball oling.</p><p class="muted">Hozir: ★ ' + starsOf(d) + ' / 21 · eng yaxshi test natijasi ' + best(d) + ' / 30</p><a class="btn pri" href="#olimpiada-' + n + '">Davom etish</a></div></section>';
+      return;
+    }
+    const ex = best(d), md = medal(ex), title = n + '-sinf informatika olimpiadasiga tayyorlov dasturi «' + g.t + '»';
+    const z = x => String(x).padStart(2, '0'), last = (d.exams || []).find(x => +x.s === ex);
+    const dt = last && /^\d+\.\d+\.\d{4}$/.test(last.d) ? last.d.split('.').map(z).join('.') : (t => z(t.getDate()) + '.' + z(t.getMonth() + 1) + '.' + t.getFullYear())(new Date());
+    const D = { name: KM.session.user.full_name, course: title + ' (' + md.toLowerCase() + ' natijasi)', lessons: 7, s1: md + ' · ' + ex + '/30', s2: '7 orol · 21 yulduz', date: dt, year: dt.slice(-4), code: '…', qr: '', host: location.host || 'prostudent.uz' };
+    const issue = () => KM.store.flush().then(() => KM.api.olympCert(n, title + ' — ' + md));
+    KM.certPage(D, 'b', '#olimpiada-' + n, () => issue().catch(x => /tugating/.test(x.message) ? new Promise(r => setTimeout(r, 4000)).then(issue) : Promise.reject(x)));
   }
   function name() { const u = KM.session && KM.session.user; return u ? u.full_name.split(' ')[0] : ''; }
 
-  KM.olymp = { v: '1', grades: GR, route, section, load, save, name };
+  KM.olymp = { v: '1', grades: GR, route, section, load, save, name, cert };
 })();

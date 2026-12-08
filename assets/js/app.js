@@ -584,7 +584,7 @@
       '<p class="cxa-u">Ushbu sertifikat</p><p class="cxa-n' + (D.name.length > 26 ? ' long' : '') + '">' + e(D.name) + '</p>' +
       '<p class="cxa-d">ga <b>' + e(D.course) + '</b> ni muvaffaqiyatli tamomlagani uchun beriladi.</p></div>' +
       '<div class="cxa-ft"><div class="zc-qr"><span class="q">' + D.qr + '</span><span><b>' + e(D.code) + '</b><small>Haqiqiylik kodi. QR kodni skanerlang yoki saytda tekshiring</small></span></div>' +
-      '<div class="cxa-st"><div><b>' + D.lessons + ' dars</b><small>nazariya, test, amaliyot</small></div><div><b>' + D.date + '</b><small>sana</small></div></div>' +
+      '<div class="cxa-st"><div><b>' + e(D.s1 || D.lessons + ' dars') + '</b><small>' + e(D.s2 || 'nazariya, test, amaliyot') + '</small></div><div><b>' + D.date + '</b><small>sana</small></div></div>' +
       '<div class="zc-sg"><img src="assets/img/imzo.png" alt="Imzo"><div class="ln"></div><b>Bektemirov Xojimurod, MSc</b><small>Head of ZIS IT Department</small></div></div></div></div>';
   }
   function certB(D) {
@@ -598,7 +598,7 @@
       '<div class="cxb-in"><p class="cxb-k">ZIS PROSTUDENT · CERTIFICATION</p><h1 class="cxb-t">Sertifikat</h1>' +
       '<p class="cxb-p">Ushbu sertifikat egasi · This certifies that</p><p class="cxb-n' + (D.name.length > 30 ? ' long' : '') + '">' + e(D.name) + '</p>' +
       '<p class="cxb-c">' + e(D.course) + ' ni muvaffaqiyatli tamomladi</p>' +
-      '<div class="cxb-meta"><div><b>' + D.lessons + ' dars</b>nazariya, test, amaliyot</div><div><b>' + D.date + '</b>berilgan sana</div><div><b>' + e(D.code) + '</b>sertifikat ID</div></div>' +
+      '<div class="cxb-meta"><div><b>' + e(D.s1 || D.lessons + ' dars') + '</b>' + e(D.s2 || 'nazariya, test, amaliyot') + '</div><div><b>' + D.date + '</b>berilgan sana</div><div><b>' + e(D.code) + '</b>sertifikat ID</div></div>' +
       '<div class="cxb-bot"><div class="zc-sg"><img src="assets/img/imzo.png" alt="Imzo"><div class="ln"></div><b>Bektemirov Xojimurod, MSc</b><small>Head of ZIS IT Department</small></div>' +
       '<div class="cxb-qr">' + D.qr + '<span>' + e(D.host) + '</span></div></div></div></div>';
   }
@@ -608,10 +608,14 @@
     if (p.d < p.n) { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Sertifikat hali tayyor emas</h1><p>' + e(gName(g)) + ': hamma darslarni tugating, hozir ' + p.d + ' / ' + p.n + '.</p><a class="btn pri" href="' + gHref(g) + '">Darslarga qaytish</a></div></section>'; return; }
     const last = Math.max(...lessonsOf(g).map(x => S().done[x.id].at || 0)), d = new Date(last || Date.now()), z = x => String(x).padStart(2, '0');
     const D = { name: me().full_name, course: cn, lessons: g.lessons.length, date: z(d.getDate()) + '.' + z(d.getMonth() + 1) + '.' + d.getFullYear(), year: d.getFullYear(), code: '…', qr: '', host: location.host || 'prostudent.uz' };
-    let view = g.kurs ? 'b' : 'a';
+    const issue = () => st.flush().then(() => KM.api.certIssue('kod-' + n, cn, g.lessons.length));
+    certPage(D, g.kurs ? 'b' : 'a', gHref(g), () => issue().catch(x => /tugating/.test(x.message) ? new Promise(r => setTimeout(r, 4000)).then(issue) : Promise.reject(x)));
+  }
+  /* Sertifikat sahifasi: D — ma'lumotlar, back — orqaga havola, issue() — serverdan kod oladi */
+  function certPage(D, view, back, issue) {
     document.body.classList.add('cert-page'); cleanup.push(() => document.body.classList.remove('cert-page'));
     app.innerHTML = '<section class="band cert-band"><div class="wrap"><div class="acts noprint cert-bar"><div class="cseg" role="group" aria-label="Sertifikat ko\'rinishi"><button class="btn sm" data-v="a">1-ko\'rinish</button><button class="btn sm" data-v="b">2-ko\'rinish</button></div>' +
-      '<button class="btn pri" id="pr">Chop etish yoki PDF</button><a class="btn" href="' + gHref(g) + '">Orqaga</a></div><div class="zc-wrap" id="zcw"></div>' +
+      '<button class="btn pri" id="pr">Chop etish yoki PDF</button><a class="btn" href="' + back + '">Orqaga</a></div><div class="zc-wrap" id="zcw"></div>' +
       '<p class="muted noprint cert-tip">Chop etishda "Landshaft" (yotiq) va "Fon grafikasi" ni yoqing. PDF uchun printer o\'rniga "PDF sifatida saqlash" ni tanlang.</p></div></section>';
     const w = $('#zcw');
     const fit = () => { const c = w.firstChild; if (!c) return; const k = Math.min(1, w.clientWidth / 1123); c.style.transform = 'scale(' + k + ')'; w.style.height = Math.ceil(794 * k) + 'px'; };
@@ -620,9 +624,8 @@
     window.addEventListener('resize', fit); cleanup.push(() => window.removeEventListener('resize', fit));
     $('#pr').onclick = () => { try { window.print(); } catch (err) {} };
     draw();
-    /* Avval progress serverga yoziladi (darslar serverda qayd etilsin), keyin kod so'raladi; kerak bo'lsa bir marta qayta urinadi */
-    const issue = () => st.flush().then(() => KM.api.certIssue('kod-' + n, cn, g.lessons.length));
-    if (!isAdmin()) issue().catch(x => /tugating/.test(x.message) ? new Promise(r => setTimeout(r, 4000)).then(issue) : Promise.reject(x)).then(c => {
+    /* Avval progress serverga yoziladi, keyin kod so'raladi */
+    if (!isAdmin()) issue().then(c => {
       if (!c || !c.code || !$('#zcw')) return;
       const url = location.origin + location.pathname.replace(/index\.html$/, '') + '#tekshirish-' + c.code;
       D.code = c.code;
@@ -630,6 +633,7 @@
       draw();
     }).catch(() => {});
   }
+  KM.certPage = certPage;
   function notFound() { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Sahifa topilmadi</h1><p>Bunday sahifa yo\'q yoki o\'chirilgan.</p><a class="btn pri" href="#bosh">Bosh sahifaga</a></div></section>'; }
   KM.notFound = notFound;
 
@@ -666,6 +670,7 @@
     else if (p[0] === 'takrorlash') { nav = 'bosh'; KM.quiz.review(app); }
     else if (p[0] === 'maydon') { nav = 'maydon'; p[1] ? maydonEd(p[1]) : maydon(); }
     else if (p[0] === 'profil') { if (isAdmin()) { location.hash = 'admin'; return; } profil(); }
+    else if (p[0] === 'sertifikat' && p[1] === 'olimp') { nav = 'olimpiada'; KM.olymp.cert(+p[2]); }
     else if (p[0] === 'sertifikat') cert(/^\d+$/.test(p[1]) ? +p[1] : p[1]);
     else if (isAdmin()) { location.hash = 'admin'; return; }
     else { nav = 'bosh'; home(); }
