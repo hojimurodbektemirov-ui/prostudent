@@ -500,7 +500,7 @@
   /* ---------- Python maydoni ---------- */
   function pythonPage() {
     st.act('python', '', '');
-    const st = KM.store, D0 = '# Python maydoni: kod yozing va "Ishga tushirish" ni bosing (Ctrl+Enter)\nism = input("Ismingiz: ")\nprint("Salom,", ism + "!")\n\nfor i in range(1, 6):\n    print(i, "x", i, "=", i * i)\n';
+    const D0 = '# Python maydoni: kod yozing va "Ishga tushirish" ni bosing (Ctrl+Enter)\nism = input("Ismingiz: ")\nprint("Salom,", ism + "!")\n\nfor i in range(1, 6):\n    print(i, "x", i, "=", i * i)\n';
     app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#maydon">← Kod maydoni</a><h1 class="lt">Python maydoni</h1><div class="acts" style="margin:0"><button class="btn sm ghost" id="pyreset">Namunaga qaytarish</button></div></div></div><section class="band py-page"><div class="wrap" id="pyh"></div></section>';
     let t = null;
     const r = KM.py.runner($('#pyh'), S().py || D0, { id: 'm', onChange: v => { clearTimeout(t); t = setTimeout(() => { S().py = v; st.save(); }, 600); } });
