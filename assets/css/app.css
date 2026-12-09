@@ -1689,3 +1689,86 @@ select.ac-in{min-width:130px}
 .ol-cert{margin-left:auto;display:flex;align-items:center}.ol-req{font-size:13px;font-weight:700;color:#c9d6f5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px}
 .ol-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#0c2b23;color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
 @media(max-width:760px){.ol-cert{margin-left:0}}
+
+/* =====================================================================
+   KO'RINISH REJIMLARI: Yorug' (asosiy) · Tungi · Ko'zni asrash
+   Tungi rejim light-dark() qiymatlarining ikkinchisini oladi.
+   Ko'zni asrash: iliq qog'oz foni, ko'k nur kam, kontrast yumshoq (matn ~10:1), harakat yo'q.
+   ===================================================================== */
+:root[data-theme=eye]{color-scheme:light;
+--bg:#f2e9d6;--ink:#3a3128;--mut:#6b5e4c;--card:#faf4e7;--zone:#ebe0c8;--line:#d9c9aa;
+--navy:#3d372e;--navy2:#48412f;--blue:#3d6a7d;--blueH:#33596a;--blueT:#2e5a6d;--hl:#b9cdd2;--yellow:#e2b552;
+--teal:#4a7a61;--tealT:#3a6650;--orange:#b0612e;--orangeT:#94501f;
+--tg:#e2e5cf;--tb:#e3e1d3;--to:#f0dcc4;
+--ok:#3f6b3a;--okbg:#e3e7cc;--bad:#9a3d2e;--badbg:#f1dccc;--ed:#f7f0df;
+--t-tag:#2e5a6d;--t-attr:#86561c;--t-str:#4a6b2f;--t-c:#8d8070;--t-kw:#8a3f5c;--t-num:#a2532a;--t-prop:#3a5e74;--t-fn:#5e4a85}
+:root[data-theme=eye] body{line-height:1.7;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+:root[data-theme=eye] img:not(.logo-em):not([src^="data:"]),:root[data-theme=eye] video{filter:sepia(.12) brightness(.97)}
+:root[data-theme=eye] *,:root[data-theme=eye] *::before,:root[data-theme=eye] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+:root[data-theme=eye] ::selection{background:#e2cf9f;color:#3a3128}
+:root[data-theme=eye] .top nav a{color:#e3d8c3}:root[data-theme=eye] .top nav a.on{background:rgba(226,181,82,.2);color:#fff7e6}
+
+/* Sarlavhadagi tugma */
+.thm-btn{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;padding:0}
+.thm-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.thm-btn:focus-visible,.thm-o:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.thm-btn svg,.thm-i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.thm-btn svg path[d^="M20.5"]{fill:currentColor;stroke:none}
+/* Menyu (L2 sirt) */
+.thm-pop{position:absolute;z-index:80;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:16px;padding:8px;box-shadow:0 12px 32px rgba(10,20,40,.12),0 1px 3px rgba(10,20,40,.06)}
+:root[data-theme=dark] .thm-pop{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 40px rgba(0,0,0,.45)}
+.thm-h{margin:4px 10px 6px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.thm-o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:10px;cursor:pointer;color:inherit;min-height:48px}
+.thm-o:hover{background:var(--zone)}
+.thm-o.on{background:color-mix(in srgb,var(--blue) 10%,transparent);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.thm-i{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:var(--zone);color:var(--blueT)}
+.thm-o.on .thm-i{background:var(--blue);color:#fff}
+.thm-o[data-thm=dark] .thm-i svg path{fill:currentColor;stroke:none}
+.thm-t{display:grid;gap:1px}.thm-t b{font-size:15px}.thm-t small{font-size:13px;color:var(--mut);line-height:1.35}
+/* To'liq tanlagich (profil) */
+.thm-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.thm-seg .thm-o{flex-direction:column;align-items:flex-start;border-color:color-mix(in srgb,var(--ink) 10%,transparent);background:var(--card);padding:14px}
+.thm-seg .thm-o.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+/* Ixcham (kirish sahifasi) */
+.thm-seg.mini{display:inline-flex;gap:4px;margin:0;padding:4px;border-radius:999px;background:var(--zone);border:1px solid var(--line)}
+.thm-seg.mini .thm-o{flex-direction:row;gap:6px;min-height:36px;padding:4px 12px 4px 6px;border-radius:999px;border:0;background:none;box-shadow:none}
+.thm-seg.mini .thm-o.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.thm-seg.mini .thm-i{width:26px;height:26px;border-radius:999px;background:none}
+.thm-seg.mini .thm-o.on .thm-i{background:none;color:var(--blueT)}
+.thm-seg.mini .thm-i svg{width:17px;height:17px}.thm-seg.mini .thm-t b{font-size:13px;font-weight:700}
+.login-thm{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+@media(max-width:640px){.thm-seg{grid-template-columns:minmax(0,1fr)}.thm-seg .thm-o{flex-direction:row;align-items:center}.thm-seg.mini .thm-t b{font-size:12px}.thm-seg.mini .thm-o{padding:4px 8px 4px 4px}}
+/* Ko'zni asrash: yashil "doska"lar iliq, xira tusga o'tadi (neon va porlash yo'q) */
+:root[data-theme=eye]{--ink9:#38322a;--em:#d4ad62;--em2:#b8914a}
+:root[data-theme=eye] .grid-bg{background-color:#38322a;background-image:radial-gradient(ellipse 55% 60% at 85% 0%,rgba(212,173,98,.16),transparent 70%),linear-gradient(rgba(236,222,190,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(236,222,190,.06) 1px,transparent 1px)}
+:root[data-theme=eye] .grid-bg .hl,:root[data-theme=eye] .login .hl{background:linear-gradient(90deg,#e0b866,#d8c48c);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=eye] .grid-bg .pill-tag{border-color:rgba(212,173,98,.35);background:rgba(212,173,98,.1);color:#ecd6a4}
+:root[data-theme=eye] .grid-bg .pill-tag i{background:#d4ad62;box-shadow:none}
+:root[data-theme=eye] .grid-bg .lead{color:#d9ccb4}
+:root[data-theme=eye] .grid-bg .logo small,:root[data-theme=eye] .top .logo small,:root[data-theme=eye] .dev-t small{color:#c8b48c}
+:root[data-theme=eye] .grid-bg .term{background:rgba(255,248,230,.05);border-color:rgba(212,173,98,.2);box-shadow:0 20px 50px rgba(0,0,0,.25);backdrop-filter:none}
+:root[data-theme=eye] .grid-bg .btn.pri{background:#d4ad62;color:#2b2218;box-shadow:none}
+:root[data-theme=eye] .grid-bg .btn.pri:hover{background:#c39c52}
+:root[data-theme=eye] .login form input{border-color:rgba(212,173,98,.25)}:root[data-theme=eye] .login form input:focus{border-color:#d4ad62;box-shadow:0 0 0 3px rgba(212,173,98,.22)}
+:root[data-theme=eye] .login .demo-acc code{color:#ecd6a4}:root[data-theme=eye] .login .demo-acc:hover{border-color:#d4ad62}
+:root[data-theme=eye] .top{background:#322d26;border-bottom-color:rgba(212,173,98,.16)}
+:root[data-theme=eye] .top nav a.on{background:rgba(212,173,98,.18);color:#fbefd6}:root[data-theme=eye] .top nav a:hover{background:rgba(212,173,98,.1)}
+:root[data-theme=eye] .foot{border-top-color:rgba(212,173,98,.16)}
+:root[data-theme=eye] .dev{background:linear-gradient(#322d26,#322d26) padding-box,linear-gradient(120deg,#b8914a,#d4ad62,#b8914a) border-box}
+:root[data-theme=eye] .gm-hero{background:linear-gradient(160deg,#3d372e,#38322a);color:#fbefd6}
+:root[data-theme=eye] .ol-toast{background:#38322a}
+:root[data-theme=eye] .thm-btn{border-color:rgba(236,222,190,.22)}
+/* Kirish sahifasi doim to'q "doska" ustida: tanlagich och matnli */
+.login-thm>span{color:rgba(255,255,255,.62);font-size:14px}
+.login-thm .thm-seg.mini{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.login-thm .thm-seg.mini .thm-o{color:rgba(255,255,255,.78);white-space:nowrap}
+.login-thm .thm-seg.mini .thm-o:hover{background:rgba(255,255,255,.08)}
+.login-thm .thm-seg.mini .thm-o.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.login-thm .thm-seg.mini .thm-o.on .thm-i{color:var(--em)}
+@media(max-width:420px){.login-thm>span{display:none}}
+@media(max-width:420px){.thm-seg.mini .thm-o:not(.on) .thm-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.thm-seg.mini .thm-o:not(.on){padding:4px}}
+.flogo{max-width:100%}.flogo>span{min-width:0}.flogo small{white-space:normal;overflow-wrap:anywhere}
+.logo.big>span{min-width:0}.logo.big small{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.thm-o{position:relative}.thm-seg.mini .thm-o.on .thm-t{min-width:max-content}
+.thm-seg.mini .thm-o.on{flex:none}.login-thm .thm-seg.mini .thm-i{color:inherit}
+.thm-seg.mini .thm-o{width:auto}

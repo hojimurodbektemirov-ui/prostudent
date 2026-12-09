@@ -2,6 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<script>try { var t = localStorage.getItem("km-theme"); if (/^(light|dark|eye)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Olimpiadaga tayyorlov</title>
@@ -16,6 +17,10 @@
    LAYOUT tepada o'yinchi paneli, keyin to'liq enli xarita, so'ng bo'limlar; telefonda ustma-ust */
 :root{color-scheme:light dark;--bg:light-dark(#f3f7ff,#0b1a3a);--ink:light-dark(#10224a,#eef3ff);--mut:light-dark(#4e5f8a,#a9b8e0);--card:light-dark(#ffffff,#13264f);--line:light-dark(#d6e0f7,#24407a);--sea:light-dark(#1f6feb,#123a8a);--sea2:light-dark(#4aa3ff,#1c4fae);--sand:#ffd166;--coral:#ff5a5f;--mint:#2ec4b6;--ok:light-dark(#0f9f6e,#3ddc97);--bad:light-dark(#d93a3f,#ff7a7e);--gold:#f5b700}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=eye]{color-scheme:light;--bg:#f2e9d6;--ink:#3a3128;--mut:#6b5e4c;--card:#faf4e7;--line:#d9c9aa;--ok:#3f6b3a;--bad:#9a3d2e;--gold:#d9a53c;--sand:#ecc977;--coral:#c4634f;--mint:#5d9a86}
+:root[data-theme=eye] body{line-height:1.7}
+:root[data-theme=eye] *,:root[data-theme=eye] *::before,:root[data-theme=eye] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+:root[data-theme=eye] #map svg,:root[data-theme=eye] header.top{filter:sepia(.18) saturate(.85) brightness(.97)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
