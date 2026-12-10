@@ -73,6 +73,14 @@
   const fail = m => { throw new ApiError(m, m === 'SESSION' ? 'SESSION' : 'ERR'); };
   const groupsOf = u => db.classes.filter(c => c.id === u.class_id || db.members.some(m => m.group_id === c.id && m.user_id === u.id)).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name)).map(c => ({ id: c.id, name: c.name, grade: c.grade, kind: c.kind, courses: c.courses, inf_open: c.inf_open == null ? null : c.inf_open }));
   const pub = u => { const c = dload().classes.find(c => c.id === u.class_id); return { id: u.id, role: u.role, login: u.login, full_name: u.full_name, class_id: u.class_id, class_name: c ? c.name : null, grade: c ? c.grade : null, photo: u.photo, photo_kind: u.photo_kind || null, stickers: u.stickers, xp: u.xp, bonus_xp: u.bonus_xp || 0, lessons_done: u.lessons_done, last_seen: u.last_seen, login_streak: u.login_streak || 0, login_best: u.login_best || 0, login_last: u.login_last || null, lives: u.lives || 0, created_at: u.created_at, groups: groupsOf(u) }; };
+  /* XP do'koni va jonlar (supabase/v11_dokon.sql bilan bir xil qoidalar) */
+  const SHOP_PRICE = 4000, LIFE_CAP = 15;
+  const shopBal = u => Math.max(0, (u.xp || 0) + (u.bonus_xp || 0) - (u.xp_spent || 0));
+  const lifeHist = (uid, n) => (db.lifelog || []).filter(x => x.user_id === uid).sort((x, y) => y.at.localeCompare(x.at) || y.id - x.id).slice(0, n)
+    .map(x => ({ id: x.id, kind: x.kind, qty: x.qty, cost: x.cost, note: x.note || null, by: x.by_id ? ((db.users.find(b => b.id === x.by_id) || {}).full_name || null) : null, at: x.at }));
+  const lifeLog = r => { db.lifelog = db.lifelog || []; r.id = db.lifelog.reduce((m, x) => Math.max(m, x.id), 0) + 1; r.at = now(); db.lifelog.push(r); };
+  const shopJson = u => ({ xp_total: (u.xp || 0) + (u.bonus_xp || 0), xp_spent: u.xp_spent || 0, balance: shopBal(u), lives: u.lives || 0, max_lives: LIFE_CAP, life_price: SHOP_PRICE, history: lifeHist(u.id, 10) });
+  const adminLives = u => ({ lives: u.lives || 0, max_lives: LIFE_CAP, xp_spent: u.xp_spent || 0, balance: shopBal(u), history: lifeHist(u.id, 50) });
   const dauth = (t, role) => { const id = dload().sessions[t], u = db.users.find(u => u.id === id); if (!u) fail('SESSION');
     if (role === 'owner') { if (u.role !== 'admin') fail('Bu amalni faqat bosh admin bajara oladi'); }
     else if (role === 'admin') { if (u.role !== 'admin' && u.role !== 'teacher') fail("Bu amal uchun ruxsat yo'q"); }
@@ -137,11 +145,38 @@
       const gap = u.login_last ? Math.round((Date.parse(today) - Date.parse(u.login_last)) / 864e5) : null; let st, used = 0;
       if (gap === 1) st = u.login_streak + 1; else if (gap > 1 && u.login_streak > 0 && gap - 1 <= u.lives) { used = gap - 1; st = u.login_streak + 1; } else st = 1;
       const day = cy(st), xp = day * 10, life = day === 30;
-      u.login_streak = st; u.login_last = today; u.login_best = Math.max(u.login_best, st); u.lives = Math.min(9, u.lives - used + (life ? 1 : 0)); u.bonus_xp = (u.bonus_xp || 0) + xp; dsave();
+      u.login_streak = st; u.login_last = today; u.login_best = Math.max(u.login_best, st); u.lives = Math.min(15, u.lives - used + (life ? 1 : 0)); u.bonus_xp = (u.bonus_xp || 0) + xp; dsave();
       return { claimed: true, day, streak: st, xp, lives: u.lives, life, used, best: u.login_best, reset: gap > 1 && !used, bonus_xp: u.bonus_xp };
     },
     km_admin_photos: a => { dauth(a.p_token, 'admin'); const o = {}; db.users.forEach(u => { if ((a.p_ids || []).includes(u.id) && u.role === 'student' && u.photo) o[u.id] = u.photo; }); return o; },
     km_admin_admins: a => { const me = dauth(a.p_token, 'owner'); return db.users.filter(u => u.role === 'admin').map(u => ({ id: u.id, full_name: u.full_name, login: u.login, last_seen: u.last_seen, created_at: u.created_at, me: u.id === me.id })); },
+    km_shop_state: a => shopJson(dauth(a.p_token)),
+    km_shop_buy: a => {
+      const u = dauth(a.p_token), q = +a.p_qty;
+      if (u.role !== 'student') fail("Do'kon faqat o'quvchilar uchun");
+      if (a.p_item !== 'life') fail("Bunday mahsulot yo'q");
+      if (!Number.isInteger(q) || q < 1 || q > LIFE_CAP) fail('Miqdor 1 dan ' + LIFE_CAP + " gacha bo'lsin");
+      if ((u.lives || 0) + q > LIFE_CAP) fail("Ko'pi bilan " + LIFE_CAP + ' ta jon saqlash mumkin. Hozir sizda ' + (u.lives || 0) + ' ta jon bor');
+      const cost = SHOP_PRICE * q, bal = shopBal(u);
+      if (bal < cost) fail('XP yetarli emas: kerak ' + cost + ' XP, sizda ' + bal + ' XP bor');
+      u.lives = (u.lives || 0) + q; u.xp_spent = (u.xp_spent || 0) + cost;
+      lifeLog({ user_id: u.id, kind: 'buy', qty: q, cost, note: null, by_id: null, seen: true }); dsave();
+      return Object.assign(shopJson(u), { bought: q, cost });
+    },
+    km_admin_lives: a => { dauth(a.p_token, 'admin'); const u = db.users.find(u => u.id === a.p_user && u.role === 'student'); if (!u) fail("O'quvchi topilmadi"); return adminLives(u); },
+    km_admin_remove_lives: a => {
+      const me = dauth(a.p_token, 'admin'), u = db.users.find(u => u.id === a.p_user && u.role === 'student'), n = String(a.p_note || '').trim(), q = +a.p_qty;
+      if (!u) fail("O'quvchi topilmadi");
+      if (n.length < 3) fail('Sababni yozing (kamida 3 ta harf)');
+      if (n.length > 300) fail('Sabab 300 belgidan oshmasin');
+      if (!Number.isInteger(q) || q < 1 || q > LIFE_CAP) fail('Miqdor 1 dan ' + LIFE_CAP + " gacha bo'lsin");
+      if ((u.lives || 0) < q) fail("O'quvchida faqat " + (u.lives || 0) + ' ta jon bor');
+      u.lives -= q; lifeLog({ user_id: u.id, kind: 'take', qty: q, cost: 0, note: n, by_id: me.id, seen: false }); dsave();
+      return adminLives(u);
+    },
+    km_life_notices: a => { const u = dauth(a.p_token); return (db.lifelog || []).filter(x => x.user_id === u.id && x.kind === 'take' && !x.seen).sort((x, y) => x.id - y.id)
+      .map(x => ({ id: x.id, qty: x.qty, note: x.note, by: (db.users.find(b => b.id === x.by_id) || {}).full_name || null, at: x.at })); },
+    km_life_notices_seen: a => { const u = dauth(a.p_token), ids = a.p_ids || []; (db.lifelog || []).forEach(x => { if (x.user_id === u.id && ids.includes(x.id)) x.seen = true; }); dsave(); },
     km_admin_create_admin: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail('Admin ismini yozing'); const l = String(a.p_login || KM.translit(n)).toLowerCase(); if (db.users.some(u => u.login === l)) fail('Bu login band'); const pw = genPw(); const t = { id: uid(), role: 'admin', login: uniq(l), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, bonus_xp: 0, lessons_done: 0, last_seen: null, created_at: now() }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
     km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
     km_admin_delete_admin: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'zingizni o'chira olmaysiz"); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'admin')); dsave(); },
@@ -355,6 +390,12 @@
     async logout() { const t = T(); setToken(''); if (t) { try { await call('km_logout', { p_token: t }); } catch (e) {} } },
     me: () => call('km_me', { p_token: T() }),
     daily: () => call('km_daily_claim', { p_token: T() }, { timeout: 15000 }),
+    shop: {
+      state: () => call('km_shop_state', { p_token: T() }),
+      buy: (item, qty) => call('km_shop_buy', { p_token: T(), p_item: item, p_qty: qty }),
+      notices: () => call('km_life_notices', { p_token: T() }),
+      noticesSeen: ids => call('km_life_notices_seen', { p_token: T(), p_ids: ids })
+    },
     saveProgress: (p, xp, done, keepalive) => call('km_save_progress', { p_token: T(), p_progress: p, p_xp: xp, p_done: done }, { keepalive }),
     setMyStickers: s => call('km_set_my_stickers', { p_token: T(), p_stickers: s }),
     setMyAvatar: p => call('km_set_my_avatar', { p_token: T(), p_photo: p }),
@@ -399,6 +440,8 @@
       grade: (aid, uid, score, comment) => call('km_admin_grade', { p_token: T(), p_assignment: aid, p_user: uid, p_score: score, p_comment: comment }),
       gradebook: gid => call('km_admin_gradebook', { p_token: T(), p_group: gid }),
       award: (uid, sticker, xp, note) => call('km_admin_award', { p_token: T(), p_user: uid, p_sticker: sticker || null, p_xp: xp || 0, p_note: note || '' }),
+      lives: uid => call('km_admin_lives', { p_token: T(), p_user: uid }),
+      removeLives: (uid, qty, note) => call('km_admin_remove_lives', { p_token: T(), p_user: uid, p_qty: qty, p_note: note }),
       createTeacher: (name, login) => call('km_admin_create_teacher', { p_token: T(), p_name: name, p_login: login || '' }),
       teacherPassword: id => call('km_admin_teacher_password', { p_token: T(), p_id: id }),
       deleteTeacher: id => call('km_admin_delete_teacher', { p_token: T(), p_id: id }),

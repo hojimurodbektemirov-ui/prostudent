@@ -76,7 +76,7 @@
       if (KM.header) KM.header();
       if (r.claimed) { if (/^#?(bosh)?$/.test(location.hash) && KM.route) KM.route(); modal(r); }
     } catch (x) { /* server yangilanmagan yoki internet yo'q: jim o'tamiz */ }
-    finally { busy = false; }
+    finally { busy = false; if (KM.shop && KM.shop.notices) KM.shop.notices(); }
   }
 
   KM.daily = {
