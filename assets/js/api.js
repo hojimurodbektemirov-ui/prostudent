@@ -178,6 +178,7 @@
       .map(x => ({ id: x.id, qty: x.qty, note: x.note, by: (db.users.find(b => b.id === x.by_id) || {}).full_name || null, at: x.at })); },
     km_life_notices_seen: a => { const u = dauth(a.p_token), ids = a.p_ids || []; (db.lifelog || []).forEach(x => { if (x.user_id === u.id && ids.includes(x.id)) x.seen = true; }); dsave(); },
     km_admin_create_admin: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail('Admin ismini yozing'); const l = String(a.p_login || KM.translit(n)).toLowerCase(); if (db.users.some(u => u.login === l)) fail('Bu login band'); const pw = genPw(); const t = { id: uid(), role: 'admin', login: uniq(l), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, bonus_xp: 0, lessons_done: 0, last_seen: null, created_at: now() }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
+    km_admin_pw_list: a => { dauth(a.p_token, 'owner'); const o = {}; db.users.forEach(u => { if (u.pw) o[u.id] = u.pw; }); return o; },
     km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
     km_admin_delete_admin: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'zingizni o'chira olmaysiz"); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'admin')); dsave(); },
     km_admin_set_role: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z rolingizni o'zgartira olmaysiz"); const t = db.users.find(u => u.id === a.p_id && (u.role === 'admin' || u.role === 'teacher')); if (!t) fail('Xodim topilmadi'); t.role = a.p_role === 'admin' ? 'admin' : 'teacher'; dsave(); },
@@ -325,9 +326,11 @@
   const WRITE = /^km_admin_.*(save|create|delete|set|move|reset|award|grade|announce|restore|password|role|members|parent_code|import|add|remove|open|cleanup)/;
   const call = async (fn, args, opt) => {
     if (WRITE.test(fn)) KM._adminDirty = true;
-    if (mode === 'supabase') return rpc(fn, args, opt);
-    await new Promise(r => setTimeout(r, 60)); db = null;
-    return JSON.parse(JSON.stringify(demo[fn](JSON.parse(JSON.stringify(args || {}))) || null));
+    const res = mode === 'supabase' ? await rpc(fn, args, opt)
+      : (await new Promise(r => setTimeout(r, 60)), db = null, JSON.parse(JSON.stringify(demo[fn](JSON.parse(JSON.stringify(args || {}))) || null)));
+    /* Yangi berilgan parollar bosh admin ro'yxatida darhol ko'rinsin */
+    if (KM.pw && /password|create_(students|teacher|admin)/.test(fn)) [].concat(res || []).forEach(r => { if (r && r.user && r.password) KM.pw.set(r.user.id, r.password); });
+    return res;
   };
   const T = () => getToken();
   KM.ApiError = ApiError;
@@ -447,6 +450,7 @@
       deleteTeacher: id => call('km_admin_delete_teacher', { p_token: T(), p_id: id }),
       admins: () => call('km_admin_admins', { p_token: T() }),
       createAdmin: (name, login) => call('km_admin_create_admin', { p_token: T(), p_name: name, p_login: login || '' }),
+      pwList: () => call('km_admin_pw_list', { p_token: T() }),
       adminPassword: id => call('km_admin_admin_password', { p_token: T(), p_id: id }),
       deleteAdmin: id => call('km_admin_delete_admin', { p_token: T(), p_id: id }),
       setRole: (id, role) => call('km_admin_set_role', { p_token: T(), p_id: id, p_role: role }),
@@ -468,6 +472,33 @@
     },
     clearToken: () => setToken('')
   };
+
+  /* Bosh admin: foydalanuvchilarning parollari {id: parol}. Baza hali yangilanmagan bo'lsa jim bo'sh qoladi. */
+  KM.pw = {
+    map: {}, at: 0,
+    owner: () => !!(KM.isOwner && KM.isOwner()),
+    async load(force) {
+      if (!this.owner()) { this.map = {}; return this.map; }
+      if (!force && this.at && Date.now() - this.at < 60000) return this.map;
+      try { this.map = (await KM.api.admin.pwList()) || {}; } catch (x) { if (x && x.code === 'SESSION') throw x; this.map = {}; }
+      this.at = Date.now(); return this.map;
+    },
+    set(id, p) { if (id && p) this.map[id] = p; },
+    get(id) { return this.map[id] || ''; },
+    /* login yonida: «parol: kitob-4821 [Nusxa]» */
+    html(u, label) {
+      if (!this.owner() || !u) return '';
+      const p = this.get(u.id), e = KM.esc;
+      if (!p) return '<span class="pw-v muted" title="Bu parol hali saqlanmagan. Foydalanuvchi keyingi safar kirganda yoki «Yangi parol» berilganda ko\'rinadi.">' + (label === false ? '' : 'parol: ') + '—</span>';
+      const site = location.origin + location.pathname.replace(/index\.html$/, '');
+      return '<span class="pw-v">' + (label === false ? '' : 'parol: ') + '<code>' + e(p) + '</code> <button type="button" class="pw-c" title="Sayt, login va parolni nusxalash" data-pw="' + e('Sayt: ' + site + '\nLogin: ' + u.login + '\nParol: ' + p) + '">Nusxa</button></span>';
+    }
+  };
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('.pw-c'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.pw) : Promise.reject()).then(() => { b.textContent = 'Olindi ✓'; setTimeout(() => { b.textContent = 'Nusxa'; }, 1500); }, () => { b.textContent = 'Bo\'lmadi'; });
+  }, true);
 
   /* Ism-familiyadan login: "Aziza Rahimova" → "aziza.rahimova", "Ғайрат Шукуров" → "gayrat.shukurov" */
   const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 's', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: 'o', қ: 'q', ғ: 'g', ҳ: 'h' };
