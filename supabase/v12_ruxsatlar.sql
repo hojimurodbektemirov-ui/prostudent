@@ -15,8 +15,6 @@ begin
                where n.nspname = 'public' and p.proname like 'km\_%' loop
         execute format('grant execute on function %s to %I', f.sig, r);
       end loop;
-      -- Keyin yaratiladigan funksiyalar ham avtomatik ochiq bo'lsin
-      execute format('alter default privileges in schema public grant execute on functions to %I', r);
     end if;
   end loop;
 end $$;
