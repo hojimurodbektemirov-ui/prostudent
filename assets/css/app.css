@@ -1822,3 +1822,10 @@ a.sh-stat:hover{border-color:var(--bad);transform:translateY(-2px)}
 .sh-nt-l li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--badbg);margin-bottom:8px}
 .sh-nt-l b{color:var(--bad);font:800 17px var(--hf)}.sh-nt-l small{color:var(--mut)}
 .sh-nt .dl-foot{justify-content:flex-end;gap:10px}
+
+/* v13: bosh admin uchun parol login yonida */
+.pw-v { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pw-v code { user-select: all; }
+.pw-c { font: inherit; font-size: .78em; line-height: 1; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; opacity: .75; cursor: pointer; }
+.pw-c:hover, .pw-c:focus-visible { opacity: 1; }
+.pol-pw { margin-top: 2px; } .pol-pw .pw-c { padding: 2px 6px; }
