@@ -6,12 +6,33 @@
   const me = () => KM.session.user, isAdmin = () => me().role !== 'student';
   const site = () => location.origin + location.pathname.replace(/index\.html$/, '');
   const err = (el, x) => { if (el) { el.textContent = x.message || String(x); el.className = 'msg bad-t'; } };
+  /* Tayyor savollar (Office, AI): [savol, variantlar, to'g'ri indeks] → viktorina savoli. Variantlar aralashtiriladi, 4 tagacha olinadi;
+     server cheklovlariga sig'maydigan savollar tashlab ketiladi. */
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const toLive = list => list.map(q => {
+    const ord = mix([q[2]].concat(q[1].map((_, j) => j).filter(j => j !== q[2])).slice(0, 4));
+    return { q: String(q[0]).trim(), o: ord.map(j => String(q[1][j]).trim()), a: ord.indexOf(q[2]), t: String(q[0]).length > 90 ? 30 : 20 };
+  }).filter(q => q.q && q.q.length <= 300 && q.o.length >= 2 && q.o.every(o => o && o.length <= 120));
+  const bank = () => KM.vikBank || [];
+  const SECS = [['office', 'Office'], ['ai', 'AI dasturlash']];
+  /* Office va AI kurslarining dars testlari */
+  const trackLessons = () => KM.tracks.filter(t => t.sec === 'office' || t.sec === 'ai').map(t => ({ t: t.t, ls: (t.lessons || []).map((l, i) => ({ k: t.n + '-' + (i + 1), t: l.t, n: (l.quiz || []).length })).filter(l => l.n) })).filter(g => g.ls.length);
 
   /* ---------- Bosh sahifa: kod bilan kirish + viktorinalarim ---------- */
   async function hub(app) {
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap lv-hub"><div><p class="pill-tag"><i></i>Jonli viktorina</p><h1>Kim tez va <span class="hl">to\'g\'ri?</span></h1><p class="lead">O\'qituvchi yoki sinfdoshingiz viktorinani boshlaydi, ekranda PIN chiqadi. Siz shu PIN bilan kirasiz va hamma bir vaqtda javob beradi. Tez va to\'g\'ri javob ko\'proq ball beradi.</p></div>' +
       '<form class="pin-card" id="pf"><label for="pin">O\'yin PIN-kodi</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456"><button class="btn pri big wide">Kirish</button><p class="msg" id="pm" role="alert"></p></form></div></section>' +
-      '<section class="band"><div class="wrap"><div class="sec-h"><h2>Mening viktorinalarim</h2><div class="acts" style="margin:0"><a class="btn pri" href="#viktorina-yangi">+ Yangi viktorina</a></div></div><div class="qz-grid" id="ql"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></div></section>';
+      '<section class="band"><div class="wrap"><div class="sec-h"><h2>Mening viktorinalarim</h2><div class="acts" style="margin:0"><a class="btn pri" href="#viktorina-yangi">+ Yangi viktorina</a></div></div><div class="qz-grid" id="ql"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></div></section>' +
+      (bank().length ? '<section class="band"><div class="wrap"><div class="sec-h"><h2>Tayyor viktorinalar</h2></div><p class="muted">Bir bosishda boshlang yoki savollarni o\'zingizga moslab tahrirlang. Javob variantlari har safar aralashtiriladi.</p>' +
+        SECS.map(([k, t]) => { const L = bank().filter(b => b.sec === k); return L.length ? '<h3 class="sec-t">' + e(t) + '</h3><div class="qz-grid">' + L.map(b => '<div class="qz qz-' + e(k) + '"><b>' + e(b.t) + '</b><span class="muted">' + b.qs.length + ' ta savol</span><div class="acts"><button class="btn pri sm" data-ready="' + e(b.id) + '">▶ Boshlash</button><a class="btn sm" href="#viktorina-yangi-' + e(b.id) + '">Tahrirlab olish</a></div></div>').join('') + '</div>' : ''; }).join('') + '</div></section>' : '');
+    $$('[data-ready]').forEach(b => b.onclick = async () => {
+      const B = bank().find(x => x.id === b.dataset.ready); if (!B) return; b.disabled = true;
+      try {
+        const mine = (await Q().list()).find(z => z.mine && z.title === B.t);
+        const id = mine ? mine.id : (await Q().save(null, B.t, toLive(B.qs))).id;
+        const g = await Q().create(id); location.hash = 'oyin-' + g.id;
+      } catch (x) { b.disabled = false; alertMsg(x.message); }
+    });
     $('#pin').oninput = ev => { const d = ev.target.value.replace(/\D/g, '').slice(0, 6); ev.target.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; };
     $('#pf').onsubmit = async ev => {
       ev.preventDefault(); const pin = $('#pin').value.replace(/\D/g, '');
@@ -22,24 +43,41 @@
     let list; try { list = await Q().list(); } catch (x) { $('#ql').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
     const el = $('#ql'); if (!el) return;
     el.innerHTML = list.length ? list.map(z => '<div class="qz"><b>' + e(z.title) + '</b><span class="muted">' + z.questions.length + ' ta savol' + (z.mine ? '' : ' · ' + e(z.owner || '')) + '</span><div class="acts"><button class="btn pri sm" data-play="' + e(z.id) + '">▶ Boshlash</button><a class="btn sm" href="#viktorina-tahrir-' + e(z.id) + '">Tahrirlash</a><button class="btn sm" data-del="' + e(z.id) + '">O\'chirish</button></div></div>').join('')
-      : '<div class="empty-s"><p>Hali viktorina yo\'q. "Yangi viktorina" ni bosing: savollarni o\'zingiz yozasiz yoki Informatika darsidan tayyor savollarni olasiz.</p></div>';
+      : '<div class="empty-s"><p>Hali viktorina yo\'q. "Yangi viktorina" ni bosing: savollarni o\'zingiz yozasiz yoki Informatika, Office va AI darslaridan tayyor savollarni olasiz. Pastdagi tayyor viktorinalarni ham darhol boshlash mumkin.</p></div>';
     $$('[data-play]', el).forEach(b => b.onclick = async () => { b.disabled = true; try { const g = await Q().create(b.dataset.play); location.hash = 'oyin-' + g.id; } catch (x) { b.disabled = false; alertMsg(x.message); } });
     $$('[data-del]', el).forEach(b => KM.ui.confirmBtn(b, 'Yana bosing', async () => { await Q().del(b.dataset.del); hub(app); }));
   }
   const alertMsg = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4000); };
 
   /* ---------- Tahrirlovchi ---------- */
-  async function editor(app, id) {
+  async function editor(app, id, from) {
     let title = '', qs = [{ q: '', o: ['', '', '', ''], a: 0, t: 20 }];
+    if (from) { const B = bank().find(b => b.id === from); if (!B) return KM.notFound(); title = B.t; qs = toLive(B.qs); }
     if (id) { try { const z = (await Q().list()).find(z => z.id === id); if (!z) return KM.notFound(); title = z.title; qs = JSON.parse(JSON.stringify(z.questions)); } catch (x) { return KM.notFound(); } }
     const myInf = (me().groups || []).find(g => g.kind === 'sinf' && (g.courses || []).includes('informatika'));
     const grades = KM.infGrades.filter(g => isAdmin() || (myInf && g.n === myInf.grade));
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#viktorina">← Viktorina</a><h1>' + (id ? 'Viktorinani tahrirlash' : 'Yangi viktorina') + '</h1></div></section>' +
       '<section class="band"><div class="wrap narrow"><div class="panel"><label class="lab" for="qt">Viktorina nomi</label><input class="inp" id="qt" maxlength="80" placeholder="Masalan: HTML teglari" value="' + e(title) + '">' +
+      (bank().length ? '<div class="vb"><p class="vb-h">Tayyor testlar: bosing, savollar pastga qo\'shiladi</p>' + SECS.map(([k, t]) => { const L = bank().filter(b => b.sec === k); return L.length ? '<div class="vb-g"><span class="vb-t">' + e(t) + '</span><div class="vb-l">' + L.map(b => '<button type="button" class="vb-b vb-' + e(k) + '" data-bank="' + e(b.id) + '">' + e(b.t.replace(/^[^:]+:\s*/, '').replace(/^./, c => c.toUpperCase())) + ' <small>' + b.qs.length + '</small></button>').join('') + '</div></div>' : ''; }).join('') + '</div>' : '') +
       (grades.length ? '<details class="imp"><summary>Informatika darsidan savollarni olish</summary><div class="row-f"><div><label class="lab" for="ig">Sinf</label><select class="inp" id="ig">' + grades.map(g => '<option value="' + g.n + '">' + g.n + '-sinf</option>').join('') + '</select></div><div style="flex:3 1 260px"><label class="lab" for="il">Dars</label><select class="inp" id="il"></select></div><div class="acts" style="margin:0"><button type="button" class="btn" id="iadd">Savollarni qo\'shish</button></div></div></details>' : '') +
+      '<details class="imp"><summary>Office va AI darslarining testlaridan olish</summary><div class="row-f"><div style="flex:3 1 260px"><label class="lab" for="bk">To\'plam yoki dars</label><select class="inp" id="bk">' +
+        SECS.map(([k, t]) => { const L = bank().filter(b => b.sec === k); return L.length ? '<optgroup label="Tayyor to\'plam: ' + e(t) + '">' + L.map(b => '<option value="b:' + e(b.id) + '">' + e(b.t) + ' (' + b.qs.length + ')</option>').join('') + '</optgroup>' : ''; }).join('') +
+        trackLessons().map(g => '<optgroup label="' + e(g.t) + ' darslari">' + g.ls.map(l => '<option value="l:' + e(l.k) + '">' + e(l.t.slice(0, 70)) + ' (' + l.n + ')</option>').join('') + '</optgroup>').join('') +
+      '</select></div><div class="acts" style="margin:0"><button type="button" class="btn" id="badd">Savollarni qo\'shish</button></div></div></details>' +
       '</div><div id="qs"></div><div class="acts sticky-save"><button type="button" class="btn" id="qadd">+ Savol</button><button class="btn pri" id="qsave">Saqlash</button><button class="btn" id="qplay">Saqlash va boshlash ▶</button><span class="msg" id="qm" role="status"></span></div></div></section>';
     const fillLessons = () => { const g = KM.infGrades.find(g => g.n === +$('#ig').value); $('#il').innerHTML = g.lessons.filter(l => l.quiz.length).map(l => '<option value="' + l.n + '">' + l.n + '. ' + e(l.t.slice(0, 70)) + ' (' + l.quiz.length + ')</option>').join(''); };
     if (grades.length) { fillLessons(); $('#ig').onchange = fillLessons; $('#iadd').onclick = () => { sync(); const L = KM.infLesson($('#ig').value + '-' + $('#il').value); qs = qs.filter(q => q.q.trim()); L.l.quiz.forEach(q => qs.push({ q: q[0], o: q[1].slice(0, 4), a: q[2], t: 20 })); if (!$('#qt').value) $('#qt').value = L.l.t.slice(0, 80); draw(); }; }
+    const addFrom = v => {
+      sync(); const k = v.slice(2); let src, name;
+      if (v[0] === 'b') { const B = bank().find(b => b.id === k); if (!B) return; src = B.qs; name = B.t; }
+      else { const L = KM.lesson(k); if (!L) return; src = L.l.quiz; name = L.g.t + ': ' + L.l.t; }
+      qs = qs.filter(q => q.q.trim()).concat(toLive(src));
+      if (!$('#qt').value) $('#qt').value = name.slice(0, 80);
+      if (qs.length > 40) err($('#qm'), { message: 'Viktorinada ko\'pi bilan 40 ta savol bo\'ladi: hozir ' + qs.length + ' ta. Ortiqchasini o\'chiring.' }); else $('#qm').textContent = '';
+      draw();
+    };
+    $('#badd').onclick = () => addFrom($('#bk').value);
+    $$('[data-bank]').forEach(b => b.onclick = () => { addFrom('b:' + b.dataset.bank); b.classList.add('on'); const q = $$('.qe').pop(); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     const draw = () => {
       $('#qs').innerHTML = qs.map((q, i) => '<div class="qe" data-i="' + i + '"><div class="qe-h"><b>' + (i + 1) + '-savol</b><label class="vh" for="t' + i + '">Vaqt</label><select class="inp sm2" id="t' + i + '" data-f="t">' + TIMES.map(t => '<option value="' + t + '"' + (t === (q.t || 20) ? ' selected' : '') + '>' + t + ' soniya</option>').join('') + '</select><button type="button" class="ib" data-a="up" aria-label="Yuqoriga">↑</button><button type="button" class="ib" data-a="dup" aria-label="Nusxa">⧉</button><button type="button" class="ib del" data-a="rm" aria-label="O\'chirish">×</button></div>' +
         '<label class="vh" for="q' + i + '">Savol matni</label><textarea class="inp" id="q' + i + '" data-f="q" rows="2" maxlength="300" placeholder="Savolni yozing">' + e(q.q) + '</textarea><div class="qe-o">' +
@@ -149,6 +187,7 @@
     route(h, app) {
       if (h === 'viktorina') return hub(app);
       if (h === 'viktorina-yangi') return editor(app, null);
+      if (h.startsWith('viktorina-yangi-')) return editor(app, null, h.slice(16));
       if (h.startsWith('viktorina-tahrir-')) return editor(app, h.slice(17));
       if (h.startsWith('oyin-')) return game(app, h.slice(5));
       KM.notFound();
