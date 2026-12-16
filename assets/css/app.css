@@ -751,6 +751,17 @@ body.present .ex{font-size:20px}
 .c0 .qo-l{background:#e5484d}.c1 .qo-l{background:#2f6bff}.c2 .qo-l{background:#e2a400}.c3 .qo-l{background:#12a150}
 .imp{padding:14px 18px;border-radius:16px;background:var(--tb);border:1.5px dashed var(--line);margin-bottom:16px}
 .imp summary{cursor:pointer;font-weight:700;color:var(--blueT)}
+.vb{margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);display:grid;gap:12px}
+.vb-h{margin:0;font-weight:700}
+.vb-g{display:grid;gap:6px}
+.vb-t{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.vb-l{display:flex;flex-wrap:wrap;gap:8px}
+.vb-b{font:inherit;font-weight:600;cursor:pointer;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--tb);color:inherit;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.vb-b small{font-weight:700;opacity:.7}
+.vb-b.vb-office{border-color:light-dark(#00b894,#00a888)}
+.vb-b.vb-ai{border-color:light-dark(#8e5cf0,#9d72f2)}
+.vb-b:hover{transform:translateY(-1px)}
+.vb-b.on::before{content:"✓"}
 .sticky-save{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
 
 body.lv-on .foot{display:none}

@@ -58,16 +58,17 @@
     const grades = KM.infGrades.filter(g => isAdmin() || (myInf && g.n === myInf.grade));
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#viktorina">← Viktorina</a><h1>' + (id ? 'Viktorinani tahrirlash' : 'Yangi viktorina') + '</h1></div></section>' +
       '<section class="band"><div class="wrap narrow"><div class="panel"><label class="lab" for="qt">Viktorina nomi</label><input class="inp" id="qt" maxlength="80" placeholder="Masalan: HTML teglari" value="' + e(title) + '">' +
+      (bank().length ? '<div class="vb"><p class="vb-h">Tayyor testlar: bosing, savollar pastga qo\'shiladi</p>' + SECS.map(([k, t]) => { const L = bank().filter(b => b.sec === k); return L.length ? '<div class="vb-g"><span class="vb-t">' + e(t) + '</span><div class="vb-l">' + L.map(b => '<button type="button" class="vb-b vb-' + e(k) + '" data-bank="' + e(b.id) + '">' + e(b.t.replace(/^[^:]+:\s*/, '').replace(/^./, c => c.toUpperCase())) + ' <small>' + b.qs.length + '</small></button>').join('') + '</div></div>' : ''; }).join('') + '</div>' : '') +
       (grades.length ? '<details class="imp"><summary>Informatika darsidan savollarni olish</summary><div class="row-f"><div><label class="lab" for="ig">Sinf</label><select class="inp" id="ig">' + grades.map(g => '<option value="' + g.n + '">' + g.n + '-sinf</option>').join('') + '</select></div><div style="flex:3 1 260px"><label class="lab" for="il">Dars</label><select class="inp" id="il"></select></div><div class="acts" style="margin:0"><button type="button" class="btn" id="iadd">Savollarni qo\'shish</button></div></div></details>' : '') +
-      '<details class="imp"><summary>Office va AI dasturlash savollarini olish</summary><div class="row-f"><div style="flex:3 1 260px"><label class="lab" for="bk">To\'plam yoki dars</label><select class="inp" id="bk">' +
+      '<details class="imp"><summary>Office va AI darslarining testlaridan olish</summary><div class="row-f"><div style="flex:3 1 260px"><label class="lab" for="bk">To\'plam yoki dars</label><select class="inp" id="bk">' +
         SECS.map(([k, t]) => { const L = bank().filter(b => b.sec === k); return L.length ? '<optgroup label="Tayyor to\'plam: ' + e(t) + '">' + L.map(b => '<option value="b:' + e(b.id) + '">' + e(b.t) + ' (' + b.qs.length + ')</option>').join('') + '</optgroup>' : ''; }).join('') +
         trackLessons().map(g => '<optgroup label="' + e(g.t) + ' darslari">' + g.ls.map(l => '<option value="l:' + e(l.k) + '">' + e(l.t.slice(0, 70)) + ' (' + l.n + ')</option>').join('') + '</optgroup>').join('') +
       '</select></div><div class="acts" style="margin:0"><button type="button" class="btn" id="badd">Savollarni qo\'shish</button></div></div></details>' +
       '</div><div id="qs"></div><div class="acts sticky-save"><button type="button" class="btn" id="qadd">+ Savol</button><button class="btn pri" id="qsave">Saqlash</button><button class="btn" id="qplay">Saqlash va boshlash ▶</button><span class="msg" id="qm" role="status"></span></div></div></section>';
     const fillLessons = () => { const g = KM.infGrades.find(g => g.n === +$('#ig').value); $('#il').innerHTML = g.lessons.filter(l => l.quiz.length).map(l => '<option value="' + l.n + '">' + l.n + '. ' + e(l.t.slice(0, 70)) + ' (' + l.quiz.length + ')</option>').join(''); };
     if (grades.length) { fillLessons(); $('#ig').onchange = fillLessons; $('#iadd').onclick = () => { sync(); const L = KM.infLesson($('#ig').value + '-' + $('#il').value); qs = qs.filter(q => q.q.trim()); L.l.quiz.forEach(q => qs.push({ q: q[0], o: q[1].slice(0, 4), a: q[2], t: 20 })); if (!$('#qt').value) $('#qt').value = L.l.t.slice(0, 80); draw(); }; }
-    $('#badd').onclick = () => {
-      sync(); const v = $('#bk').value, k = v.slice(2); let src, name;
+    const addFrom = v => {
+      sync(); const k = v.slice(2); let src, name;
       if (v[0] === 'b') { const B = bank().find(b => b.id === k); if (!B) return; src = B.qs; name = B.t; }
       else { const L = KM.lesson(k); if (!L) return; src = L.l.quiz; name = L.g.t + ': ' + L.l.t; }
       qs = qs.filter(q => q.q.trim()).concat(toLive(src));
@@ -75,6 +76,8 @@
       if (qs.length > 40) err($('#qm'), { message: 'Viktorinada ko\'pi bilan 40 ta savol bo\'ladi: hozir ' + qs.length + ' ta. Ortiqchasini o\'chiring.' }); else $('#qm').textContent = '';
       draw();
     };
+    $('#badd').onclick = () => addFrom($('#bk').value);
+    $$('[data-bank]').forEach(b => b.onclick = () => { addFrom('b:' + b.dataset.bank); b.classList.add('on'); const q = $$('.qe').pop(); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     const draw = () => {
       $('#qs').innerHTML = qs.map((q, i) => '<div class="qe" data-i="' + i + '"><div class="qe-h"><b>' + (i + 1) + '-savol</b><label class="vh" for="t' + i + '">Vaqt</label><select class="inp sm2" id="t' + i + '" data-f="t">' + TIMES.map(t => '<option value="' + t + '"' + (t === (q.t || 20) ? ' selected' : '') + '>' + t + ' soniya</option>').join('') + '</select><button type="button" class="ib" data-a="up" aria-label="Yuqoriga">↑</button><button type="button" class="ib" data-a="dup" aria-label="Nusxa">⧉</button><button type="button" class="ib del" data-a="rm" aria-label="O\'chirish">×</button></div>' +
         '<label class="vh" for="q' + i + '">Savol matni</label><textarea class="inp" id="q' + i + '" data-f="q" rows="2" maxlength="300" placeholder="Savolni yozing">' + e(q.q) + '</textarea><div class="qe-o">' +
