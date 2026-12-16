@@ -733,6 +733,8 @@ body.present .ex{font-size:20px}
 .qz{display:grid;gap:6px;align-content:start;padding:18px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--blue)}
 .qz b{font:700 17px/1.3 var(--hf)}
 .qz .acts{margin-top:10px;gap:8px}
+.qz.qz-office{border-top-color:light-dark(#00b894,#00a888)}
+.qz.qz-ai{border-top-color:light-dark(#8e5cf0,#9d72f2)}
 .qe{padding:18px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);margin-bottom:14px;display:grid;gap:10px}
 .qe-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .qe-h b{font:700 16px var(--hf);margin-right:auto}
