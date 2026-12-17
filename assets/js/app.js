@@ -82,8 +82,8 @@
     const top = $('#top'), u = me();
     top.hidden = !u; if (!u) return;
     const nav = KM.isStaff()
-      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar']]
-      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], KM.games && KM.games.public && ['oyinlar', 'O\'yinlar'], ['olimpiada', 'Olimpiada'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
+      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
+      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], KM.games && KM.games.public && ['oyinlar', 'O\'yinlar'], ['olimpiada', 'Olimpiada'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
     $('#xp').hidden = $('#streak').hidden = KM.isStaff();
     $('#xp').textContent = TXP() + ' XP';
@@ -668,6 +668,7 @@
     else if (p[0] === 'viktorina' || p[0] === 'oyin') { nav = 'viktorina'; KM.live.route(h, app); }
     else if (p[0] === 'topshiriqlar' || p[0] === 'topshiriq') { if (isAdmin()) { location.hash = 'admin-topshiriqlar'; return; } nav = 'topshiriqlar'; KM.work.student(h, app); }
     else if (p[0] === 'material') { nav = 'materiallar'; materialView(h.slice(9)); }
+    else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }
     else if (p[0] === 'takrorlash') { nav = 'bosh'; KM.quiz.review(app); }
     else if (p[0] === 'maydon') { nav = 'maydon'; p[1] ? maydonEd(p[1]) : maydon(); }
