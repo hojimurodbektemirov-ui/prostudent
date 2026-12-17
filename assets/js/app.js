@@ -643,6 +643,7 @@
   function route() {
     cleanup.forEach(f => f()); cleanup = []; document.body.classList.remove('full');
     const h = decodeURIComponent(location.hash.slice(1)) || '', p = h.split('-');
+    if (KM.robo && KM.robo.rails) KM.robo.rails(!!KM.session && !/^(ota-ona|tekshirish)-/.test(h), p[0] === 'robototexnika');
     if (/^ota-ona-[0-9a-f]{16}$/.test(h) || /^tekshirish-[0-9A-Za-z]{4,20}$/.test(h)) {
       header(); document.body.classList.toggle('public', !KM.session);
       if (p[0] === 'ota') KM.staff.parentPage(app, p[2]); else KM.staff.verifyPage(app, p[1]);
@@ -668,6 +669,7 @@
     else if (p[0] === 'viktorina' || p[0] === 'oyin') { nav = 'viktorina'; KM.live.route(h, app); }
     else if (p[0] === 'topshiriqlar' || p[0] === 'topshiriq') { if (isAdmin()) { location.hash = 'admin-topshiriqlar'; return; } nav = 'topshiriqlar'; KM.work.student(h, app); }
     else if (p[0] === 'material') { nav = 'materiallar'; materialView(h.slice(9)); }
+    else if (p[0] === 'robototexnika' && KM.robo && KM.robo.route) { nav = 'robototexnika'; KM.robo.route(h, app); }
     else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }
     else if (p[0] === 'takrorlash') { nav = 'bosh'; KM.quiz.review(app); }

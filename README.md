@@ -15,6 +15,8 @@
 
 **Dasturlash** (to'garaklar uchun): 1–11-daraja, 33 dars, kod avtomatik tekshiriladi, robot o'yini, sertifikat.
 
+**Robototexnika** (`#robototexnika`): 1–11-sinf ish rejasi (haftasiga 1 soat, 374 dars), CSTA 2026, ISTE, NGSS, UK D&T, Cambridge, WRO 2026 va FLL asosida. Interaktiv laboratoriya: Robot yo'li, Sensor yoki aktuator, Tishli uzatma, LED va Om qonuni, Chiziq kuzatuvchi (P/PD). Katta ekranda chap va o'ng tomonda uzun robotlar, telefonda pastki burchakda robot tugmasi. Ma'lumot: `content/robo-reja.js`.
+
 **Materiallar**: sayt havolasi (EduClub Typing Jungle, Scratch, Wordwall…), YouTube video, matn yoki fayl (PDF, rasm, 4 MB gacha). Material istalgan sinf va to'garaklarga biriktiriladi ("Barcha 3-sinflar" tugmasi bilan). O'quvchi uni platformaning ichida ochadi. Sayt boshqa sayt ichida ochilishni taqiqlasa, "Yangi oynada ochish" tugmasi chiqadi.
 
 **Admin panel**:
