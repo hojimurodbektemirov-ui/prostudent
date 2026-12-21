@@ -82,8 +82,8 @@
     const top = $('#top'), u = me();
     top.hidden = !u; if (!u) return;
     const nav = KM.isStaff()
-      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
-      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['olimpiada', 'Olimpiada'], (KM.savod || KM.games && KM.games.public) && ['savodxonlik', 'Savodxonlik'], KM.typing && ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
+      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], ['tezyozish', 'Tez yozish'], KM.ielts && ['ielts', 'IELTS'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
+      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['olimpiada', 'Olimpiada'], (KM.savod || KM.games && KM.games.public) && ['savodxonlik', 'Savodxonlik'], KM.typing && ['tezyozish', 'Tez yozish'], KM.ielts && ['ielts', 'IELTS'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
     $('#xp').hidden = $('#streak').hidden = KM.isStaff();
     $('#xp').textContent = TXP() + ' XP';
@@ -613,6 +613,7 @@
     else if (p[0] === 'viktorina' || p[0] === 'oyin') { nav = 'viktorina'; KM.live.route(h, app); }
     else if (p[0] === 'savodxonlik' && KM.savod) { nav = 'savodxonlik'; KM.savod.route(h, app); }
     else if (p[0] === 'tezyozish' && KM.typing) { nav = 'tezyozish'; KM.typing.route(h, app); }
+    else if (p[0] === 'ielts' && KM.ielts) { nav = 'ielts'; KM.ielts.route(h, app); }
     else if (p[0] === 'robototexnika' && KM.robo && KM.robo.route) { nav = 'robototexnika'; KM.robo.route(h, app); }
     else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }
