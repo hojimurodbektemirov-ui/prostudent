@@ -206,3 +206,4 @@ kbd{font:600 .85em var(--mono);background:var(--card);border:1px solid var(--lin
   .tf-btns button{min-width:120px}
   .net-d{min-width:58px;font-size:10px;padding:4px}.net-d span{font-size:20px}
 }
+.sv-band{font-size:19px;margin:0 0 12px}.sv-band span{font:600 14px Manrope,sans-serif;color:var(--mut);margin-left:6px}

@@ -71,7 +71,7 @@
   let stop = null;
   function page(app, id, lv0) {
     const g = G.find(x => x.id === id); if (!g) return KM.notFound();
-    const P = prog(g.id), base = g.sec || 'oyinlar', baseT = g.sec ? (KM.games.secName[g.sec] || g.sec) : 'O\'yinlar';
+    const P = prog(g.id), base = 'savodxonlik', baseT = 'Savodxonlik';
     let lv = lv0 && lv0 <= g.levels && unlocked(g, lv0) ? lv0 : (() => { for (let k = 1; k <= g.levels; k++) if (!P[k]) return unlocked(g, k) ? k : 1; return 1; })();
     app.innerHTML = '<section class="gm-top" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><div class="wrap gm-top-in"><a class="back" href="#' + base + '">← ' + e(baseT) + '</a><div class="gm-title"><span class="gm-art sm" aria-hidden="true"><span>' + g.ic + '</span></span><div><h1>' + e(g.t) + '</h1><p>' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</p></div></div>' +
       '<button class="gm-mute" id="gmute" aria-pressed="' + muted() + '" title="Tovush">' + (muted() ? '🔇' : '🔊') + '</button></div></section>' +
@@ -104,7 +104,7 @@
           if (!P[lv] || s > P[lv]) { P[lv] = s; st().save(); }
           SND.win(); pills();
           const last = lv >= g.levels, msg = s === 3 ? 'Ajoyib! Xatosiz!' : s === 2 ? 'Zo\'r natija!' : 'Uddaladingiz!';
-          res.innerHTML = '<div class="gm-res-in"><div class="gm-stars" aria-label="' + s + ' yulduz">' + [1, 2, 3].map(k => '<span class="' + (k <= s ? 'on' : '') + '" style="animation-delay:' + (k * .15) + 's">★</span>').join('') + '</div><h2>' + msg + '</h2><p>' + lv + '-bosqich tugadi' + (misses ? ' · xatolar: ' + misses : '') + '</p><div class="acts"><button class="btn" id="gagain">↻ Qayta o\'ynash</button>' + (last ? '<a class="btn pri" href="#' + base + '">' + (g.sec ? 'Boshqa amaliyotlar' : 'Boshqa o\'yinlar') + ' →</a>' : '<button class="btn pri" id="gnext">Keyingi bosqich →</button>') + '</div></div>' + (s === 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? confetti() : '');
+          res.innerHTML = '<div class="gm-res-in"><div class="gm-stars" aria-label="' + s + ' yulduz">' + [1, 2, 3].map(k => '<span class="' + (k <= s ? 'on' : '') + '" style="animation-delay:' + (k * .15) + 's">★</span>').join('') + '</div><h2>' + msg + '</h2><p>' + lv + '-bosqich tugadi' + (misses ? ' · xatolar: ' + misses : '') + '</p><div class="acts"><button class="btn" id="gagain">↻ Qayta o\'ynash</button>' + (last ? '<a class="btn pri" href="#' + base + (g.sec ? '' : '-oyinlar') + '">' + (g.sec ? 'Boshqa amaliyotlar' : 'Boshqa o\'yinlar') + ' →</a>' : '<button class="btn pri" id="gnext">Keyingi bosqich →</button>') + '</div></div>' + (s === 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? confetti() : '');
           res.hidden = false;
           $('#gagain').onclick = run;
           if ($('#gnext')) { $('#gnext').onclick = () => { lv++; run(); }; $('#gnext').focus(); }
@@ -125,5 +125,5 @@
     if (m) page(app, m[1], m[2] ? +m[2] : 0); else hub(app);
   }
 
-  KM.games = { public: true, add: g => G.push(g), list: G, route, canSee, U, SND, page, card, starsOf, secName: {} };
+  KM.games = { public: true, add: g => G.push(g), list: G, route, canSee, U, SND, page, card, starsOf, BANDS, secName: {} };
 })();
