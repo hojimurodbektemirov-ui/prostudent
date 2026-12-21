@@ -28,7 +28,7 @@ kbd{font:600 .85em var(--mono);background:var(--card);border:1px solid var(--lin
 .ty-card.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .ty-card.lock{opacity:.55;cursor:not-allowed}.ty-card.lock:hover{transform:none;border-color:var(--line)}
 .ty-card b{font:700 16px/1.25 var(--hf)}
-.ty-keys{display:flex;gap:6px}.ty-keys kbd{background:var(--fc,var(--zone));font-size:18px;padding:4px 11px}
+.ty-keys{display:flex;flex-wrap:wrap;gap:6px}.ty-keys kbd{background:var(--fc,var(--zone));font-size:18px;padding:4px 11px}
 .ty-r{font-size:13px;color:var(--mut);font-weight:600;display:flex;gap:8px;align-items:center}
 .ty-s{color:#e0a800;letter-spacing:1px}.ty-s em{font-style:normal;color:var(--line)}
 
@@ -144,7 +144,7 @@ kbd{font:600 .85em var(--mono);background:var(--card);border:1px solid var(--lin
 .mz-tab button{display:grid;gap:2px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
 .mz-tab button b{font:800 20px var(--hf)}.mz-tab button small{font:700 14px var(--mono);color:var(--mut);letter-spacing:.12em}
 .mz-tab button:hover{border-color:var(--blueT)}
-.mz-in{display:flex;gap:10px}.mz-in button{min-width:72px}
+.mz-in{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.mz-in button{min-width:72px}
 
 /* Portlar */
 .pt{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -204,6 +204,7 @@ kbd{font:600 .85em var(--mono);background:var(--card);border:1px solid var(--lin
   .pcb,.rgb,.pt{grid-template-columns:1fr}
   .pw-pair{grid-template-columns:1fr}
   .tf-btns button{min-width:120px}
-  .net-d{min-width:58px;font-size:10px;padding:4px}.net-d span{font-size:20px}
+  .net-map{aspect-ratio:3/4;max-height:560px}
+  .net-d{min-width:54px;max-width:84px;font-size:10px;line-height:1.15;padding:4px}.net-d span{font-size:20px}
 }
 .sv-band{font-size:19px;margin:0 0 12px}.sv-band span{font:600 14px Manrope,sans-serif;color:var(--mut);margin-left:6px}
