@@ -10,7 +10,7 @@
     ['xavfsizlik', '🛡️', 'Kiberxavfsizlik', 'Parol, firibgarlar va internetda xavfsiz yurish'],
     ['tarmoq', '🌐', 'Tarmoq va axborot', 'Qurilmalarni ulash va ma\'lumotni kodlash'],
     ['media', '🎨', 'Raqamli tasvir', 'Ekrandagi ranglar qanday hosil bo\'ladi'],
-    ['kichik', '🧸', 'Kichiklar uchun', 'Sichqoncha, shakllar va algoritmik fikrlash']
+    ['kichik', '🧸', 'Kichiklar uchun', 'Shakllar va sichqoncha. Boshqa o\'yinlar pastda: 1–4-sinf']
   ];
   const add = g => KM.games.add(Object.assign({ sec: SEC }, g));
 
@@ -363,20 +363,31 @@
 
   /* ======================= Bo'lim sahifasi ======================= */
   const mine = () => KM.games.list.filter(g => g.sec === SEC);
-  const kids = ['sichqon', 'robot', 'klav', 'xotira'];
-  function hub(app) {
-    const gs = mine(), st = gs.reduce((a, g) => a + KM.games.starsOf(g), 0), mx = gs.reduce((a, g) => a + g.levels * 3, 0);
-    app.innerHTML = '<section class="sv-hero"><div class="wrap sv-hero-in"><div><p class="pill-tag"><i></i>Kompyuter savodxonligi</p><h1>Savodxonlik</h1><p class="lead">Kompyuterni yig\'ish, portlar, tezkor tugmalar, kuchli parol, firibgarlarni tanish, tarmoq qurish va ranglar. Hammasi brauzerda, qo\'l bilan bajariladigan amaliyot.</p>' +
-      '<nav class="sv-mods" aria-label="Modullar">' + MODS.map(m => '<a href="#savodxonlik" data-m="' + m[0] + '">' + m[1] + ' ' + e(m[2]) + '</a>').join('') + '<a href="#tezyozish">⌨️ Tez yozish</a></nav></div>' +
-      '<div class="ty-stats"><div><b>★ ' + st + '</b><span>' + mx + ' ta<br>yulduzdan</span></div><div><b>' + gs.length + '</b><span>interaktiv<br>amaliyot</span></div></div></div></section>' +
+  const games = () => KM.games.list.filter(g => !g.sec);
+  const lsg = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (x) { return null; } };
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  function gamesBlock() {
+    const B = KM.games.BANDS; let f = lsg('km-g-band') || ''; if (f && !B[f]) f = '';
+    return '<div class="sv-sec" id="sv-oyinlar"><div class="sv-sh"><span class="sv-ic" aria-hidden="true">🎮</span><div><h2>O\'yinlar</h2><p class="muted">Algoritm, ikkilik sanoq, mantiq, xavfsizlik va klaviatura: sinflar bo\'yicha ' + games().length + ' ta o\'yin</p></div></div>' +
+      '<div class="gm-filter" role="tablist" aria-label="Sinflar">' + [['', 'Hammasi']].concat(Object.entries(B).map(([k, v]) => [k, v[0]])).map(([k, t]) => '<button role="tab" class="st-tab' + (f === k ? ' on' : '') + '" data-b="' + k + '" aria-selected="' + (f === k) + '">' + t + '</button>').join('') + '</div>' +
+      Object.entries(B).filter(([k]) => !f || f === k).map(([k, v]) => { const gs = games().filter(g => g.band === k); return gs.length ? '<div class="gm-sec"><h3 class="sv-band">' + v[1] + ' <span>' + v[0] + '</span></h3><div class="gm-grid">' + gs.map(KM.games.card).join('') + '</div></div>' : ''; }).join('') + '</div>';
+  }
+  function hub(app, focus) {
+    const all = KM.games.list, st = all.reduce((a, g) => a + KM.games.starsOf(g), 0), mx = all.reduce((a, g) => a + g.levels * 3, 0);
+    app.innerHTML = '<section class="sv-hero"><div class="wrap sv-hero-in"><div><p class="pill-tag"><i></i>Kompyuter savodxonligi va o\'yinlar</p><h1>Savodxonlik</h1><p class="lead">Kompyuterni yig\'ish, portlar, tezkor tugmalar, kuchli parol, firibgarlarni tanish, tarmoq qurish, ranglar va informatika o\'yinlari. Hammasi brauzerda, qo\'l bilan bajariladigan amaliyot.</p>' +
+      '<nav class="sv-mods" aria-label="Modullar">' + MODS.map(m => '<a href="#savodxonlik" data-m="' + m[0] + '">' + m[1] + ' ' + e(m[2]) + '</a>').join('') + '<a href="#savodxonlik" data-m="oyinlar">🎮 O\'yinlar</a><a href="#tezyozish">⌨️ Tez yozish</a></nav></div>' +
+      '<div class="ty-stats"><div><b>★ ' + st + '</b><span>' + mx + ' ta<br>yulduzdan</span></div><div><b>' + mine().length + '</b><span>interaktiv<br>amaliyot</span></div><div><b>' + games().length + '</b><span>informatika<br>o\'yini</span></div></div></div></section>' +
       '<section class="band"><div class="wrap">' + MODS.map(m => {
-        let list = gs.filter(g => g.mod === m[0]);
-        if (m[0] === 'kichik') list = list.concat(KM.games.list.filter(g => kids.includes(g.id)));
+        const list = mine().filter(g => g.mod === m[0]);
         return list.length ? '<div class="sv-sec" id="sv-' + m[0] + '"><div class="sv-sh"><span class="sv-ic" aria-hidden="true">' + m[1] + '</span><div><h2>' + e(m[2]) + '</h2><p class="muted">' + e(m[3]) + '</p></div></div><div class="gm-grid">' + list.map(KM.games.card).join('') + '</div></div>' : '';
-      }).join('') + '</div></section>';
-    $$('.sv-mods [data-m]', app).forEach(a => a.onclick = ev => { ev.preventDefault(); const t = $('#sv-' + a.dataset.m); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+      }).join('') + '<div id="sv-gm">' + gamesBlock() + '</div></div></section>';
+    $$('.sv-mods [data-m]', app).forEach(a => a.onclick = ev => { ev.preventDefault(); const t = $('#sv-' + a.dataset.m); if (t) t.scrollIntoView({ behavior: smooth() }); });
+    const wire = () => $$('#sv-gm .gm-filter [data-b]').forEach(b => b.onclick = () => { lsg('km-g-band', b.dataset.b); $('#sv-gm').innerHTML = gamesBlock(); wire(); });
+    wire();
+    if (focus) { const t = $('#sv-' + focus); if (t) setTimeout(() => t.scrollIntoView(), 0); }
   }
   function route(h, app) {
+    if (h === 'savodxonlik-oyinlar') return hub(app, 'oyinlar');
     const m = /^savodxonlik-([a-z0-9]+)(?:-(\d+))?$/.exec(h);
     if (m && mine().some(g => g.id === m[1])) KM.games.page(app, m[1], m[2] ? +m[2] : 0); else hub(app);
   }
