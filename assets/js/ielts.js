@@ -28,18 +28,20 @@
     [/\bchilds\b/gi, 'children', 'Ko\'plik shakli: child → children.'],
     [/\bpeoples\b/gi, 'people', '"people" o\'zi ko\'plik.'],
     [/\bmore (better|easier|bigger|faster|cheaper)\b/gi, null, 'Qiyosiy darajada "more" ortiqcha.'],
-    [/\b(he|she|it) (have|do|go|want|make|use)\b/gi, null, 'He/she/it bilan fe\'lga -s qo\'shiladi (has, does, goes…).'],
+    [/\b(he|she|it) (have|do|go|want|make|use)\b/gi, null, 'He/she/it bilan fe\'lga -s qo\'shiladi (has, does, goes…).', /\b(does|did|do|can|could|will|would|should|shall|may|might|must|let|lets|make|makes|help|helps|to|see|watch|hear)\s+$/i],
     [/\b(don't|doesn't|didn't) (has|does|goes|wants)\b/gi, null, 'do/does/did dan keyin fe\'lning asosiy shakli.'],
     [/\binformations\b/gi, 'information', '"information" sanalmaydi.'],
     [/\badvices\b/gi, 'advice', '"advice" sanalmaydi.'],
     [/\bhomeworks\b/gi, 'homework', '"homework" sanalmaydi.'],
     [/\bmore and more\s+more\b/gi, 'more and more', 'Takror.'],
     [/\bi\b(?=[\s,.'])/g, 'I', '"I" doim katta harf bilan.'],
-    [/\ba (?=[aeiou]\w)/gi, 'an', 'Unli tovushdan oldin "an".'],
+    [/\ba (?!uni|use|usu|uti|ure|eu|one\b|once)(?=[aeiou]\w)/gi, 'an', 'Unli tovushdan oldin "an".'],
     [/\bpeople is\b/gi, 'people are', '"people" ko\'plik: are.'],
     [/\bdepend of\b/gi, 'depend on', 'depend + on.'],
     [/\bdiscuss about\b/gi, 'discuss', '"discuss" dan keyin about kerak emas.']
   ];
+  /* Birinchi haqiqiy xatoni topish: skip — oldingi so'z (masalan "Does it have", "Can she go") bo'lsa, bu xato emas. */
+  const findErr = (text, re, skip) => { const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); let m; while ((m = g.exec(text))) { if (!skip || !skip.test(text.slice(Math.max(0, m.index - 12), m.index))) return m; } return null; };
   const fixOf = (re, m, good) => {
     if (good) return m[0][0] === m[0][0].toUpperCase() && good !== 'I' ? good[0].toUpperCase() + good.slice(1) : good;
     const s = m[0];
@@ -57,7 +59,7 @@
     const avgLen = sentences.length ? n / sentences.length : 0;
     const uniq = new Set(words.map(x => x.toLowerCase().replace(/[^a-z']/g, ''))).size, ttr = n ? uniq / n : 0;
     const mistakes = [];
-    ERRORS.forEach(([re, good, why]) => { const m = text.match(new RegExp(re.source, re.flags.replace('g', ''))); if (m) mistakes.push({ bad: m[0], good: fixOf(re, m, good), why }); });
+    ERRORS.forEach(([re, good, why, skip]) => { const m = findErr(text, re, skip); if (m) mistakes.push({ bad: m[0], good: fixOf(re, m, good), why }); });
     const overused = BASIC.map(b => ({ b, c: (lower.match(new RegExp('\\b' + b + '\\b', 'g')) || []).length })).filter(x => x.c >= 3);
     const t1 = w.task === 'Task 1';
     const trendWords = ['increase', 'increased', 'rose', 'fell', 'decrease', 'decreased', 'declined', 'peak', 'remained', 'doubled', 'stable', 'gradually', 'sharply', 'slightly'].filter(x => lower.includes(x)).length;
@@ -101,7 +103,7 @@
     const hits = (card.phrases || []).filter(p => { const k = p.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(w => w.length > 3); return k.length && k.filter(w => lower.includes(' ' + w + ' ')).length >= Math.ceil(k.length * .7); });
     const complex = COMPLEX.filter(re => re.test(lower)).length;
     const mistakes = [];
-    ERRORS.slice(0, 9).forEach(([re, good, why]) => { const m = text.match(new RegExp(re.source, re.flags.replace('g', ''))); if (m) mistakes.push({ bad: m[0], good: fixOf(re, m, good), why }); });
+    ERRORS.slice(0, 9).forEach(([re, good, why, skip]) => { const m = findErr(text, re, skip); if (m) mistakes.push({ bad: m[0], good: fixOf(re, m, good), why }); });
     const pace = typed ? .5 : wpm >= 110 && wpm <= 170 ? 1 : wpm >= 85 ? .5 : 0;
     const fc = half(3.5 + Math.min(seconds / 120, 1) * 2 + pace + Math.min(links.length, 6) * .3 - Math.min(fillers / Math.max(n / 50, 1), 3) * .4);
     const lr = half(3.5 + ttr * 3.5 + Math.min(longW / Math.max(n, 1) * 20, 1.5) + Math.min(hits.length, 3) * .4);
