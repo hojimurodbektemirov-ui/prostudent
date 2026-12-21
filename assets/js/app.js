@@ -82,8 +82,8 @@
     const top = $('#top'), u = me();
     top.hidden = !u; if (!u) return;
     const nav = KM.isStaff()
-      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['admin-topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
-      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], KM.games && KM.games.public && ['oyinlar', 'O\'yinlar'], ['olimpiada', 'Olimpiada'], ['topshiriqlar', 'Topshiriqlar'], ['viktorina', 'Viktorina'], ['materiallar', 'Materiallar'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
+      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], ['tezyozish', 'Tez yozish'], ['oyinlar', 'O\'yinlar'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
+      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], KM.games && KM.games.public && ['oyinlar', 'O\'yinlar'], ['olimpiada', 'Olimpiada'], KM.savod && ['savodxonlik', 'Savodxonlik'], KM.typing && ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
     $('#xp').hidden = $('#streak').hidden = KM.isStaff();
     $('#xp').textContent = TXP() + ' XP';
@@ -162,10 +162,10 @@
     const nx = hasCourse('dasturlash') ? nextLesson() : null;
     app.innerHTML = '<section class="hero grid-bg"><div class="wrap hero-in"><div class="hero-t">' +
       '<p class="pill-tag"><i></i>' + (u.class_name ? e(u.class_name) + ' sinf' : 'O\'quvchi') + (groups().filter(g => g.kind === 'togarak').length ? ' · ' + groups().filter(g => g.kind === 'togarak').map(g => e(g.name)).join(', ') : '') + '</p>' +
-      '<h1>Salom, ' + e(first) + '! Bugun nimani <span class="hl">o\'rganamiz?</span></h1><p class="lead">Darslar, testlar, materiallar va kod yozish — hammasi shu yerda. Boshqa saytga o\'tish shart emas.</p><div class="acts">' +
+      '<h1>Salom, ' + e(first) + '! Bugun nimani <span class="hl">o\'rganamiz?</span></h1><p class="lead">Darslar, testlar, o\'yinlar va kod yozish — hammasi shu yerda. Boshqa saytga o\'tish shart emas.</p><div class="acts">' +
       (infNext ? '<a class="btn pri big" href="#infdars-' + ig + '-' + infNext.n + '">Informatika: ' + infNext.n + '-dars <span aria-hidden="true">→</span></a>' : '') +
       (nx ? '<a class="btn ' + (infNext ? 'ghost' : 'pri') + ' big" href="#dars-' + nx.id + '">Dasturlash: ' + e(nx.l.t) + '</a>' : '') +
-      (!infNext && !nx ? '<a class="btn pri big" href="#materiallar">Materiallarni ochish</a>' : '') + '<a class="btn ghost big" href="#viktorina">Viktorinaga kirish (PIN)</a>' + (Object.keys(S().wrong || {}).length ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + Object.keys(S().wrong).length + ')</a>' : '') + '</div>' +
+      (!infNext && !nx ? '<a class="btn pri big" href="#savodxonlik">Savodxonlik amaliyotlari</a>' : '') + '<a class="btn ghost big" href="#viktorina">Viktorinaga kirish (PIN)</a>' + (Object.keys(S().wrong || {}).length ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + Object.keys(S().wrong).length + ')</a>' : '') + '</div>' +
       '<div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' + (d => '<div class="goal"><div class="goal-h"><span>Bugungi maqsad</span><b>' + Math.min(d, 50) + ' / 50 XP</b></div><div class="goal-t"><i style="width:' + Math.min(100, d * 2) + '%"></i></div>' + (d >= 50 ? '<small>Bugungi maqsad bajarildi! 🎯</small>' : '') + '</div>')(S().day && S().day.d === new Date().toDateString() ? S().day.xp : 0) + '</div>' +
       '<div class="hero-v"><div class="polaroid tilt-r">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + (u.class_name ? ' · ' + e(u.class_name) : '') + '</span></div>' +
       '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>' + e(u.login) + '@prostudent: ~</span></div><div class="term-b mono"><p class="cmd"><b>$</b> prostudent --men</p><p class="cmt"># ' + e(u.full_name) + '</p>' +
@@ -175,7 +175,7 @@
       '<div class="sticker-tag">' + lvl() + '-daraja<small>' + TXP() + ' XP</small></div></div></div></section>' +
       '<section class="band"><div class="wrap"><h2 class="sub0">Mening guruhlarim</h2><div class="grp-grid">' + (groups().length ? groups().map(g => {
         const links = (g.courses || []).map(c => c === 'informatika' && g.kind === 'sinf' && KM.infGrades.some(x => x.n === g.grade) ? '<a class="btn sm" href="#inf-' + g.grade + '">Informatika</a>' : c === 'dasturlash' ? '<a class="btn sm" href="#dasturlash">Dasturlash</a>' : '').join('');
-        return '<div class="grp ' + g.kind + '"><span class="grp-k">' + (g.kind === 'sinf' ? 'Sinf' : 'To\'garak') + '</span><b>' + e(g.name) + '</b><span class="muted">' + (g.kind === 'sinf' ? g.grade + '-sinf dasturi' : g.grade + '-daraja') + '</span><div class="acts">' + links + '<a class="btn sm" href="#materiallar-' + e(g.id) + '">Materiallar</a></div></div>';
+        return '<div class="grp ' + g.kind + '"><span class="grp-k">' + (g.kind === 'sinf' ? 'Sinf' : 'To\'garak') + '</span><b>' + e(g.name) + '</b><span class="muted">' + (g.kind === 'sinf' ? g.grade + '-sinf dasturi' : g.grade + '-daraja') + '</span><div class="acts">' + links + '</div></div>';
       }).join('') : '<div class="empty-s"><p>Siz hali hech qaysi sinf yoki to\'garakka biriktirilmagansiz. O\'qituvchingizga ayting.</p></div>') + '</div>' +
       KM.olymp.section() + '</div></section>';
   }
@@ -431,61 +431,6 @@
     cleanup.push(() => { document.removeEventListener('fullscreenchange', onFs); document.body.classList.remove('present'); });
   }
   /* Umumiy test bloki: questions = [[savol, [variantlar], to'g'ri_indeks, izoh], ...] */
-  /* ---------- Materiallar ---------- */
-  const MK = { link: ['Sayt', '↗'], video: ['Video', '▶'], text: ['Matn', '¶'], file: ['Fayl', '⇩'] };
-  const gname = id => { const g = groups().find(g => g.id === id) || (KM._allGroups || []).find(g => g.id === id); return g ? g.name : null; };
-  function matCard(m) {
-    const gs = (m.group_ids || []).map(gname).filter(Boolean);
-    return '<a class="mat k-' + m.kind + '" href="#material-' + e(m.id) + '"><span class="mat-i" aria-hidden="true">' + MK[m.kind][1] + '</span><span class="mat-b"><small>' + MK[m.kind][0] + (m.file ? ' · ' + e(m.file.name) : '') + '</small><b>' + e(m.title) + '</b>' + (m.body && m.kind !== 'text' ? '<span>' + e(m.body.slice(0, 110)) + '</span>' : '') + (gs.length ? '<span class="mat-g">' + gs.map(e).join(' · ') + '</span>' : '') + '</span></a>';
-  }
-  KM.matCard = matCard;
-  async function materials(gid) {
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><p class="pill-tag"><i></i>Saytlar, videolar, matn va fayllar</p><h1>Materiallar</h1><p class="lead">O\'qituvchi sinfingiz va to\'garaklaringiz uchun qo\'shgan materiallar. Hammasi shu yerning o\'zida ochiladi.</p></div>' + (isAdmin() ? '<div class="acts"><a class="btn pri" href="#admin-materiallar">Materiallarni boshqarish</a></div>' : '') + '</div></section><section class="band"><div class="wrap"><div id="mf"></div><div class="mat-grid" id="ml"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></div></section>';
-    let ms; try { ms = await KM.api.materials(); } catch (x) { $('#ml').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
-    const gs = isAdmin() ? [] : groups();
-    let cur = gid || '';
-    const draw = () => {
-      const list = cur ? ms.filter(m => (m.group_ids || []).includes(cur)) : ms;
-      $('#ml').innerHTML = list.length ? list.map(matCard).join('') : '<div class="empty-s"><p>Bu yerda hozircha material yo\'q.</p></div>';
-      $('#mf').innerHTML = gs.length > 1 ? '<div class="chipf">' + [['', 'Hammasi']].concat(gs.map(g => [g.id, g.name])).map(x => '<button class="' + (x[0] === cur ? 'on' : '') + '" data-g="' + e(x[0]) + '">' + e(x[1]) + '</button>').join('') + '</div>' : '';
-      $$('#mf button').forEach(b => b.onclick = () => { cur = b.dataset.g; draw(); });
-    };
-    draw();
-  }
-  /* Mashhur platformalar havolasini "ichida ochiladigan" ko'rinishga o'tkazish */
-  const embedUrl = u => {
-    u = String(u || '').trim(); let m;
-    if ((m = u.match(/scratch\.mit\.edu\/projects\/(\d+)/))) return 'https://scratch.mit.edu/projects/' + m[1] + '/embed';
-    if ((m = u.match(/docs\.google\.com\/presentation\/d\/([\w-]+)/))) return 'https://docs.google.com/presentation/d/' + m[1] + '/embed?start=false&loop=false';
-    if ((m = u.match(/docs\.google\.com\/(document|spreadsheets)\/d\/([\w-]+)/))) return 'https://docs.google.com/' + m[1] + '/d/' + m[2] + '/preview';
-    if ((m = u.match(/docs\.google\.com\/forms\/d\/e\/([\w-]+)/))) return 'https://docs.google.com/forms/d/e/' + m[1] + '/viewform?embedded=true';
-    if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
-    if ((m = u.match(/(?:www\.)?tinkercad\.com\/things\/([\w-]+)/))) return 'https://www.tinkercad.com/embed/' + m[1];
-    if ((m = u.match(/canva\.com\/design\/([\w-]+)\/([\w-]+)/))) return 'https://www.canva.com/design/' + m[1] + '/' + m[2] + '/view?embed';
-    return u;
-  };
-  KM.embedUrl = embedUrl;
-  const ytId = u => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m && m[1]; };
-  async function materialView(id) {
-    app.innerHTML = '<div class="splash grid-bg"><span class="caret"></span></div>';
-    let ms; try { ms = await KM.api.materials(); } catch (x) { return notFound(); }
-    const m = ms.find(x => x.id === id); if (!m) return notFound();
-    let body = '';
-    if (m.kind === 'link') body = '<div class="frame-wrap"><iframe src="' + e(KM.safeUrl(embedUrl(m.url))) + '" title="' + e(m.title) + '" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="muted fr-note">Sayt bu oynada ko\'rinmasa (ba\'zi saytlar boshqa sayt ichida ochilishga ruxsat bermaydi), yuqoridagi "Yangi oynada ochish" tugmasini bosing.</p>';
-    else if (m.kind === 'video') { const y = ytId(m.url); body = y ? '<div class="frame-wrap vid"><iframe src="https://www.youtube-nocookie.com/embed/' + y + '" title="' + e(m.title) + '" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' : /\.(mp4|webm|ogg)(\?|$)/i.test(m.url) ? '<video class="vid-el" controls src="' + e(KM.safeUrl(m.url)) + '"></video>' : '<div class="frame-wrap vid"><iframe src="' + e(KM.safeUrl(m.url)) + '" title="' + e(m.title) + '" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation" allowfullscreen></iframe></div>'; }
-    else if (m.kind === 'file') body = '<div id="fv" class="fv"><p class="muted">Fayl yuklanmoqda…</p></div>';
-    app.innerHTML = '<div class="lbar"><div class="lbar-in"><a class="back" href="#materiallar">← Materiallar</a><h1 class="lt">' + e(m.title) + '</h1>' + ((m.kind === 'link' || m.kind === 'video') ? '<a class="btn sm ghost" href="' + e(KM.safeUrl(m.url)) + '" target="_blank" rel="noopener">Yangi oynada ochish ↗</a>' : '') + '</div></div>' +
-      '<section class="band mat-view"><div class="wrap">' + (m.body ? '<div class="theory mat-body">' + KM.md(m.body) + '</div>' : '') + body + '</div></section>';
-    if (m.kind === 'file' && m.file) {
-      try {
-        const f = await KM.api.fileBlob(m.file.id), url = URL.createObjectURL(f.blob), fv = $('#fv');
-        if (!fv) return;
-        const dl = '<a class="btn pri" href="' + url + '" download="' + e(f.name) + '">Yuklab olish: ' + e(f.name) + '</a>';
-        fv.innerHTML = (/^image\//.test(f.mime) ? '<img class="fv-img" src="' + url + '" alt="' + e(f.name) + '">' : /pdf$/.test(f.mime) ? '<div class="frame-wrap"><iframe src="' + url + '" title="' + e(f.name) + '"></iframe></div>' : /^video\//.test(f.mime) ? '<video class="vid-el" controls src="' + url + '"></video>' : /^audio\//.test(f.mime) ? '<audio controls src="' + url + '"></audio>' : '<p class="muted">Bu faylni brauzerda ko\'rsatib bo\'lmaydi, yuklab olib oching.</p>') + '<div class="acts">' + dl + '</div>';
-        cleanup.push(() => URL.revokeObjectURL(url));
-      } catch (x) { const fv = $('#fv'); if (fv) fv.innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; }
-    }
-  }
 
   /* ---------- Kod maydoni (playground) ---------- */
   const TPL = {
@@ -653,7 +598,7 @@
     if (!KM.session) { loginView(KM._needSetup); return; }
     if (p[0] === 'kirish') { location.hash = isAdmin() ? 'admin' : 'bosh'; return; }
     let nav = p[0] || 'bosh';
-    if (p[0] === 'admin') { if (!isAdmin()) { location.hash = 'bosh'; return; } nav = /^admin-(topshiriq|jurnal)/.test(h) ? 'admin-topshiriqlar' : h === 'admin-statistika' ? 'admin-statistika' : 'admin'; KM.admin.route(h, app); }
+    if (p[0] === 'admin') { if (!isAdmin()) { location.hash = 'bosh'; return; } nav = h === 'admin-statistika' ? 'admin-statistika' : 'admin'; KM.admin.route(h, app); }
     else if (p[0] === 'dasturlash') { nav = 'dasturlash'; codingHome(); }
     else if (p[0] === 'sinf') { nav = 'dasturlash'; grade(+p[1]); }
     else if (p[0] === 'kurs') { nav = 'dasturlash'; grade(p[1]); }
@@ -665,10 +610,9 @@
     else if (p[0] === 'informatika') { nav = 'informatika'; infIndex(); }
     else if (p[0] === 'inf') { nav = 'informatika'; infGradePage(+p[1]); }
     else if (p[0] === 'infdars') { nav = 'informatika'; infLessonPage(p[1] + '-' + p[2]); }
-    else if (p[0] === 'materiallar') { nav = 'materiallar'; materials(h.slice(12)); }
     else if (p[0] === 'viktorina' || p[0] === 'oyin') { nav = 'viktorina'; KM.live.route(h, app); }
-    else if (p[0] === 'topshiriqlar' || p[0] === 'topshiriq') { if (isAdmin()) { location.hash = 'admin-topshiriqlar'; return; } nav = 'topshiriqlar'; KM.work.student(h, app); }
-    else if (p[0] === 'material') { nav = 'materiallar'; materialView(h.slice(9)); }
+    else if (p[0] === 'savodxonlik' && KM.savod) { nav = 'savodxonlik'; KM.savod.route(h, app); }
+    else if (p[0] === 'tezyozish' && KM.typing) { nav = 'tezyozish'; KM.typing.route(h, app); }
     else if (p[0] === 'robototexnika' && KM.robo && KM.robo.route) { nav = 'robototexnika'; KM.robo.route(h, app); }
     else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }

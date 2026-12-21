@@ -50,19 +50,19 @@
 
   const canSee = () => KM.games.public || KM.isStaff();
   const unlocked = (g, k) => KM.isStaff() || k === 1 || !!prog(g.id)[k - 1];
-  const card = g => { const s = starsOf(g), mx = g.levels * 3; return '<a class="gm-card-l" href="#oyinlar-' + g.id + '" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><span class="gm-art" aria-hidden="true"><span>' + g.ic + '</span></span><span class="gm-meta"><span class="gm-tag">' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</span><b>' + e(g.t) + '</b><span class="gm-d">' + e(g.d) + '</span><span class="gm-st"><span class="gm-bar"><i style="width:' + Math.round(s / mx * 100) + '%"></i></span><span>★ ' + s + '/' + mx + '</span></span></span></a>'; };
+  const card = g => { const s = starsOf(g), mx = g.levels * 3; return '<a class="gm-card-l" href="#' + (g.sec || 'oyinlar') + '-' + g.id + '" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><span class="gm-art" aria-hidden="true"><span>' + g.ic + '</span></span><span class="gm-meta"><span class="gm-tag">' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</span><b>' + e(g.t) + '</b><span class="gm-d">' + e(g.d) + '</span><span class="gm-st"><span class="gm-bar"><i style="width:' + Math.round(s / mx * 100) + '%"></i></span><span>★ ' + s + '/' + mx + '</span></span></span></a>'; };
   const testBar = () => KM.games.public ? '' : '<div class="gm-test" role="note"><b>TEST REJIMI</b> · Bu bo\'limni hozircha faqat adminlar va o\'qituvchilar ko\'radi. Yoqsa, o\'quvchilar uchun ochamiz.</div>';
 
   /* ---------- Bosh sahifa ---------- */
   function hub(app) {
     let f = ls('km-g-band') || '';
     if (f && !BANDS[f]) f = '';
-    const total = G.reduce((a, g) => a + starsOf(g), 0), max = G.reduce((a, g) => a + g.levels * 3, 0);
-    app.innerHTML = '<section class="gm-hero"><div class="wrap gm-hero-in"><div>' + testBar() + '<p class="pill-tag"><i></i>Informatika o\'yinlari</p><h1>O\'ynab o\'rganamiz!</h1><p class="lead">Kompyuter, algoritm, ikkilik sanoq, xavfsizlik va dasturlashni o\'yin orqali mustahkamlaydigan ' + G.length + ' ta o\'yin. Har birida osondan qiyinga boradigan bosqichlar bor.</p>' +
+    const OG = G.filter(g => !g.sec), total = OG.reduce((a, g) => a + starsOf(g), 0), max = OG.reduce((a, g) => a + g.levels * 3, 0);
+    app.innerHTML = '<section class="gm-hero"><div class="wrap gm-hero-in"><div>' + testBar() + '<p class="pill-tag"><i></i>Informatika o\'yinlari</p><h1>O\'ynab o\'rganamiz!</h1><p class="lead">Kompyuter, algoritm, ikkilik sanoq, xavfsizlik va dasturlashni o\'yin orqali mustahkamlaydigan ' + OG.length + ' ta o\'yin. Har birida osondan qiyinga boradigan bosqichlar bor.</p>' +
       '<ul class="gm-chips"><li>🎯 Sinflar bo\'yicha</li><li>⭐ Har bosqichda 3 tagacha yulduz</li><li>📱 Telefonda ham ishlaydi</li><li>🔊 Tovushli</li></ul></div>' +
       '<div class="gm-hero-st"><b>★ ' + total + '</b><span>' + max + ' ta yulduzdan</span></div></div></section>' +
       '<section class="band"><div class="wrap"><div class="gm-filter" role="tablist" aria-label="Sinflar">' + [['', 'Hammasi']].concat(Object.entries(BANDS).map(([k, v]) => [k, v[0]])).map(([k, t]) => '<button role="tab" class="st-tab' + (f === k ? ' on' : '') + '" data-b="' + k + '" aria-selected="' + (f === k) + '">' + t + '</button>').join('') + '</div>' +
-      Object.entries(BANDS).filter(([k]) => !f || f === k).map(([k, v]) => { const gs = G.filter(g => g.band === k); return gs.length ? '<div class="gm-sec"><h2>' + v[1] + ' <span>' + v[0] + '</span></h2><div class="gm-grid">' + gs.map(card).join('') + '</div></div>' : ''; }).join('') +
+      Object.entries(BANDS).filter(([k]) => !f || f === k).map(([k, v]) => { const gs = OG.filter(g => g.band === k); return gs.length ? '<div class="gm-sec"><h2>' + v[1] + ' <span>' + v[0] + '</span></h2><div class="gm-grid">' + gs.map(card).join('') + '</div></div>' : ''; }).join('') +
       '</div></section>';
     $$('.gm-filter [data-b]').forEach(b => b.onclick = () => { ls('km-g-band', b.dataset.b); hub(app); });
   }
@@ -71,9 +71,9 @@
   let stop = null;
   function page(app, id, lv0) {
     const g = G.find(x => x.id === id); if (!g) return KM.notFound();
-    const P = prog(g.id);
+    const P = prog(g.id), base = g.sec || 'oyinlar', baseT = g.sec ? (KM.games.secName[g.sec] || g.sec) : 'O\'yinlar';
     let lv = lv0 && lv0 <= g.levels && unlocked(g, lv0) ? lv0 : (() => { for (let k = 1; k <= g.levels; k++) if (!P[k]) return unlocked(g, k) ? k : 1; return 1; })();
-    app.innerHTML = '<section class="gm-top" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><div class="wrap gm-top-in"><a class="back" href="#oyinlar">← O\'yinlar</a><div class="gm-title"><span class="gm-art sm" aria-hidden="true"><span>' + g.ic + '</span></span><div><h1>' + e(g.t) + '</h1><p>' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</p></div></div>' +
+    app.innerHTML = '<section class="gm-top" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><div class="wrap gm-top-in"><a class="back" href="#' + base + '">← ' + e(baseT) + '</a><div class="gm-title"><span class="gm-art sm" aria-hidden="true"><span>' + g.ic + '</span></span><div><h1>' + e(g.t) + '</h1><p>' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</p></div></div>' +
       '<button class="gm-mute" id="gmute" aria-pressed="' + muted() + '" title="Tovush">' + (muted() ? '🔇' : '🔊') + '</button></div></section>' +
       '<section class="band gm-band"><div class="wrap gm-wrap">' + testBar() + '<div class="gm-lv" role="tablist" aria-label="Bosqichlar"></div>' +
       '<div class="gm-box"><div class="gm-how"><p id="gmsay" aria-live="polite"></p>' + (VOICE ? '<button class="gm-voice" id="gmvoice" title="Ovoz bilan eshitish">🔈</button>' : '') + '</div>' +
@@ -99,12 +99,12 @@
         step(i, n) { $('#gmbar').style.width = Math.round(i / n * 100) + '%'; $('#gmstep').textContent = i + ' / ' + n; },
         say(t, voice) { $('#gmsay').innerHTML = t; if (voice) speak($('#gmsay').textContent); },
         done(stars) {
-          if (finished) return; finished = true;
+          if (finished || !stage.isConnected) return; finished = true;
           const s = stars || (misses === 0 ? 3 : misses <= 2 ? 2 : 1);
           if (!P[lv] || s > P[lv]) { P[lv] = s; st().save(); }
           SND.win(); pills();
           const last = lv >= g.levels, msg = s === 3 ? 'Ajoyib! Xatosiz!' : s === 2 ? 'Zo\'r natija!' : 'Uddaladingiz!';
-          res.innerHTML = '<div class="gm-res-in"><div class="gm-stars" aria-label="' + s + ' yulduz">' + [1, 2, 3].map(k => '<span class="' + (k <= s ? 'on' : '') + '" style="animation-delay:' + (k * .15) + 's">★</span>').join('') + '</div><h2>' + msg + '</h2><p>' + lv + '-bosqich tugadi' + (misses ? ' · xatolar: ' + misses : '') + '</p><div class="acts"><button class="btn" id="gagain">↻ Qayta o\'ynash</button>' + (last ? '<a class="btn pri" href="#oyinlar">Boshqa o\'yinlar →</a>' : '<button class="btn pri" id="gnext">Keyingi bosqich →</button>') + '</div></div>' + (s === 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? confetti() : '');
+          res.innerHTML = '<div class="gm-res-in"><div class="gm-stars" aria-label="' + s + ' yulduz">' + [1, 2, 3].map(k => '<span class="' + (k <= s ? 'on' : '') + '" style="animation-delay:' + (k * .15) + 's">★</span>').join('') + '</div><h2>' + msg + '</h2><p>' + lv + '-bosqich tugadi' + (misses ? ' · xatolar: ' + misses : '') + '</p><div class="acts"><button class="btn" id="gagain">↻ Qayta o\'ynash</button>' + (last ? '<a class="btn pri" href="#' + base + '">' + (g.sec ? 'Boshqa amaliyotlar' : 'Boshqa o\'yinlar') + ' →</a>' : '<button class="btn pri" id="gnext">Keyingi bosqich →</button>') + '</div></div>' + (s === 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? confetti() : '');
           res.hidden = false;
           $('#gagain').onclick = run;
           if ($('#gnext')) { $('#gnext').onclick = () => { lv++; run(); }; $('#gnext').focus(); }
@@ -125,5 +125,5 @@
     if (m) page(app, m[1], m[2] ? +m[2] : 0); else hub(app);
   }
 
-  KM.games = { public: true, add: g => G.push(g), list: G, route, canSee, U, SND };
+  KM.games = { public: true, add: g => G.push(g), list: G, route, canSee, U, SND, page, card, starsOf, secName: {} };
 })();

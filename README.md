@@ -17,7 +17,11 @@
 
 **Robototexnika** (`#robototexnika`): 1–11-sinf ish rejasi (haftasiga 1 soat, 374 dars), CSTA 2026, ISTE, NGSS, UK D&T, Cambridge, WRO 2026 va FLL asosida. Interaktiv laboratoriya: Robot yo'li, Sensor yoki aktuator, Tishli uzatma, LED va Om qonuni, Chiziq kuzatuvchi (P/PD). Katta ekranda chap va o'ng tomonda uzun robotlar, telefonda pastki burchakda robot tugmasi. Ma'lumot: `content/robo-reja.js`.
 
-**Materiallar**: sayt havolasi (EduClub Typing Jungle, Scratch, Wordwall…), YouTube video, matn yoki fayl (PDF, rasm, 4 MB gacha). Material istalgan sinf va to'garaklarga biriktiriladi ("Barcha 3-sinflar" tugmasi bilan). O'quvchi uni platformaning ichida ochadi. Sayt boshqa sayt ichida ochilishni taqiqlasa, "Yangi oynada ochish" tugmasi chiqadi.
+**Savodxonlik** (`#savodxonlik`): kompyuter savodxonligi bo'yicha 10 ta interaktiv amaliyot, har birida 3 bosqich va yulduzlar. Kompyuter yig'ish (ona plataga qismlarni o'rnatish), Portlarga ulash, Tezkor tugmalar, Kuchli parol (parol laboratoriyasi bilan), Firibgar bilan chat, To'g'ri yoki noto'g'ri, Tarmoq xonasi (switch, router, firewall), Morze alifbosi, Ranglar laboratoriyasi (RGB va HEX), kichiklar uchun Shakllarni joylashtir. Kod: `assets/js/savod.js` (O'yinlar dvigatelida ishlaydi).
+
+**Tez yozish** (`#tezyozish`): 10 barmoq bilan yozish, 24 dars: asosiy, yuqori va pastki qator, o'zbekcha matn (o', g', sh, ch), katta harflar, raqamlar va 1 daqiqalik sinov. Ekrandagi klaviatura har bir barmoq zonasini rangda ko'rsatadi. Tezlik (so'z/daqiqa), aniqlik, yulduz va XP. Kod: `assets/js/typing.js`.
+
+Materiallar va Topshiriqlar bo'limlari olib tashlangan (2026-dekabr). Bazadagi eski yozuvlar o'chirilmagan.
 
 **Admin panel**:
 - **Sinflar**: nomi, sinf dasturi (1–11), kurslar (Informatika, Dasturlash). Tahrirlash va o'chirish.
@@ -120,7 +124,8 @@ assets/js/api.js       server bilan aloqa (+ demo rejim)
 assets/js/store.js     progress: brauzer + server sinxronizatsiyasi
 assets/js/admin.js     admin panel
 assets/js/staff.js     o'qituvchilar, sozlamalar (Telegram, zaxira), davomat, hisobot, ota-ona kabineti, sertifikatni tekshirish
-assets/js/work.js      topshiriqlar va jurnal
+assets/js/savod.js     Savodxonlik amaliyotlari
+assets/js/typing.js    Tez yozish darslari
 assets/js/live.js      jonli viktorina (PIN, Supabase Realtime)
 assets/js/python.js    Python brauzerda (Pyodide), py-worker.js alohida oqimda ishlatadi
 assets/js/vendor/      qrcode.js (MIT, Kazuhiko Arase)
@@ -144,9 +149,8 @@ tools/build_informatika.py  rejalar + nazariyadan darslarni yig'adi
 - **Davomat** (guruh sahifasi → Davomat), **Hisobot** (admin panel → Hisobot), **Jurnal** Excel'ga.
 - **Ota-ona havolasi**: o'quvchi sahifasida yaratiladi, ota-ona kirishsiz baho va davomatni ko'radi.
 - **Sertifikat** haqiqiylik kodi va QR bilan; `#tekshirish-KOD` sahifasida tekshiriladi.
-- **Telegram**: Sozlamalar → bot token → guruhlarni topish. Yangi topshiriq guruhga avtomatik yuboriladi (Supabase'da pg_net kerak).
+- **Telegram**: Sozlamalar → bot token → guruhlarni topish.
 - **Zaxira**: Sozlamalar → zaxira nusxani yuklab olish / tiklash.
 - **Python** brauzerda: Kod maydoni → Python maydoni, Informatika darslaridagi Python misollarida "Sinab ko'rish".
-- **Scratch, Google Slaydlar/Hujjat/Forma, Drive, Tinkercad, Canva** havolalari materiallarda platforma ichida ochiladi.
 - **Oflayn rejim**: sayt bir marta ochilgandan keyin internet sust bo'lsa ham darslar ochiladi; telefonga ilova sifatida o'rnatiladi.
 - **Jonli viktorina** Supabase Realtime orqali darhol yangilanadi.
