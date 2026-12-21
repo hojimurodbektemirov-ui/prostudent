@@ -64,7 +64,7 @@
     const groups = D.classes;
     app.innerHTML = head('admin', 'Admin panel', 'Sozlamalar', 'Telegram xabarlari va ma\'lumotlarning zaxira nusxasi.') +
       '<section class="band"><div class="wrap two-col">' +
-      '<div class="panel"><h2>Telegram bot</h2><p class="muted">Yangi topshiriq berilganda sinfning Telegram guruhiga avtomatik xabar boradi. Guruh sahifasidan qo\'lda e\'lon ham yuborish mumkin.</p>' +
+      '<div class="panel"><h2>Telegram bot</h2><p class="muted">Guruh sahifasidan sinfning Telegram guruhiga e\'lon yuborish mumkin.</p>' +
       '<ol class="steps-s"><li><a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> ga <code>/newbot</code> yozing va bot yarating. U <b>token</b> beradi.</li><li>Tokenni pastga joylab, saqlang.</li><li>Botni sinf Telegram guruhiga qo\'shing va guruhda bitta xabar yozing.</li><li>"Guruhlarni topish" tugmasini bosing va har bir guruhni sinfga biriktiring.</li></ol>' +
       '<label class="lab" for="su">Sayt manzili <small class="muted">(xabardagi havola uchun)</small></label><input class="inp" id="su" value="' + e(S.site_url || siteUrl()) + '">' +
       '<label class="lab" for="tk">Bot token ' + (S.tg_token_set ? '<span class="ok-t">· saqlangan</span>' : '') + '</label><input class="inp" id="tk" autocomplete="off" placeholder="' + (S.tg_token_set ? 'O\'zgartirish uchun yangi token yozing' : '123456789:AAF...') + '">' +
@@ -182,7 +182,7 @@
 
   /* ---------- Guruh sahifasi: Telegram paneli ---------- */
   function groupPanel(c) {
-    return '<div class="panel tg-p"><h2>Telegram</h2>' + (c.tg_chat ? '<p class="muted">Guruh ulangan (ID ' + e(c.tg_chat) + '). Yangi topshiriqlar avtomatik yuboriladi.</p>' +
+    return '<div class="panel tg-p"><h2>Telegram</h2>' + (c.tg_chat ? '<p class="muted">Guruh ulangan (ID ' + e(c.tg_chat) + ').</p>' +
       '<label class="lab" for="anx">E\'lon matni</label><textarea class="inp" id="anx" rows="3" maxlength="2000" placeholder="Masalan: Ertaga 3-darsda test bo\'ladi."></textarea><div class="acts"><button class="btn pri" id="ansend">Guruhga yuborish</button></div>'
       : '<p class="muted">Sinfning Telegram guruhi ulanmagan.' + (KM.isOwner() ? ' Sozlamalar bo\'limida botni ulang va guruhni biriktiring.' : ' Bosh admin Sozlamalar bo\'limida ulaydi.') + '</p>' + (KM.isOwner() ? '<a class="btn sm" href="#admin-sozlamalar">Sozlamalar</a>' : '')) +
       '<p class="msg" id="anm" role="status"></p></div>';
@@ -215,7 +215,7 @@
     const graded = P.assignments.filter(x => x.score != null), avg = graded.length ? Math.round(graded.reduce((s, x) => s + x.score * 100 / x.max_score, 0) / graded.length) : null;
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap par-h"><span class="fc big">' + KM.stk.face(u) + '</span><div><p class="pill-tag"><i></i>Ota-ona kabineti</p><h1>' + e(u.full_name) + '</h1><p class="lead">' + e([u.class_name, ...P.groups.filter(g => g !== u.class_name)].filter(Boolean).join(' · ')) + '</p></div></div></section>' +
       '<section class="band"><div class="wrap"><div class="stats"><div class="stat"><b>' + (avg == null ? '—' : avg + '%') + '</b><span>o\'rtacha baho</span></div><div class="stat"><b>' + (n ? Math.round(pres * 100 / n) + '%' : '—') + '</b><span>davomat (30 kun)</span></div><div class="stat"><b>' + u.lessons_done + '</b><span>dars o\'tilgan</span></div><div class="stat"><b>' + u.xp + '</b><span>XP</span></div></div>' +
-      '<div class="two-col"><div class="panel"><h2>Topshiriqlar</h2>' + (P.assignments.length ? '<div class="tk-list">' + P.assignments.map(x => { const k = x.score != null ? ['graded', x.score + ' / ' + x.max_score] : x.submitted_at ? ['sent', 'Topshirdi, tekshirilmoqda'] : x.due_at && new Date(x.due_at) < new Date() ? ['late', 'Topshirmagan'] : ['new', 'Bajarilmoqda']; return '<div class="tk ' + k[0] + '"><span class="tk-s">' + e(k[1]) + '</span><b>' + e(x.title) + '</b><span class="muted">' + (x.due_at ? 'Muddat: ' + fmt(x.due_at) : '') + (x.comment ? ' · Izoh: ' + e(x.comment) : '') + '</span></div>'; }).join('') + '</div>' : '<p class="muted">Hali topshiriq berilmagan.</p>') + '</div>' +
+      '<div class="two-col">' +
       '<div><div class="panel"><h2>Davomat</h2><p>' + (n ? Object.keys(ST).filter(k => a[k]).map(k => ST[k][0] + ': <b>' + a[k] + '</b>').join(' · ') : '<span class="muted">Hali belgilanmagan</span>') + '</p>' + (P.absences.length ? '<ul class="plain">' + P.absences.map(x => '<li>' + fmt(x.day) + ': ' + ST[x.s][0] + '</li>').join('') + '</ul>' : '') + '</div>' +
       (P.awards.length ? '<div class="panel"><h2>Rag\'batlar</h2><ul class="plain">' + P.awards.map(x => '<li>+' + x.xp + ' XP' + (x.note ? ': ' + e(x.note) : '') + ' <span class="muted">' + fmt(x.created_at) + '</span></li>').join('') + '</ul></div>' : '') +
       (P.certs.length ? '<div class="panel"><h2>Sertifikatlar</h2><ul class="plain">' + P.certs.map(x => '<li><a href="#tekshirish-' + e(x.code) + '">' + e(x.title) + '</a> <span class="muted">' + fmt(x.issued_at) + '</span></li>').join('') + '</ul></div>' : '') + '</div></div>' +

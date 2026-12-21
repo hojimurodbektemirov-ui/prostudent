@@ -456,8 +456,7 @@
     tick();
   }
   async function loadTasks() {
-    if (KM.isStaff() || !KM.api.assignments) return;
-    try { const xs = await KM.api.assignments(); tasks = xs.filter(a => a.due_at && !(a.sub && (a.sub.submitted_at || a.sub.score != null))).map(a => ({ id: a.id, t: a.title, k: dk(new Date(a.due_at)) })); if (host && tab !== 'doska' && tab !== 'fokus' && !busy) render(); } catch (x) {}
+    /* Topshiriqlar bo'limi olib tashlangan: kundalikka vazifa tushmaydi. */
   }
   function route(h, app) {
     const sub = h.split('-')[1]; tab = TABS.some(t => t[0] === sub) ? sub : 'taqvim';

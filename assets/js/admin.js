@@ -1,4 +1,4 @@
-/* Admin panel: sinflar, to'garaklar, o'quvchilar, login-parollar, rasm/stiker, materiallar. */
+/* Admin panel: sinflar, to'garaklar, o'quvchilar, login-parollar, rasm/stiker, statistika. */
 (function () {
   const e = KM.esc, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const api = KM.api.admin, face = KM.stk.face;
@@ -67,16 +67,13 @@
     render(h, app);
   }
   function render(h, app) {
-    if (KM.work.admin(h, app, D) !== false) return;
+    if (/^admin-(topshiriq|jurnal|material)/.test(h)) { location.hash = 'admin'; return; }
     if (KM.staff.route(h, app, D)) return;
     if (!cleaned) { cleaned = true; KM.api.storageCleanup(); }
     if (h === 'admin') dash(app);
     else if (h.startsWith('admin-sinf-')) group(app, h.slice(11));
     else if (h.startsWith('admin-oquvchi-')) student(app, h.slice(14));
     else if (h.startsWith('admin-yangi-')) add(app, h.slice(12));
-    else if (h === 'admin-materiallar') matList(app);
-    else if (h.startsWith('admin-material-yangi-')) matForm(app, null, h.slice(21));
-    else if (h.startsWith('admin-material-')) matForm(app, h.slice(15));
     else KM.notFound();
   }
 
@@ -94,9 +91,9 @@
     const noClass = S.filter(s => !s.class_id).length;
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><p class="pill-tag"><i></i>' + (KM.isOwner() ? 'Admin panel' : 'O\'qituvchi paneli') + (KM.api.mode === 'demo' ? ' · demo rejim' : '') + '</p><h1>Salom, ' + e(KM.session.user.full_name.split(' ')[0]) + '! <span class="hl">Hammasi</span> bir joyda.</h1>' +
       '<div class="kpis"><div><b>' + sinflar().length + '</b><span>sinf</span></div><div><b>' + togaraklar().length + '</b><span>to\'garak</span></div><div><b>' + S.length + '</b><span>o\'quvchi</span></div><div><b>' + today + '</b><span>bugun faol</span></div></div>' +
-      '<div class="acts"><a class="btn pri" href="#admin-yangi-' + (sinflar()[0] ? sinflar()[0].id : 'yoq') + '">+ O\'quvchi qo\'shish</a><a class="btn ghost" href="#admin-topshiriq-yangi-hammasi">+ Topshiriq</a><a class="btn ghost" href="#viktorina">Viktorina</a><a class="btn ghost" href="#admin-material-yangi-hammasi">+ Material</a><a class="btn ghost" href="#admin-materiallar">Materiallar</a><a class="btn ghost" href="#admin-hisobot">Hisobot</a><a class="btn ghost" href="#admin-statistika">📊 Statistika</a><a class="btn ghost" href="#oyinlar">🎮 O\'yinlar</a>' + (KM.isOwner() ? '<a class="btn ghost" href="#admin-adminlar">Adminlar</a><a class="btn ghost" href="#admin-oqituvchilar">O\'qituvchilar' + ((D.teachers || []).length ? ' (' + D.teachers.length + ')' : '') + '</a><a class="btn ghost" href="#admin-sozlamalar">Sozlamalar</a>' : '') + '</div>' +
+      '<div class="acts"><a class="btn pri" href="#admin-yangi-' + (sinflar()[0] ? sinflar()[0].id : 'yoq') + '">+ O\'quvchi qo\'shish</a><a class="btn ghost" href="#viktorina">Viktorina</a><a class="btn ghost" href="#savodxonlik">💡 Savodxonlik</a><a class="btn ghost" href="#tezyozish">⌨️ Tez yozish</a><a class="btn ghost" href="#admin-hisobot">Hisobot</a><a class="btn ghost" href="#admin-statistika">📊 Statistika</a><a class="btn ghost" href="#oyinlar">🎮 O\'yinlar</a>' + (KM.isOwner() ? '<a class="btn ghost" href="#admin-adminlar">Adminlar</a><a class="btn ghost" href="#admin-oqituvchilar">O\'qituvchilar' + ((D.teachers || []).length ? ' (' + D.teachers.length + ')' : '') + '</a><a class="btn ghost" href="#admin-sozlamalar">Sozlamalar</a>' : '') + '</div>' +
       (!KM.isOwner() && !D.classes.length ? '<p class="lead">Sizga hali sinf biriktirilmagan. Bosh admin "O\'qituvchilar" bo\'limida biriktiradi yoki o\'zingiz yangi sinf/to\'garak yarating.</p>' : '') + '</div></section>' +
-      '<section class="band"><div class="wrap"><div class="sec-h"><h2>Sinflar</h2><span class="muted">Fan darslari: Informatika rejasi, materiallar</span></div><div class="cls-grid">' + sinflar().map(gcard).join('') +
+      '<section class="band"><div class="wrap"><div class="sec-h"><h2>Sinflar</h2><span class="muted">Fan darslari: Informatika rejasi</span></div><div class="cls-grid">' + sinflar().map(gcard).join('') +
       (noClass ? '<a class="cls ghostc" href="#admin-sinf-yoq"><span class="cls-n">Sinfsiz</span><span class="cls-g">' + noClass + ' o\'quvchi sinfga biriktirilmagan</span></a>' : '') + newGroupForm('sinf') + '</div></div></section>' +
       '<section class="band alt"><div class="wrap"><div class="sec-h"><h2>To\'garaklar</h2><span class="muted">Istalgan sinfdan o\'quvchi qo\'shiladi · Dasturlash kursi</span></div><div class="cls-grid">' + togaraklar().map(gcard).join('') + newGroupForm('togarak') + '</div></div></section>' +
       (S.length ? '<section class="band"><div class="wrap two"><div><h2>Eng faol o\'quvchilar</h2><ol class="lb">' + top.map((s, i) => '<li><span class="lb-r">' + (i + 1) + '</span><span class="fc">' + face(s) + '</span><a href="#admin-oquvchi-' + e(s.id) + '">' + e(s.full_name) + '<small>' + e(s.class_name || 'Sinfsiz') + '</small></a><b>' + X(s) + ' XP</b></li>').join('') + '</ol></div>' +
@@ -115,7 +112,7 @@
     if (!c && !none) return KM.notFound();
     const club = c && c.kind === 'togarak', ss = studentsOf(none ? 'yoq' : c);
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><a class="back" href="#admin">← Admin panel</a><p class="pill-tag"><i></i>' + (none ? 'Biriktirilmaganlar' : club ? 'To\'garak' : 'Sinf') + '</p><h1>' + (none ? 'Sinfsiz o\'quvchilar' : e(c.name)) + '</h1><p class="lead">' + (none ? '' : (club ? c.grade + '-daraja' : c.grade + '-sinf dasturi') + ' · ' + ((c.courses || []).map(k => CN[k]).join(', ') || 'kurs biriktirilmagan') + ' · ') + ss.length + ' o\'quvchi' + (c && c.about ? '<br>' + e(c.about) : '') + '</p></div>' +
-      '<div class="acts">' + (club ? '<button class="btn pri" id="addm">+ A\'zo qo\'shish</button><a class="btn ghost" href="#admin-yangi-' + e(id) + '">+ Yangi o\'quvchi</a>' : '<a class="btn pri" href="#admin-yangi-' + e(id) + '">+ O\'quvchi qo\'shish</a>') + (none ? '' : '<a class="btn ghost" href="#admin-davomat-' + e(id) + '">Davomat</a><a class="btn ghost" href="#admin-jurnal-' + e(id) + '">Jurnal</a><a class="btn ghost" href="#admin-topshiriq-yangi-' + e(id) + '">+ Topshiriq</a><a class="btn ghost" href="#admin-material-yangi-' + e(id) + '">+ Material</a><button class="btn ghost" id="edit">Tahrirlash</button>') + '</div></div></section>' +
+      '<div class="acts">' + (club ? '<button class="btn pri" id="addm">+ A\'zo qo\'shish</button><a class="btn ghost" href="#admin-yangi-' + e(id) + '">+ Yangi o\'quvchi</a>' : '<a class="btn pri" href="#admin-yangi-' + e(id) + '">+ O\'quvchi qo\'shish</a>') + (none ? '' : '<a class="btn ghost" href="#admin-davomat-' + e(id) + '">Davomat</a><button class="btn ghost" id="edit">Tahrirlash</button>') + '</div></div></section>' +
       (c && !club && (c.courses || []).includes('informatika') && KM.infGrades.some(x => x.n === c.grade) ? (() => { const IG = KM.infGrades.find(x => x.n === c.grade), op = c.inf_open, cur = op == null ? null : IG.lessons.find(l => l.n === op); return '<section class="band slim"><div class="wrap"><div class="panel open-ctl"><div><h2>Informatika: ochiq darslar</h2><p class="muted">' + (op == null ? 'Hamma ' + IG.lessons.length + ' ta dars ochiq.' : '1–' + op + '-darslar ochiq' + (cur ? ' (oxirgisi: ' + e(cur.t) + ')' : '') + '. Keyingilari o\'quvchilarga yopiq.') + '</p></div><div class="acts" style="margin:0"><button class="btn pri" data-open="next">+1 darsni ochish</button><label class="vh" for="opn">Nechanchi dargacha</label><input class="inp num" id="opn" type="number" min="0" max="' + IG.lessons.length + '" value="' + (op == null ? IG.lessons.length : op) + '"><button class="btn" data-open="set">Saqlash</button><button class="btn" data-open="all">Hammasini ochish</button></div></div></div></section>'; })() : '') +
       (none ? '' : '<section class="band slim" id="editsec" hidden><div class="wrap"><form class="panel" id="cf"><h2>' + (club ? 'To\'garakni' : 'Sinfni') + ' tahrirlash</h2><div class="row-f"><div><label class="lab" for="cn">Nomi</label><input class="inp" id="cn" value="' + e(c.name) + '" maxlength="40"></div><div><label class="lab" for="cg">' + (club ? 'Daraja' : 'Sinf dasturi') + '</label><select class="inp" id="cg">' + gradeOpts(c.grade, club ? 'daraja' : 'sinf') + '</select></div></div><span class="lab">Kurslar</span><div class="chks">' + courseChecks(c.courses || [], 'ed') + '</div><label class="lab" for="ca">Jadval yoki izoh</label><input class="inp" id="ca" value="' + e(c.about || '') + '" maxlength="200" placeholder="Masalan: Seshanba, 15:00"><div class="acts"><button class="btn pri">Saqlash</button><button type="button" class="btn" id="cdel">' + (club ? 'To\'garakni' : 'Sinfni') + ' o\'chirish</button><span class="msg" id="cm" role="status"></span></div><p class="muted">' + (club ? 'To\'garak o\'chirilsa, o\'quvchilar o\'chmaydi: faqat a\'zolik bekor bo\'ladi.' : 'Sinf o\'chirilsa, o\'quvchilar o\'chmaydi: ular "Sinfsiz" bo\'limiga o\'tadi.') + '</p></form></div></section>') +
       (club ? '<section class="band slim" id="pick" hidden><div class="wrap"><div class="panel"><h2>A\'zo qo\'shish</h2><div class="row-f"><div><label class="lab" for="pq">Qidirish</label><input class="inp" id="pq" placeholder="Ism yoki login"></div><div><label class="lab" for="pc">Sinf</label><select class="inp" id="pc">' + classOpts('', 'Barcha sinflar') + '</select></div></div><div class="pick-list" id="pl"></div><div class="acts"><button class="btn pri" id="padd">Tanlanganlarni qo\'shish</button><button class="btn" id="pclose">Yopish</button><span class="msg" id="pm" role="status"></span></div></div></div></section>' : '') +
@@ -127,8 +124,7 @@
         '<h2 class="sub">Natijalar jadvali</h2><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>O\'quvchi</th><th>Login</th>' + (KM.pw.owner() ? '<th>Parol</th>' : '') + '<th class="r">XP</th><th class="r">❤️ Jon</th><th class="r">Darslar</th><th>Oxirgi kirish</th></tr></thead><tbody>' + ss.slice().sort((a, b) => X(b) - X(a)).map((s, i) => '<tr><td>' + (i + 1) + '</td><td><a href="#admin-oquvchi-' + e(s.id) + '">' + e(s.full_name) + '</a></td><td><code>' + e(s.login) + '</code></td>' + (KM.pw.owner() ? '<td>' + KM.pw.html(s, false) + '</td>' : '') + '<td class="r">' + X(s) + '</td><td class="r">' + (+s.lives || 0) + '</td><td class="r">' + s.lessons_done + '</td><td>' + ago(s.last_seen) + '</td></tr>').join('') + '</tbody></table></div>'
         : '<div class="empty-s"><p>' + (club ? 'To\'garakda hali a\'zo yo\'q. "A\'zo qo\'shish" ni bosing va istalgan sinfdan o\'quvchilarni tanlang.' : 'Bu sinfda hali o\'quvchi yo\'q. "O\'quvchi qo\'shish" ni bosing: bittadan yoki ro\'yxat bilan birdaniga.') + '</p></div>') +
       (none ? '' : '<div style="margin-top:36px">' + KM.staff.groupPanel(c) + '</div>') +
-      (none ? '' : '<div class="sec-h" style="margin-top:36px"><h2 class="sub0">Materiallar</h2><a class="btn" href="#admin-material-yangi-' + e(id) + '">+ Material qo\'shish</a></div><div class="mat-grid" id="gm"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div>') + '</div></section>';
-    if (!none) KM.api.materials().then(ms => { const el = $('#gm'), list = ms.filter(m => (m.group_ids || []).includes(id)); if (el) el.innerHTML = list.length ? list.map(m => KM.matCard(m).replace('href="#material-', 'href="#admin-material-')).join('') : '<div class="empty-s"><p>Bu ' + (club ? 'to\'garak' : 'sinf') + 'ga hali material biriktirilmagan.</p></div>'; }, () => {});
+      '</div></section>';
     if (!none) KM.staff.wireGroup(c);
     // tanlash rejimi
     let selMode = false; const sel = new Set();
@@ -269,49 +265,6 @@
       $('#cv').innerHTML = '<div class="cv">' + tabs.map(t => '<p class="cv-t">' + t.toUpperCase() + '</p><pre class="ex" data-l="' + t + '"><code>' + KM.hl(c[t], t) + '</code></pre>').join('') + '<p class="cv-t">Natija</p><iframe class="cv-f" sandbox="allow-scripts" title="Natija"></iframe></div>';
       KM.run($('#cv iframe'), c, null, () => {});
     });
-  }
-
-  /* ---------- Materiallar ---------- */
-  const KIND = { link: 'Sayt havolasi', video: 'Video', text: 'Matn', file: 'Fayl' };
-  async function matList(app) {
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><a class="back" href="#admin">← Admin panel</a><h1>Materiallar</h1><p class="lead">Saytlar (EduClub Typing Jungle, Scratch, Wordwall…), YouTube videolar, matnlar va fayllar. O\'quvchi ularni platformaning ichida ochadi.</p></div><div class="acts"><a class="btn pri" href="#admin-material-yangi-hammasi">+ Material qo\'shish</a></div></div></section><section class="band"><div class="wrap" id="ml"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
-    let ms; try { ms = await KM.api.materials(); } catch (x) { return fail(app, x); }
-    const gn = id => { const g = D.classes.find(c => c.id === id); return g ? g.name : null; };
-    $('#ml').innerHTML = ms.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Material</th><th>Turi</th><th>Kimga</th><th>Sana</th><th></th></tr></thead><tbody>' + ms.map(m => '<tr><td><a href="#material-' + e(m.id) + '"><b>' + e(m.title) + '</b></a>' + (m.url ? '<br><small class="muted">' + e(m.url.replace(/^https?:\/\//, '').slice(0, 50)) + '</small>' : '') + '</td><td>' + KIND[m.kind] + '</td><td>' + ((m.group_ids || []).map(gn).filter(Boolean).map(n => '<span class="tagg">' + e(n) + '</span>').join(' ') || '<span class="muted">hech kimga</span>') + '</td><td>' + new Date(m.created_at).toLocaleDateString('uz-UZ') + '</td><td class="r nw"><a class="btn sm" href="#admin-material-' + e(m.id) + '">Tahrirlash</a> <button class="btn sm" data-del="' + e(m.id) + '">O\'chirish</button></td></tr>').join('') + '</tbody></table></div>'
-      : '<div class="empty-s"><p>Hali material yo\'q. Masalan, 2–3-sinflar uchun EduClub Typing Jungle havolasini qo\'shing.</p></div>';
-    $$('[data-del]').forEach(b => KM.ui.confirmBtn(b, 'Yana bosing', async () => { try { await api.deleteMaterial(b.dataset.del); KM.route(); } catch (x) { toast(x.message); } }));
-  }
-  async function matForm(app, id, gid) {
-    let m = null;
-    if (id) { try { m = (await KM.api.materials()).find(x => x.id === id); } catch (x) { return fail(app, x); } if (!m) return KM.notFound(); }
-    const pre = m ? m.group_ids || [] : (gid && gid !== 'hammasi' ? [gid] : []);
-    let kind = m ? m.kind : 'link', file = null;
-    const gl = list => list.map(c => '<label class="chk"><input type="checkbox" name="mg" value="' + e(c.id) + '"' + (pre.includes(c.id) ? ' checked' : '') + '><span>' + e(c.name) + ' <small class="muted">' + (c.kind === 'togarak' ? c.grade + '-daraja' : c.grade + '-sinf') + '</small></span></label>').join('') || '<p class="muted">Hali yo\'q.</p>';
-    const grades = [...new Set(sinflar().map(c => c.grade))].sort((a, b) => a - b);
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#admin-materiallar">← Materiallar</a><h1>' + (m ? 'Materialni tahrirlash' : 'Yangi material') + '</h1></div></section>' +
-      '<section class="band"><div class="wrap two"><form class="panel" id="mf"><h2>Material</h2><label class="lab" for="mt">Sarlavha</label><input class="inp" id="mt" maxlength="120" placeholder="Masalan: Typing Jungle — 10 barmoq bilan yozish" value="' + e(m ? m.title : '') + '" required>' +
-      '<span class="lab">Turi</span><div class="seg light" id="mk">' + Object.keys(KIND).map(k => '<button type="button" data-k="' + k + '"' + (k === kind ? ' class="on"' : '') + '>' + KIND[k] + '</button>').join('') + '</div>' +
-      '<div id="urlbox"><label class="lab" for="mu">Havola (URL)</label><input class="inp mono" id="mu" placeholder="https://www.edclub.com/library/typing-jungle" value="' + e(m && m.url ? m.url : '') + '"><p class="muted hint-u"></p></div>' +
-      '<div id="filebox"><span class="lab">Fayl (PDF, rasm, video, Word… — 25 MB gacha)</span><label class="btn"><input type="file" id="mfile" hidden>Fayl tanlash</label> <span id="fname" class="muted">' + (m && m.file ? e(m.file.name) : 'tanlanmagan') + '</span></div>' +
-      '<label class="lab" for="mb">Izoh yoki matn <small class="muted">(**qalin**, - ro\'yxat, &gt; eslatma)</small></label><textarea class="inp" id="mb" rows="6" placeholder="Masalan: Har dars boshida 10 daqiqa mashq qiling.">' + e(m && m.body ? m.body : '') + '</textarea>' +
-      '<div class="acts"><button class="btn pri big" id="msave">Saqlash</button>' + (m ? '<button type="button" class="btn" id="mdel">O\'chirish</button>' : '') + '<span class="msg" id="mm" role="status"></span></div></form>' +
-      '<div class="panel"><h2>Kimga ko\'rinadi?</h2><div class="acts" style="margin-top:0"><button type="button" class="btn sm" data-q="all">Hammasi</button><button type="button" class="btn sm" data-q="none">Tozalash</button>' + grades.map(n => '<button type="button" class="btn sm" data-q="g' + n + '">Barcha ' + n + '-sinflar</button>').join('') + '</div><h3 class="sub3">Sinflar</h3><div class="chks col">' + gl(sinflar()) + '</div><h3 class="sub3">To\'garaklar</h3><div class="chks col">' + gl(togaraklar()) + '</div></div></div></section>';
-    const hints = { link: 'Sayt platforma ichida ochiladi. Scratch loyihasi, Google Slaydlar\/Hujjat\/Forma, Google Drive fayli, Tinkercad va Canva havolalari avtomatik ichida ochiladigan ko\'rinishga o\'tkaziladi. Ba\'zi saytlar (masalan EduClub) boshqa sayt ichida ochilishni taqiqlaydi — unda o\'quvchiga "Yangi oynada ochish" tugmasi ko\'rsatiladi.', video: 'YouTube havolasi (youtube.com/watch?v=… yoki youtu.be/…) yoki .mp4 fayl manzili.' };
-    const setKind = k => { kind = k; $$('#mk button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); $('#urlbox').hidden = !(k === 'link' || k === 'video'); $('#filebox').hidden = k !== 'file'; $('.hint-u').textContent = hints[k] || ''; };
-    $$('#mk button').forEach(b => b.onclick = () => setKind(b.dataset.k)); setKind(kind);
-    $('#mfile').onchange = () => {
-      const f = $('#mfile').files[0]; if (!f) return;
-      if (f.size > 25 * 1024 * 1024) { file = null; $('#fname').textContent = 'Fayl 25 MB dan katta. Videoni YouTube\'ga yuklab, "Video" turi bilan havola qo\'shing.'; return; }
-      file = f; $('#fname').textContent = f.name + ' (' + (f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.round(f.size / 1024) + ' KB') + ')'; if (!$('#mt').value) $('#mt').value = f.name.replace(/\.[^.]+$/, '');
-    };
-    $$('[data-q]').forEach(b => b.onclick = () => { const q = b.dataset.q; $$('input[name=mg]').forEach(x => { const c = D.classes.find(c => c.id === x.value); x.checked = q === 'all' ? true : q === 'none' ? false : (c && c.kind !== 'togarak' && 'g' + c.grade === q) || x.checked; }); });
-    $('#mf').onsubmit = async ev => {
-      ev.preventDefault(); const b = $('#msave'); b.disabled = true;
-      const data = { title: $('#mt').value, kind, url: $('#mu').value, body: $('#mb').value, group_ids: checked('mg') };
-      try { if (file && kind === 'file') data.file = await KM.api.upload(file, 'material', p => msg($('#mm'), 'Yuklanmoqda… ' + Math.round(p * 100) + '%', true)); await api.saveMaterial(m ? m.id : null, data); location.hash = gid && gid !== 'hammasi' ? 'admin-sinf-' + gid : 'admin-materiallar'; }
-      catch (x) { msg($('#mm'), x.message); b.disabled = false; }
-    };
-    if (m) KM.ui.confirmBtn($('#mdel'), 'Rostdan o\'chirilsinmi? Yana bosing', async () => { try { await api.deleteMaterial(m.id); location.hash = 'admin-materiallar'; } catch (x) { msg($('#mm'), x.message); } });
   }
 
   /* ---------- Chop etiladigan login kartochkalari ---------- */

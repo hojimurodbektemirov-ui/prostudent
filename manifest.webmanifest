@@ -1,7 +1,7 @@
 {
   "name": "ZIS ProStudent",
   "short_name": "ProStudent",
-  "description": "Zafar International School: Informatika, Dasturlash, topshiriqlar va jonli viktorina.",
+  "description": "Zafar International School: Informatika, Dasturlash, Savodxonlik, Tez yozish va jonli viktorina.",
   "lang": "uz",
   "start_url": "./",
   "scope": "./",
