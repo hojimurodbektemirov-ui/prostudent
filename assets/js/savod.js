@@ -105,7 +105,7 @@
       }
       host.onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) answer(b.dataset.k, b); };
       const down = ev => {
-        if (!host.isConnected || ev.target.closest('input,textarea')) return;
+        if (!host.isConnected || i >= qs.length || ev.target.closest('input,textarea')) return;
         if (['Control', 'Shift', 'Alt', 'Meta', 'OS'].includes(ev.key)) return;
         const parts = []; if (ev.ctrlKey) parts.push('Ctrl'); if (ev.metaKey) parts.push('Win'); if (ev.shiftKey) parts.push('Shift'); if (ev.altKey) parts.push('Alt');
         if (!parts.length && !/^F\d+$/.test(ev.key)) return;
