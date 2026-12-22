@@ -1,0 +1,133 @@
+{
+  "info": {
+    "dataset": "assist09-main",
+    "responses": 259399,
+    "students": 4163,
+    "skills": 145,
+    "items": 15925,
+    "correct_rate": 0.6579902004248281,
+    "folds": 5,
+    "seed": 0,
+    "guess": 0.0
+  },
+  "results": {
+    "Overall mean": {
+      "auc": 0.5,
+      "auc_sd": 0.0,
+      "log_loss": 0.6424196754662388,
+      "rmse": 0.47441133240316946
+    },
+    "Skill mean": {
+      "auc": 0.6293479049135826,
+      "auc_sd": 0.005348915774123333,
+      "log_loss": 0.6159690345681336,
+      "rmse": 0.4620188487952379
+    },
+    "Item mean": {
+      "auc": 0.6732047378036143,
+      "auc_sd": 0.007056777824641697,
+      "log_loss": 0.5994084694195988,
+      "rmse": 0.4538648927789066
+    },
+    "BKT": {
+      "auc": 0.7247956803989789,
+      "auc_sd": 0.006962953729221962,
+      "log_loss": 0.5664484713304253,
+      "rmse": 0.4378264456836061
+    },
+    "Elo (skill difficulty)": {
+      "auc": 0.7356593196006804,
+      "auc_sd": 0.00690696568194098,
+      "log_loss": 0.5566520607068233,
+      "rmse": 0.43331157297004075
+    },
+    "Elo (item difficulty)": {
+      "auc": 0.7549333392385421,
+      "auc_sd": 0.005292896787482443,
+      "log_loss": 0.5437439210376191,
+      "rmse": 0.42728239276122626
+    }
+  },
+  "auc_gap_ci95": {
+    "Elo (skill difficulty) - BKT": [
+      0.008495534233852266,
+      0.013869224602043508
+    ],
+    "Elo (item difficulty) - BKT": [
+      0.02651141572168921,
+      0.03328832669529188
+    ]
+  },
+  "elo_settings": [
+    {
+      "skill": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.2,
+        "decay": 0.02
+      },
+      "item": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.4,
+        "decay": 0.02
+      }
+    },
+    {
+      "skill": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.2,
+        "decay": 0.02
+      },
+      "item": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.8,
+        "decay": 0.06
+      }
+    },
+    {
+      "skill": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.2,
+        "decay": 0.02
+      },
+      "item": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.4,
+        "decay": 0.02
+      }
+    },
+    {
+      "skill": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.2,
+        "decay": 0.02
+      },
+      "item": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.4,
+        "decay": 0.02
+      }
+    },
+    {
+      "skill": {
+        "k_user": 0.5,
+        "k_skill": 0.2,
+        "k_item": 0.2,
+        "decay": 0.02
+      },
+      "item": {
+        "k_user": 0.5,
+        "k_skill": 0.4,
+        "k_item": 0.4,
+        "decay": 0.06
+      }
+    }
+  ]
+}
