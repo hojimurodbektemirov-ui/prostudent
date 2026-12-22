@@ -21,8 +21,6 @@
 
 **Tez yozish** (`#tezyozish`): 10 barmoq bilan yozish, 24 dars: asosiy, yuqori va pastki qator, o'zbekcha matn (o', g', sh, ch), katta harflar, raqamlar va 1 daqiqalik sinov. Ekrandagi klaviatura har bir barmoq zonasini rangda ko'rsatadi. Tezlik (so'z/daqiqa), aniqlik, yulduz va XP. Kod: `assets/js/typing.js`.
 
-**IELTS** (`#ielts`): Speaking Cue Card (10 ta karta, 1 daqiqa tayyorgarlik + 2 daqiqa nutq, ovoz yoziladi va matnga aylanadi; taxminiy band 4 mezon bo'yicha, xatolar, tavsiyalar, Band 7+ namuna javob, Part 3 savollari), Part 1 savollari, Writing Checker (Task 1 grafik va 3 ta Task 2, vaqt rejimi, xatolar ro'yxati), Reading va Listening mini-testlari, Band kalkulyatori (maqsadga yo'l bilan) va 4 haftalik reja (20 missiya, natijalardan avtomatik). Baholash brauzerda, qoidalar asosida — taxminiy. Natijalar `progress.ielts` da saqlanadi, yangi SQL kerak emas. Kod: `assets/js/ielts.js`, kontent: `content/ielts.js`.
-
 Materiallar va Topshiriqlar bo'limlari olib tashlangan (2026-dekabr). Bazadagi eski yozuvlar o'chirilmagan.
 
 **Admin panel**:
