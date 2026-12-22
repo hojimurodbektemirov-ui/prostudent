@@ -9,6 +9,8 @@
   const XP1 = 10, XP2 = 5;
   const S = () => KM.store.s;
   const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  /* Jurnal uchun savol kodi: matn + variantlar (tartibiga bog'liq emas). tools/savollar.js da ham xuddi shunday */
+  const itemId = (q, o) => hash(q + '\n' + o.slice().sort().join('\n'));
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const staff = () => KM.isStaff && KM.isStaff();
   const mastery = (first, total) => !total ? null : first / total >= .9 ? ['usta', 'Usta'] : first / total >= .6 ? ['yaxshi', 'Yaxshi'] : ['oqilgan', 'O\'qilgan'];
@@ -18,10 +20,10 @@
   function box(host, Q, o) {
     o = o || {};
     const earnedMap = () => { const m = S().qx = S().qx || {}; return m[o.key] = m[o.key] || {}; };
-    let items, cur, done, sent = false;
+    let items, cur, done, sent = false, run = '';
     function start() {
-      items = mix(Q.map(q => { const ord = mix(q[1].map((_, j) => j)); return { q: q[0], o: ord.map(j => q[1][j]), a: ord.indexOf(q[2]), why: q[3] || '', id: hash(q[0]), tries: [], res: null, got: 0 }; }));
-      cur = 0; done = false; draw();
+      items = mix(Q.map(q => { const ord = mix(q[1].map((_, j) => j)); return { q: q[0], o: ord.map(j => q[1][j]), a: ord.indexOf(q[2]), why: q[3] || '', src: q[4] || o.key, id: hash(q[0]), tries: [], res: null, got: 0 }; }));
+      cur = 0; done = false; run = KM.jurnal.run(); draw();
     }
     const total = () => items.length;
     const firstOk = () => items.filter(x => x.res === 1).length;
@@ -35,11 +37,12 @@
     function logWrong(it) {
       if (staff()) return; const w = S().wrong = S().wrong || {};
       if (it.res === 1) { if (o.review) delete w[it.id]; return; }
-      w[it.id] = { q: it.q, o: it.o, a: it.a, why: it.why, k: o.key, t: o.title || '', h: o.href || '', at: Date.now() };
+      w[it.id] = { q: it.q, o: it.o, a: it.a, why: it.why, k: it.src, t: o.title || (w[it.id] || {}).t || '', h: o.href || (w[it.id] || {}).h || '', at: Date.now() };
     }
     function pick(it, j) {
       if (it.res !== null || it.tries.includes(j)) return;
       it.tries.push(j);
+      KM.jurnal.add(Object.assign({ r: run, k: o.review ? 'review' : 'test', l: it.src, i: itemId(it.q, it.o), n: it.tries.length, c: j === it.a, a: hash(it.o[j]), p: cur + 1 }, it.clock()));
       if (j === it.a) it.res = it.tries.length;
       else if (it.tries.length >= 2) it.res = 0;
       if (it.res !== null) { it.got = award(it); logWrong(it); }
@@ -48,6 +51,7 @@
     function draw() {
       const it = items[cur], n = total();
       if (done) return result();
+      if (!it.clock) it.clock = KM.jurnal.clock(host);
       const prog = '<div class="qz-prog" aria-hidden="true">' + items.map((x, i) => '<i class="' + (x.res === 1 ? 'g' : x.res === 2 ? 'h' : x.res === 0 ? 'b' : i === cur ? 'c' : '') + '"></i>').join('') + '</div>';
       let fb = '';
       if (it.res === 1) fb = '<p class="why ok">To\'g\'ri!' + (it.got ? ' <b class="xpb">+' + it.got + ' XP</b>' : '') + (it.why ? ' ' + e(it.why) : '') + '</p>';
@@ -88,7 +92,7 @@
         [...new Map(list.map(x => [x.k, x])).values()].map(x => '<li>' + (x.h ? '<a href="' + e(x.h) + '">' + e(x.t || x.k) + '</a>' : e(x.t || x.k)) + ' <span class="muted">· ' + list.filter(y => y.k === x.k).length + ' ta</span></li>').join('') + '</ul>'
         : '<div class="empty-s"><h3>Xato yo\'q!</h3><p>Testlarda xato qilsangiz, savollar shu yerga tushadi va ularni qayta mashq qilasiz.</p></div>') + '</div></section>';
     if (!list.length) return;
-    box(document.getElementById('rv'), list.slice(0, 10).map(x => [x.q, x.o, x.a, x.why]), { key: 'review', xp: false, review: true, onFinish: () => {} });
+    box(document.getElementById('rv'), list.slice(0, 10).map(x => [x.q, x.o, x.a, x.why, x.k]), { key: 'review', xp: false, review: true, onFinish: () => {} });
   }
 
   /* Daraja: har keyingi daraja ko'proq XP talab qiladi (2: 100, 3: 300, 4: 600, 5: 1000 ...) */
