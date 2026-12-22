@@ -36,7 +36,7 @@
 <meta name="theme-color" content="#0a241d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; frame-src 'self' blob: data: https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try { var t = localStorage.getItem('km-theme'); if (/^(light|dark|eye)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>document.documentElement.className += ' js'; try { var t = localStorage.getItem('km-theme'); if (/^(light|dark|eye)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -45,12 +45,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Barlow:wght@500;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css?v=202612212330">
+<link rel="stylesheet" href="assets/css/intro.css?v=202612221000">
 <link rel="stylesheet" href="assets/css/reja.css?v=202612171000">
 <link rel="stylesheet" href="assets/css/robo.css?v=202612171800">
 <link rel="stylesheet" href="assets/css/typing.css?v=202612212330">
 <link rel="stylesheet" href="assets/css/ielts.css?v=202612212300">
 </head>
 <body>
+<script src="assets/js/intro.js?v=202612221000"></script>
 <header class="top" id="top" hidden>
   <a class="logo" href="#bosh"><img class="logo-em" src="assets/img/zis-it-green.svg?v=1" alt="" width="120" height="120"><span>ZIS ProStudent<small><span class="lf">Zafar International School · </span>IT Department</small></span></a>
   <nav id="nav" aria-label="Asosiy menyu"></nav>
@@ -73,9 +75,8 @@
     <li><b>Informatika</b>: 2–8-sinf darslari, testlar va uyga vazifalar</li>
     <li><b>Dasturlash</b>: HTML, CSS, JavaScript va Python, kod yozib avtomatik tekshiriladigan amaliyot</li>
     <li><b>Office</b>: Excel, Word, PowerPoint va Access darslari, rus tilidagi interfeys bilan</li>
-    <li><b>O'yinlar</b>: algoritm, ikkilik sanoq, mantiq va xavfsizlik bo'yicha informatika o'yinlari</li>
     <li><b>Robototexnika</b>: 1–11-sinf ish rejasi, robot, uzatma, elektronika va chiziq kuzatuvchi simulyatorlari</li>
-    <li><b>Savodxonlik</b>: kompyuter yig'ish, portlar, tezkor tugmalar, kuchli parol, firibgarni tanish, tarmoq qurish, Morze va RGB ranglar</li>
+    <li><b>Savodxonlik</b>: kompyuter yig'ish, portlar, tezkor tugmalar, kuchli parol, firibgarni tanish, tarmoq qurish, Morze va RGB ranglar, hamda algoritm, ikkilik sanoq va mantiq o'yinlari</li>
     <li><b>Tez yozish</b>: 10 barmoq bilan yozish darslari, tezlik va aniqlik o'lchovi</li>
     <li><b>Viktorina</b>: darsda jonli viktorina</li>
   </ul>
