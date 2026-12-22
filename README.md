@@ -122,6 +122,7 @@ supabase/schema.sql    backend: jadvallar, login, admin funksiyalari
 assets/js/config.js    Supabase manzili va kaliti
 assets/js/api.js       server bilan aloqa (+ demo rejim)
 assets/js/store.js     progress: brauzer + server sinxronizatsiyasi
+assets/js/jurnal.js    javoblar jurnali: har bir test javobi va kod tekshiruvi (docs/JURNAL.md)
 assets/js/admin.js     admin panel
 assets/js/staff.js     o'qituvchilar, sozlamalar (Telegram, zaxira), davomat, hisobot, ota-ona kabineti, sertifikatni tekshirish
 assets/js/savod.js     Savodxonlik amaliyotlari

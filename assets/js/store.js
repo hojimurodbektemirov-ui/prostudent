@@ -57,8 +57,9 @@
       local();
       if (sync && loc && srv && (loc.xp || 0) > (srv.xp || 0)) push();
       setStatus(sync ? 'Saqlandi' : '');
+      if (KM.jurnal) KM.jurnal.bind(user);
     },
-    unbind() { s = def(); key = 'kodmaktab-v2-guest'; sync = false; clearTimeout(timer); timer = null; lastSent = ''; again = false; },
+    unbind() { if (KM.jurnal) KM.jurnal.unbind(); s = def(); key = 'kodmaktab-v2-guest'; sync = false; clearTimeout(timer); timer = null; lastSent = ''; again = false; },
     touch() {
       const t = day(new Date()), y = day(new Date(Date.now() - 864e5));
       if (s.streak.last === t) return;

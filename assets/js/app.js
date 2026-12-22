@@ -142,7 +142,7 @@
     KM.session = { user }; KM._needSetup = false; st.bind(user, progress); KM.saveMe(user); header();
     if (!quiet && KM.daily) setTimeout(() => KM.daily.claim(), 700);
   }
-  async function logout() { await st.flush(); try { await KM.api.logout(); } catch (x) {} KM.session = null; KM._adminDirty = true; st.unbind(); dropMe(); location.hash = 'kirish'; route(); }
+  async function logout() { await st.flush(); if (KM.jurnal) await KM.jurnal.flush(); try { await KM.api.logout(); } catch (x) {} KM.session = null; KM._adminDirty = true; st.unbind(); dropMe(); location.hash = 'kirish'; route(); }
   KM.logout = logout;
   KM.refreshMe = u => { KM.session.user = Object.assign(KM.session.user, u); header(); };
 
@@ -322,7 +322,8 @@
       '<section class="ws-ed"><div class="tabs" role="tablist">' + tabs.map(t => '<button class="tab" role="tab" data-t="' + t + '">' + t.toUpperCase() + '</button>').join('') + '<span class="kbd">Ctrl+Enter: ishga tushirish</span></div><div class="edhost"></div></section>' +
       '<section class="ws-out"><div class="obar"><span class="dot"></span>Natija<small>yozgan zahoti yangilanadi</small></div><iframe sandbox="allow-scripts allow-modals" title="Natija"></iframe><div class="cons"><div class="cons-h"><span>Konsol</span><button class="lnk" id="clr">Tozalash</button></div><div class="logs"></div></div></section></div>';
     const fr = $('iframe', v), logs = $('.logs', v), cons = $('.cons', v);
-    let timer, wait;
+    let timer, wait, tries = 0;
+    const run = KM.jurnal.run(), clock = KM.jurnal.clock();
     const ed = KM.editor($('.edhost', v), { lang: tab, onChange: val => { code[tab] = val; S().code[id] = Object.assign({}, code); st.save(); clearTimeout(timer); timer = setTimeout(() => go(false), 450); }, onRun: () => go(false) });
     const setTab = t => { tab = t; $$('.tab', v).forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); ed.set(code[t], t); };
     function go(check) {
@@ -335,6 +336,7 @@
     }
     function result(a, msg) {
       const ok = a.every(Boolean), box = $('#donebox', v);
+      KM.jurnal.add(Object.assign({ r: run, k: 'code', l: 'k' + id, i: id, n: ++tries, c: ok, a: a.map(x => x ? 1 : 0).join('').slice(0, 60), h: !!(S().sol || {})[id] }, clock()));
       $$('.tl li', v).forEach((li, k) => li.className = a[k] ? 'pass' : 'fail');
       if (ok) {
         const first = !isDone(id), xp = first ? ((S().sol || {})[id] ? 10 : 20) : 0;

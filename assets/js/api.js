@@ -111,6 +111,7 @@
     km_logout: a => { delete dload().sessions[a.p_token]; dsave(); },
     km_me: a => { const u = dauth(a.p_token); u.last_seen = now(); dsave(); return { user: pub(u), progress: u.progress }; },
     km_save_progress: a => { const u = dauth(a.p_token); u.progress = a.p_progress; u.xp = a.p_xp; u.lessons_done = a.p_done; u.last_seen = now(); dsave(); },
+    km_log_responses: a => { dauth(a.p_token); return a.p_rows.length; },
     km_set_my_stickers: a => { const u = dauth(a.p_token); u.stickers = a.p_stickers.slice(0, 30); dsave(); },
     km_set_my_avatar: a => { const u = dauth(a.p_token); if (u.photo_kind === 'photo') fail("Rasmingizni faqat o'qituvchi o'zgartira oladi"); u.photo = a.p_photo || null; u.photo_kind = a.p_photo ? 'emoji' : null; dsave(); return pub(u); },
     km_change_password: a => { const u = dauth(a.p_token); if (u.pw !== a.p_old) fail("Eski parol noto'g'ri"); if ((a.p_new || '').length < 6) fail("Yangi parol kamida 6 belgi bo'lsin"); u.pw = a.p_new; dsave(); },
@@ -400,6 +401,7 @@
       noticesSeen: ids => call('km_life_notices_seen', { p_token: T(), p_ids: ids })
     },
     saveProgress: (p, xp, done, keepalive) => call('km_save_progress', { p_token: T(), p_progress: p, p_xp: xp, p_done: done }, { keepalive }),
+    logResponses: (rows, keepalive) => call('km_log_responses', { p_token: T(), p_rows: rows }, { keepalive }),
     setMyStickers: s => call('km_set_my_stickers', { p_token: T(), p_stickers: s }),
     setMyAvatar: p => call('km_set_my_avatar', { p_token: T(), p_photo: p }),
     changePassword: (o, n) => call('km_change_password', { p_token: T(), p_old: o, p_new: n }),
