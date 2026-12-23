@@ -2384,7 +2384,7 @@ alter table km.users add constraint users_role_check check (role in ('admin', 't
 
 -- p_role = 'any': mehmon ham o'ta oladi. Qolgan hamma joyda mehmon tokeni sessiya emas deb hisoblanadi.
 create or replace function km.auth(p_token text, p_role text default null) returns km.users
-language plpgsql security definer set search_path = km, extensions, public as $
+language plpgsql security definer set search_path = km, extensions, public as $$
 declare v km.users;
 begin
   select u.* into v from km.sessions s join km.users u on u.id = s.user_id
@@ -2397,21 +2397,21 @@ begin
     if v.role not in ('admin', 'teacher') then perform km.fail('Bu amal uchun ruxsat yo''q'); end if;
   elsif p_role is not null and p_role <> 'any' and v.role <> p_role then perform km.fail('Bu amal uchun ruxsat yo''q'); end if;
   return v;
-end $;
+end $$;
 
 -- O'yinchi ishlatadigan funksiyalar mehmonni ham qabul qiladi (boshlovchi funksiyalari — yo'q)
-do $
+do $$
 declare f record;
 begin
   for f in select p.oid from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'public' and p.proname in ('km_me', 'km_game_join', 'km_game_state', 'km_game_answer', 'km_game_avatar', 'km_game_power', 'km_game_report', 'km_game_image') loop
     execute replace(pg_get_functiondef(f.oid), 'km.auth(p_token)', 'km.auth(p_token, ''any'')');
   end loop;
-end $;
+end $$;
 
 -- PIN va ism bilan kirish: mehmon yaratiladi, o'yinga qo'shiladi va token qaytadi
 create or replace function public.km_game_join_guest(p_pin text, p_name text) returns jsonb
-language plpgsql security definer set search_path = km, extensions, public as $
+language plpgsql security definer set search_path = km, extensions, public as $$
 declare g km.games; nm text := regexp_replace(trim(coalesce(p_name, '')), '\s+', ' ', 'g'); u km.users; t text; tn int;
 begin
   delete from km.users where role = 'guest' and created_at < now() - interval '2 days';
@@ -2431,8 +2431,47 @@ begin
   tn := coalesce((g.settings->>'teams')::int, 0);
   insert into km.game_players(game_id, user_id, team) values (g.id, u.id, case when tn > 0 then km.next_team(g.id, tn) end);
   return jsonb_build_object('token', t, 'user', km.user_json(u), 'id', g.id, 'title', g.title);
-end $;
+end $$;
 
+-- v18: Bilim tahlili (o'qituvchi paneli)
+-- Bitta guruh o'quvchilarining dars testlaridagi BIRINCHI javoblarini qaytaradi:
+-- keyingi urinishlarda to'g'ri javob ko'rsatilgan bo'ladi, ular bilimni o'lchamaydi.
+-- Oldin v14_jurnal.sql o'rnatilgan bo'lishi kerak.
+-- Supabase → SQL Editor → shu faylni joylashtiring → Run. Qayta ishga tushirish xavfsiz.
+-- ---------------------------------------------------------------------
+-- rows: [[o'quvchi tartibi, dars, savol, to'g'ri (1/0), tanlangan javob xeshi, ms yoki null, vaqt (sekund)], ...] vaqt tartibida
+create or replace function public.km_admin_knowledge(p_token text, p_group uuid) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'admin'); lim constant int := 30000;
+begin
+  if p_group is null then perform km.fail('Guruh topilmadi'); end if;
+  perform km.chk_group(v, p_group);
+  return (
+    with st as (
+      select u.id, u.full_name, row_number() over (order by u.full_name, u.id) - 1 as k
+        from km.group_students(array[p_group]) u
+    ), firsts as (
+      select distinct on (r.user_id, r.lesson, r.item) st.k, r.id, r.lesson, r.item, r.correct, r.answer, r.ms, r.away, r.at
+        from km.responses r join st on st.id = r.user_id
+       where r.kind = 'test' and r.attempt = 1
+       order by r.user_id, r.lesson, r.item, r.at, r.id
+    ), cut as (select * from firsts order by at desc, id desc limit lim)
+    select jsonb_build_object(
+      'students', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'n', full_name) order by k) from st), '[]'),
+      'rows', coalesce((select jsonb_agg(jsonb_build_array(k, lesson, item, correct::int, answer, case when away then null else ms end, extract(epoch from at)::bigint) order by at, id) from cut), '[]'),
+      'cut', (select count(*) from firsts) > lim));
+end $$;
+
+do $$
+declare r text;
+begin
+  revoke all on function public.km_admin_knowledge(text, uuid) from public;
+  foreach r in array array['anon', 'authenticated'] loop
+    if exists (select 1 from pg_roles where rolname = r) then
+      execute format('grant execute on function public.km_admin_knowledge(text, uuid) to %I', r);
+    end if;
+  end loop;
+end $$;
 
 -- API (PostgREST) yangi funksiyalarni darhol ko'rsin
 notify pgrst, 'reload schema';
