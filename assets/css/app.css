@@ -1792,3 +1792,17 @@ a.sh-stat:hover{border-color:var(--bad);transform:translateY(-2px)}
 .pw-c { font: inherit; font-size: .78em; line-height: 1; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; opacity: .75; cursor: pointer; }
 .pw-c:hover, .pw-c:focus-visible { opacity: 1; }
 .pol-pw { margin-top: 2px; } .pol-pw .pw-c { padding: 2px 6px; }
+/* Viktorina: mehmon kirishi (PIN va ism, login shart emas) */
+.gj{min-height:100svh;display:grid;place-items:center;padding:clamp(20px,5vw,56px) 16px}
+.gj-in{width:min(440px,100%);display:grid;gap:18px;text-align:center}
+.gj-logo{display:grid;gap:4px;font:800 clamp(26px,5vw,36px)/1.1 var(--hf);color:#fff;margin:0}
+.gj-logo span{font:700 15px var(--hf);color:#a7f3d0}
+.gj-card{text-align:left;padding:clamp(20px,4vw,28px)}
+.gj-card .gj-name{font:800 clamp(24px,4.5vw,30px)/1.2 var(--hf);letter-spacing:0;text-align:center}
+.gj-card .btn{min-height:56px;font-size:18px}
+.gj-pin{margin:0;color:var(--mut);font-size:15px;text-align:center}
+.gj-pin b{font:800 18px var(--mono);color:var(--ink);letter-spacing:.08em}
+.gj-alt{margin:0;color:#c8d3ea;font-size:14px;line-height:1.6}.gj-alt b{color:#fff}
+.gj-alt .lnk{font-size:14px;color:#6ee7b7}
+.login .gj-link{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;align-items:baseline}
+.login .gj-link small{font-weight:500;opacity:.75}

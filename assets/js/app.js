@@ -81,16 +81,17 @@
   function header() {
     const top = $('#top'), u = me();
     top.hidden = !u; if (!u) return;
-    const nav = KM.isStaff()
+    const guest = u.role === 'guest';
+    const nav = guest ? [['viktorina', 'Viktorina']] : KM.isStaff()
       ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
       : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['olimpiada', 'Olimpiada'], (KM.savod || KM.games && KM.games.public) && ['savodxonlik', 'Savodxonlik'], KM.typing && ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
-    $('#xp').hidden = $('#streak').hidden = KM.isStaff();
+    $('#xp').hidden = $('#streak').hidden = KM.isStaff() || guest;
     $('#xp').textContent = TXP() + ' XP';
     $('#streak').textContent = S().streak.n + ' kun';
     $('#who').textContent = u.full_name.split(' ')[0];
     $('#meph').innerHTML = KM.stk.face(u);
-    $('#me').href = KM.isStaff() ? '#admin' : '#profil';
+    $('#me').href = guest ? '#viktorina' : KM.isStaff() ? '#admin' : '#profil';
     if (KM.daily) KM.daily.chip();
   }
   const chips = header;
@@ -112,6 +113,7 @@
         '<label for="lg">Login</label><input id="lg" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ism.familiya" required>' +
         '<label for="pw">Parol</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Parolni ko\'rsatish">' + ICON.eye + '</button></div>' +
         '<button class="btn pri wide" id="go">Kirish</button><p class="hint-s">Parolni unutdingizmi? O\'qituvchingiz bir zumda yangisini beradi.</p>') +
+      (setup ? '' : '<a class="btn ghost wide gj-link" href="#viktorina">🎮 Viktorinaga PIN bilan kirish <small>login shart emas</small></a>') +
       '<p class="err" id="err" role="alert" hidden></p></form>' +
       (demo && !setup ? '<div class="demo-box"><p><b>Demo rejim.</b> Server ulanmagan: ma\'lumotlar shu brauzerda saqlanadi. Namuna hisoblar:</p><button type="button" class="demo-acc" data-l="ustoz" data-p="ustoz2026"><span>Admin</span><code>ustoz / ustoz2026</code></button><button type="button" class="demo-acc" data-l="aziza.rahimova" data-p="olma-2026"><span>O\'quvchi</span><code>aziza.rahimova / olma-2026</code></button></div>' : '') +
       '<div class="login-thm"><span class="muted">Ko\'rinish</span>' + KM.theme.seg(true) + '</div>' +
@@ -140,11 +142,13 @@
   KM.saveMe = u => { try { localStorage.setItem(ME, JSON.stringify(u)); } catch (x) {} };
   const loadMe = () => { try { const u = JSON.parse(localStorage.getItem(ME) || 'null'); return u && u.id && u.role ? u : null; } catch (x) { return null; } };
   const dropMe = () => { try { localStorage.removeItem(ME); } catch (x) {} };
+  KM.loginView = () => loginView(KM._needSetup);
   function start(user, progress, quiet) {
     KM.session = { user }; KM._needSetup = false; st.bind(user, progress); KM.saveMe(user); header();
     if (!quiet && KM.daily) setTimeout(() => KM.daily.claim(), 700);
   }
-  async function logout() { await st.flush(); if (KM.jurnal) await KM.jurnal.flush(); try { await KM.api.logout(); } catch (x) {} KM.session = null; KM._adminDirty = true; st.unbind(); dropMe(); location.hash = 'kirish'; route(); }
+  KM.startSession = (u, p) => start(u, p, true);
+  async function logout(to) { const back = typeof to === 'string' ? to : me() && me().role === 'guest' ? 'viktorina' : 'kirish'; await st.flush(); if (KM.jurnal) await KM.jurnal.flush(); try { await KM.api.logout(); } catch (x) {} KM.session = null; KM._adminDirty = true; st.unbind(); dropMe(); location.hash = back; route(); }
   KM.logout = logout;
   KM.refreshMe = u => { KM.session.user = Object.assign(KM.session.user, u); header(); };
 
@@ -599,7 +603,8 @@
       window.scrollTo(0, 0); return;
     }
     document.body.classList.remove('public');
-    if (!KM.session) { loginView(KM._needSetup); return; }
+    if (!KM.session) { if (/^(viktorina|oyin)$/.test(p[0]) && !KM._needSetup) { KM.live.guest(app, /^viktorina-pin-\d{6}$/.test(h) ? p[2] : ''); return; } loginView(KM._needSetup); return; }
+    if (me().role === 'guest' && !/^(viktorina|oyin)$/.test(p[0])) { location.hash = 'viktorina'; return; }
     if (p[0] === 'kirish') { location.hash = isAdmin() ? 'admin' : 'bosh'; return; }
     let nav = p[0] || 'bosh';
     if (p[0] === 'admin') { if (!isAdmin()) { location.hash = 'bosh'; return; } nav = h === 'admin-statistika' ? 'admin-statistika' : 'admin'; KM.admin.route(h, app); }

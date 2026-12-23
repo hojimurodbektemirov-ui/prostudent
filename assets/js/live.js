@@ -3,7 +3,7 @@
   const e = KM.esc, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const Q = () => KM.api.quiz;
   const LET = ['A', 'B', 'C', 'D'], TIMES = [5, 10, 20, 30, 60, 90];
-  const me = () => KM.session.user, isAdmin = () => me().role !== 'student';
+  const me = () => KM.session.user, isAdmin = () => ['admin', 'teacher'].includes(me().role), isGuest = () => !!KM.session && me().role === 'guest';
   const site = () => location.origin + location.pathname.replace(/index\.html$/, '');
   const err = (el, x) => { if (el) { el.textContent = x.message || String(x); el.className = 'msg bad-t'; } };
   /* Tayyor savollar (Office, AI): [savol, variantlar, to'g'ri indeks] → viktorina savoli. Variantlar aralashtiriladi, 4 tagacha olinadi;
@@ -20,6 +20,7 @@
 
   /* ---------- Bosh sahifa: kod bilan kirish + viktorinalarim ---------- */
   async function hub(app, pin) {
+    if (isGuest()) return guest(app, pin);
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap lv-hub"><div><p class="pill-tag"><i></i>Jonli viktorina</p><h1>Kim tez va <span class="hl">to\'g\'ri?</span></h1><p class="lead">O\'qituvchi yoki sinfdoshingiz viktorinani boshlaydi, ekranda PIN chiqadi. Siz shu PIN bilan kirasiz va hamma bir vaqtda javob beradi. Tez va to\'g\'ri javob ko\'proq ball beradi.</p></div>' +
       '<form class="pin-card" id="pf"><label for="pin">O\'yin PIN-kodi</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456"><button class="btn pri big wide">Kirish</button><p class="msg" id="pm" role="alert"></p></form></div></section>' +
       '<section class="band"><div class="wrap"><div class="sec-h"><h2>Mening viktorinalarim</h2><div class="acts" style="margin:0"><a class="btn pri" href="#viktorina-yangi">+ Yangi viktorina</a></div></div><div class="qz-grid" id="ql"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></div></section>' +
@@ -50,6 +51,51 @@
       : '<div class="empty-s"><p>Hali viktorina yo\'q. "Yangi viktorina" ni bosing: savollarni o\'zingiz yozasiz yoki Informatika, Office va AI darslaridan tayyor savollarni olasiz. Pastdagi tayyor viktorinalarni ham darhol boshlash mumkin.</p></div>';
     $$('[data-play]', el).forEach(b => b.onclick = async () => { b.disabled = true; try { const g = await Q().create(b.dataset.play); location.hash = 'oyin-' + g.id; } catch (x) { b.disabled = false; alertMsg(x.message); } });
     $$('[data-del]', el).forEach(b => KM.ui.confirmBtn(b, 'Yana bosing', async () => { await Q().del(b.dataset.del); hub(app); }));
+  }
+  /* ---------- Mehmon: login va parolsiz, PIN va ism bilan (kahoot uslubida) ---------- */
+  function guest(app, pin) {
+    const g = isGuest() ? me() : null;
+    let step = pin && !g ? 'name' : 'pin', code = pin || '';
+    document.body.classList.add('public'); $('#top').hidden = !g; window.scrollTo(0, 0);
+    const fmt = d => d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d;
+    const draw = (msg) => {
+      app.innerHTML = '<section class="gj grid-bg"><div class="gj-in"><p class="gj-logo">' + e(KM.config.schoolName || 'ZIS ProStudent') + '<span>Jonli viktorina</span></p>' +
+        '<form class="pin-card gj-card" id="gf" novalidate>' +
+        (step === 'pin'
+          ? '<label for="gi">O\'yin PIN-kodi</label><input id="gi" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="PIN" value="' + e(fmt(code)) + '"><button class="btn pri big wide" id="gb">Kirish</button>'
+          : '<p class="gj-pin">PIN <b>' + e(fmt(code)) + '</b> <button type="button" class="lnk" id="gc">o\'zgartirish</button></p><label for="gi">Ismingiz</label><input id="gi" class="gj-name" autocomplete="nickname" maxlength="24" placeholder="Masalan: Aziz" enterkeyhint="go"><button class="btn pri big wide" id="gb">Tayyor, o\'ynaymiz!</button>') +
+        '<p class="msg' + (msg ? ' bad-t' : '') + '" id="gm" role="alert">' + e(msg || '') + '</p></form>' +
+        '<p class="gj-alt">' + (g ? 'Siz: <b>' + e(g.full_name) + '</b> (mehmon) · <button type="button" class="lnk" id="gout">boshqa ism bilan kirish</button>'
+          : 'Login va parol shart emas. ' + (KM.loginView ? '<button type="button" class="lnk" id="glog">Hisobingiz bormi? Login bilan kiring</button> — XP hisobingizga yoziladi.' : '')) + '</p></div></section>';
+      const inp = $('#gi'); inp.focus();
+      if (step === 'pin') inp.oninput = () => { const d = inp.value.replace(/\D/g, '').slice(0, 6); inp.value = fmt(d); };
+      const c = $('#gc'); if (c) c.onclick = () => { step = 'pin'; draw(); };
+      const lo = $('#glog'); if (lo) lo.onclick = () => { if (code.length === 6) history.replaceState(null, '', '#viktorina-pin-' + code); KM.loginView(); };
+      const out = $('#gout'); if (out) out.onclick = () => KM.logout('viktorina');
+      $('#gf').onsubmit = async ev => {
+        ev.preventDefault(); const b = $('#gb');
+        if (step === 'pin') {
+          code = inp.value.replace(/\D/g, '');
+          if (code.length !== 6) return err($('#gm'), { message: 'PIN 6 ta raqamdan iborat' });
+          if (!g) { step = 'name'; return draw(); }
+          b.disabled = true;
+          try { const r = await Q().join(code); location.hash = 'oyin-' + r.id; } catch (x) { b.disabled = false; err($('#gm'), x); }
+          return;
+        }
+        const nm = inp.value.trim().replace(/\s+/g, ' ');
+        if (nm.length < 2) return err($('#gm'), { message: 'Ismingizni yozing (kamida 2 harf)' });
+        b.disabled = true; b.textContent = 'Kirilmoqda…';
+        try {
+          const r = await Q().joinGuest(code, nm);
+          KM.startSession(r.user, {}); location.hash = 'oyin-' + r.id;
+        } catch (x) {
+          b.disabled = false; b.textContent = 'Tayyor, o\'ynaymiz!';
+          if (/PIN/.test(x.message)) { step = 'pin'; draw(x.message); } else err($('#gm'), x);
+        }
+      };
+    };
+    if (pin) history.replaceState(null, '', '#viktorina');
+    draw();
   }
   const alertMsg = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4000); };
 
@@ -153,7 +199,9 @@
   }
 
   KM.live = {
+    guest,
     route(h, app) {
+      if (isGuest() && !h.startsWith('oyin-')) return guest(app, /^viktorina-pin-\d{6}$/.test(h) ? h.slice(14) : '');
       if (h !== 'viktorina-yangi') refresh();
       if (h === 'viktorina') return hub(app);
       if (/^viktorina-pin-\d{6}$/.test(h)) return hub(app, h.slice(14));

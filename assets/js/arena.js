@@ -4,7 +4,7 @@
 (function () {
   const e = KM.esc, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const Q = () => KM.api.quiz, LET = ['A', 'B', 'C', 'D'];
-  const isStaff = () => KM.session.user.role !== 'student';
+  const isStaff = () => ['admin', 'teacher'].includes(KM.session.user.role), noXP = () => KM.session.user.role !== 'student';
   const site = () => location.origin + location.pathname.replace(/index\.html$/, '');
   const REACT = ['👏', '🔥', '😂', '😮', '❤️', '💪'];
   const AVA = ['🦁', '🐯', '🦊', '🐼', '🐨', '🐸', '🐵', '🦄', '🐲', '🦅', '🦉', '🐧', '🐬', '🐙', '🦖', '🐢', '🐝', '🦋', '🐱', '🐶', '🐰', '🐺', '🤖', '👾', '👻', '🚀', '⚡', '🌟'];
@@ -198,7 +198,7 @@
     const net = off => { const r = $('#ar'); if (r) r.classList.toggle('off', off); };
     function reward() {
       const P = KM.store.s; P.gx = P.gx || {};
-      if (st.host || rewarded || !st.me || isStaff() || P.gx[gid]) return;
+      if (st.host || rewarded || !st.me || noXP() || P.gx[gid]) return;
       rewarded = true; P.gx[gid] = 1; const xp = xpOf(st.me.score); if (xp > 0) KM.store.addXP(xp); else KM.store.save();
     }
     const xpOf = s => Math.min(50, Math.round(s / 100));
@@ -439,7 +439,7 @@
         m.innerHTML = pbar(qn()) + '<div class="ar-c ar-res"><div class="ar-rh">' + body(meP(), ok ? 'dance' : 'sad') + '<div class="ar-star">' + (ok ? '✓' : me.answered ? '✕' : '…') + '</div></div><h1>' + (ok ? (me.streak >= 3 ? 'Ketma-ket ' + me.streak + ' ta!' : 'To\'g\'ri!') : me.answered ? 'Bu safar emas' : 'Javob berilmadi') + '</h1>' + (ok ? (q.x === 0 ? '<p class="ar-k">Bu savolga ball berilmaydi</p>' : '<p class="ar-plus">+' + me.points + '</p>') : '<p class="ar-right">To\'g\'ri javob: <b>' + (q.multi ? letters(s.mask) + ') ' + e(texts(q, s.mask)) : LET[s.answer] + ') ' + e(q.o[s.answer])) + '</b></p>') + '<p class="ar-rank"><b>' + me.rank + '-o\'rin</b>' + (near ? '<span>' + e(me.ahead.name) + 'dan ' + me.ahead.gap + ' ball orqadasiz</span>' : '') + '</p>' + rx() + '</div>';
         snd.fx(ok ? 'right' : 'wrong'); try { if (navigator.vibrate) navigator.vibrate(ok ? [40, 40, 90] : 160); } catch (x) {}
       } else {
-        m.innerHTML = SCENE + '<header class="ar-top pl"><div class="ar-tt"><b>' + e(s.title) + '</b></div></header><div class="ar-c ar-wait ar-fin">' + body(meP(), 'dance') + '<h1>' + me.rank + '-o\'rin</h1><p class="ar-plus">' + me.score + ' ball</p>' + (isStaff() ? '' : '<p class="ar-k">+' + xpOf(me.score) + ' XP hisobingizga qo\'shildi</p>') + (me.best >= 2 ? '<p class="ar-k">🔥 Eng uzun seriya: ' + me.best + ' ta to\'g\'ri javob</p>' : '') + teamsRow(s.teams, true) + '<div class="acts ar-acts">' + (s.v ? '<button class="btn ar-go big" id="mist">Javoblarimni ko\'rish</button>' : '') + (isHero(meP()) ? '<button class="btn ghost big" id="card">Esdalik rasmni saqlash</button>' : '') + '<a class="btn ghost big" href="#viktorina">Viktorinaga qaytish</a></div><div id="repb"></div></div>';
+        m.innerHTML = SCENE + '<header class="ar-top pl"><div class="ar-tt"><b>' + e(s.title) + '</b></div></header><div class="ar-c ar-wait ar-fin">' + body(meP(), 'dance') + '<h1>' + me.rank + '-o\'rin</h1><p class="ar-plus">' + me.score + ' ball</p>' + (noXP() ? '' : '<p class="ar-k">+' + xpOf(me.score) + ' XP hisobingizga qo\'shildi</p>') + (me.best >= 2 ? '<p class="ar-k">🔥 Eng uzun seriya: ' + me.best + ' ta to\'g\'ri javob</p>' : '') + teamsRow(s.teams, true) + '<div class="acts ar-acts">' + (s.v ? '<button class="btn ar-go big" id="mist">Javoblarimni ko\'rish</button>' : '') + (isHero(meP()) ? '<button class="btn ghost big" id="card">Esdalik rasmni saqlash</button>' : '') + '<a class="btn ghost big" href="#viktorina">Viktorinaga qaytish</a></div><div id="repb"></div></div>';
         if (me.rank <= 3) { snd.fx('win'); noConf = confetti($('#ar'), 3500); }
         const cd = $('#card'); if (cd) cd.onclick = () => card(cd);
         const b = $('#mist'); if (b) b.onclick = async () => { b.disabled = true; try { const R = await Q().report(gid); b.hidden = true; $('#repb').innerHTML = '<section class="ar-rep"><h2>' + R.mine.filter(x => x.correct).length + ' / ' + R.mine.length + ' to\'g\'ri</h2><ol class="ar-rq mine">' + R.mine.map((x, i) => '<li class="' + (x.correct ? 'fine' : 'hard') + '"><em>' + (x.correct ? '✓' : '✕') + '</em><div><b>' + e(x.q) + '</b>' + (x.correct ? '' : '<small>Siz: ' + (x.choice == null ? 'javob berilmadi' : e(x.multi ? texts(x, x.choice) : x.o[x.choice])) + '</small>') + '<small class="ok">To\'g\'ri javob: ' + e(rightText(x)) + '</small></div></li>').join('') + '</ol></section>'; $('#repb').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); } catch (x) { b.disabled = false; toast(x.message); } };
