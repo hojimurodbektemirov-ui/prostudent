@@ -93,6 +93,11 @@
   const matJson = m => { const f = db.files.find(f => f.id === m.file_id); return { id: m.id, title: m.title, kind: m.kind, url: m.url, body: m.body, group_ids: m.group_ids, created_at: m.created_at, file: f ? { id: f.id, name: f.name, mime: f.mime, size: Math.round(f.data.length * 3 / 4) } : null }; };
   const groupStudents = gids => db.users.filter(u => u.role === 'student' && (gids.includes(u.class_id) || db.members.some(m => m.user_id === u.id && gids.includes(m.group_id)))).sort((x, y) => x.full_name.localeCompare(y.full_name));
   const fileMeta = s => { const f = db.files.find(f => f.id === s.file_id); return { body: s.body, link: s.link, submitted_at: s.submitted_at, score: s.score == null ? null : s.score, comment: s.comment || null, graded_at: s.graded_at || null, file: f ? { id: f.id, name: f.name, mime: f.mime, size: Math.round(f.data.length * 3 / 4) } : null }; };
+  /* Jonli viktorina yordamchilari */
+  const shuf = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const gset = g => g.settings || {};
+  const nextTeam = (gid, n) => { const c = Array.from({ length: n }, (_, i) => db.players.filter(p => p.game_id === gid && p.team === i).length); return c.indexOf(Math.min(...c)); };
+  const hostGame = a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game && g.host_id === u.id); if (!g) fail("Faqat o'yinni boshlagan odam boshqara oladi"); return g; };
   function checkQuiz(q) {
     if (!Array.isArray(q) || q.length < 1 || q.length > 40) fail("Viktorinada 1 tadan 40 tagacha savol bo'lsin");
     q.forEach(e => {
@@ -276,24 +281,61 @@
       let pin; do { pin = String(100000 + Math.floor(Math.random() * 900000)); } while (db.games.some(g => g.pin === pin && !g.ended_at));
       const g = { id: uid(), pin, host_id: u.id, title: z.title, questions: JSON.parse(JSON.stringify(z.questions)), state: 'lobby', q_index: -1, q_started_at: null, created_at: now(), ended_at: null }; db.games.push(g); dsave(); return { id: g.id, pin }; },
     km_game_join: a => { const u = dauth(a.p_token), g = db.games.find(g => g.pin === String(a.p_pin || '').replace(/\D/g, '') && !g.ended_at); if (!g) fail("Bunday PIN bilan o'yin topilmadi. Raqamlarni tekshiring.");
-      if (g.host_id !== u.id && !db.players.some(p => p.game_id === g.id && p.user_id === u.id)) db.players.push({ game_id: g.id, user_id: u.id, score: 0, joined_at: now() }); dsave(); return { id: g.id, title: g.title, host: g.host_id === u.id }; },
+      if (g.host_id !== u.id) {
+        if ((g.banned || []).includes(u.id)) fail("Boshlovchi sizni bu o'yindan chiqargan");
+        if (!db.players.some(p => p.game_id === g.id && p.user_id === u.id)) {
+          if (g.locked) fail("O'yin qulflangan: yangi o'yinchi qabul qilinmaydi. Boshlovchiga ayting.");
+          const n = gset(g).teams || 0; db.players.push({ game_id: g.id, user_id: u.id, score: 0, streak: 0, best: 0, powers: {}, avatar: null, team: n ? nextTeam(g.id, n) : null, joined_at: now() });
+        }
+      }
+      dsave(); return { id: g.id, title: g.title, host: g.host_id === u.id }; },
+    km_game_set: a => { const g = hostGame(a), o = a.p_opts || {}, s = gset(g);
+      if (typeof o.lock === 'boolean') g.locked = o.lock; if (typeof o.reactions === 'boolean') s.reactions = o.reactions;
+      if (g.state === 'lobby') {
+        ['shuffle_q', 'shuffle_a', 'unlimited', 'powers'].forEach(k => { if (typeof o[k] === 'boolean') s[k] = o[k]; });
+        if ([0, 5, 10, 15, 20].includes(o.limit)) s.limit = o.limit;
+        if ([0, 2, 3, 4].includes(o.teams) && o.teams !== s.teams) { s.teams = o.teams; const ps = db.players.filter(p => p.game_id === g.id); ps.forEach(p => { p.team = null; }); if (o.teams) shuf(ps).forEach(p => { p.team = nextTeam(g.id, o.teams); }); }
+      }
+      g.settings = s; dsave(); return Object.assign({}, s, { lock: !!g.locked }); },
+    km_game_kick: a => { const g = hostGame(a); (g.banned = g.banned || []).push(a.p_user); db.players = db.players.filter(p => !(p.game_id === g.id && p.user_id === a.p_user)); db.answers = db.answers.filter(x => !(x.game_id === g.id && x.user_id === a.p_user)); dsave(); },
+    km_game_avatar: a => { const u = dauth(a.p_token), p = db.players.find(p => p.game_id === a.p_game && p.user_id === u.id); if (p) { p.avatar = String(a.p_avatar).slice(0, 8); dsave(); } },
+    km_game_power: a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game), me = g && db.players.find(p => p.game_id === g.id && p.user_id === u.id); if (!me) fail("Siz bu o'yinga ulanmagansiz");
+      if (!gset(g).powers || !['half', 'x2', 'shield'].includes(a.p_power)) fail("Bu yordam o'chirilgan");
+      if (g.state !== 'question' || g.q_index !== a.p_q || db.answers.some(x => x.game_id === g.id && x.user_id === u.id && x.q_index === g.q_index)) fail('Yordamni javob berishdan oldin ishlating');
+      if (me.powers[a.p_power]) return me.powers; const cq = g.questions[g.q_index], w = { q: g.q_index };
+      if (a.p_power === 'half') { if (cq.o.length < 3) fail('Bu savolda javoblar kam, 50/50 ishlamaydi'); w.hide = shuf(cq.o.map((_, i) => i).filter(i => i !== cq.a)).slice(0, cq.o.length - 2); }
+      me.powers[a.p_power] = w; dsave(); return me.powers; },
     km_game_state: a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game); if (!g) fail("O'yin topilmadi"); const host = g.host_id === u.id, ps = db.players.filter(p => p.game_id === g.id), me = ps.find(p => p.user_id === u.id);
-      if (!host && !me) fail("Siz bu o'yinga ulanmagansiz");
-      const cq = g.q_index >= 0 ? g.questions[g.q_index] : null, t = cq ? cq.t || 20 : 20, nm = id => (db.users.find(x => x.id === id) || {}).full_name;
-      const r = { state: g.state, q_index: g.q_index, total: g.questions.length, title: g.title, host, players: ps.length, time: t, remaining_ms: g.state === 'question' ? Math.max(0, t * 1000 - (Date.now() - new Date(g.q_started_at).getTime())) : null };
+      if (!host && !me) fail((g.banned || []).includes(u.id) ? "Boshlovchi sizni bu o'yindan chiqardi" : "Siz bu o'yinga ulanmagansiz");
+      const s = gset(g), cq = g.q_index >= 0 ? g.questions[g.q_index] : null, t = cq ? cq.t || 20 : 20, nm = id => (db.users.find(x => x.id === id) || {}).full_name;
+      const el = g.state === 'question' ? Date.now() - new Date(g.q_started_at).getTime() : null, q = g.state === 'question', sorted = ps.slice().sort((x, y) => y.score - x.score || x.joined_at.localeCompare(y.joined_at));
+      const r = { v: 15, state: g.state, q_index: g.q_index, total: g.state === 'lobby' && s.limit ? Math.min(s.limit, g.questions.length) : g.questions.length, title: g.title, host, settings: Object.assign({}, s, { lock: !!g.locked }), players: ps.length, time: t, lead_ms: q ? Math.max(0, -el) : null, remaining_ms: q && !s.unlimited ? Math.max(0, t * 1000 - Math.max(0, el)) : null };
       const ans = db.answers.filter(x => x.game_id === g.id && x.q_index === g.q_index);
-      if (host) Object.assign(r, { pin: g.pin, names: ps.map(p => nm(p.user_id)), answered: ans.length });
-      if (g.state === 'question' || g.state === 'reveal') r.question = { q: cq.q, o: cq.o, t };
-      if (g.state === 'reveal' || g.state === 'end') { if (g.state === 'reveal') { r.answer = cq.a; r.counts = cq.o.map((_, i) => ans.filter(x => x.choice === i).length); } r.top = ps.slice().sort((x, y) => y.score - x.score || x.joined_at.localeCompare(y.joined_at)).slice(0, 10).map(p => ({ name: nm(p.user_id), score: p.score })); }
-      if (!host) { const rank = 1 + ps.filter(p => p.score > me.score || (p.score === me.score && p.joined_at < me.joined_at)).length, la = ans.find(x => x.user_id === u.id); r.me = { score: me.score, rank, answered: !!la, choice: g.state !== 'question' && la ? la.choice : null, correct: g.state !== 'question' && la ? la.correct : null, points: g.state !== 'question' && la ? la.points : null }; }
+      if (host) Object.assign(r, { pin: g.pin, list: ps.map(p => ({ id: p.user_id, name: nm(p.user_id), av: p.avatar, team: p.team })), answered: ans.length });
+      if (q || g.state === 'reveal') r.question = { q: cq.q, o: cq.o, t };
+      if (g.state === 'reveal' || g.state === 'end') { if (g.state === 'reveal') { r.answer = cq.a; r.counts = cq.o.map((_, i) => ans.filter(x => x.choice === i).length); }
+        r.top = sorted.slice(0, 10).map(p => ({ id: p.user_id, name: nm(p.user_id), av: p.avatar, team: p.team, score: p.score, streak: p.streak }));
+        if (s.teams) r.teams = Array.from({ length: s.teams }, (_, i) => { const m = ps.filter(p => p.team === i); return { team: i, n: m.length, score: m.length ? Math.round(m.reduce((t, p) => t + p.score, 0) / m.length) : 0 }; }).filter(x => x.n).sort((x, y) => y.score - x.score || x.team - y.team); }
+      if (!host) { const i = sorted.indexOf(me), la = ans.find(x => x.user_id === u.id), up = i > 0 ? sorted[i - 1] : null;
+        r.me = { score: q && la ? me.score - la.points : me.score, rank: q ? null : i + 1, answered: !!la, av: me.avatar, team: me.team, powers: me.powers, streak: q && la ? null : me.streak, best: g.state === 'end' ? me.best : null, choice: !q && la ? la.choice : null, correct: !q && la ? la.correct : null, points: !q && la ? la.points : null, ahead: g.state === 'reveal' && up ? { name: nm(up.user_id), gap: up.score - me.score } : null }; }
       return r; },
     km_game_answer: a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game); if (!g) fail("O'yin topilmadi"); const me = db.players.find(p => p.game_id === g.id && p.user_id === u.id); if (!me) fail("Siz bu o'yinga ulanmagansiz");
-      if (g.state !== 'question' || g.q_index !== a.p_q) fail('Bu savolga javob vaqti tugagan'); const cq = g.questions[g.q_index], t = cq.t || 20, ms = Date.now() - new Date(g.q_started_at).getTime();
-      if (ms > t * 1000 + 1500) fail('Vaqt tugadi'); if (db.answers.some(x => x.game_id === g.id && x.user_id === u.id && x.q_index === g.q_index)) return { accepted: true };
-      const ok = a.p_choice === cq.a, pts = ok ? Math.max(500, Math.round(1000 * (1 - Math.min(ms, t * 1000) / (t * 1000) / 2))) : 0;
-      db.answers.push({ game_id: g.id, user_id: u.id, q_index: g.q_index, choice: a.p_choice, ms, correct: ok, points: pts }); me.score += pts; dsave(); return { accepted: true }; },
-    km_game_next: a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game && g.host_id === u.id); if (!g) fail("Faqat o'yinni boshlagan odam boshqara oladi");
-      if (g.state === 'lobby' || (g.state === 'reveal' && g.q_index + 1 < g.questions.length)) { g.state = 'question'; g.q_index++; g.q_started_at = now(); } else if (g.state === 'question') g.state = 'reveal'; else if (g.state === 'reveal') { g.state = 'end'; g.ended_at = now(); } dsave(); return { ok: true }; },
+      if (g.state !== 'question' || g.q_index !== a.p_q) fail('Bu savolga javob vaqti tugagan'); const cq = g.questions[g.q_index], t = cq.t || 20, unl = gset(g).unlimited; let ms = Date.now() - new Date(g.q_started_at).getTime();
+      if (ms < -400) fail("Savolni o'qib oling, javob vaqti hali boshlanmadi"); ms = Math.max(0, ms);
+      if (!unl && ms > t * 1000 + 1500) fail('Vaqt tugadi'); if (db.answers.some(x => x.game_id === g.id && x.user_id === u.id && x.q_index === g.q_index)) return { accepted: true };
+      const ok = a.p_choice === cq.a, on = k => me.powers[k] && me.powers[k].q === g.q_index, st = ok ? me.streak + 1 : on('shield') ? me.streak : 0;
+      const pts = ok ? ((unl ? 1000 : Math.max(500, Math.round(1000 * (1 - Math.min(ms, t * 1000) / (t * 1000) / 2)))) + Math.min(st - 1, 5) * 100) * (on('x2') ? 2 : 1) : 0;
+      db.answers.push({ game_id: g.id, user_id: u.id, q_index: g.q_index, choice: a.p_choice, ms, correct: ok, points: pts }); me.score += pts; me.streak = st; me.best = Math.max(me.best, st); dsave(); return { accepted: true }; },
+    km_game_next: a => { const g = hostGame(a), s = gset(g); if (a.p_from && (g.state !== a.p_from || (a.p_q != null && g.q_index !== a.p_q))) return { ok: true, skipped: true };
+      if (g.state === 'lobby') { if (s.shuffle_q) g.questions = shuf(g.questions); if (s.limit) g.questions = g.questions.slice(0, s.limit); if (s.shuffle_a) g.questions = g.questions.map(q => { const o = shuf(q.o.map((_, i) => i)); return Object.assign({}, q, { o: o.map(i => q.o[i]), a: o.indexOf(q.a) }); }); }
+      if (g.state === 'lobby' || (g.state === 'reveal' && g.q_index + 1 < g.questions.length)) { g.state = 'question'; g.q_index++; g.q_started_at = new Date(Date.now() + 4000).toISOString(); }
+      else if (g.state === 'question') { db.players.forEach(p => { if (p.game_id === g.id && !(p.powers.shield && p.powers.shield.q === g.q_index) && !db.answers.some(x => x.game_id === g.id && x.user_id === p.user_id && x.q_index === g.q_index)) p.streak = 0; }); g.state = 'reveal'; }
+      else if (g.state === 'reveal') { g.state = 'end'; g.ended_at = now(); } dsave(); return { ok: true }; },
+    km_game_report: a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game); if (!g) fail("O'yin topilmadi"); if (g.state !== 'end') fail("Hisobot o'yin tugagach ochiladi");
+      const ans = db.answers.filter(x => x.game_id === g.id), qs = g.questions.slice(0, g.q_index + 1), ok = l => l.filter(x => x.correct).length;
+      if (g.host_id === u.id) return { title: g.title, questions: qs.map((q, i) => { const l = ans.filter(x => x.q_index === i); return Object.assign({}, q, { ok: ok(l), n: l.length, ms: l.length ? Math.round(l.reduce((t, x) => t + x.ms, 0) / l.length) : 0 }); }),
+        players: db.players.filter(p => p.game_id === g.id).sort((x, y) => y.score - x.score).map(p => { const l = ans.filter(x => x.user_id === p.user_id); return { name: (db.users.find(x => x.id === p.user_id) || {}).full_name, score: p.score, best: p.best, team: p.team, ok: ok(l), n: l.length }; }) };
+      return { title: g.title, mine: qs.map((q, i) => { const x = ans.find(x => x.user_id === u.id && x.q_index === i); return { q: q.q, o: q.o, a: q.a, choice: x ? x.choice : null, correct: !!(x && x.correct) }; }) }; },
     km_game_end: a => { const u = dauth(a.p_token), g = db.games.find(g => g.id === a.p_game && (g.host_id === u.id || u.role === 'admin')); if (g) { g.state = 'end'; g.ended_at = g.ended_at || now(); dsave(); } },
     /* ---------- topshiriqlar ---------- */
     km_assignments: a => { const u = dauth(a.p_token), sj = x => x ? fileMeta(x) : null;
@@ -422,7 +464,13 @@
       answer: (gid, qi, c) => call('km_game_answer', { p_token: T(), p_game: gid, p_q: qi, p_choice: c }),
       next: (gid, from, q) => call('km_game_next', { p_token: T(), p_game: gid, p_from: from || null, p_q: q == null ? null : q })
         .catch(x => { if (/p_from|function|schema cache|not find/i.test(x.message)) return call('km_game_next', { p_token: T(), p_game: gid }); throw x; }),
-      end: gid => call('km_game_end', { p_token: T(), p_game: gid })
+      end: gid => call('km_game_end', { p_token: T(), p_game: gid }),
+      /* v15: bazada supabase/v15_viktorina.sql o'rnatilgan bo'lishi kerak */
+      set: (gid, o) => call('km_game_set', { p_token: T(), p_game: gid, p_opts: o }),
+      kick: (gid, u) => call('km_game_kick', { p_token: T(), p_game: gid, p_user: u }),
+      avatar: (gid, a) => call('km_game_avatar', { p_token: T(), p_game: gid, p_avatar: a }),
+      power: (gid, q, p) => call('km_game_power', { p_token: T(), p_game: gid, p_q: q, p_power: p }),
+      report: gid => call('km_game_report', { p_token: T(), p_game: gid })
     },
     assignments: () => call('km_assignments', { p_token: T() }),
     submit: (aid, data) => call('km_submit', { p_token: T(), p_assignment: aid, p_data: data }),

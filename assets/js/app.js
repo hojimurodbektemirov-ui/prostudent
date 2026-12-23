@@ -127,6 +127,8 @@
       try {
         const r = setup ? await KM.api.setupAdmin(lg, pw, $('#fn').value.trim()) : await KM.api.login(lg, pw);
         start(r.user, r.progress || {});
+        /* Viktorina QR kodi orqali kelgan o'quvchi kirgach to'g'ri o'yinga tushadi */
+        if (/^#viktorina-pin-\d{6}$/.test(location.hash)) { route(); return; }
         location.hash = r.user.role !== 'student' ? 'admin' : 'bosh';
         if (location.hash === '#' + (r.user.role !== 'student' ? 'admin' : 'bosh')) route();
       } catch (x) { err.textContent = x.message; err.hidden = false; go.disabled = false; go.textContent = setup ? 'Admin yaratish' : 'Kirish'; }
