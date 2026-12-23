@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProStudent: choosing the next question for each student</title>
+<meta name="description" content="A working adaptive-practice system for school informatics in Uzbekistan. Try the model, see the evaluation, read the code.">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="research.css?v=202612241400">
+</head>
+<body>
+<header>
+  <h1>ProStudent chooses the next question for each student</h1>
+  <p class="intro">ProStudent is an informatics and programming platform for school students in Uzbekistan. It estimates what each student knows from their answers, then uses that estimate twice: to pick practice questions, and to show the teacher who needs help with what. Below is the same model code that runs on <a href="https://prostudent.uz">prostudent.uz</a>.</p>
+</header>
+
+<main>
+<section id="try" aria-labelledby="try-h">
+  <h2 id="try-h">Try it: answer a few Python questions</h2>
+  <div class="lab">
+    <div class="qa" id="qa" tabindex="-1"></div>
+    <figure class="plot">
+      <figcaption id="cap"></figcaption>
+      <div id="curve"></div>
+      <h3>Estimated knowledge by topic</h3>
+      <ul class="topics" id="topics"></ul>
+    </figure>
+  </div>
+  <div class="auto">
+    <button type="button" id="sim">Let a simulated student answer 10 questions</button>
+    <button type="button" id="reset">Start over</button>
+    <p id="simnote" aria-live="polite">The simulated student is good at most topics but weak at loops and lists.</p>
+  </div>
+  <p class="fine">These 30 questions were written for this page and their difficulties were set by hand. The platform itself is in Uzbek, and there each difficulty is estimated from students’ first answers. Nothing you do here is recorded.</p>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How a question is chosen</h2>
+  <p>The model is an Elo-type rating system. For student <i>s</i>, topic <i>k</i> and question <i>i</i>, the chance of a correct answer is</p>
+  <p class="eq"><i>P</i> = <i>g</i> + (1 − <i>g</i>) · σ(<i>θ<sub>s</sub></i> + <i>θ<sub>sk</sub></i> − <i>d<sub>i</sub></i>)</p>
+  <p>where <i>θ<sub>s</sub></i> is overall ability, <i>θ<sub>sk</sub></i> is the student’s adjustment for that topic, <i>d<sub>i</sub></i> is difficulty and <i>g</i> is the chance of guessing. After each answer the two abilities move in proportion to the surprise, <i>correct</i> − <i>P</i>, by steps that shrink as evidence builds up.</p>
+  <ol>
+    <li><b>Topic.</b> Take the topic with the lowest estimate, with a small penalty for topics already used in this session so that practice is mixed.</li>
+    <li><b>Question.</b> Within it, prefer the question whose predicted chance of success is closest to 75%. Questions answered correctly in the past week are held back.</li>
+    <li><b>Update.</b> Recalculate after every answer. A repeated question counts for half, because the student may simply remember it.</li>
+  </ol>
+  <p>Students can open “Why this question?” at every step and see the numbers behind the choice.</p>
+</section>
+
+<section aria-labelledby="class-h">
+  <h2 id="class-h">What the teacher sees</h2>
+  <p>Each number is the estimated chance that a student answers an average question in that topic correctly at the first attempt. Values below 60% are highlighted. A dash means fewer than three answers, so the system makes no claim. <b>This class is simulated;</b> no real student data appears on this page.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Simulated class overview"><table class="class" id="class"></table></div>
+  <p id="cell" class="cell" aria-live="polite">Select a number to see the answers behind it.</p>
+  <p id="hard"></p>
+</section>
+
+<section aria-labelledby="res-h">
+  <h2 id="res-h">Does the model predict answers?</h2>
+  <p>I tested it on the public ASSISTments 2009–2010 data: 283,105 responses from 4,163 students. In five-fold cross-validation by student, each prediction uses only that student’s earlier answers.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Prediction results"><table class="res" id="res"></table></div>
+  <p class="fine">AUC: 0.5 is chance, 1 is perfect. Error bars show ±1 SD over the five folds. For log loss, lower is better.</p>
+  <h3>Reading this comparison fairly</h3>
+  <p>Per-question Elo knows which question is being asked; standard Bayesian Knowledge Tracing (BKT) does not. Without question information, most of the advantage disappears (0.732 against 0.722). I did not compare with neural models.</p>
+  <h3>A correction to the data</h3>
+  <p>The first public release repeats the same response for each skill tag and through duplicated records: 459,208 tagged rows contain only 283,105 distinct responses. A model that sees a response and then “predicts” its copy looks better than it is, so I keep one row per response.</p>
+</section>
+
+<section aria-labelledby="sim-h">
+  <h2 id="sim-h">Does the selection rule find weak topics?</h2>
+  <p>In simulation, yes. Each simulated student is weak in two of six topics and answers ten questions; there are 400 sessions per ability level.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Selection simulation"><table class="sim">
+    <thead><tr><th scope="col" rowspan="2">Student ability (logits)</th><th scope="colgroup" colspan="2">Questions from weak topics</th><th scope="colgroup" colspan="2">Answered correctly</th></tr>
+    <tr><th scope="col">Adaptive</th><th scope="col">Random</th><th scope="col">Adaptive</th><th scope="col">Random</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">−1</th><td><b>56%</b></td><td>35%</td><td>63%</td><td>52%</td></tr>
+    <tr><th scope="row">0</th><td><b>61%</b></td><td>35%</td><td>70%</td><td>66%</td></tr>
+    <tr><th scope="row">1</th><td><b>59%</b></td><td>34%</td><td>75%</td><td>77%</td></tr>
+    <tr><th scope="row">2</th><td><b>50%</b></td><td>34%</td><td>80%</td><td>85%</td></tr>
+    </tbody></table></div>
+  <p>This shows that the rule behaves as designed. It does not show that students learn more, because the simulated students follow the model’s own assumptions.</p>
+</section>
+
+<section aria-labelledby="next-h">
+  <h2 id="next-h">What is not known yet, and what comes next</h2>
+  <ul>
+    <li><b>No classroom results yet.</b> The response log, teacher view and adaptive practice went live in December 2026. Data collection has just begun.</li>
+    <li><b>The parameters come from another setting.</b> The step sizes were tuned on mathematics practice in the USA. They will be re-estimated once there is enough data from Uzbek schools.</li>
+    <li><b>The 75% target is a design choice.</b> It is used in earlier adaptive-practice work, but has not been tested with these students.</li>
+  </ul>
+  <p>The next step is a classroom comparison of adaptive and random practice, with a pre-test and a post-test, using data only from students whose parents have given written consent. Alongside it I plan an assistant that explains Python errors in Uzbek in the style of the student’s own teacher.</p>
+</section>
+
+<section aria-labelledby="about-h">
+  <h2 id="about-h">About this work</h2>
+  <p>I am Xojimurod Bektemirov, an informatics teacher in Uzbekistan and a master’s student in computer systems and software. I design and develop ProStudent, with the help of AI coding tools, and use it in my teaching.</p>
+  <ul>
+    <li><a href="https://github.com/hojimurodbektemirov-ui/prostudent/tree/main/research">Evaluation code, results and method notes</a></li>
+    <li><a href="https://github.com/hojimurodbektemirov-ui/prostudent/blob/main/assets/js/bilim-model.js">The model used on this page and on the platform</a></li>
+    <li><a href="https://prostudent.uz">ProStudent</a> (in Uzbek, student login required)</li>
+  </ul>
+  <h3>References</h3>
+  <ul class="refs">
+    <li>Corbett, A. T., &amp; Anderson, J. R. (1994). Knowledge tracing: Modeling the acquisition of procedural knowledge. <i>User Modeling and User-Adapted Interaction</i>, 4, 253–278.</li>
+    <li>Feng, M., Heffernan, N., &amp; Koedinger, K. (2009). Addressing the assessment challenge in an intelligent tutoring system that tutors as it assesses. <i>User Modeling and User-Adapted Interaction</i>, 19, 243–266.</li>
+    <li>Klinkenberg, S., Straatemeier, M., &amp; van der Maas, H. L. J. (2011). Computer adaptive practice of maths ability using a new item response model for on the fly ability and difficulty estimation. <i>Computers &amp; Education</i>, 57(2), 1813–1824.</li>
+    <li>Pelánek, R. (2016). Applications of the Elo rating system in adaptive educational systems. <i>Computers &amp; Education</i>, 98, 169–179.</li>
+  </ul>
+</section>
+</main>
+<script>window.KM = {};</script>
+<script src="../assets/js/bilim-model.js?v=202612241000"></script>
+<script src="demo.js?v=202612241400"></script>
+</body>
+</html>
