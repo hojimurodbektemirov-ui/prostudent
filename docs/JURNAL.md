@@ -15,7 +15,7 @@ SQL qo'yilmagan bo'lsa ham sayt odatdagidek ishlaydi: yozuvlar o'quvchi brauzeri
 | `student` | taxallus kod (HMAC); ism, login va ichki raqam chiqmaydi |
 | `grade` | javob paytidagi sinf |
 | `run` | bitta test yechish yoki bitta mashq ochilishi |
-| `kind` | `test` — dars testi, `review` — xatolar ustida ishlash, `code` — kod mashqi |
+| `kind` | `test` — dars testi, `review` — xatolar ustida ishlash, `code` — kod mashqi, `adapt` — moslashuvchan mashq (savolni model tanlagan, bitta urinish) |
 | `lesson` | dars: `i6-12` informatika 6-sinf 12-dars, `k7-1` dasturlash 7-daraja 1-dars |
 | `item` | savol matni va variantlarining xeshi (kod mashqida dars raqami). Savol yoki variant o'zgarsa, kod ham o'zgaradi |
 | `attempt` | shu `run` ichida nechanchi urinish |
@@ -36,6 +36,21 @@ Savol matnlari: `node tools/savollar.js > savollar.csv`.
 - Model: `assets/js/bilim-model.js` (Elo). Parametrlar ASSISTments 2009-2010 ma'lumotidan olingan, maktab ma'lumotida hali qayta tanlanmagan.
 - Test: `node tools/bilim-test.js`.
 - Demo rejimdagi javoblar sun'iy.
+
+## Moslashuvchan mashq (o'quvchi)
+`#mashq`: 10 savol, har biriga bitta urinish. O'rnatish: Supabase → SQL Editor → `supabase/v19_mashq.sql` → Run. Saytdan **oldin** ishga tushiring: aks holda server `adapt` yozuvlarini tashlab yuboradi.
+
+Tanlash qoidasi (`assets/js/bilim-model.js`, `choose`):
+1. Dars: bilim eng past bo'lgani. Shu mashqda berilgan har savol uchun darsga +0.03 qo'shiladi, shunda mavzular aralashadi.
+2. Savol: to'g'ri javob ehtimoli 75% ga eng yaqini. Oxirgi 7 kunda to'g'ri topilgani orqaga suriladi, xato qilingani biroz oldinga.
+3. Har javobdan keyin bilim qayta hisoblanadi.
+
+- Faqat o'quvchi testini yechgan darslardan savol beriladi.
+- Savol qiyinligi: kamida 5 o'quvchining birinchi javobidan; kam bo'lsa o'rtacha deb olinadi.
+- Oldin ko'rilgan savolga javob yarim vaznda hisoblanadi.
+- Jurnaldan oldingi testlar `progress.qx` dan olinadi.
+- 75%, 0.03 va yarim vazn: loyiha qarorlari, maktab ma'lumotida hali tekshirilmagan. `node tools/bilim-test.js` faqat sun'iy o'quvchilarda sinaydi.
+- O'qituvchi paneli `adapt` javoblarini hisobga olmaydi.
 
 ## Rozilik va maxfiylik
 O'quvchilar voyaga yetmagan. Eksportga **faqat** ota-onasidan tadqiqot uchun yozma rozilik olingan o'quvchilar chiqadi. Rozilikni belgilash (SQL Editor):

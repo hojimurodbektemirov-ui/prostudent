@@ -19,7 +19,7 @@
   }
   const banks = new Map();
   function bank(l) {
-    if (!banks.has(l)) banks.set(l, new Map((info(l).q || []).map(q => [KM.quiz.itemId(q[0], q[1]), { q: q[0], o: q[1], a: q[1][q[2]] }])));
+    if (!banks.has(l)) banks.set(l, new Map((info(l).q || []).map(q => [KM.quiz.itemId(q[0], q[1]), { q: q[0], o: q[1], a: q[1][q[2]], why: q[3] || '' }])));
     return banks.get(l);
   }
   const optOf = (Q, h) => Q && Q.o.find(x => KM.quiz.hash(x) === h);
@@ -140,5 +140,12 @@
     return { students: st, rows: rows.sort((a, b) => a[6] - b[6]), cut: false, demo: true };
   }
 
-  KM.bilim = { page, demoData, analyse };
+  /* Demo: bitta o'quvchining javoblari va savollar qiyinligi (moslashuvchan mashq uchun) */
+  function demoOwn(cls, students, uid) {
+    const D = demoData(cls, students), u = D.students.findIndex(s => s.id === uid), it = new Map();
+    D.rows.forEach(r => { const k = r[1] + '/' + r[2], x = it.get(k) || [r[1], r[2], 0, 0]; x[2]++; x[3] += r[3]; it.set(k, x); });
+    return { rows: D.rows.filter(r => r[0] === u).map(r => [r[1], r[2], r[3], 0, r[6]]), items: [...it.values()].filter(x => x[2] >= 5), demo: true };
+  }
+
+  KM.bilim = { page, demoData, demoOwn, analyse, info, bank };
 })();

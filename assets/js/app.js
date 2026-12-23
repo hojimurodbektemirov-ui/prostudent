@@ -171,7 +171,7 @@
       '<h1>Salom, ' + e(first) + '! Bugun nimani <span class="hl">o\'rganamiz?</span></h1><p class="lead">Darslar, testlar, o\'yinlar va kod yozish — hammasi shu yerda. Boshqa saytga o\'tish shart emas.</p><div class="acts">' +
       (infNext ? '<a class="btn pri big" href="#infdars-' + ig + '-' + infNext.n + '">Informatika: ' + infNext.n + '-dars <span aria-hidden="true">→</span></a>' : '') +
       (nx ? '<a class="btn ' + (infNext ? 'ghost' : 'pri') + ' big" href="#dars-' + nx.id + '">Dasturlash: ' + e(nx.l.t) + '</a>' : '') +
-      (!infNext && !nx ? '<a class="btn pri big" href="#savodxonlik">Savodxonlik amaliyotlari</a>' : '') + '<a class="btn ghost big" href="#viktorina">Viktorinaga kirish (PIN)</a>' + (Object.keys(S().wrong || {}).length ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + Object.keys(S().wrong).length + ')</a>' : '') + '</div>' +
+      (!infNext && !nx ? '<a class="btn pri big" href="#savodxonlik">Savodxonlik amaliyotlari</a>' : '') + '<a class="btn ghost big" href="#mashq">🎯 Menga mos mashq</a><a class="btn ghost big" href="#viktorina">Viktorinaga kirish (PIN)</a>' + (Object.keys(S().wrong || {}).length ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + Object.keys(S().wrong).length + ')</a>' : '') + '</div>' +
       '<div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' + (d => '<div class="goal"><div class="goal-h"><span>Bugungi maqsad</span><b>' + Math.min(d, 50) + ' / 50 XP</b></div><div class="goal-t"><i style="width:' + Math.min(100, d * 2) + '%"></i></div>' + (d >= 50 ? '<small>Bugungi maqsad bajarildi! 🎯</small>' : '') + '</div>')(S().day && S().day.d === new Date().toDateString() ? S().day.xp : 0) + '</div>' +
       '<div class="hero-v"><div class="polaroid tilt-r">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + (u.class_name ? ' · ' + e(u.class_name) : '') + '</span></div>' +
       '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>' + e(u.login) + '@prostudent: ~</span></div><div class="term-b mono"><p class="cmd"><b>$</b> prostudent --men</p><p class="cmt"># ' + e(u.full_name) + '</p>' +
@@ -625,6 +625,7 @@
     else if (p[0] === 'robototexnika' && KM.robo && KM.robo.route) { nav = 'robototexnika'; KM.robo.route(h, app); }
     else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }
+    else if (p[0] === 'mashq') { if (isAdmin()) { location.hash = 'admin'; return; } nav = 'bosh'; KM.mashq.page(app); }
     else if (p[0] === 'takrorlash') { nav = 'bosh'; KM.quiz.review(app); }
     else if (p[0] === 'maydon') { nav = 'maydon'; p[1] ? maydonEd(p[1]) : maydon(); }
     else if (p[0] === 'profil') { if (isAdmin()) { location.hash = 'admin'; return; } profil(); }

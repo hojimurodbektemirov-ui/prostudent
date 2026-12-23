@@ -1825,3 +1825,12 @@ a.sh-stat:hover{border-color:var(--bad);transform:translateY(-2px)}
 #bld{scroll-margin-top:90px}#bld:focus{outline:0}
 .bl-how summary{cursor:pointer;font-weight:700}
 @media(max-width:560px){.bl-help li{grid-template-columns:1fr}.bl-hard li{grid-template-columns:1fr;gap:6px}.bl-t th:first-child{max-width:130px}}
+
+/* Moslashuvchan mashq */
+.ms-go{align-items:center;margin-bottom:28px}
+.ms-list{list-style:none;margin:0;padding:0}.ms-list li{display:grid;grid-template-columns:1fr 140px 190px;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.ms-list li:first-child{border-top:0}
+.ms-list a{font-weight:600}.ms-list small{display:block}.ms-p{font-size:15px;font-variant-numeric:tabular-nums}
+.ms-bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.ms-bar i{display:block;height:100%;border-radius:9px;background:var(--mut)}.ms-bar i.low{background:var(--bad)}.ms-bar i.mid{background:light-dark(#d99a00,#ffd66b)}.ms-bar i.high{background:var(--ok)}
+.ms-why{font-size:15px;color:var(--mut)}.ms-why summary{cursor:pointer;padding:6px 0}.ms-why p{margin:4px 0 0}
+#ms:focus{outline:0}
+@media(max-width:640px){.ms-list li{grid-template-columns:1fr auto}.ms-list li>div{grid-column:1/-1}}
