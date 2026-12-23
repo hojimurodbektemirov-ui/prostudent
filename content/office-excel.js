@@ -47,11 +47,11 @@ Asosiy vkladkalar:
 > Maslahat: chap tepadagi «Имя» oynasi doim qaysi katakda turganingizni ko'rsatadi, masalan B3.`),
   quiz: [
     Q(`Excel faylining ruscha nomi qanday?`, `Книга`, [`Лист`, `Ячейка`, `Лента`], `Excel fayli kitob (Книга) deb ataladi, uning ichida varaqlar (Лист) bo'ladi.`),
-    Q(`«Ячейка» nima?`, `Katak, ya'ni ustun va satr kesishgan joy`, [`Varaq`, `Tugma`, `Diagramma`]),
-    Q(`Katakka yozilgandan so'ng Enter bosilsa nima bo'ladi?`, `Ma'lumot saqlanadi va pastdagi katakka o'tiladi`, [`Varaq o'chadi`, `O'ngdagi katakka o'tiladi`, `Hech narsa bo'lmaydi`], `Enter pastga, Tab esa o'ngga o'tkazadi.`),
+    Q(`«Ячейка» nima?`, `Katak, ya'ni ustun va satr kesishgan joy`, [`Varaq, ya'ni fayl ichidagi bitta sahifa`, `Lenta, ya'ni tepadagi tugmalar paneli`, `Kitob, ya'ni butun Excel fayli`]),
+    Q(`Katakka yozilgandan so'ng Enter bosilsa nima bo'ladi?`, `Ma'lumot saqlanadi va pastdagi katakka o'tiladi`, [`Ma'lumot saqlanadi va o'ngdagi katakka o'tiladi`, `Ma'lumot o'chadi va katak bo'sh qoladi`, `Shu katakning ichida yangi qator ochiladi`], `Enter pastga, Tab esa o'ngga o'tkazadi.`),
     Q(`Shrift va rang tugmalari qaysi vkladkada?`, `Главная`, [`Данные`, `Вставка`, `Формулы`]),
-    Q(`«Строка формул» nimani ko'rsatadi?`, `Tanlangan katak ichidagi asl yozuv yoki formulani`, [`Varaqlar ro'yxatini`, `Fayl nomini`, `Diagrammani`]),
-    Q(`Chap tepadagi «Имя» oynasida nima yoziladi?`, `Tanlangan katak manzili, masalan B3`, [`Foydalanuvchi ismi`, `Fayl hajmi`, `Formula natijasi`])
+    Q(`«Строка формул» nimani ko'rsatadi?`, `Tanlangan katak ichidagi asl yozuv yoki formulani`, [`Fayldagi barcha varaqlar ro'yxatini`, `Belgilangan kataklar soni va yig'indisini`, `Faylning nomi va saqlangan joyini`]),
+    Q(`Chap tepadagi «Имя» oynasida nima yoziladi?`, `Tanlangan katak manzili, masalan B3`, [`Faylning nomi, masalan Kitob1`, `Varaqning nomi, masalan Лист1`, `Foydalanuvchi ismi, masalan Ali`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 110, C: 110 },
     task: `<p>Jadvalga o'zingiz haqingizda ma'lumot yozing. Katakni bosing, yozing va <b>Enter</b> bosing.</p><p>Namuna sifatida 2-qatorda Ali haqida yozilgan.</p>`,
@@ -88,12 +88,12 @@ Oraliqni belgilash usullari:
 
 > Tanlangan katak yashil ramkada bo'ladi, uning ustun harfi va satr raqami ham yashil rangda yonadi.`),
   quiz: [
-    Q(`C5 manzili nimani bildiradi?`, `C ustun va 5-satr kesishgan katak`, [`5-ustun va C satr`, `C dan 5 gacha bo'lgan kataklar`, `5 ta katak`]),
+    Q(`C5 manzili nimani bildiradi?`, `C ustun va 5-satr kesishgan katak`, [`5-ustun va C satr kesishgan katak`, `C dan 5 gacha bo'lgan kataklar`, `C ustundagi dastlabki 5 ta katak`]),
     Q(`A1:A5 oralig'ida nechta katak bor?`, `5`, [`1`, `2`, `6`]),
     Q(`B2:D4 oralig'ida nechta katak bor?`, `9`, [`6`, `8`, `12`], `3 ustun (B, C, D) × 3 satr (2, 3, 4) = 9.`),
     Q(`Ruscha «столбец» nima?`, `Ustun`, [`Satr`, `Katak`, `Varaq`]),
     Q(`Ruscha «строка» nima?`, `Satr (qator)`, [`Ustun`, `Formula`, `Kitob`]),
-    Q(`F7 katakka tez o'tish uchun nima qilinadi?`, `«Имя» oynasiga F7 yozib Enter bosiladi`, [`F7 tugmasi bosiladi`, `Ctrl+F7 bosiladi`, `Faylni qayta ochish kerak`])
+    Q(`F7 katakka tez o'tish uchun nima qilinadi?`, `«Имя» oynasiga F7 yozib Enter bosiladi`, [`F7 tugmasi bosilib, keyin Enter bosiladi`, `Formula satriga F7 yozib Tab bosiladi`, `Ctrl va F7 tugmalari birga bosiladi`])
   ],
   prac: { type: 'sheet', rows: 22, cols: 10,
     task: `<p>Ko'rsatilgan kataklarga kerakli narsani yozing. Tez o'tish uchun chap tepadagi <b>«Имя»</b> oynasiga manzilni yozib Enter bosing.</p>`,
@@ -133,8 +133,8 @@ Oraliqni belgilash usullari:
     Q(`Rus tilidagi Excel'da 12 butun 5 o'ndan qanday yoziladi?`, `12,5`, [`12.5`, `12/5`, `12:5`], `Rus tili sozlamalarida o'nlik ajratgich vergul.`),
     Q(`Sana qanday yoziladi?`, `01.09.2026`, [`2026/09/01 matn sifatida`, `1 sentyabr`, `01-09`]),
     Q(`Son katakda qaysi tomonga tekislanadi?`, `O'ngga`, [`Chapga`, `Markazga`, `Tepaga`]),
-    Q(`'0091 yozilsa nima bo'ladi?`, `Matn sifatida 0091 saqlanadi`, [`91 soni saqlanadi`, `Xato chiqadi`, `Formula bo'ladi`]),
-    Q(`Katakda ##### chiqdi. Sababi nima?`, `Son ustun kengligiga sig'madi`, [`Formula xato`, `Fayl buzildi`, `Katak bo'sh`]),
+    Q(`'0091 yozilsa nima bo'ladi?`, `Matn sifatida 0091 saqlanadi`, [`91 soni bo'lib saqlanadi`, `Excel xato xabarini chiqaradi`, `Formula sifatida hisoblanadi`]),
+    Q(`Katakda ##### chiqdi. Sababi nima?`, `Son ustun kengligiga sig'madi`, [`Formulada xato bor`, `Son nolga bo'lingan`, `Katak himoyalangan`]),
     Q(`15% yozilsa Excel ichida qanday son saqlanadi?`, `0,15`, [`15`, `1,5`, `150`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 150, B: 110 },
@@ -175,8 +175,8 @@ Nusxa olingan oraliq atrofida «yuguruvchi» punktir ramka paydo bo'ladi. Keyin 
   quiz: [
     Q(`Katak ichidagi yozuvni tahrirlash uchun qaysi tugma bosiladi?`, `F2`, [`F5`, `Delete`, `Esc`]),
     Q(`«Отменить» qaysi tugmalar birikmasi?`, `Ctrl+Z`, [`Ctrl+C`, `Ctrl+V`, `Ctrl+A`]),
-    Q(`«Вырезать» nima qiladi?`, `Qirqib oladi: qo'yilgach eski joy bo'shaydi`, [`Nusxa oladi, asli qoladi`, `Faylni yopadi`, `Katakni bo'yaydi`]),
-    Q(`Delete tugmasi nima qiladi?`, `Tanlangan kataklar ichini tozalaydi`, [`Ustunni o'chiradi`, `Faylni o'chiradi`, `Formatni saqlab qoladi va matnni qalin qiladi`]),
+    Q(`«Вырезать» nima qiladi?`, `Qirqib oladi: qo'yilgach eski joy bo'shaydi`, [`Nusxa oladi: qo'yilgach eski joyi ham qoladi`, `Tozalaydi: ma'lumot qaytmaydigan bo'lib o'chadi`, `Bekor qiladi: oxirgi amal qaytariladi`]),
+    Q(`Delete tugmasi nima qiladi?`, `Tanlangan kataklar ichini tozalaydi`, [`Tanlangan ustunni butunlay o'chiradi`, `Kataklarning faqat rangini o'chiradi`, `Tanlangan varaqni kitobdan o'chiradi`]),
     Q(`Ctrl+V ruscha qanday ataladi?`, `Вставить`, [`Копировать`, `Вырезать`, `Вернуть`]),
     Q(`Yozayotganda saqlamay chiqish uchun nima bosiladi?`, `Esc`, [`Enter`, `Tab`, `F2`])
   ],
@@ -213,12 +213,12 @@ Ketma-ket sonlar uchun **ikki katakni** yozib, ikkalasini belgilab tortish kerak
 
 > Oy va kun nomlari rus tilida bo'ladi, chunki Excel ro'yxatlari ruscha.`),
   quiz: [
-    Q(`«Маркер заполнения» qayerda joylashgan?`, `Tanlangan katakning pastki o'ng burchagida`, [`Lentada`, `Formula satrida`, `Varaq nomi yonida`]),
-    Q(`1, 2, 3… ketma-ketligi uchun nima qilish kerak?`, `1 va 2 ni yozib, ikkalasini belgilab tortish`, [`Faqat 1 ni yozib tortish`, `Har birini qo'lda yozish shart`, `Ctrl+Z bosish`]),
+    Q(`«Маркер заполнения» qayerda joylashgan?`, `Tanlangan katakning pastki o'ng burchagida`, [`Tanlangan katakning yuqori chap burchagida`, `Formula satrining chap tomonida`, `Varaq nomining yonida, pastda`]),
+    Q(`1, 2, 3… ketma-ketligi uchun nima qilish kerak?`, `1 va 2 ni yozib, ikkalasini belgilab tortish`, [`Faqat 1 ni yozib, katakni pastga tortish`, `1 ni yozib, Ctrl+V ni ko'p marta bosish`, `1 va 3 ni yozib, ikkalasini belgilab tortish`]),
     Q(`«Январь» yozilgan katak pastga tortilsa keyingisi nima?`, `Февраль`, [`Январь`, `Январь2`, `Март`]),
-    Q(`Bitta 7 sonini tortsak nima chiqadi?`, `7, 7, 7… nusxa`, [`8, 9, 10…`, `14, 21…`, `Xato`]),
+    Q(`Bitta 7 sonini tortsak nima chiqadi?`, `7, 7, 7… nusxa`, [`8, 9, 10… ketma-ketlik`, `14, 21, 28… karrali`, `7, 6, 5… kamayish`]),
     Q(`5 va 10 tortilsa keyingi son?`, `15`, [`11`, `20`, `10`]),
-    Q(`Markerni ikki marta bosish nima qiladi?`, `Yonidagi ma'lumot tugagan joygacha to'ldiradi`, [`Katakni o'chiradi`, `Formatni olib tashlaydi`, `Yangi varaq ochadi`])
+    Q(`Markerni ikki marta bosish nima qiladi?`, `Yonidagi ma'lumot tugagan joygacha to'ldiradi`, [`Varaqning eng oxirgi satrigacha to'ldiradi`, `Katakdagi yozuvni tahrirlashga ochadi`, `Faqat keyingi bitta katakni to'ldiradi`])
   ],
   prac: { type: 'sheet', head: true, w: { B: 100, C: 100 }, rows: 18,
     task: `<p>Jadvalni avtoto'ldirish bilan to'ldiring. Qo'lda yozish shart emas: markerni torting!</p>`,
@@ -255,8 +255,8 @@ Katakda **natija** ko'rinadi, **formula satrida** esa formulaning o'zi.
   quiz: [
     Q(`Formula qaysi belgi bilan boshlanadi?`, `=`, [`+`, `#`, `fx`]),
     Q(`Ko'paytirish belgisi qaysi?`, `*`, [`x`, `·`, `:`]),
-    Q(`Nima uchun =3000*5 emas, =B2*C2 yozgan yaxshi?`, `Narx o'zgarsa natija avtomatik yangilanadi`, [`Tezroq yoziladi`, `Chiroyliroq ko'rinadi`, `Farqi yo'q`]),
-    Q(`Formula yozilgan katakda nima ko'rinadi?`, `Hisoblangan natija`, [`Formulaning o'zi`, `Hech narsa`, `#####`]),
+    Q(`Nima uchun =3000*5 emas, =B2*C2 yozgan yaxshi?`, `Narx o'zgarsa natija avtomatik yangilanadi`, [`Bunday formula tezroq yoziladi va xotirani tejaydi`, `Excel formulada sonlarni qabul qilmaydi`, `Natija chiroyliroq formatda ko'rinadi`]),
+    Q(`Formula yozilgan katakda nima ko'rinadi?`, `Hisoblangan natija`, [`Formulaning o'zi`, `##### belgisi`, `Katak manzillari`]),
     Q(`Bo'lish belgisi qaysi?`, `/`, [`:`, `÷`, `\\`]),
     Q(`B2 da 10, C2 da 4 bo'lsa, =B2-C2 natijasi?`, `6`, [`14`, `40`, `2,5`])
   ],
@@ -337,10 +337,10 @@ O'ngga nusxalanganda ustun harfi siljiydi: =B2 → =C2 → =D2.
   quiz: [
     Q(`D2 dagi =B2*C2 D5 ga nusxalansa qanday bo'ladi?`, `=B5*C5`, [`=B2*C2`, `=B3*C3`, `=E5*F5`]),
     Q(`Ruscha «относительная ссылка» nima?`, `Nisbiy havola`, [`Absolyut havola`, `Funksiya`, `Diapazon`]),
-    Q(`Formulani pastga tez nusxalash usuli?`, `Markerni tortish yoki ikki marta bosish`, [`Har birini qayta yozish`, `F5 tugmasi`, `Varaqni nusxalash`]),
+    Q(`Formulani pastga tez nusxalash usuli?`, `Markerni tortish yoki ikki marta bosish`, [`Katakni tanlab Enter bosish`, `Har bir satrda qayta yozish`, `F5 tugmasini bosib turish`]),
     Q(`=A1 o'ngga bir katak nusxalansa?`, `=B1`, [`=A2`, `=A1`, `=B2`]),
-    Q(`Markerni ikki marta bosish qayergacha to'ldiradi?`, `Yon ustundagi ma'lumot tugagan joygacha`, [`Varaq oxirigacha`, `Faqat 10 qatorgacha`, `Hech qayerga`]),
-    Q(`Nusxalangan formulani qanday tekshirish mumkin?`, `Katakni tanlab formula satriga qarab`, [`Faylni yopib`, `Printerdan chiqarib`, `Tekshirib bo'lmaydi`])
+    Q(`Markerni ikki marta bosish qayergacha to'ldiradi?`, `Yon ustundagi ma'lumot tugagan joygacha`, [`Varaqning eng oxirgi satrigacha`, `Doim faqat 10 ta satrgacha`, `Yangi formula uchragan joygacha`]),
+    Q(`Nusxalangan formulani qanday tekshirish mumkin?`, `Katakni tanlab formula satriga qarab`, [`Varaq nomini o'zgartirib ko'rib`, `Katakni o'chirib, natijaga qarab`, `Ustun kengligini o'zgartirib`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 120 },
     task: `<p><code>D2</code> ga bitta formula yozing va uni markerni tortib (yoki ikki marta bosib) <code>D9</code> gacha nusxalang.</p>`,
@@ -374,7 +374,7 @@ Yechim **absolyut havola** (абсолютная ссылка): **$B$1**.
   quiz: [
     Q(`$B$1 nusxalanganda nima bo'ladi?`, `O'zgarmaydi`, [`B2 ga aylanadi`, `C1 ga aylanadi`, `O'chib ketadi`]),
     Q(`$ belgisini tez qo'yadigan tugma?`, `F4`, [`F2`, `F9`, `Ctrl+$`]),
-    Q(`Ruscha «абсолютная ссылка» nima?`, `Absolyut (qotirilgan) havola`, [`Nisbiy havola`, `Xato`, `Formula satri`]),
+    Q(`Ruscha «абсолютная ссылка» nima?`, `Absolyut (qotirilgan) havola`, [`Nisbiy (siljiydigan) havola`, `Aralash (yarim qotgan) havola`, `Tashqi (boshqa fayl) havola`]),
     Q(`B$1 da nima qotirilgan?`, `Faqat satr (1)`, [`Faqat ustun (B)`, `Ikkalasi`, `Hech narsa`]),
     Q(`Kurs B1 da. C4 ga qaysi formula yozilib pastga tortiladi?`, `=B4*$B$1`, [`=B4*B1`, `=$B$4*B1`, `=B$4*B1`]),
     Q(`$A2 da nima qotirilgan?`, `Ustun A`, [`Satr 2`, `Ikkalasi`, `Hech narsa`])
@@ -418,9 +418,9 @@ Keyin formulani o'ngga va pastga tortsangiz, butun jadval to'ladi.
   quiz: [
     Q(`=$A2*B$1 C3 ga nusxalansa?`, `=$A3*C$1`, [`=$A2*C$1`, `=$A3*B$1`, `=A3*C1`]),
     Q(`Ruscha «смешанная ссылка» nima?`, `Aralash havola`, [`Nisbiy havola`, `Absolyut havola`, `Massiv`]),
-    Q(`$A2 o'ngga nusxalansa?`, `$A2 o'zgarmaydi`, [`$B2`, `$A3`, `B2`]),
-    Q(`B$1 pastga nusxalansa?`, `B$1 o'zgarmaydi`, [`B$2`, `B2`, `C$1`]),
-    Q(`Ko'paytirish jadvalini to'ldirish uchun nechta formula yoziladi?`, `Bitta, qolgani nusxalanadi`, [`81 ta`, `9 ta`, `18 ta`]),
+    Q(`$A2 o'ngga nusxalansa?`, `$A2 o'zgarmaydi`, [`$B2 ga aylanadi`, `$A3 ga aylanadi`, `$B3 ga aylanadi`]),
+    Q(`B$1 pastga nusxalansa?`, `B$1 o'zgarmaydi`, [`B$2 ga aylanadi`, `C$1 ga aylanadi`, `C$2 ga aylanadi`]),
+    Q(`Ko'paytirish jadvalini to'ldirish uchun nechta formula yoziladi?`, `Bitta, qolgani nusxalanadi`, [`81 ta, har katakka bittadan`, `9 ta, har satrga bittadan`, `18 ta, chetlariga`]),
     Q(`B1 → $B$1 → B$1 → $B1 almashinuvi qaysi tugma bilan?`, `F4`, [`F2`, `Shift`, `Tab`])
   ],
   prac: { type: 'sheet', w: { A: 46, B: 46, C: 46, D: 46, E: 46, F: 46, G: 46, H: 46, I: 46, J: 46 },
@@ -496,7 +496,7 @@ Bir nechta oraliq **nuqtali vergul (;)** bilan ajratiladi: **=СУММ(B2:B7;D2:
 > Ingliz tilidagi Excel'da bu funksiya SUM deyiladi, bizda esa **СУММ**.`),
   quiz: [
     Q(`B2 dan B7 gacha yig'indi formulasi?`, `=СУММ(B2:B7)`, [`=СУММ(B2;B7)`, `=СУММ B2-B7`, `=B2:B7`], `B2;B7 faqat ikki katakni qo'shadi, B2:B7 esa butun oraliqni.`),
-    Q(`Rus tilidagi Excel'da argumentlar qanday ajratiladi?`, `; (nuqtali vergul)`, [`, (vergul)`, `: (ikki nuqta)`, `bo'sh joy`]),
+    Q(`Rus tilidagi Excel'da argumentlar qanday ajratiladi?`, `; (nuqtali vergul)`, [`, (oddiy vergul)`, `: (ikki nuqta)`, `. (nuqta belgisi)`]),
     Q(`Avtosumma tugmalar birikmasi?`, `Alt+=`, [`Ctrl+S`, `Shift+=`, `F4`]),
     Q(`Σ menyusidagi «Среднее» nima?`, `O'rtacha qiymat`, [`Yig'indi`, `Eng kattasi`, `Soni`]),
     Q(`=СУММ(A1:A3;C1) nechta katakni qo'shadi?`, `4`, [`3`, `2`, `6`]),
@@ -534,10 +534,10 @@ O'rtacha ko'pincha uzun kasr bo'lib chiqadi (4,333333). Uni chiroyli ko'rsatish 
   quiz: [
     Q(`O'rtacha qiymat funksiyasi?`, `СРЗНАЧ`, [`СРЕДНЕЕ`, `СУММ`, `AVERAGEIF`]),
     Q(`5, 4, bo'sh katak, 3: СРЗНАЧ natijasi?`, `4`, [`3`, `12`, `2,4`], `Bo'sh katak hisobga olinmaydi: (5+4+3)/3 = 4.`),
-    Q(`0 soni o'rtachaga ta'sir qiladimi?`, `Ha, 0 son sifatida hisobga olinadi`, [`Yo'q`, `Faqat manfiy bo'lsa`, `Xato beradi`]),
+    Q(`0 soni o'rtachaga ta'sir qiladimi?`, `Ha, 0 son sifatida hisobga olinadi`, [`Yo'q, 0 bo'sh katak kabi tashlab ketiladi`, `Yo'q, faqat 1 dan katta sonlar olinadi`, `Ha, lekin formula xato beradi`]),
     Q(`=СРЗНАЧ(B2:E2) ga teng formula?`, `=(B2+C2+D2+E2)/4`, [`=B2+C2+D2+E2/4`, `=СУММ(B2:E2)*4`, `=B2:E2/4`]),
     Q(`Avtosumma menyusida o'rtacha qanday ataladi?`, `Среднее`, [`Число`, `Максимум`, `Сумма`]),
-    Q(`Kasr xonalarni kamaytirish tugmasi?`, `Уменьшить разрядность`, [`Увеличить разрядность`, `Денежный формат`, `Объединить`])
+    Q(`Kasr xonalarni kamaytirish tugmasi?`, `Уменьшить разрядность`, [`Увеличить разрядность`, `Формат с разделителями`, `Объединить ячейки`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 120, F: 100 },
     task: `<p>Sinf jurnali. F ustunida har bir o'quvchining o'rtacha bahosi, 8-satrda har bir fanning o'rtachasi bo'lsin. <b>СРЗНАЧ</b> funksiyasini ishlating.</p>`,
@@ -571,9 +571,9 @@ Bo'sh kataklar va matn e'tiborga olinmaydi.
   quiz: [
     Q(`Eng katta sonni topuvchi funksiya?`, `МАКС`, [`МИН`, `БОЛЬШЕ`, `СУММ`]),
     Q(`=МИН(3;-2;7) natijasi?`, `-2`, [`3`, `7`, `0`]),
-    Q(`Eng katta va eng kichik farqi formulasi?`, `=МАКС(B2:B8)-МИН(B2:B8)`, [`=МАКС-МИН(B2:B8)`, `=МИН(B2:B8)-МАКС(B2:B8)`, `=РАЗН(B2:B8)`]),
+    Q(`Eng katta va eng kichik farqi formulasi?`, `=МАКС(B2:B8)-МИН(B2:B8)`, [`=МИН(B2:B8)-МАКС(B2:B8)`, `=МАКС(B2:B8)+МИН(B2:B8)`, `=МАКС(B2:B8-МИН)`]),
     Q(`Avtosumma menyusida МИН qanday yozilgan?`, `Минимум`, [`Число`, `Среднее`, `Наименьший`]),
-    Q(`МАКС bo'sh kataklarni nima qiladi?`, `E'tiborga olmaydi`, [`0 deb hisoblaydi`, `Xato beradi`, `1 deb hisoblaydi`]),
+    Q(`МАКС bo'sh kataklarni nima qiladi?`, `E'tiborga olmaydi`, [`0 deb hisoblaydi`, `#ЗНАЧ! xatosini beradi`, `1 deb hisoblaydi`]),
     Q(`=МАКС(10;25;8) natijasi?`, `25`, [`10`, `8`, `43`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 160 },
@@ -651,8 +651,8 @@ Agar katakda «kelmadi» deb **matn** yozilgan bo'lsa, СЧЁТ uni sanamaydi, �
     Q(`=ОКРУГЛ(4,567;1) natijasi?`, `4,6`, [`4,5`, `5`, `4,57`]),
     Q(`=ОКРУГЛ(1250;-2) natijasi?`, `1300`, [`1200`, `1250`, `13`]),
     Q(`Doim yuqoriga yaxlitlovchi funksiya?`, `ОКРУГЛВВЕРХ`, [`ОКРУГЛВНИЗ`, `ОКРУГЛ`, `ЦЕЛОЕ`]),
-    Q(`«Уменьшить разрядность» tugmasi nimani o'zgartiradi?`, `Faqat ko'rinishni, son o'zi o'zgarmaydi`, [`Sonning o'zini`, `Formulani o'chiradi`, `Rangni`]),
-    Q(`23 o'quvchi uchun 4 kishilik nechta stol kerak?`, `6, ya'ni ОКРУГЛВВЕРХ(23/4;0)`, [`5`, `5,75`, `4`]),
+    Q(`«Уменьшить разрядность» tugmasi nimani o'zgartiradi?`, `Faqat ko'rinishni, son o'zi o'zgarmaydi`, [`Sonning o'zini, ortiqcha xonalar o'chadi`, `Faqat formulani, natija o'zgarmaydi`, `Katak kengligini, son qisqarmaydi`]),
+    Q(`23 o'quvchi uchun 4 kishilik nechta stol kerak?`, `6, ya'ni ОКРУГЛВВЕРХ(23/4;0)`, [`5, ya'ni ОКРУГЛ(23/4;0)-1`, `5, ya'ni ОКРУГЛВНИЗ(23/4;0)`, `5,75, ya'ni 23/4`]),
     Q(`=ОКРУГЛВНИЗ(7,9;0) natijasi?`, `7`, [`8`, `7,9`, `0`])
   ],
   prac: { type: 'sheet', w: { A: 120, B: 110, C: 120, D: 130 },
@@ -684,10 +684,10 @@ Excel ichkaridagi funksiyani birinchi hisoblaydi.
 
 **Holat satri (status bar).** Bir nechta sonli katakni belgilasangiz, pastda **Среднее**, **Количество**, **Сумма** chiqadi. Formula yozmasdan tez tekshirish uchun qulay.`),
   quiz: [
-    Q(`«Вставить функцию» tugmasi qayerda?`, `Formula satri yonida (fx)`, [`Varaq nomi yonida`, `Holat satrida`, `Faqat Файл menyusida`]),
+    Q(`«Вставить функцию» tugmasi qayerda?`, `Formula satri yonida (fx)`, [`Varaq nomi yonida (+)`, `Holat satrida (100%)`, `Oyna tepasida (Файл)`]),
     Q(`=ОКРУГЛ(СРЗНАЧ(B2:B8);0) da avval nima hisoblanadi?`, `СРЗНАЧ`, [`ОКРУГЛ`, `Ikkalasi bir vaqtda`, `0`]),
-    Q(`Funksiya maslahatida [число2] kvadrat qavsda. Bu nimani bildiradi?`, `Bu argument majburiy emas`, [`Xato bor`, `Bu matn`, `Bu massiv`]),
-    Q(`Kataklarni belgilaganda holat satrida nima chiqadi?`, `Среднее, Количество, Сумма`, [`Faqat fayl nomi`, `Formula`, `Hech narsa`]),
+    Q(`Funksiya maslahatida [число2] kvadrat qavsda. Bu nimani bildiradi?`, `Bu argument majburiy emas`, [`Bu argument albatta matn bo'ladi`, `Bu argument xato yozilgan`, `Bu argument doim nolga teng`]),
+    Q(`Kataklarni belgilaganda holat satrida nima chiqadi?`, `Среднее, Количество, Сумма`, [`Ячейка, Строка, Столбец`, `Формула, Функция, Ссылка`, `Шрифт, Размер, Цвет`]),
     Q(`ЕСЛИ funksiyasi qaysi kategoriyada?`, `Логические`, [`Математические`, `Текстовые`, `Дата и время`]),
     Q(`СРЗНАЧ qaysi kategoriyada?`, `Статистические`, [`Логические`, `Текстовые`, `Ссылки и массивы`])
   ],
@@ -725,9 +725,9 @@ Taqqoslash belgilari: **>**, **<**, **>=** (katta yoki teng), **<=**, **=** (ten
 
 > Natija sifatida formula ham qaytishi mumkin: =ЕСЛИ(B2>1000000;B2*10%;0).`),
   quiz: [
-    Q(`ЕСЛИ funksiyasida nechta argument bor?`, `3: shart, rost bo'lsa, yolg'on bo'lsa`, [`2`, `1`, `4`]),
+    Q(`ЕСЛИ funksiyasida nechta argument bor?`, `3: shart, rost bo'lsa, yolg'on bo'lsa`, [`2: shart va rost bo'lsa`, `1: faqat shartning o'zi`, `4: shart, rost, yolg'on, xato`]),
     Q(`B2 = 55 bo'lsa =ЕСЛИ(B2>=60;"O'tdi";"Yiqildi") natijasi?`, `Yiqildi`, [`O'tdi`, `55`, `ЛОЖЬ`]),
-    Q(`Matn formulada qanday yoziladi?`, `Qo'shtirnoq ichida: "O'tdi"`, [`Qavs ichida: (O'tdi)`, `Apostrof bilan: 'O'tdi`, `Oddiy: O'tdi`]),
+    Q(`Matn formulada qanday yoziladi?`, `Qo'shtirnoq ichida: "O'tdi"`, [`Kvadrat qavsda: [O'tdi]`, `Dollar belgisi bilan: $O'tdi$`, `Belgisiz, oddiy: O'tdi`]),
     Q(`«Teng emas» belgisi?`, `<>`, [`!=`, `=/=`, `><`]),
     Q(`«Katta yoki teng» belgisi?`, `>=`, [`=>`, `≥`, `>>`]),
     Q(`Inglizcha IF bizda qanday?`, `ЕСЛИ`, [`КОГДА`, `ЕСЛИМН`, `ИФ`])
@@ -766,8 +766,8 @@ Bu yerda $ kerak, chunki formula pastga tortiladi, reja esa doim E1 da.
   quiz: [
     Q(`B2 = 1 500 000 bo'lsa =ЕСЛИ(B2>=1000000;B2*10%;0) natijasi?`, `150 000`, [`0`, `1 500 000`, `10%`]),
     Q(`Reja E1 da. Pastga tortiladigan formulada uni qanday yozamiz?`, `$E$1`, [`E1`, `E$1$`, `"E1"`]),
-    Q(`ЕСЛИ natija sifatida nima qaytara oladi?`, `Matn, son yoki formula natijasi`, [`Faqat matn`, `Faqat ИСТИНА/ЛОЖЬ`, `Faqat son`]),
-    Q(`=ЕСЛИ(A2="toshkent";1;0) A2 da «Toshkent» bo'lsa?`, `1, chunki harf kattaligi farqlanmaydi`, [`0`, `Xato`, `Toshkent`]),
+    Q(`ЕСЛИ natija sifatida nima qaytara oladi?`, `Matn, son yoki formula natijasi`, [`Faqat matn, son bo'lmaydi`, `Faqat son, matn bo'lmaydi`, `Faqat ИСТИНА yoki ЛОЖЬ`]),
+    Q(`=ЕСЛИ(A2="toshkent";1;0) A2 da «Toshkent» bo'lsa?`, `1, chunki harf kattaligi farqlanmaydi`, [`0, chunki harf kattaligi farq qiladi`, `#ИМЯ?, chunki matn noto'g'ri`, `0, chunki matn solishtirilmaydi`]),
     Q(`Mukofot yo'q bo'lsa nima qaytishi kerak?`, `0`, [`Bo'sh qo'shtirnoq yoki xato`, `#Н/Д`, `ЛОЖЬ`]),
     Q(`=ЕСЛИ(C2>0;"Ha";"Yo'q") C2 = 0 bo'lsa?`, `Yo'q`, [`Ha`, `0`, `Xato`])
   ],

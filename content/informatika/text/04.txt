@@ -7,8 +7,8 @@ Algoritmning xususiyatlari:
 - **Cheklilik** — qadamlar soni cheklangan, algoritm albatta tugaydi.
 "Sendvich tayyorlash": non olish → sariyog' surtish → pishloq qo'yish → ikkinchi non bilan yopish → likopchaga qo'yish.
 > "Algoritm" so'zi buyuk olim Al-Xorazmiy nomidan kelib chiqqan.
-? "Algoritm" so'zi kimning nomidan olingan? | Al-Xorazmiy | Ibn Sino | Ulug'bek
-? Algoritm albatta tugashi — qaysi xususiyat? | Cheklilik | Aniqlik | Tartiblilik
+? "Algoritm" so'zi kimning nomidan olingan? | Al-Xorazmiy | Ibn Sino | Ulug'bek | Beruniy
+? Algoritm albatta tugashi — qaysi xususiyat? | Cheklilik | Aniqlik | Tartiblilik | Ommaviylik
 
 # 2
 Katta va murakkab masalani bir martada yechish qiyin. Uni **kichik bosqichlarga ajratamiz**. Bu **dekompozitsiya** deyiladi.
@@ -19,8 +19,8 @@ Katta va murakkab masalani bir martada yechish qiyin. Uni **kichik bosqichlarga 
 4. Axlatni chiqarish.
 Har bir bosqichni alohida odam bajarishi ham mumkin — ish tezlashadi.
 > Katta ishni bo'laklarga bo'lsang — oson bo'ladi.
-? Masalani bosqichlarga ajratish nima deyiladi? | Dekompozitsiya | Kodlash | Saqlash
-? Bosqichlarga ajratishning foydasi? | Ish osonlashadi | Ish qiyinlashadi | Hech qanday
+? Masalani bosqichlarga ajratish nima deyiladi? | Dekompozitsiya | Kodlash | Saqlash | Trassirovka
+? Bosqichlarga ajratishning foydasi? | Ish osonlashadi | Ish butunlay bekor bo'ladi | Masala uzunroq bo'ladi | Xatolar ko'payadi
 
 # 3
 **Algoritmni bajarish** — uning qadamlarini birma-bir, tartib bilan amalga oshirish.
@@ -31,8 +31,8 @@ Ijrochi algoritmni bajarayotganda:
 - Faqat yozilganini bajaradi.
 Agar natija noto'g'ri chiqsa, demak algoritmda xato bor.
 > Kompyuter siz yozganingizni bajaradi, o'ylaganingizni emas!
-? Ijrochi qadamlarni qanday bajaradi? | Tartib bilan | Xohlagancha | Teskari
-? Natija noto'g'ri chiqsa nimani bildiradi? | Algoritmda xato bor | Hammasi to'g'ri | Kompyuter buzuq
+? Ijrochi qadamlarni qanday bajaradi? | Tartib bilan | Xohlagancha | Teskari | Oxiridan boshlab
+? Natija noto'g'ri chiqsa nimani bildiradi? | Algoritmda xato bor | Algoritm juda qisqa | Ijrochi juda tez | Natija kerak emas
 
 # 4
 **Takrorlanuvchi algoritm (sikl)** — ba'zi qadamlari bir necha marta takrorlanadigan algoritm.
@@ -41,8 +41,8 @@ Agar natija noto'g'ri chiqsa, demak algoritmda xato bor.
 - Sakrash: 20 marta sakra.
 "Chiq, chiq, chiq..." deb 10 marta yozish o'rniga "**10 marta takrorla: chiq**" deymiz. Bu algoritmni qisqa va tushunarli qiladi.
 > Takrorlash = sikl.
-? Takrorlanuvchi algoritm boshqacha nima deyiladi? | Sikl | Shart | Kod
-? "5 marta takrorla: qadam qo'y" necha qadam? | 5 | 1 | 10
+? Takrorlanuvchi algoritm boshqacha nima deyiladi? | Sikl | Shart | Kod | Chiziqli
+? "5 marta takrorla: qadam qo'y" necha qadam? | 5 | 1 | 10 | 6
 
 # 5
 Dasturchilar ham xato qiladi. Algoritmdagi xato **bag (bug)** deyiladi, uni topib tuzatish esa **debugging** (otladka) deyiladi.
@@ -52,8 +52,8 @@ Xato turlari:
 - **Ortiqcha** qadam bor.
 Xatoni topish: algoritmni qadamma-qadam bajarib chiqing va qaysi joyda natija buzilganini aniqlang.
 > Xato qilish — o'rganishning bir qismi.
-? Algoritmdagi xato nima deyiladi? | Bag (bug) | Fayl | Sikl
-? Xatoni qanday topamiz? | Qadamma-qadam tekshirib | Taxmin qilib | Hech qachon
+? Algoritmdagi xato nima deyiladi? | Bag (bug) | Fayl | Sikl | Kostyum
+? Xatoni qanday topamiz? | Qadamma-qadam tekshirib | Taxmin qilib | Hech qachon | Oxiridan o'qib
 
 # 6
 **Scratch** — rangli bloklarni yig'ib dastur tuzadigan muhit. Uni MIT universiteti bolalar uchun yaratgan. Sayt: scratch.mit.edu.
@@ -64,8 +64,8 @@ Scratch oynasining qismlari:
 - **Spraytlar ro'yxati** (pastda) — qahramonlar.
 Boshlash uchun **yashil bayroq** bosiladi, to'xtatish uchun — **qizil doira**.
 > Scratch'da kod yozilmaydi, bloklar yig'iladi.
-? Scratch dasturi qanday tuziladi? | Bloklarni yig'ib | Qalam bilan | Faqat ovoz bilan
-? Dasturni qaysi tugma ishga tushiradi? | Yashil bayroq | Qizil doira | Enter
+? Scratch dasturi qanday tuziladi? | Bloklarni yig'ib | Qalam bilan | Faqat ovoz bilan | Matn yozib
+? Dasturni qaysi tugma ishga tushiradi? | Yashil bayroq | Qizil doira | Enter | Qizil belgi
 
 # 7
 **Sprayt** — Scratch'dagi qahramon yoki obyekt (mushuk, it, to'p). **Sahna** — spraytlar harakatlanadigan fon.
@@ -74,8 +74,8 @@ Boshlash uchun **yashil bayroq** bosiladi, to'xtatish uchun — **qizil doira**.
 - Spraytni sichqoncha bilan sahnada boshqa joyga sudrab qo'yish mumkin.
 Har bir spraytning o'z dasturi (skripti) bo'ladi.
 > Bir loyihada ko'p sprayt bo'lishi mumkin.
-? Scratch'dagi qahramon nima deyiladi? | Sprayt | Fon | Blok
-? Spraytlar harakatlanadigan fon nima deyiladi? | Sahna | Palitra | Skript
+? Scratch'dagi qahramon nima deyiladi? | Sprayt | Fon | Blok | Skript
+? Spraytlar harakatlanadigan fon nima deyiladi? | Sahna | Palitra | Skript | Kostyum
 
 # 8
 **Takrorlash.** Bu bo'limda o'rgandik:
@@ -83,10 +83,10 @@ Har bir spraytning o'z dasturi (skripti) bo'ladi.
 - Masalani bosqichlarga ajratish (dekompozitsiya).
 - Takrorlanuvchi algoritmlar (sikl) va xatolarni tuzatish.
 - Scratch: bloklar, sprayt, sahna.
-? Sikl nima? | Takrorlash | Xato | Sahna
-? Debugging nima? | Xatoni topib tuzatish | Rasm chizish | Fayl saqlash
-? Scratch'da qahramon nima deyiladi? | Sprayt | Server | Fayl
-? Algoritmning albatta tugashi? | Cheklilik | Aniqlik | Ommaviylik
+? Sikl nima? | Takrorlash | Xato | Sahna | Shart
+? Debugging nima? | Xatoni topib tuzatish | Dasturga nom berish | Dasturni saqlash | Bloklarni bo'yash
+? Scratch'da qahramon nima deyiladi? | Sprayt | Server | Fayl | Skript
+? Algoritmning albatta tugashi? | Cheklilik | Aniqlik | Ommaviylik | Diskretlik
 
 # 9
 **Loyiha: "Scratch'da multfilm yaratish".**
@@ -98,8 +98,8 @@ Reja:
 5. **Harakat** bloklari bilan yurgizing.
 6. Loyihani saqlang.
 > Yaxshi multfilmda boshlanish, voqea va yakun bo'ladi.
-? Qahramonni gapirtiradigan blok qaysi bo'limda? | Ko'rinish | Tovush | Harakat
-? Navbatma-navbat gapirish uchun qaysi blok kerak? | Kutmoq | Takrorlash | O'chirish
+? Qahramonni gapirtiradigan blok qaysi bo'limda? | Ko'rinish | Tovush | Harakat | Hodisalar
+? Navbatma-navbat gapirish uchun qaysi blok kerak? | Kutmoq | Takrorlash | O'chirish | Yashirish
 
 # 10
 **Ma'lumotlar** — qayd etilgan faktlar: ism, yosh, bo'y, baho, sana.
@@ -109,8 +109,8 @@ Reja:
 - O'lchash (bo'y, vazn).
 Yig'ilgan ma'lumotlarni tartibli saqlash uchun **Excel** dasturi qulay: unda jadval kataklariga ma'lumot yoziladi.
 > Ma'lumot to'g'ri va aniq yig'ilsa, xulosa ham to'g'ri bo'ladi.
-? So'rovnoma nima? | Savol berib ma'lumot yig'ish | Rasm chizish | O'yin
-? Ma'lumotni jadvalda saqlash uchun qaysi dastur qulay? | Excel | Paint | Kalkulyator
+? So'rovnoma nima? | Savol berib ma'lumot yig'ish | Javoblarni jadvalda saralash | Rasmlarni to'plab bo'yash | Kitobdan ko'chirib yozish
+? Ma'lumotni jadvalda saqlash uchun qaysi dastur qulay? | Excel | Paint | Kalkulyator | Scratch
 
 # 11
 **Ma'lumotlar bazasi** — tartiblangan, saqlanadigan va tez topiladigan ma'lumotlar to'plami.
@@ -121,8 +121,8 @@ Misollar:
 - Do'kondagi mahsulotlar va narxlari.
 Bazadan kerakli ma'lumotni bir necha soniyada topish mumkin.
 > Ma'lumotlar bazasi — tartibli "elektron shkaf".
-? Telefon kontaktlari — bu? | Ma'lumotlar bazasi | Rasm | O'yin
-? Ma'lumotlar bazasining foydasi? | Kerakli ma'lumot tez topiladi | Ma'lumot yo'qoladi | Hech qanday
+? Telefon kontaktlari — bu? | Ma'lumotlar bazasi | Operatsion tizim | Elektron pochta | Qidiruv tizimi
+? Ma'lumotlar bazasining foydasi? | Kerakli ma'lumot tez topiladi | Ma'lumot o'zi to'g'rilanadi | Ma'lumot hammaga ochiq bo'ladi | Ma'lumot kiritish kerak bo'lmaydi
 
 # 12
 **Ma'lumotlar jadvali** satr va ustunlardan iborat.
@@ -131,8 +131,8 @@ Bazadan kerakli ma'lumotni bir necha soniyada topish mumkin.
 - **Katak** — ustun va satr kesishmasi: A1, B2.
 Excel'da birinchi satrga ustun nomlarini (sarlavhalarni) yozamiz.
 > Katak nomi = ustun harfi + satr raqami.
-? Excel'da ustunlar nima bilan belgilanadi? | Harflar bilan | Raqamlar bilan | Ranglar bilan
-? B3 katak qayerda? | B ustun, 3-satr | 3-ustun, B satr | Hech qayerda
+? Excel'da ustunlar nima bilan belgilanadi? | Harflar bilan | Raqamlar bilan | Ranglar bilan | Belgilar bilan
+? B3 katak qayerda? | B ustun, 3-satr | B ustun, 2-satr | C ustun, 3-satr | A ustun, 3-satr
 
 # 13
 Jadvalda har bir ustunda bir xil **turdagi** ma'lumot bo'ladi:
@@ -142,8 +142,8 @@ Jadvalda har bir ustunda bir xil **turdagi** ma'lumot bo'ladi:
 - **Mantiqiy** — ha/yo'q.
 Excel sonlarni katakning o'ng chetiga, matnni chap chetiga joylaydi.
 > To'g'ri turdagi ma'lumot to'g'ri hisob beradi.
-? "Toshkent" qanday ma'lumot turi? | Matn | Son | Sana
-? Excel sonlarni katakning qaysi chetiga joylaydi? | O'ng | Chap | Pastki
+? "Toshkent" qanday ma'lumot turi? | Matn | Son | Sana | Mantiqiy
+? Excel sonlarni katakning qaysi chetiga joylaydi? | O'ng | Chap | Pastki | Yuqori
 
 # 14
 **Ma'lumotlardan foydalanish:** ularni **saralash** (tartiblash), qidirish va xulosa chiqarish.
@@ -153,8 +153,8 @@ Excel'da saralash:
 3. Ustunni tanlang va tartibni: **A dan Z gacha** yoki **kichikdan kattaga**.
 Masalan, o'quvchilarni bo'yi bo'yicha saralasak, kim eng baland ekanini darhol ko'ramiz.
 > Saralangan jadvaldan xulosa chiqarish oson.
-? Saralash nima? | Tartiblash | O'chirish | Bo'yash
-? Excel'da saralash qaysi bo'limda? | Data (Данные) | Fayl | Ko'rinish
+? Saralash nima? | Tartiblash | O'chirish | Bo'yash | Yashirish
+? Excel'da saralash qaysi bo'limda? | Data (Данные) | Insert (Вставка) | Home (Главная) | View (Вид)
 
 # 15
 **Takrorlash.** Bu bo'limda o'rgandik:
@@ -162,10 +162,10 @@ Masalan, o'quvchilarni bo'yi bo'yicha saralasak, kim eng baland ekanini darhol k
 - Ma'lumotlar bazasi.
 - Jadval: satr, ustun, katak.
 - Ma'lumot turlari va saralash.
-? Katak nomi nimadan iborat? | Ustun harfi va satr raqami | Faqat raqam | Rang
-? 25 qanday ma'lumot turi? | Son | Matn | Sana
-? Kontaktlar ro'yxati — bu? | Ma'lumotlar bazasi | Rasm | Taqdimot
-? Saralash nima? | Tartiblash | Nusxa olish | O'chirish
+? Katak nomi nimadan iborat? | Ustun harfi va satr raqami | Faqat satr raqami | Faqat ustun harfi | Fayl nomi va sanasi
+? 25 qanday ma'lumot turi? | Son | Matn | Sana | Mantiqiy
+? Kontaktlar ro'yxati — bu? | Ma'lumotlar bazasi | Rasm | Taqdimot | Formula
+? Saralash nima? | Tartiblash | Nusxa olish | O'chirish | Filtrlash
 
 # 16
 **Loyiha: "Sinf ma'lumotlar bazasi".**
@@ -177,8 +177,8 @@ Excel'da jadval tuzamiz:
 4. Bo'y bo'yicha saralang.
 5. Faylni "Sinf bazasi" nomi bilan saqlang.
 > Shaxsiy ma'lumotlarni (manzil, telefon) bazaga kiritmang.
-? Sarlavhalar qaysi satrga yoziladi? | Birinchi | Oxirgi | O'rtadagi
-? Bazaga nimani kiritmaslik kerak? | Manzil va telefon | Ism | Sevimli fan
+? Sarlavhalar qaysi satrga yoziladi? | Birinchi | Oxirgi | O'rtadagi | Ikkinchi
+? Bazaga nimani kiritmaslik kerak? | Manzil va telefon | Ism va yosh | Sevimli fan | To'garak nomi
 
 # 17
 **Dasturlar** ikki katta guruhga bo'linadi:
@@ -186,8 +186,8 @@ Excel'da jadval tuzamiz:
 - **Amaliy dasturlar** — foydalanuvchi ishini bajaradi: Word, Excel, PowerPoint, Paint, brauzer, o'yinlar.
 Tizimli dasturisiz amaliy dasturlar ishlamaydi.
 > Operatsion tizim — kompyuterning "boshqaruvchisi".
-? Windows qanday dastur? | Tizimli | Amaliy | O'yin
-? Word qanday dastur? | Amaliy | Tizimli | Antivirus
+? Windows qanday dastur? | Tizimli | Amaliy | O'yin | Matnli
+? Word qanday dastur? | Amaliy | Tizimli | Antivirus | Drayver
 
 # 18
 Kompyuter yoqilgandan keyin ko'rinadigan asosiy ekran — **ish stoli**.
@@ -199,8 +199,8 @@ Uning elementlari:
 - **Savat (Korzina)** — o'chirilgan fayllar.
 - **Fon rasmi** — ish stoli orqa foni.
 > Ish stoli qanchalik tartibli bo'lsa, ishlash shuncha oson.
-? O'chirilgan fayllar qayerga tushadi? | Savatga | Pusk'ka | Soatga
-? Ekran pastidagi chiziq nima deyiladi? | Vazifalar paneli | Sahna | Katak
+? O'chirilgan fayllar qayerga tushadi? | Savatga | Pusk'ka | Soatga | Ish stoliga
+? Ekran pastidagi chiziq nima deyiladi? | Vazifalar paneli | Sahna | Katak | Sarlavha satri
 
 # 19
 **Fayl tizimi** — fayl va papkalar qanday tartibda saqlanishi.
@@ -210,8 +210,8 @@ Uning elementlari:
 Fayllarni ko'rish uchun **Проводник / File Explorer** (sariq papka belgisi) ochiladi.
 Yangi papka: o'ng tugma → **Создать → Папка**.
 > Har bir faylning **nomi** va **kengaytmasi** bor: hisobot.docx, rasm.png.
-? Fayllarni ko'rish dasturi? | Проводник (File Explorer) | Paint | Kalkulyator
-? "rasm.png" da ".png" nima? | Kengaytma | Papka | Disk
+? Fayllarni ko'rish dasturi? | Проводник (File Explorer) | Калькулятор (Calculator) | Корзина (Recycle Bin) | Браузер (Chrome)
+? "rasm.png" da ".png" nima? | Kengaytma | Papka | Disk | Yorliq
 
 # 20
 **Matnli axborot** bilan ishlash Word'da:
@@ -220,8 +220,8 @@ Yangi papka: o'ng tugma → **Создать → Папка**.
 - **Imlo tekshiruvi** — qizil to'lqinli chiziq bilan belgilangan so'zda xato bo'lishi mumkin. Unga o'ng tugmani bosib, to'g'ri variantni tanlang.
 Tez tahrir: **Backspace** — chapdagi belgini, **Delete** — o'ngdagi belgini o'chiradi. **Ctrl + Z** — oxirgi amalni bekor qiladi.
 > Yozib bo'lgach, matnni bir marta to'liq o'qib chiqing.
-? Oxirgi amalni bekor qilish? | Ctrl + Z | Ctrl + S | Ctrl + P
-? Qizil to'lqinli chiziq nimani bildiradi? | Imlo xatosi bo'lishi mumkin | Sarlavha | Rasm
+? Oxirgi amalni bekor qilish? | Ctrl + Z | Ctrl + S | Ctrl + P | Ctrl + A
+? Qizil to'lqinli chiziq nimani bildiradi? | Imlo xatosi bo'lishi mumkin | So'z juda muhimligi | Matn saqlanmagani | So'z nusxalangani
 
 # 21
 **Matnni formatlash** — uning ko'rinishini o'zgartirish. Avval matn **belgilanadi**, keyin **Главная / Home** bo'limidan:
@@ -232,8 +232,8 @@ Tez tahrir: **Backspace** — chapdagi belgini, **Delete** — o'ngdagi belgini 
 - **Tekislash** — chapga, markazga, o'ngga, ikki chetga.
 Sarlavha odatda markazga va kattaroq shriftda joylanadi.
 > Formatlashdan oldin matnni belgilashni unutmang!
-? Sarlavhani markazga qo'yish — bu? | Tekislash | Imlo | Saqlash
-? Kursiv qaysi tugma? | I | B | U
+? Sarlavhani markazga qo'yish — bu? | Tekislash | Imlo | Saqlash | Nusxalash
+? Kursiv qaysi tugma? | I | B | U | S
 
 # 22
 **PowerPoint** — taqdimot (prezentatsiya) tayyorlash dasturi. Taqdimot **slaydlar**dan iborat.
@@ -243,8 +243,8 @@ Sarlavha odatda markazga va kattaroq shriftda joylanadi.
 4. Har bir slaydga sarlavha va qisqa matn yozing.
 5. **F5** — taqdimotni boshidan ko'rsatish.
 > Slaydda kam so'z, katta shrift — tomoshabin uchun qulay.
-? Taqdimot nimadan iborat? | Slaydlardan | Kataklardan | Spraytlardan
-? Taqdimotni ko'rsatish tugmasi? | F5 | F1 | Esc
+? Taqdimot nimadan iborat? | Slaydlardan | Kataklardan | Spraytlardan | Fayllardan
+? Taqdimotni ko'rsatish tugmasi? | F5 | F1 | Esc | F12
 
 # 23
 Taqdimotni jonli qilish uchun **rasm** va **animatsiya** qo'shamiz.
@@ -252,8 +252,8 @@ Taqdimotni jonli qilish uchun **rasm** va **animatsiya** qo'shamiz.
 - Animatsiya: obyektni belgilang → **Анимация / Animations** → effekt tanlang ("Появление / Appear", "Вылет / Fly In").
 - Animatsiya obyektni slaydda **paydo qiladi**, **harakatlantiradi** yoki **yo'qotadi**.
 > Animatsiyani ko'p ishlatmang: e'tibor chalg'iydi.
-? Animatsiya qaysi bo'limda? | Animations (Анимация) | Fayl | Ko'rinish
-? Rasm qayerdan qo'shiladi? | Insert → Pictures | Animations | Fayl → Chiqish
+? Animatsiya qaysi bo'limda? | Animations (Анимация) | Transitions (Переходы) | Design (Дизайн) | Insert (Вставка)
+? Rasm qayerdan qo'shiladi? | Insert → Pictures | Design → Themes | View → Slides | File → Save As
 
 # 24
 **O'tish (transition)** — bir slayddan keyingisiga o'tishdagi effekt.
@@ -263,8 +263,8 @@ Taqdimotni jonli qilish uchun **rasm** va **animatsiya** qo'shamiz.
 4. **Применить ко всем / Apply to All** — hamma slaydlarga.
 Animatsiya slayd **ichidagi** obyekt uchun, o'tish esa **slaydlar orasida**.
 > Bitta taqdimotda 1–2 xil o'tish effekti yetarli.
-? Slaydlar orasidagi effekt? | O'tish (Transition) | Animatsiya | Shrift
-? Hamma slaydlarga qo'llash tugmasi? | Apply to All | Save | Delete
+? Slaydlar orasidagi effekt? | O'tish (Transition) | Animatsiya (Animation) | Maket (Layout) | Mavzu (Theme)
+? Hamma slaydlarga qo'llash tugmasi? | Apply to All | Save | Delete | New Slide
 
 # 25
 **Takrorlash.** Bu bo'limda o'rgandik:
@@ -272,10 +272,10 @@ Animatsiya slayd **ichidagi** obyekt uchun, o'tish esa **slaydlar orasida**.
 - Ish stoli, fayl tizimi.
 - Word'da tahrirlash va formatlash.
 - PowerPoint: slayd, rasm, animatsiya, o'tish.
-? Excel qanday dastur? | Amaliy | Tizimli | Operatsion tizim
-? Slayddagi obyektni harakatlantirish? | Animatsiya | O'tish | Saralash
-? Fayl kengaytmasiga misol? | .docx | Pusk | Savat
-? Matnni formatlashdan oldin nima qilinadi? | Matn belgilanadi | Fayl o'chiriladi | Kompyuter o'chiriladi
+? Excel qanday dastur? | Amaliy | Tizimli | Operatsion tizim | Drayver
+? Slayddagi obyektni harakatlantirish? | Animatsiya | O'tish | Saralash | Formatlash
+? Fayl kengaytmasiga misol? | .docx | Pusk | Savat | F5
+? Matnni formatlashdan oldin nima qilinadi? | Matn belgilanadi | Hujjat yopiladi | Matn qirqiladi | Yangi slayd qo'shiladi
 
 # 26
 **Loyiha: "Multimediali taqdimot".** Multimedia — matn, rasm, tovush va video birgalikda.
@@ -287,8 +287,8 @@ Animatsiya slayd **ichidagi** obyekt uchun, o'tish esa **slaydlar orasida**.
 5. Xulosa va "E'tiboringiz uchun rahmat!".
 Barcha slaydlarga o'tish effektini qo'llang va **F5** bilan tekshiring.
 > Taqdimotni sinfdoshlarga ko'rsatishdan oldin bir marta mashq qiling.
-? Multimedia nima? | Matn, rasm, tovush va video birga | Faqat matn | Faqat raqam
-? Taqdimot oxirida nima bo'ladi? | Xulosa | Sarlavha | Hech narsa
+? Multimedia nima? | Matn, rasm, tovush va video birga | Faqat matn va jadvallar to'plami | Faqat tovush yozilgan fayl | Kompyuterning tashqi qurilmalari
+? Taqdimot oxirida nima bo'ladi? | Xulosa | Sarlavha | Hech narsa | Reja
 
 # 27
 **Internet** — butun dunyo kompyuterlarini bog'lovchi ulkan tarmoq.
@@ -297,8 +297,8 @@ Barcha slaydlarga o'tish effektini qo'llang va **F5** bilan tekshiring.
 - **Web-sahifa** — saytning bitta sahifasi.
 - **Havola (ssilka)** — bosilganda boshqa sahifaga o'tkazuvchi so'z yoki rasm.
 > Internet — "yo'llar", WWW — shu yo'llardagi "uylar" (saytlar).
-? WWW nima? | Saytlar va web-sahifalar tizimi | Kompyuter | Printer
-? Havola nima qiladi? | Boshqa sahifaga o'tkazadi | Rasm chizadi | O'chiradi
+? WWW nima? | Saytlar va web-sahifalar tizimi | Kompyuterdagi fayl va papkalar | Matn yozish dasturi | Simsiz tarmoq qurilmasi
+? Havola nima qiladi? | Boshqa sahifaga o'tkazadi | Sahifani chop etadi | Sahifani yopib qo'yadi | Sahifani saqlab qo'yadi
 
 # 28
 **Internetdan axborot izlash** — qidiruv tizimi (Google, Yandex) yordamida.
@@ -308,8 +308,8 @@ Yaxshi izlash maslahatlari:
 - Natijalarning 2–3 tasini solishtiring.
 - Ishonchli saytlarni tanlang: rasmiy saytlar, ensiklopediya.
 > Bir saytda yozilgan narsani boshqa manbada tekshiring.
-? Qidiruvda nima yozamiz? | Kalit so'zlar | Butun kitob | Hech narsa
-? Ma'lumot to'g'riligini qanday tekshiramiz? | Bir necha manbada solishtiramiz | Birinchi saytga ishonamiz | Tekshirmaymiz
+? Qidiruvda nima yozamiz? | Kalit so'zlar | Butun kitob | Hech narsa | Sayt paroli
+? Ma'lumot to'g'riligini qanday tekshiramiz? | Bir necha manbada solishtiramiz | Birinchi chiqqan saytga ishonamiz | Eng chiroyli saytni tanlaymiz | Izohlar soniga qaraymiz
 
 # 29
 **Internetda muloqot** — xabar, chat, video qo'ng'iroq, elektron pochta orqali.
@@ -320,8 +320,8 @@ Odob qoidalari (**netiket**):
 - Birovning rasmini ruxsatsiz tarqatmang.
 - Javob kutayotganingizda sabrli bo'ling.
 > Internetdagi muloqot ham haqiqiy muloqot.
-? Internetdagi odob qoidalari nima deyiladi? | Netiket | Brauzer | Server
-? KATTA harflar bilan yozish nimani bildiradi? | Baqirishni | Xursandlikni | Hech narsani
+? Internetdagi odob qoidalari nima deyiladi? | Netiket | Brauzer | Server | Fishing
+? KATTA harflar bilan yozish nimani bildiradi? | Baqirishni | Xursandlikni | Hech narsani | Pichirlashni
 
 # 30
 **Internetda xavfsizlik** — 5 ta oltin qoida:
@@ -332,8 +332,8 @@ Odob qoidalari (**netiket**):
 5. Nimadir qo'rqitsa yoki noqulay bo'lsa — kattalarga ayting.
 "Siz yutib oldingiz!" degan xabarlar ko'pincha **aldov (fishing)** bo'ladi.
 > Shubha bo'lsa — bosmang!
-? "Siz telefon yutdingiz!" degan xabar ko'pincha? | Aldov | Haqiqat | Dars
-? Notanish fayl kelsa? | Ochmaymiz | Darhol ochamiz | Hammaga yuboramiz
+? "Siz telefon yutdingiz!" degan xabar ko'pincha? | Aldov | Haqiqat | Dars | Rasmiy e'lon
+? Notanish fayl kelsa? | Ochmaymiz | Darhol ochamiz | Do'stga yuboramiz | Nomini o'zgartiramiz
 
 # 31
 **Sun'iy intellekt (SI)** — kompyuterning odamga o'xshab o'rganishi, tanishi va javob berishi.
@@ -344,8 +344,8 @@ Misollar:
 - YouTube sizga yoqadigan videoni taklif qiladi.
 SI ko'p **misollardan o'rganadi**: masalan, minglab mushuk rasmini ko'rib, mushukni taniydi.
 > SI — inson yaratgan va inson o'rgatgan yordamchi.
-? SI qanday o'rganadi? | Ko'p misollardan | O'zidan o'zi | Hech qachon
-? SI ga misol? | Yuzni taniydigan telefon | Qog'oz daftar | Qalam
+? SI qanday o'rganadi? | Ko'p misollardan | Bitta misoldan | O'zicha, misolsiz | Kitob hidlab
+? SI ga misol? | Yuzni taniydigan telefon | Oddiy devor soati | Qo'l fonari va batareya | Tugmali kalkulyator
 
 # 32
 **Sun'iy intellektdan to'g'ri foydalanish:**
@@ -355,8 +355,8 @@ SI ko'p **misollardan o'rganadi**: masalan, minglab mushuk rasmini ko'rib, mushu
 - SI ga shaxsiy ma'lumotlarni yozmang.
 - Ota-ona ruxsati bilan foydalaning.
 > SI — yordamchi, sizning o'rningizga o'ylovchi emas.
-? SI javobiga darhol ishonish kerakmi? | Yo'q, tekshirish kerak | Ha, har doim | Faqat kechqurun
-? SI ga nima yozmaslik kerak? | Shaxsiy ma'lumotlar | Savol | Mavzu nomi
+? SI javobiga darhol ishonish kerakmi? | Yo'q, tekshirish kerak | Ha, u hech qachon xato qilmaydi | Ha, javobi uzun bo'lsa | Yo'q, u doim yolg'on aytadi
+? SI ga nima yozmaslik kerak? | Shaxsiy ma'lumotlar | Dars mavzusi | Qiziqqan savollar | Kitob nomi
 
 # 33
 **Takrorlash.** Bu bo'limda o'rgandik:
@@ -364,10 +364,10 @@ SI ko'p **misollardan o'rganadi**: masalan, minglab mushuk rasmini ko'rib, mushu
 - Axborot izlash va ishonchli manbalar.
 - Netiket va xavfsizlik.
 - Sun'iy intellekt va undan to'g'ri foydalanish.
-? Sayt nima? | Bog'langan web-sahifalar | Printer | Fayl
-? Fishing nima? | Aldov xabarlar | O'yin | Dastur
-? SI javobini nima qilamiz? | Tekshiramiz | Ko'chiramiz | O'chiramiz
-? Netiket nima? | Internetdagi odob | Parol | Brauzer
+? Sayt nima? | Bog'langan web-sahifalar | Kompyuterdagi papka | Matn muharriri | Qidiruv so'zi
+? Fishing nima? | Aldov xabarlar | Qidiruv usuli | Odob qoidalari | Himoya dasturi
+? SI javobini nima qilamiz? | Tekshiramiz | Ko'chiramiz | O'chiramiz | Yodlaymiz
+? Netiket nima? | Internetdagi odob | Internetdagi virus | Sayt manzili | Qidiruv tizimi
 
 # 34
 **Yil yakuni!** 4-sinfda o'rgandik:
@@ -376,7 +376,7 @@ SI ko'p **misollardan o'rganadi**: masalan, minglab mushuk rasmini ko'rib, mushu
 - Word va PowerPoint'da ishlash.
 - Internet, xavfsizlik va sun'iy intellekt.
 Yakuniy ish: eng qiziq mavzu bo'yicha qisqa taqdimot yoki hujjat tayyorlang.
-? Scratch'da qahramon? | Sprayt | Slayd | Katak
-? Slaydlar orasidagi effekt? | O'tish | Saralash | Sikl
-? Katak nomi? | Ustun harfi + satr raqami | Faqat rang | Fayl nomi
-? Algoritmdagi xatoni tuzatish? | Debugging | Kodlash | Saralash
+? Scratch'da qahramon? | Sprayt | Slayd | Katak | Fayl
+? Slaydlar orasidagi effekt? | O'tish | Saralash | Sikl | Filtr
+? Katak nomi? | Ustun harfi + satr raqami | Satr raqami + fayl nomi | Ustun rangi + harfi | Faqat satr raqami
+? Algoritmdagi xatoni tuzatish? | Debugging | Kodlash | Saralash | Formatlash

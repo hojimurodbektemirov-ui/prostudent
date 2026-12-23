@@ -1,176 +1,176 @@
 # 35
 **Sikl turlari:** **parametrli** (necha marta ekani ma'lum: "5 marta"), **shartli** — shart **oldin** tekshiriladi ("toki ... ekan") yoki **keyin** ("... bo'lguncha").
 **Hayotiy misol:** "Ro'yxatdagi har bir o'quvchiga daftar ber" — har bir element uchun sikl.
-? "Toki choynak qaynamagan ekan, kut" — qanday sikl? | Shartli | Parametrli | Sikl emas
-? "Har bir o'quvchiga daftar ber" — sikl nechta marta? | O'quvchilar soni marta | 1 marta | Cheksiz
-? Siklning har bir takrorlanishi nima deyiladi? | Iteratsiya (qadam) | Algoritm | Shart
-? Cheksiz sikl qachon xavfli? | Dastur to'xtamay qotib qoladi | Hech qachon | Doim foydali
-? Sikl tanasi nima? | Takrorlanadigan buyruqlar | Shart | Natija
-? Shart oldin tekshirilsa va boshidan yolg'on bo'lsa, sikl necha marta? | 0 marta | 1 marta | Cheksiz
-? Parametrli siklda nima ma'lum? | Takrorlash soni | Shart | Hech narsa
-? Qaysi biri sikl emas? | Bir marta eshikni ochish | Har kuni tish yuvish | Har darsda davomat
+? "Toki choynak qaynamagan ekan, kut" — qanday sikl? | Shartli | Parametrli | Sikl emas | Hisoblagichli
+? "Har bir o'quvchiga daftar ber" — sikl nechta marta? | O'quvchilar soni marta | Daftarlar narxi marta | Har doim 10 marta | Faqat 1 marta
+? Siklning har bir takrorlanishi nima deyiladi? | Iteratsiya (qadam) | Parametr (qiymat) | Shart (tekshiruv) | Tarmoq (tanlov)
+? Cheksiz sikl qachon xavfli? | Dastur to'xtamay qotib qoladi | Dastur juda tez tugab qoladi | Dastur nomi o'zgarib ketadi | Dastur faqat bir marta ishlaydi
+? Sikl tanasi nima? | Takrorlanadigan buyruqlar | To'xtatuvchi shart | Boshlang'ich qiymat | Oxirgi chiqqan natija
+? Shart oldin tekshirilsa va boshidan yolg'on bo'lsa, sikl necha marta? | 0 marta | 1 marta | Cheksiz | 2 marta
+? Parametrli siklda nima ma'lum? | Takrorlash soni | Chiqadigan natija | Dastur hajmi | Xatolar soni
+? Qaysi biri sikl emas? | Bir marta eshikni ochish | Har kuni tish yuvish | Har darsda davomat | Har hafta gul sug'orish
 
 # 36
 **Kundalik sikllar:** har kuni maktabga borish, har darsda davomat, yugurishda doira aylanish, sport mashqi "10 marta".
 **Sikl yozish:** nima takrorlanadi? necha marta yoki qachongacha? siklgacha va siklsdan keyin nima?
-? "Har yili yangi o'quv yili boshlanadi" qanday jarayon? | Takrorlanuvchi | Bir martalik | Tarmoqlanuvchi
-? 4 ta doira yugurish uchun sikl necha marta? | 4 | 1 | 8
-? "Toki uy vazifasi tugamagan ekan, ishla" — to'xtash sharti? | Uy vazifasi tugadi | Kech bo'ldi | Hech qachon
-? 3 marta "2 ta o'tirib-tur" — jami nechta? | 6 | 5 | 3
-? Siklda nima o'zgarib borishi kerak (shartli siklda)? | Shartga ta'sir qiluvchi qiymat | Hech narsa | Sikl nomi
-? Kir yuvish mashinasining aylanishi qanday jarayon? | Sikl | Bir martalik | Shart
-? Takrorlash soni o'zgaruvchi bo'lishi mumkinmi? | Ha, masalan foydalanuvchi kiritadi | Yo'q | Faqat 10
-? Siklni algoritmda qanday belgilaymiz? | "Takrorla ... marta" yoki "toki ..." | Faqat oval | Hech qanday
+? "Har yili yangi o'quv yili boshlanadi" qanday jarayon? | Takrorlanuvchi | Bir martalik | Tarmoqlanuvchi | Tasodifiy
+? 4 ta doira yugurish uchun sikl necha marta? | 4 | 1 | 8 | 2
+? "Toki uy vazifasi tugamagan ekan, ishla" — to'xtash sharti? | Uy vazifasi tugadi | Uy vazifasi boshlandi | Daftar ochildi | Ertalab bo'ldi
+? 3 marta "2 ta o'tirib-tur" — jami nechta? | 6 | 5 | 3 | 8
+? Siklda nima o'zgarib borishi kerak (shartli siklda)? | Shartga ta'sir qiluvchi qiymat | Takrorlanadigan buyruq nomi | Dasturning nomi va hajmi | Sikldan keyingi buyruq
+? Kir yuvish mashinasining aylanishi qanday jarayon? | Sikl | Bir martalik | Shart | Tarmoqlanish
+? Takrorlash soni o'zgaruvchi bo'lishi mumkinmi? | Ha, masalan foydalanuvchi kiritadi | Yo'q, doim aniq son yoziladi | Ha, lekin faqat 10 gacha | Yo'q, u faqat matn bo'ladi
+? Siklni algoritmda qanday belgilaymiz? | "Takrorla ... marta" yoki "toki ..." | "Agar ... bo'lsa" yoki "aks holda" | "Boshlash" yoki "Tamom" | "Kirit ..." yoki "chiqar ..."
 
 # 37
 **Sikl blok-sxemasi:** hisoblagich boshlanishi (i = 1) → shart romb (i ≤ N?) → ha: sikl tanasi → i = i + 1 → shartga qaytish; yo'q: sikldan chiqish.
 **Hisoblagich** — siklni sanovchi o'zgaruvchi.
-? Hisoblagich odatda qanday boshlanadi? | i = 1 (yoki 0) | i = 100 | Boshlanmaydi
-? i = i + 1 bo'lmasa nima bo'ladi? | Cheksiz sikl | Sikl tezlashadi | Hech narsa
-? Shart yolg'on bo'lsa qaysi yo'l? | Sikldan chiqish | Takrorlash | Boshlash
-? i = 1 dan i ≤ 5 gacha sikl necha marta? | 5 | 4 | 6
-? i = 0 dan i < 5 gacha sikl necha marta? | 5 | 4 | 6
-? Siklda strelka qaysi shaklga qaytadi? | Shart rombiga | Ovalga | Parallelogrammga
-? i = i + 2 bo'lsa, i = 1 dan i ≤ 9 gacha nechta qadam? | 5 (1, 3, 5, 7, 9) | 9 | 4
-? Sikldan keyingi buyruq qachon bajariladi? | Sikl tugagach | Sikl ichida | Hech qachon
+? Hisoblagich odatda qanday boshlanadi? | i = 1 (yoki 0) | i = 100 (yoki 99) | i = i + 1 | i = oxirgi qiymat
+? i = i + 1 bo'lmasa nima bo'ladi? | Cheksiz sikl | Sikl tezlashadi | Hech narsa | Sikl bir marta bajariladi
+? Shart yolg'on bo'lsa qaysi yo'l? | Sikldan chiqish | Yana takrorlash | Boshiga qaytish | Kiritishga o'tish
+? i = 1 dan i ≤ 5 gacha sikl necha marta? | 5 | 4 | 6 | 1
+? i = 0 dan i < 5 gacha sikl necha marta? | 5 | 4 | 6 | 1
+? Siklda strelka qaysi shaklga qaytadi? | Shart rombiga | Boshlash ovaliga | Tamom ovaliga | Chiqarish shakliga
+? i = i + 2 bo'lsa, i = 1 dan i ≤ 9 gacha nechta qadam? | 5 (1, 3, 5, 7, 9) | 4 (2, 4, 6, 8) | 9 (1 dan 9 gacha) | 6 (1, 3, 5, 7, 9, 11)
+? Sikldan keyingi buyruq qachon bajariladi? | Sikl tugagach | Sikl boshlanishidan oldin | Har bir takrorlashda | Shart rost bo'lganda
 
 # 38
 **Mashq:** "3 marta Salom", "5 marta yulduzcha", "10 gacha sanash". Hisoblagich va shartni to'g'ri tanlash muhim.
 **Xatolar:** "≤" o'rniga "<" yozish — bitta kam takrorlanadi ("bittaga adashish" xatosi).
-? 1 dan 10 gacha sanashda i < 10 yozilsa nima bo'ladi? | 10 chiqmay qoladi | 11 gacha sanaydi | To'g'ri ishlaydi
-? "Bittaga adashish" xatosi inglizcha? | Off-by-one | Bug zero | Loop error
-? 5 marta yulduzcha: i = 1, shart i ≤ 5. Nechta yulduzcha? | 5 | 4 | 6
-? 10 dan 1 gacha teskari sanash: i qanday o'zgaradi? | i = i − 1 | i = i + 1 | O'zgarmaydi
-? 2, 4, 6, 8, 10 chiqarish uchun qadam? | 2 | 1 | 3
-? 3 marta takrorlanadigan siklda tana 2 buyruqdan iborat. Jami bajarilgan buyruqlar? | 6 | 3 | 5
-? Sikl natijasini qanday tekshiramiz? | Jadvalda qadam-baqadam yozib | Taxmin qilib | Tekshirmaymiz
-? 1 dan 5 gacha sonlar yig'indisi? | 15 | 10 | 5
+? 1 dan 10 gacha sanashda i < 10 yozilsa nima bo'ladi? | 10 chiqmay qoladi | 11 gacha sanab ketadi | Sikl cheksiz davom etadi | 1 chiqmay qoladi
+? "Bittaga adashish" xatosi inglizcha? | Off-by-one | Bug zero | Loop error | Zero-by-one
+? 5 marta yulduzcha: i = 1, shart i ≤ 5. Nechta yulduzcha? | 5 | 4 | 6 | 10
+? 10 dan 1 gacha teskari sanash: i qanday o'zgaradi? | i = i − 1 | i = i + 1 | O'zgarmaydi | i = i − 10
+? 2, 4, 6, 8, 10 chiqarish uchun qadam? | 2 | 1 | 3 | 10
+? 3 marta takrorlanadigan siklda tana 2 buyruqdan iborat. Jami bajarilgan buyruqlar? | 6 | 3 | 5 | 2
+? Sikl natijasini qanday tekshiramiz? | Jadvalda qadam-baqadam yozib | Sikl nomini almashtirib ko'rib | Faqat oxirgi qadamini o'qib | Buyruqlar sonini sanab chiqib
+? 1 dan 5 gacha sonlar yig'indisi? | 15 | 10 | 5 | 6
 
 # 39
 **Scratch sikllari:** **"N marta takrorla"**, **"doim takrorla"** (forever), **"... bo'lguncha takrorla"** (repeat until). Sikl ichida "kut" bloki animatsiyani sekinlashtiradi.
-? "repeat until" qachon to'xtaydi? | Shart rost bo'lganda | Hech qachon | 10 martadan keyin
-? Animatsiya juda tez bo'lsa sikl ichiga? | "0.2 soniya kut" | "yashir" | "to'xta"
-? "doim" blokidan keyin boshqa blok ulash mumkinmi? | Yo'q, pastki chiqishi yo'q | Ha | Faqat ovoz
-? "Sichqoncha bosilguncha takrorla" — qaysi blok? | repeat until | forever | repeat 10
-? Doim aylanib turuvchi shamol tegirmoni uchun? | forever + "15° buril" | repeat 1 | if
-? "10 marta takrorla" ichida "5 qadam" — jami qadam? | 50 | 15 | 10
-? Ikki siklni ketma-ket qo'ysa? | Avval birinchisi, keyin ikkinchisi | Birga | Faqat ikkinchisi
-? Forever siklini qanday to'xtatamiz? | Qizil to'xtash tugmasi yoki "to'xtat" bloki | O'zi to'xtaydi | Imkoni yo'q
+? "repeat until" qachon to'xtaydi? | Shart rost bo'lganda | Shart yolg'on bo'lganda | 10 marta bajarilgach | Bayroq bosilganda
+? Animatsiya juda tez bo'lsa sikl ichiga? | "0.2 soniya kut" | "keyingi kostyum" | "ovozni ijro et" | "10 qadam yur"
+? "doim" blokidan keyin boshqa blok ulash mumkinmi? | Yo'q, pastki chiqishi yo'q | Ha, istalgan blok ulanadi | Yo'q, faqat ovoz bloki ulanadi | Ha, faqat "kut" bloki
+? "Sichqoncha bosilguncha takrorla" — qaysi blok? | repeat until | forever | repeat 10 | wait 10
+? Doim aylanib turuvchi shamol tegirmoni uchun? | forever + "15° buril" | repeat 1 + "15° buril" | if + "15 qadam yur" | forever + "kut"
+? "10 marta takrorla" ichida "5 qadam" — jami qadam? | 50 | 15 | 10 | 500
+? Ikki siklni ketma-ket qo'ysa? | Avval birinchisi, keyin ikkinchisi | Ikkalasi bir vaqtda bajariladi | Avval ikkinchisi, keyin birinchisi | Faqat ikkinchisi bajariladi
+? Forever siklini qanday to'xtatamiz? | Qizil to'xtash tugmasi yoki "to'xtat" bloki | Yashil bayroq yoki "takrorla" bloki | Sahna nomini o'zgartirish yoki "kut" bloki | Sichqoncha g'ildiragi yoki "yur" bloki
 
 # 40
 **Animatsiya:** "doim: keyingi kostyum, 10 qadam yur, chetga tegsa qayt, 0.1 soniya kut". **Aylanish uslubi** "chap-o'ng" — qahramon teskari ag'darilmaydi.
-? "Chetga tegsa qayt" bloki nima qiladi? | Sahna chetidan qaytaradi | O'chiradi | Kattalashtiradi
-? Qahramon yurganda boshi pastga qarab qolsa? | Aylanish uslubini "chap-o'ng" qilamiz | Kostyumni o'chiramiz | Sahnani aylantiramiz
-? Yurish animatsiyasi uchun nechta kostyum kerak? | Kamida 2 ta | 1 ta | 0
-? Sprayt o'lchamini o'zgartirish bloki qaysi bo'limda? | Ko'rinish (Looks) | Harakat | Ovoz
-? Fon almashtirish bloki? | "fonni ... ga almashtir" | "kostyum" | "yur"
-? Animatsiyada "kut" bloki nima beradi? | Harakatni ko'zga ko'rinadigan qiladi | Tezlashtiradi | O'chiradi
-? Qahramonni kattalashib-kichrayadigan qilish? | Sikl ichida o'lchamni o'zgartirish | Bir marta | Imkoni yo'q
-? Animatsiyani bayroq bosilganda boshlash? | "Bayroq bosilganda" hodisasi | "Sprayt bosilganda" xolos | Kerak emas
+? "Chetga tegsa qayt" bloki nima qiladi? | Sahna chetidan qaytaradi | Sahna chetida to'xtatadi | Sahna markaziga ko'chiradi | Sahna fonini almashtiradi
+? Qahramon yurganda boshi pastga qarab qolsa? | Aylanish uslubini "chap-o'ng" qilamiz | Aylanish uslubini "har tomonga" qilamiz | Sprayt o'lchamini 50% qilamiz | Sahna fonini aylantiramiz
+? Yurish animatsiyasi uchun nechta kostyum kerak? | Kamida 2 ta | 1 ta | 0 | Aniq 10 ta
+? Sprayt o'lchamini o'zgartirish bloki qaysi bo'limda? | Ko'rinish (Looks) | Harakat (Motion) | Hodisalar (Events) | Boshqaruv (Control)
+? Fon almashtirish bloki? | "fonni ... ga almashtir" | "kostyumni ... ga almashtir" | "rang effektini ... ga o'zgartir" | "o'lchamni ... % qil"
+? Animatsiyada "kut" bloki nima beradi? | Harakatni ko'zga ko'rinadigan qiladi | Harakatni butunlay to'xtatadi | Kostyumlar sonini oshiradi | Sprayt o'lchamini kichraytiradi
+? Qahramonni kattalashib-kichrayadigan qilish? | Sikl ichida o'lchamni o'zgartirish | Sikl ichida fonni almashtirish | Sikl ichida ovozni o'zgartirish | Bir marta qadam sonini oshirish
+? Animatsiyani bayroq bosilganda boshlash? | "Bayroq bosilganda" hodisasi | "Sprayt bosilganda" hodisasi | "Fon almashganda" hodisasi | "Probel bosilganda" hodisasi
 
 # 41
 **Pen (qalam) kengaytmasi:** pastdagi "Kengaytma qo'shish" → Pen. Bloklar: **qalamni tushir**, **qalamni ko'tar**, **qalam rangi**, **qalam qalinligi**, **hammasini o'chir**.
-? Chizmasdan yurish uchun? | "Qalamni ko'tar" | "Qalamni tushir" | "O'chir"
-? Sahnadagi barcha chizmalarni o'chirish? | "Hammasini o'chir" | "yashir" | "to'xtat"
-? Chiziq qalinligini o'zgartirish? | "Qalam qalinligini ... qil" | "o'lcham" | "rang"
-? Pen bloklari qanday rangda? | Yashil | Ko'k | Sariq
-? Dastur boshida "hammasini o'chir" nima uchun? | Eski chizma qolmasligi uchun | Tezlik uchun | Kerak emas
-? Qalam rangini asta o'zgartirish? | "Qalam rangini 10 ga o'zgartir" | "Kostyum" | Imkoni yo'q
-? Sprayt yurganda chiziq qoldirishi uchun avval? | Qalamni tushirish | Ko'tarish | Yashirish
-? Pen kengaytmasi qayerdan qo'shiladi? | Pastdagi "Kengaytma" tugmasi | Fayl | Sahna
+? Chizmasdan yurish uchun? | "Qalamni ko'tar" | "Qalamni tushir" | "O'chir" | "Muhrla"
+? Sahnadagi barcha chizmalarni o'chirish? | "Hammasini o'chir" | "Qalamni ko'tar" | "Spraytni yashir" | "Hammasini to'xtat"
+? Chiziq qalinligini o'zgartirish? | "Qalam qalinligini ... qil" | "Sprayt o'lchamini ... qil" | "Qalam rangini ... qil" | "Rang effektini ... qil"
+? Pen bloklari qanday rangda? | Yashil | Ko'k | Sariq | Pushti
+? Dastur boshida "hammasini o'chir" nima uchun? | Eski chizma qolmasligi uchun | Qalam rangi yorqinroq bo'lishi uchun | Sprayt ko'rinmasligi uchun | Chiziqlar qalinroq chiqishi uchun
+? Qalam rangini asta o'zgartirish? | "Qalam rangini 10 ga o'zgartir" | "Qalam qalinligini 10 qil" | "Keyingi kostyumga o't" | "Sprayt o'lchamini 10 ga o'zgartir"
+? Sprayt yurganda chiziq qoldirishi uchun avval? | Qalamni tushirish | Qalamni ko'tarish | Spraytni yashirish | Hammasini o'chirish
+? Pen kengaytmasi qayerdan qo'shiladi? | Pastdagi "Kengaytma" tugmasi | Yuqoridagi "Fayl" menyusi | Sahna panelidagi "Fonlar" | Spraytning "Tovush" bo'limi
 
 # 42
 **Ko'pburchak qoidasi:** N burchakli muntazam shakl uchun **N marta** takrorla: "a qadam yur, 360/N gradus buril".
 **Misol:** kvadrat — 4 × 90°; uchburchak — 3 × 120°; oltiburchak — 6 × 60°.
-? Sakkizburchak uchun burilish? | 45° | 60° | 90°
-? Beshburchak uchun burilish? | 72° | 60° | 108°
-? Doiraga yaqin shakl uchun? | 36 × 10° (yoki 360 × 1°) | 4 × 90° | 3 × 120°
-? Burilishlar yig'indisi muntazam ko'pburchakda? | 360° | 180° | 90°
-? 10 burchakli shakl uchun takrorlash soni? | 10 | 36 | 5
-? Kvadrat tomoni 100 bo'lsa, perimetri? | 400 qadam | 100 | 200
-? Shakl kattaroq bo'lishi uchun nima o'zgaradi? | Qadam soni (tomon uzunligi) | Burchak | Takrorlash soni
-? Uchburchakni 90° bilan chizsak nima bo'ladi? | Shakl yopilmaydi | To'g'ri uchburchak | Kvadrat
+? Sakkizburchak uchun burilish? | 45° | 60° | 90° | 80°
+? Beshburchak uchun burilish? | 72° | 60° | 108° | 75°
+? Doiraga yaqin shakl uchun? | 36 × 10° (yoki 360 × 1°) | 4 × 90° (yoki 4 × 45°) | 3 × 120° (yoki 6 × 60°) | 10 × 10° (yoki 90 × 1°)
+? Burilishlar yig'indisi muntazam ko'pburchakda? | 360° | 180° | 90° | 540°
+? 10 burchakli shakl uchun takrorlash soni? | 10 | 36 | 5 | 20
+? Kvadrat tomoni 100 bo'lsa, perimetri? | 400 qadam | 100 qadam | 200 qadam | 300 qadam
+? Shakl kattaroq bo'lishi uchun nima o'zgaradi? | Qadam soni (tomon uzunligi) | Burilish burchagi (gradus) | Takrorlash soni (marta) | Qalam rangi (tus)
+? Uchburchakni 90° bilan chizsak nima bo'ladi? | Shakl yopilmaydi | Olti burchakli bo'ladi | Aylanaga aylanadi | Tomonlari qisqaradi
 
 # 43
 **Uycha:** kvadrat (devor) → yuqori chapdan uchburchak (tom) → qalamni ko'tarib derazaga o'tish → kichik kvadrat (deraza). Har qism uchun koordinatalar ("x: y: ga bor").
-? Bir qismdan ikkinchisiga chiziq qoldirmay o'tish? | Qalamni ko'tarib "bor" bilan o'tish | Qalamni tushirib | Imkoni yo'q
-? Tomni chizish uchun? | Uchburchak (3 × 120°) | Doira | Chiziq xolos
-? Robot ko'zlari uchun qaysi shakl? | Kichik kvadrat yoki doira | Uchburchak katta | Faqat chiziq
-? Har qismni turli rangda chizish? | Qalam rangini almashtirib | Bitta rang | Imkoni yo'q
-? Rasm boshlanish nuqtasini aniq qo'yish? | "x: y: ga bor" | "yur" | "buril"
-? Chizish oxirida spraytni yashirish? | "yashir" | "o'chir" | "to'xtat"
-? Chizish tez ko'rinishi uchun? | Sikl ichida "kut" yo'q | Ko'p "kut" | Sekinlashtirish
-? Murakkab rasmni qanday tuzamiz? | Qismlarga bo'lib (dekompozitsiya) | Bir qatorda | Tasodifan
+? Bir qismdan ikkinchisiga chiziq qoldirmay o'tish? | Qalamni ko'tarib "bor" bilan o'tish | Qalamni tushirib "yur" bilan o'tish | Rangni oqartirib "buril" bilan o'tish | "Hammasini o'chir" bilan o'tish
+? Tomni chizish uchun? | Uchburchak (3 × 120°) | Kvadrat (4 × 90°) | Oltiburchak (6 × 60°) | Aylana (36 × 10°)
+? Robot ko'zlari uchun qaysi shakl? | Kichik kvadrat yoki doira | Uzun gorizontal chiziq | Katta uchburchak yoki yulduz | Ochiq burchak yoki strelka
+? Har qismni turli rangda chizish? | Qalam rangini almashtirib | Sprayt nomini o'zgartirib | Burilish burchagini oshirib | Sahna fonini almashtirib
+? Rasm boshlanish nuqtasini aniq qo'yish? | "x: y: ga bor" | "10 qadam yur" | "90 yo'nalishga qara" | "15° ga buril"
+? Chizish oxirida spraytni yashirish? | "yashir" | "hammasini o'chir" | "qalamni ko'tar" | "hammasini to'xtat"
+? Chizish tez ko'rinishi uchun? | Sikl ichida "kut" yo'q | Sikl ichida "1 soniya kut" | Sikldan oldin "yashir" yo'q | Sikl ichida "ovoz chal"
+? Murakkab rasmni qanday tuzamiz? | Qismlarga bo'lib (dekompozitsiya) | Hammasini bitta uzun siklda yozib | Burchaklarni tasodifiy tanlab | Faqat bitta shaklni takrorlab
 
 # 44
 **Ichma-ich sikl** — sikl ichida sikl. **Naqsh:** "12 marta takrorla [kvadrat chiz; 30° buril]" — kvadratlar gul hosil qiladi.
 **Jami bajarilish** = tashqi × ichki.
-? Tashqi 12, ichki 4 marta bo'lsa ichki tana necha marta? | 48 | 16 | 12
-? Kvadratni 36 marta 10° burib chizsak? | Doiraviy naqsh | Bitta kvadrat | Chiziq
-? 8 ta shakl doira bo'ylab joylashishi uchun burilish? | 45° | 30° | 90°
-? Ichma-ich siklda qaysi sikl tez tugaydi? | Ichki sikl | Tashqi | Bir vaqtda
-? Naqsh rangi har safar o'zgarishi uchun? | Tashqi sikl ichida rang o'zgartirish | Ichki siklda o'chirish | Imkoni yo'q
-? 6 ta uchburchakdan yulduzsimon naqsh uchun burilish? | 60° | 120° | 45°
-? Ichma-ich sikl inglizcha? | Nested loop | Single loop | If loop
-? 3 × 3 katak chizish uchun qaysi tuzilma qulay? | Ichma-ich sikl | Bitta buyruq | Shart
+? Tashqi 12, ichki 4 marta bo'lsa ichki tana necha marta? | 48 | 16 | 12 | 8
+? Kvadratni 36 marta 10° burib chizsak? | Doiraviy naqsh | Bitta qalin kvadrat | 36 burchakli shakl | To'g'ri chiziqlar qatori
+? 8 ta shakl doira bo'ylab joylashishi uchun burilish? | 45° | 30° | 90° | 80°
+? Ichma-ich siklda qaysi sikl tez tugaydi? | Ichki sikl | Tashqi sikl | Ikkalasi birga | Hech qaysisi
+? Naqsh rangi har safar o'zgarishi uchun? | Tashqi sikl ichida rang o'zgartirish | Sikldan oldin bir marta rang tanlash | Ichki siklda burchakni oshirish | Sikl tugagach rangni o'zgartirish
+? 6 ta uchburchakdan yulduzsimon naqsh uchun burilish? | 60° | 120° | 45° | 36°
+? Ichma-ich sikl inglizcha? | Nested loop | Single loop | If loop | Endless loop
+? 3 × 3 katak chizish uchun qaysi tuzilma qulay? | Ichma-ich sikl | Bitta oddiy sikl | Uchta ketma-ket shart | Hisoblagichsiz algoritm
 
 # 45
 **Geometrik gul:** "36 marta takrorla [aylana chiz; 10° buril; rangni 5 ga o'zgartir]". Aylana — "36 marta [5 qadam, 10° buril]". Kamalak — qalam rangini har safar o'zgartirish.
-? Gul uchun aylanalar soni 36, burilish? | 10° | 36° | 90°
-? Kamalak effekti uchun nima o'zgaradi? | Qalam rangi har qadamda | Qadam soni | Sahna
-? Naqshni kattalashtirish uchun? | Qadam uzunligini oshirish | Burilishni oshirish | Rangni o'zgartirish
-? Gul yaproqlari soni nimaga bog'liq? | Tashqi sikl takrorlanishiga | Rangga | Fonga
-? Chizishni tezlashtirish (Scratch'da)? | "Turbo rejim" (Shift + bayroq) | Sekin rejim | Imkoni yo'q
-? Gul markazini sahna markazida qilish? | Boshida "x:0 y:0 ga bor" | Oxirida | Kerak emas
-? 18 ta yaproq uchun burilish? | 20° | 18° | 36°
-? Yakuniy rasmni saqlash usuli? | Ekran surati (skrinshot) | Ctrl+P | Saqlab bo'lmaydi
+? Gul uchun aylanalar soni 36, burilish? | 10° | 36° | 90° | 36,1°
+? Kamalak effekti uchun nima o'zgaradi? | Qalam rangi har qadamda | Burilish burchagi har qadamda | Sahna foni har qadamda | Sprayt nomi har qadamda
+? Naqshni kattalashtirish uchun? | Qadam uzunligini oshirish | Burilish burchagini oshirish | Takrorlash sonini kamaytirish | Qalam rangini to'qlashtirish
+? Gul yaproqlari soni nimaga bog'liq? | Tashqi sikl takrorlanishiga | Ichki sikldagi qadam uzunligiga | Qalamning rangi va qalinligiga | Sahnaning foni va o'lchamiga
+? Chizishni tezlashtirish (Scratch'da)? | "Turbo rejim" (Shift + bayroq) | "To'liq ekran" (Ctrl + bayroq) | "Sekin rejim" (Alt + bayroq) | "Yangi loyiha" (Fayl menyusi)
+? Gul markazini sahna markazida qilish? | Boshida "x:0 y:0 ga bor" | Oxirida "x:0 y:0 ga bor" | Boshida "90 yo'nalishga qara" | Boshida "hammasini o'chir"
+? 18 ta yaproq uchun burilish? | 20° | 18° | 36° | 10°
+? Yakuniy rasmni saqlash usuli? | Ekran surati (skrinshot) | Brauzer tarixini saqlash | Sprayt nomini ko'chirish | Kod bloklarini nusxalash
 
 # 46
 **Trassirovka jadvali:** har qadamda o'zgaruvchilar qiymatini yozish. Bu xatoni topishning eng ishonchli usuli.
 **Misol:** x = 2; "3 marta x ni x × 2 qil" → 4, 8, 16.
-? x=1; "3 marta x ni 2 ga o'zgartir" → x? | 7 | 6 | 3
-? x=10; "2 marta x ni −3 ga o'zgartir" → x? | 4 | 7 | 16
-? x=2; "3 marta x ni x*2 qil" → x? | 16 | 8 | 6
-? s=0; "4 marta s ni 5 ga o'zgartir" → s? | 20 | 5 | 9
-? Trassirovka nima uchun? | Natijani oldindan bilish va xatoni topish | Bezak | Tezlik
-? x=0; "5 marta: x ni 1 ga o'zgartir; agar x=3 bo'lsa 'Uch' de" — necha marta "Uch"? | 1 | 5 | 0
-? Kodni o'qishda qaysi tartibda? | Yuqoridan pastga, sikllarni takrorlab | Pastdan yuqoriga | Tasodifan
-? a=3, b=5; "a ni b ga tenglashtir" dan keyin a? | 5 | 3 | 8
+? x=1; "3 marta x ni 2 ga o'zgartir" → x? | 7 | 6 | 3 | 9
+? x=10; "2 marta x ni −3 ga o'zgartir" → x? | 4 | 7 | 16 | −6
+? x=2; "3 marta x ni x*2 qil" → x? | 16 | 8 | 6 | 12
+? s=0; "4 marta s ni 5 ga o'zgartir" → s? | 20 | 5 | 9 | 0
+? Trassirovka nima uchun? | Natijani oldindan bilish va xatoni topish | Dasturni chiroyli ko'rinishga keltirish | Kod hajmini avtomatik kichraytirish | Dasturning ishlashini tezlashtirish
+? x=0; "5 marta: x ni 1 ga o'zgartir; agar x=3 bo'lsa 'Uch' de" — necha marta "Uch"? | 1 | 5 | 0 | 3
+? Kodni o'qishda qaysi tartibda? | Yuqoridan pastga, sikllarni takrorlab | Pastdan yuqoriga, sikllarni tashlab | Avval sikllar, keyin qolgan bloklar | Yuqoridan pastga, sikllarni bir martadan
+? a=3, b=5; "a ni b ga tenglashtir" dan keyin a? | 5 | 3 | 8 | 0
 
 # 47
 **Protsedura (o'z bloking)** — bir necha buyruqni bitta nom ostida birlashtirish: "Mening bloklarim → Blok yaratish". Keyin uni bir qator bilan chaqirish mumkin.
 **Foyda:** takrorlanmaydi, dastur qisqa va tushunarli bo'ladi.
-? Protsedura nima? | Nomlangan buyruqlar to'plami | O'zgaruvchi | Sahna
-? Protsedura qaysi bo'limda yaratiladi? | Mening bloklarim (My Blocks) | Harakat | Ovoz
-? Protseduraning qiymat qabul qiluvchi qismi? | Parametr (kiritish) | Kostyum | Fon
-? Protseduraning boshqa tillardagi nomi? | Funksiya | Tsikl | Fayl
-? "kvadrat chiz" protsedurasini 5 marta chaqirsak? | 5 ta kvadrat | 1 ta | 20 ta
-? Protsedura ichini o'zgartirsak? | Hamma chaqiruvlarga ta'sir qiladi | Faqat birinchisiga | Hech narsa
-? Protsedura nomi qanday bo'lsin? | Nima qilishini bildiradigan | x1 | Bo'sh
-? Protsedura dasturni qanday qiladi? | Qisqa va tushunarli | Uzun | Xatoli
+? Protsedura nima? | Nomlangan buyruqlar to'plami | Son saqlovchi quti | Sahnadagi qahramon | Shart tekshiruvchi blok
+? Protsedura qaysi bo'limda yaratiladi? | Mening bloklarim (My Blocks) | O'zgaruvchilar (Variables) | Boshqaruv (Control) | Hodisalar (Events)
+? Protseduraning qiymat qabul qiluvchi qismi? | Parametr (kiritish) | Hodisa (boshlanish) | Kostyum (ko'rinish) | Koordinata (joy)
+? Protseduraning boshqa tillardagi nomi? | Funksiya | Tsikl | Fayl | Massiv
+? "kvadrat chiz" protsedurasini 5 marta chaqirsak? | 5 ta kvadrat | 1 ta | 20 ta | 4 ta kvadrat
+? Protsedura ichini o'zgartirsak? | Hamma chaqiruvlarga ta'sir qiladi | Faqat birinchi chaqiruvga ta'sir qiladi | Eski chaqiruvlar o'chib ketadi | Yangi protsedura yaratiladi
+? Protsedura nomi qanday bo'lsin? | Nima qilishini bildiradigan | Bitta harf yoki raqamdan iborat | Har doim sprayt nomi bilan bir xil | Bo'sh qoldirilgan
+? Protsedura dasturni qanday qiladi? | Qisqa va tushunarli | Uzun va takroriy | Sekin va murakkab | Rangli va ovozli
 
 # 48
 **Parametrli protsedura:** "kvadrat chiz (tomon)": 4 marta [tomon qadam yur; 90° buril]. Chaqirish: "kvadrat chiz (50)", "kvadrat chiz (100)".
-? "kvadrat chiz (30)" da 30 nima? | Parametr qiymati (tomon) | Burchak | Takrorlash soni
-? Bir protsedura bilan har xil o'lchamdagi kvadratlar? | Parametr orqali | Imkoni yo'q | Har biriga alohida protsedura
-? "ko'pburchak (N, tomon)" da burilish formulasi? | 360 / N | N / 360 | 90
-? Protseduraga nechta parametr berish mumkin? | Bir nechta | Faqat bitta | Hech qancha
-? Parametrga son o'rniga matn bersa? | Mos bo'lsa ishlaydi (masalan ism) | Hech qachon | Doim xato
-? "uy chiz (o'lcham)" protsedurasi ichida nima bo'lishi mumkin? | Kvadrat va uchburchak chizish | Faqat ovoz | Hech narsa
-? Protsedurani boshqa protsedura ichida chaqirsa bo'ladimi? | Ha | Yo'q | Faqat bir marta
-? "kvadrat chiz (0)" nima chizadi? | Hech narsa (nuqta) | Katta kvadrat | Xato
+? "kvadrat chiz (30)" da 30 nima? | Parametr qiymati (tomon) | Burilish burchagi (gradus) | Takrorlash soni (marta) | Qalam rangi raqami
+? Bir protsedura bilan har xil o'lchamdagi kvadratlar? | Parametr orqali | Sahna foni orqali | Kutish bloki orqali | Bir xil kostyum orqali
+? "ko'pburchak (N, tomon)" da burilish formulasi? | 360 / N | N / 360 | 90 | 180 / N
+? Protseduraga nechta parametr berish mumkin? | Bir nechta | Faqat bitta | Hech qancha | Aynan uchta
+? Parametrga son o'rniga matn bersa? | Mos bo'lsa ishlaydi (masalan ism) | Hech qachon ishlamaydi | Matn o'zi songa aylanadi | Protsedura o'chib ketadi
+? "uy chiz (o'lcham)" protsedurasi ichida nima bo'lishi mumkin? | Kvadrat va uchburchak chizish | Faqat ovoz ijro etish | Sahna o'lchamini o'zgartirish | Yangi sprayt yaratish
+? Protsedurani boshqa protsedura ichida chaqirsa bo'ladimi? | Ha | Yo'q, xato beradi | Faqat bitta marta | Faqat parametrsiz
+? "kvadrat chiz (0)" nima chizadi? | Hech narsa (nuqta) | Eng katta kvadrat | Bitta uzun chiziq | Uchburchak shakl
 
 # 49
 **Dekompozitsiya** — katta vazifani kichik, mustaqil qismlarga bo'lish. Har qism alohida protsedura bo'lishi mumkin.
 **Misol:** "O'yin": fon chizish, qahramon boshqaruvi, dushmanlar, ball, o'yin tugashi.
-? "Shahar manzarasi" chizish qismlari? | Uylar, daraxtlar, yo'l, quyosh | Faqat ranglar | Bitta chiziq
-? Har bir qismni nima qilish qulay? | Alohida protsedura | Bir qatorga yozish | O'chirish
-? Dekompozitsiyadan keyin? | Qismlarni birlashtirish va sinash | Tashlab ketish | Kutish
-? Jamoada dekompozitsiyaning foydasi? | Har kim o'z qismini bajaradi | Hamma bir ishni qiladi | Foydasi yo'q
-? Taqdimot tayyorlashni qismlarga bo'lish? | Mavzu, matn, rasmlar, dizayn, nutq | Faqat dizayn | Bo'linmaydi
-? Kichik qismni sinash osonmi? | Ha | Yo'q | Farqi yo'q
-? Dekompozitsiyaning teskarisi? | Birlashtirish (kompozitsiya) | Kodlash | O'chirish
-? Hisoblash fikrlashning (computational thinking) asosiy qismlaridan biri? | Dekompozitsiya | Ranglash | Chop etish
+? "Shahar manzarasi" chizish qismlari? | Uylar, daraxtlar, yo'l, quyosh | Qalam rangi, qalinligi, tezligi | Bitta uzun chiziq va nuqta | Fayl nomi, hajmi, sanasi
+? Har bir qismni nima qilish qulay? | Alohida protsedura | Bir qatorga yozish | O'chirish | Izohga aylantirish
+? Dekompozitsiyadan keyin? | Qismlarni birlashtirish va sinash | Qismlarni o'chirib, qayta boshlash | Faqat bitta qismini qoldirish | Loyiha nomini o'zgartirish
+? Jamoada dekompozitsiyaning foydasi? | Har kim o'z qismini bajaradi | Hamma bir xil ishni takrorlaydi | Bir kishi hammasini bajaradi | Ishni tekshirish shart bo'lmaydi
+? Taqdimot tayyorlashni qismlarga bo'lish? | Mavzu, matn, rasmlar, dizayn, nutq | Slayd, slayd, slayd, slayd, yakun | Faqat dizayn va ranglar tanlash | Kompyuter, proyektor, ekran, kabel
+? Kichik qismni sinash osonmi? | Ha | Yo'q | Farqi yo'q | Faqat sikl bo'lsa
+? Dekompozitsiyaning teskarisi? | Birlashtirish (kompozitsiya) | Takrorlash (iteratsiya) | Shifrlash (kodlash) | Saralash (tartiblash)
+? Hisoblash fikrlashning (computational thinking) asosiy qismlaridan biri? | Dekompozitsiya | Animatsiya | Formatlash | Arxivlash
 
 # 51
 **Python** — sodda va kuchli dasturlash tili. `print()` — chiqarish; **o'zgaruvchi** — nom = qiymat: `ism = "Ali"`, `yosh = 12`.
@@ -181,14 +181,14 @@ yosh = 12
 print(ism, "—", yosh, "yoshda")
 print("Kelasi yil:", yosh + 1)
 ```
-? `yosh = 12; print(yosh + 1)` natijasi? | 13 | 121 | yosh + 1
-? Qaysi o'zgaruvchi nomi to'g'ri? | mening_ismim | mening ismim | 2ism
-? `print("A", "B")` natijasi? | A B | AB | "A" "B"
-? Python'da izoh qaysi belgi bilan? | # | // | --
-? `x = 5; x = x * 2; print(x)`? | 10 | 5 | 25
-? `Ism` va `ism` bir xil o'zgaruvchimi? | Yo'q | Ha | Ba'zan
-? `print(10 / 4)` natijasi? | 2.5 | 2 | 2,5 (vergul bilan)
-? `print(10 // 4)` natijasi? | 2 | 2.5 | 3
+? `yosh = 12; print(yosh + 1)` natijasi? | 13 | 121 | yosh + 1 | Xato
+? Qaysi o'zgaruvchi nomi to'g'ri? | mening_ismim | mening ismim | 2ism | ism-familiya
+? `print("A", "B")` natijasi? | A B | AB | "A" "B" | A, B
+? Python'da izoh qaysi belgi bilan? | # | // | -- | **
+? `x = 5; x = x * 2; print(x)`? | 10 | 5 | 25 | 52
+? `Ism` va `ism` bir xil o'zgaruvchimi? | Yo'q | Ha | Ba'zan | Faqat Windows'da
+? `print(10 / 4)` natijasi? | 2.5 | 2 | 2,5 (vergul bilan) | 0.4
+? `print(10 // 4)` natijasi? | 2 | 2.5 | 3 | 0
 
 # 52
 **input()** — foydalanuvchidan matn oladi. Son kerak bo'lsa: `int(input())` (butun) yoki `float(input())` (kasr).
@@ -197,14 +197,14 @@ ism = input("Ismingiz: ")
 yosh = int(input("Yoshingiz: "))
 print("Salom,", ism + "!", "10 yildan keyin", yosh + 10, "yoshda bo'lasiz")
 ```
-? `input()` qanday turdagi qiymat qaytaradi? | Matn (str) | Son | Mantiqiy
-? Kiritilgan sonni hisoblash uchun? | int() ga o'rash | str() | print()
-? `a = input()` → 5 kiritildi; `print(a + a)`? | 55 | 10 | Xato
-? `a = int(input())` → 5; `print(a + a)`? | 10 | 55 | Xato
-? Kasr son kiritish uchun? | float(input()) | int(input()) | str(input())
-? `int("abc")` nima beradi? | Xato (ValueError) | 0 | abc
-? `input("Ism: ")` dagi "Ism: " nima? | Taklif (so'rov) matni | Javob | O'zgaruvchi
-? `str(25)` nima qiladi? | Sonni matnga aylantiradi | Matnni songa | O'chiradi
+? `input()` qanday turdagi qiymat qaytaradi? | Matn (str) | Butun son (int) | Kasr son (float) | Mantiqiy (bool)
+? Kiritilgan sonni hisoblash uchun? | int() ga o'rash | str() ga o'rash | print() ga o'rash | input() ga o'rash
+? `a = input()` → 5 kiritildi; `print(a + a)`? | 55 | 10 | Xato | a + a
+? `a = int(input())` → 5; `print(a + a)`? | 10 | 55 | Xato | 25
+? Kasr son kiritish uchun? | float(input()) | int(input()) | str(input()) | print(float())
+? `int("abc")` nima beradi? | Xato (ValueError) | Matnni (abc) | 0 sonini | 3 (harflar soni)
+? `input("Ism: ")` dagi "Ism: " nima? | Taklif (so'rov) matni | Foydalanuvchi javobi | O'zgaruvchi nomi | Dastur sarlavhasi
+? `str(25)` nima qiladi? | Sonni matnga aylantiradi | Matnni songa aylantiradi | Sonni 25 marta chiqaradi | Sonni kasrga aylantiradi
 
 # 53
 **Shart:** `if shart:` — bajariladi; `else:` — aks holda; `elif` — boshqa shart. Ichidagi qatorlar **4 bo'sh joy** bilan.
@@ -218,14 +218,14 @@ elif ball >= 71:
 else:
     print("Harakat qiling")
 ```
-? "Teng emas" Python'da? | != | <> | =!
-? `=` va `==` farqi? | = qiymat beradi, == taqqoslaydi | Farqi yo'q | == qiymat beradi
-? ball = 75 bo'lsa yuqoridagi dastur nima chiqaradi? | Yaxshi | A'lo | Harakat qiling
-? if ichidagi qator qancha bo'sh joy bilan? | 4 ta | 0 ta | 1 ta
-? `elif` nima? | "aks holda agar" — qo'shimcha shart | Sikl | Funksiya
-? `if 5 > 3: print("Ha")` natijasi? | Ha | Hech narsa | Xato
-? Ikki shart birga: | and | & | va
-? `if x > 0 or x < -10:` qachon rost? | Kamida bittasi rost bo'lsa | Ikkalasi rost bo'lsa | Hech qachon
+? "Teng emas" Python'da? | != | <> | =! | ==
+? `=` va `==` farqi? | = qiymat beradi, == taqqoslaydi | == qiymat beradi, = taqqoslaydi | Ikkalasi ham qiymat beradi | Ikkalasi ham taqqoslaydi
+? ball = 75 bo'lsa yuqoridagi dastur nima chiqaradi? | Yaxshi | A'lo | Harakat qiling | Yomon
+? if ichidagi qator qancha bo'sh joy bilan? | 4 ta | 0 ta | 1 ta | 10 ta
+? `elif` nima? | "aks holda agar" — qo'shimcha shart | "takrorla" — sikl boshlanishi | "chiqar" — ekranga yozish | "tamom" — dastur oxiri
+? `if 5 > 3: print("Ha")` natijasi? | Ha | Hech narsa | Xato | 5 > 3
+? Ikki shart birga: | and | & | va | plus
+? `if x > 0 or x < -10:` qachon rost? | Kamida bittasi rost bo'lsa | Faqat ikkalasi rost bo'lsa | Faqat ikkalasi yolg'on bo'lsa | Faqat birinchisi rost bo'lsa
 
 # 54
 **Qoldiq operatori `%`:** `7 % 2 = 1`, `10 % 5 = 0`. Juft son: `n % 2 == 0`. Butun bo'lish: `//`.
@@ -236,48 +236,48 @@ if n % 2 == 0:
 else:
     print(n, "— toq")
 ```
-? 10 % 3 natijasi? | 1 | 3 | 0
-? 15 % 5 natijasi? | 0 | 3 | 5
-? Son 3 ga bo'linishini tekshirish? | n % 3 == 0 | n / 3 == 0 | n // 3 == 1
-? 17 // 5 natijasi? | 3 | 2 | 3.4
-? Sonning oxirgi raqami? | n % 10 | n // 10 | n * 10
-? n = 8 bo'lsa dastur nima chiqaradi? | 8 — juft | 8 — toq | Xato
-? Musbat yoki manfiyligini tekshirish sharti? | n > 0 | n % 2 | n == 0 xolos
-? 0 juftmi? | Ha (0 % 2 == 0) | Yo'q | Na juft, na toq
+? 10 % 3 natijasi? | 1 | 3 | 0 | 3.33
+? 15 % 5 natijasi? | 0 | 3 | 5 | 1
+? Son 3 ga bo'linishini tekshirish? | n % 3 == 0 | n / 3 == 0 | n // 3 == 1 | n % 3 == 1
+? 17 // 5 natijasi? | 3 | 2 | 3.4 | 85
+? Sonning oxirgi raqami? | n % 10 | n // 10 | n * 10 | n - 10
+? n = 8 bo'lsa dastur nima chiqaradi? | 8 — juft | 8 — toq | Xato | 8 — musbat
+? Musbat yoki manfiyligini tekshirish sharti? | n > 0 | n % 2 | n == 0 xolos | n != 0
+? 0 juftmi? | Ha (0 % 2 == 0) | Yo'q (0 % 2 == 1) | Na juft, na toq | Yo'q, faqat musbatlar juft
 
 # 55
 **URL:** `https://maktab.uz/darslar/info.html` → protokol, **domen** (maktab.uz), yo'l (/darslar/), sahifa (info.html).
 **Web-sahifa** — bitta hujjat; **web-sayt** — sahifalar to'plami, bitta domenda; **web-server** — saytni saqlovchi kompyuter.
-? Saytni saqlovchi kompyuter? | Web-server | Brauzer | Router
-? URL'dagi "/darslar/" nima? | Yo'l (papka) | Domen | Protokol
-? `.html` nima? | Web-sahifa fayli kengaytmasi | Rasm | Arxiv
-? Domen nomi nima uchun kerak? | IP-manzilni eslash oson bo'lishi uchun | Bezak | Kerak emas
-? DNS nima qiladi? | Domen nomini IP-manzilga aylantiradi | Sayt chizadi | Virusni o'chiradi
-? Subdomen misoli? | edu.maktab.uz | maktab.uz | https
-? HTTP va HTTPS farqi? | HTTPS shifrlangan | Farqi yo'q | HTTP tezroq xavfsiz
-? Bitta saytda nechta web-sahifa? | Bir nechta yoki ko'p | Faqat bitta | Hech qancha
+? Saytni saqlovchi kompyuter? | Web-server | Brauzer | Router | Monitor
+? URL'dagi "/darslar/" nima? | Yo'l (papka) | Domen (nom) | Protokol (qoida) | Server (kompyuter)
+? `.html` nima? | Web-sahifa fayli kengaytmasi | Rasm fayli kengaytmasi | Arxiv fayli kengaytmasi | Jadval fayli kengaytmasi
+? Domen nomi nima uchun kerak? | IP-manzilni eslash oson bo'lishi uchun | Sayt dizaynini chiroyli qilish uchun | Internet tezligini oshirish uchun | Foydalanuvchi parolini saqlash uchun
+? DNS nima qiladi? | Domen nomini IP-manzilga aylantiradi | Sahifa dizaynini HTMLga aylantiradi | Fayllarni virusdan tozalaydi | Parollarni shifrlab saqlaydi
+? Subdomen misoli? | edu.maktab.uz | maktab.uz/edu | https://maktab.uz | www-maktab-uz
+? HTTP va HTTPS farqi? | HTTPS shifrlangan | Farqi yo'q | HTTP tezroq xavfsiz | HTTP shifrlangan
+? Bitta saytda nechta web-sahifa? | Bir nechta yoki ko'p | Doim faqat bitta | Ko'pi bilan 10 ta | Umuman bo'lmaydi
 
 # 56
 **Ishonchlilik mezonlari (CRAAP):** dolzarblik (sana), aloqadorlik, muallif obro'si, aniqlik (dalillar), maqsad (reklama yoki ma'lumot).
-? Manba sanasi nima uchun muhim? | Ma'lumot eskirgan bo'lishi mumkin | Muhim emas | Bezak
-? Reklama saytining maqsadi? | Mahsulot sotish | Xolis ma'lumot | Ta'lim
-? Dalil (manba havolasi) bor maqola? | Ishonchliroq | Kam ishonchli | Farqi yo'q
-? Muallif mutaxassis ekanini qanday bilamiz? | "Muallif haqida" bo'limidan | Rasmidan | Bilmaymiz
-? .edu domeni qanday? | Ta'lim muassasasi | Do'kon | O'yin
-? Bir xil ma'lumot ko'p saytda takrorlansa doim to'g'rimi? | Yo'q, bir-biridan ko'chirilgan bo'lishi mumkin | Ha | Albatta
-? Soxta yangilik belgisi? | Hayajonli sarlavha, manba yo'q | Rasmiy sayt | Sana bor
-? Ilmiy maqola qayerdan izlanadi? | Google Scholar | Ijtimoiy tarmoq | Reklama
+? Manba sanasi nima uchun muhim? | Ma'lumot eskirgan bo'lishi mumkin | Sayt chiroyli ko'rinishi uchun | Matn uzunroq bo'lishi uchun | Sayt tez ochilishi uchun
+? Reklama saytining maqsadi? | Mahsulot sotish | Xolis bilim berish | Yangilik tarqatish | Fanni o'rgatish
+? Dalil (manba havolasi) bor maqola? | Ishonchliroq | Kam ishonchli | Farqi yo'q | Doim noto'g'ri
+? Muallif mutaxassis ekanini qanday bilamiz? | "Muallif haqida" bo'limidan | Maqola sarlavhasidan | Profil rasmining sifatidan | Maqolaning uzunligidan
+? .edu domeni qanday? | Ta'lim muassasasi | Davlat tashkiloti | Tijorat do'koni | O'yin platformasi
+? Bir xil ma'lumot ko'p saytda takrorlansa doim to'g'rimi? | Yo'q, bir-biridan ko'chirilgan bo'lishi mumkin | Ha, ko'pchilik saytlar hech qachon yanglishmaydi | Ha, agar uchtadan ko'p saytda yozilgan bo'lsa | Yo'q, faqat bitta saytdagi ma'lumot to'g'ri
+? Soxta yangilik belgisi? | Hayajonli sarlavha, manba yo'q | Rasmiy manbaga havola bor | Muallif va sana ko'rsatilgan | Sokin sarlavha, dalillar bor
+? Ilmiy maqola qayerdan izlanadi? | Google Scholar | Google Translate | Telegram kanallari | Google Play
 
 # 57
 **Tekshirish jadvali:** Manba nomi | URL | Muallif | Sana | Asosiy fakt | Ishonchlilik (1–5). Faktlar mos kelsa — ishonchli; farq qilsa — uchinchi rasmiy manba.
-? Manbalarni nima uchun jadvalga yozamiz? | Solishtirish va manba ko'rsatish uchun | Bezak | Kerak emas
-? 3 ta manbadan 2 tasi bir xil, 1 tasi boshqa desa? | Rasmiy manba bilan tekshiramiz | Ko'pchilikka ishonamiz doim | Hammasini tashlaymiz
-? Ishonchlilikni baholash shkalasi misoli? | 1 dan 5 gacha | Ranglar | Harflar
-? Ma'lumotni ko'chirganda nima qilinadi? | Manba ko'rsatiladi | Yashiriladi | O'zgartirilmaydi va o'zimizniki deyiladi
-? Asosiy faktni qanday yozamiz? | Qisqa, o'z so'zimiz bilan | To'liq ko'chirib | Yozmaymiz
-? Wikipedia'dagi faktni qanday tekshiramiz? | Maqola ostidagi manbalar orqali | Tekshirmaymiz | Ijtimoiy tarmoqdan
-? URL'ni nima uchun saqlaymiz? | Qaytadan topish uchun | Bezak | Kerak emas
-? Xulosa qismida nima yoziladi? | Qaysi manba eng ishonchli va nima uchun | Faqat ism | Hech narsa
+? Manbalarni nima uchun jadvalga yozamiz? | Solishtirish va manba ko'rsatish uchun | Matn hajmini sun'iy oshirish uchun | Saytlarni reklama qilish uchun | Javobni yashirib qo'yish uchun
+? 3 ta manbadan 2 tasi bir xil, 1 tasi boshqa desa? | Rasmiy manba bilan tekshiramiz | Doim ko'pchilikka ishonamiz | Boshqacha aytganini tanlaymiz | Uchalasini ham tashlaymiz
+? Ishonchlilikni baholash shkalasi misoli? | 1 dan 5 gacha | Qizildan ko'kgacha | A dan Z gacha | Kattadan kichikka
+? Ma'lumotni ko'chirganda nima qilinadi? | Manba ko'rsatiladi | Manba yashiriladi | O'zimizniki deyiladi | Sana o'chiriladi
+? Asosiy faktni qanday yozamiz? | Qisqa, o'z so'zimiz bilan | Butun matnni so'zma-so'z ko'chirib | Uzun va murakkab gaplar bilan | Faqat sarlavhasini yozib
+? Wikipedia'dagi faktni qanday tekshiramiz? | Maqola ostidagi manbalar orqali | Maqolaning uzunligi orqali | Sahifadagi rasmlar soni orqali | Do'stlarning izohlari orqali
+? URL'ni nima uchun saqlaymiz? | Qaytadan topish uchun | Internet tezlashishi uchun | Matnni bezash uchun | Sayt bloklanmasligi uchun
+? Xulosa qismida nima yoziladi? | Qaysi manba eng ishonchli va nima uchun | Qaysi sayt eng chiroyli va rangli ekani | Qidiruvga necha daqiqa ketgani va vaqti | Barcha manbalarning to'liq matni
 
 # 58
 **HTML tuzilishi:**
@@ -292,105 +292,105 @@ else:
 </html>
 ```
 `<head>` — xizmat ma'lumotlari (sarlavha tab nomi), `<body>` — ko'rinadigan qism.
-? Brauzer tabidagi nom qaysi tegda? | <title> | <h1> | <p>
-? HTML faylning kengaytmasi? | .html | .docx | .txt
-? `<h1>` dan `<h6>` gacha nima? | Sarlavha darajalari | Rasmlar | Ro'yxatlar
-? Qator uzilishi tegi? | <br> | <p> | <hr>
-? HTML faylni qanday ko'ramiz? | Brauzerda ochib | Excel'da | Paint'da
-? `<head>` ichidagi narsa sahifada ko'rinadimi? | Asosan yo'q (xizmat ma'lumoti) | Ha, katta qilib | Faqat rasm
-? Teglar qanday juft bo'ladi? | Ochuvchi va yopuvchi | Faqat ochuvchi | Faqat yopuvchi
-? HTML qisqartmasi? | HyperText Markup Language | High Tech Modern Language | Home Tool Markup
+? Brauzer tabidagi nom qaysi tegda? | <title> | <h1> | <p> | <head>
+? HTML faylning kengaytmasi? | .html | .docx | .txt | .jpeg
+? `<h1>` dan `<h6>` gacha nima? | Sarlavha darajalari | Rasm o'lchamlari | Ro'yxat turlari | Jadval ustunlari
+? Qator uzilishi tegi? | <br> | <p> | <hr> | <tr>
+? HTML faylni qanday ko'ramiz? | Brauzerda ochib | Excel'da ochib | Kalkulyatorda ochib | Paint'da chizib
+? `<head>` ichidagi narsa sahifada ko'rinadimi? | Asosan yo'q (xizmat ma'lumoti) | Ha, doim sahifa tepasida | Ha, faqat rasmlari chiqadi | Yo'q, u faqat telefonda ko'rinadi
+? Teglar qanday juft bo'ladi? | Ochuvchi va yopuvchi | Ikkita bir xil ochuvchi | Katta va kichik harfli | Faqat yopuvchi ikki marta
+? HTML qisqartmasi? | HyperText Markup Language | High Text Machine Language | HyperTool Multi Language | Home Text Markup Link
 
 # 59
 **Rasmiy xat:** "Hurmatli Dilnoza Karimovna," + asosiy matn (qisqa, aniq) + "Hurmat bilan, Ali Valiyev, 6-A sinf". **Norasmiy:** do'stona, emoji mumkin.
 **Mavzu satri** aniq bo'lsin: "6-A, Ali Valiyev — uy vazifasi (Excel)".
-? Rasmiy xatda qaysi murojaat? | "Hurmatli ..." | "Salom, do'stim!" | "Hey"
-? Rasmiy xatda emoji ishlatish? | Ishlatilmaydi | Ko'p ishlatiladi | Majburiy
-? Yaxshi mavzu satri? | "6-A, Valiyev — Excel topshirig'i" | "Salom" | Bo'sh
-? Xatni kim imzolaydi? | Yuboruvchi | Oluvchi | Hech kim
-? Rasmiy xat uzunligi? | Qisqa va aniq | Juda uzun | Bir so'z
-? Norasmiy xat kimga? | Do'st, sinfdosh | Direktor | Rasmiy tashkilot
-? "Hurmat bilan" qayerda yoziladi? | Xat oxirida | Boshida | Mavzuda
-? Xatda imlo xatosi bo'lsa? | Beparvo taassurot qoldiradi | Farqi yo'q | Yaxshi
+? Rasmiy xatda qaysi murojaat? | "Hurmatli ..." | "Salom, og'ayni!" | "Hey, ustoz!" | "Qalaysiz ..."
+? Rasmiy xatda emoji ishlatish? | Ishlatilmaydi | Har gapda ishlatiladi | Faqat mavzuda ishlatiladi | Imzo o'rnida ishlatiladi
+? Yaxshi mavzu satri? | "6-A, Valiyev — Excel topshirig'i" | "Salom, bu men, javob bering" | "Juda muhim xat!!!" | "Uy vazifasi haqida bir narsa"
+? Xatni kim imzolaydi? | Yuboruvchi | Oluvchi | Hech kim | Pochta xizmati
+? Rasmiy xat uzunligi? | Qisqa va aniq | Uzun va batafsil | Bir-ikki so'z | Kamida ikki bet
+? Norasmiy xat kimga? | Do'st, sinfdosh | Maktab direktori | Rasmiy tashkilot | Notanish mutaxassis
+? "Hurmat bilan" qayerda yoziladi? | Xat oxirida | Boshida | Mavzuda | Ilova nomida
+? Xatda imlo xatosi bo'lsa? | Beparvo taassurot qoldiradi | Xat yetib bormaydi | Ishonchni oshiradi | Hech kim sezmaydi
 
 # 60
 **Tekshiruv ro'yxati yuborishdan oldin:** manzil to'g'rimi; mavzu bormi; murojaat va imzo; ilova biriktirildimi; imlo tekshirildimi.
-? Xatda "ilovada" deb yozilsa-yu, fayl biriktirilmasa? | Oluvchi faylni olmaydi | Fayl o'zi qo'shiladi | Farqi yo'q
-? O'qituvchiga xatni qachon yuborgan ma'qul? | Ish vaqtida | Yarim tunda | Bayramda
-? Javob kelmasa necha kundan keyin eslatish odobli? | 1–2 kundan keyin | 5 daqiqada | Hech qachon
-? Xat manzilini qayerga yozamiz? | "Kimga" maydoniga | Mavzuga | Matnga
-? Bir nechta o'qituvchiga yuborish? | Manzillarni vergul bilan yoki CC orqali | Imkoni yo'q | Faqat bittaga
-? Xatni yuborishni bekor qilish (Gmail'da qisqa vaqt)? | "Bekor qilish" (Undo) | Imkoni yo'q | O'chirish
-? Xatga javobni qanday boshlaymiz? | Rahmat va murojaat bilan | Darhol savol | Haqorat
-? Rasmiy xatdagi asosiy qism nima haqida? | Bitta aniq masala | Hamma narsa | Hech narsa
+? Xatda "ilovada" deb yozilsa-yu, fayl biriktirilmasa? | Oluvchi faylni olmaydi | Fayl keyin o'zi qo'shiladi | Xat umuman yuborilmaydi | Fayl spamga tushadi
+? O'qituvchiga xatni qachon yuborgan ma'qul? | Ish vaqtida | Yarim tunda | Tong saharda | Dam olish kuni
+? Javob kelmasa necha kundan keyin eslatish odobli? | 1–2 kundan keyin | 5–10 daqiqadan keyin | 1–2 soatdan keyin | 1–2 oydan keyin
+? Xat manzilini qayerga yozamiz? | "Kimga" maydoniga | "Mavzu" maydoniga | Xat matni oxiriga | Imzo qismiga
+? Bir nechta o'qituvchiga yuborish? | Manzillarni vergul bilan yoki CC orqali | Manzillarni xat matniga yozib | Manzillarni mavzu satriga yozib | Faqat har biriga alohida, boshqa yo'li yo'q
+? Xatni yuborishni bekor qilish (Gmail'da qisqa vaqt)? | "Bekor qilish" (Undo) | "Yangilash" (Refresh) | "Arxivlash" (Archive) | "Uzatish" (Forward)
+? Xatga javobni qanday boshlaymiz? | Rahmat va murojaat bilan | Darhol yangi savol bilan | Imzo va sana bilan | Faqat "ok" so'zi bilan
+? Rasmiy xatdagi asosiy qism nima haqida? | Bitta aniq masala | Bir nechta turli masala | Yuboruvchining hayoti | Hazil va latifalar
 
 # 61
 **ZIP arxiv:** bir nechta faylni bitta faylga siqadi (o'ng tugma → Yuborish → Siqilgan ZIP papka). Hajm kamayadi, yuborish oson.
 **Xavfsizlik:** `.exe`, `.scr`, ikki kengaytmali fayllar ("hisob.pdf.exe") — xavfli; notanish ilovani ochmang, antivirus bilan tekshiring.
-? ZIP arxivning afzalligi? | Ko'p fayl bitta va kichikroq | Fayllar o'chadi | Rasm sifati oshadi
-? "rasm.jpg.exe" qanday fayl? | Xavfli dastur (niqoblangan) | Rasm | Matn
-? Arxivni ochish? | O'ng tugma → Hammasini chiqarish | Ctrl+Z | Imkoni yo'q
-? Parolli ZIP nima uchun? | Maxfiy fayllarni himoyalash | Bezak | Tezlik
-? Ilovada makros so'ralsa (Word)? | Ehtiyot bo'lish, yoqmaslik | Darhol yoqish | Hammaga yuborish
-? Antivirus ilovani qachon tekshiradi? | Yuklab olinganda yoki ochishdan oldin | Hech qachon | Faqat kechqurun
-? Pochta 25 MB dan katta faylni qabul qilmasa? | Bulut havolasi yuboriladi | Fayl kesiladi | Imkoni yo'q
-? `.7z` va `.rar` nima? | Arxiv formatlari | Rasm | Video
+? ZIP arxivning afzalligi? | Ko'p fayl bitta va kichikroq | Fayllar virusdan tozalanadi | Rasmlar sifati oshib boradi | Fayllar o'zi tarjima bo'ladi
+? "rasm.jpg.exe" qanday fayl? | Xavfli dastur (niqoblangan) | Oddiy fotosurat (siqilgan) | Ikki nusxali rasm | Rasmlar arxivi (ZIP)
+? Arxivni ochish? | O'ng tugma → Hammasini chiqarish | Ikki marta bosish → Chop etish | O'ng tugma → Nomini o'zgartirish | Ctrl+Z → Bekor qilish
+? Parolli ZIP nima uchun? | Maxfiy fayllarni himoyalash | Fayllarni tezroq ochish | Rasm sifatini oshirish | Fayl turini o'zgartirish
+? Ilovada makros so'ralsa (Word)? | Ehtiyot bo'lish, yoqmaslik | Darhol yoqib, keyin o'qish | Faylni hammaga uzatish | Antivirusni o'chirib, ochish
+? Antivirus ilovani qachon tekshiradi? | Yuklab olinganda yoki ochishdan oldin | Faqat kompyuter o'chirilayotganda | Fayl ochilib, ishga tushgandan bir kun keyin | Faqat foydalanuvchi xatni o'chirganda
+? Pochta 25 MB dan katta faylni qabul qilmasa? | Bulut havolasi yuboriladi | Fayl nomi qisqartiriladi | Fayl ikki marta biriktiriladi | Fayl kengaytmasi o'chiriladi
+? `.7z` va `.rar` nima? | Arxiv formatlari | Rasm formatlari | Video formatlari | Matn formatlari
 
 # 62
 **Pochta papkalari:** Kiruvchi (Inbox), Yuborilgan (Sent), Qoralamalar (Drafts), Spam, Savat (Trash), Arxiv. **Yulduzcha/bayroq** — muhim xat.
 **Tartib:** yorliqlar (labels), filtrlar — xatlar avtomatik papkalarga tushadi.
-? Yuborilgan xatlar qayerda? | Sent (Yuborilgan) | Inbox | Drafts
-? Muhim xatni belgilash? | Yulduzcha yoki bayroq | O'chirish | Spam
-? Spam'ga noto'g'ri tushgan xat? | "Spam emas" deb qaytarish | O'chirish | E'tibor bermaslik
-? Xatlarni avtomatik saralash? | Filtrlar va yorliqlar | Qo'lda xolos | Imkoni yo'q
-? Savatdagi xatlar qancha saqlanadi? | Odatda 30 kun | Abadiy | 1 daqiqa
-? Arxivlangan xat o'chadimi? | Yo'q, Kiruvchidan yashiriladi | Ha | Spamga tushadi
-? O'qilmagan xatlar qanday ko'rinadi? | Qalin yozuvda | Kulrang | Ko'rinmaydi
-? Xatni qidirish? | Qidiruv satriga yuboruvchi yoki so'z | Imkoni yo'q | Faqat sana bo'yicha
+? Yuborilgan xatlar qayerda? | Sent (Yuborilgan) | Inbox (Kiruvchi) | Drafts (Qoralama) | Trash (Savat)
+? Muhim xatni belgilash? | Yulduzcha yoki bayroq | Arxiv yoki savat | Spam yoki blok | Javob yoki uzatish
+? Spam'ga noto'g'ri tushgan xat? | "Spam emas" deb qaytarish | "Bloklash" ni bosish | "Javob berish" ni bosish | "Savatni tozalash" ni bosish
+? Xatlarni avtomatik saralash? | Filtrlar va yorliqlar | Imzo va ilovalar | Qoralama va savat | Yulduzcha va spam
+? Savatdagi xatlar qancha saqlanadi? | Odatda 30 kun | Odatda 1 soat | Odatda 5 yil | Hech qachon o'chmaydi
+? Arxivlangan xat o'chadimi? | Yo'q, Kiruvchidan yashiriladi | Ha, butunlay o'chib ketadi | Yo'q, u spam papkasiga tushadi | Ha, 24 soatdan keyin o'chadi
+? O'qilmagan xatlar qanday ko'rinadi? | Qalin yozuvda | Kursiv yozuvda | Och kulrangda | Tagi chizilib
+? Xatni qidirish? | Qidiruv satriga yuboruvchi yoki so'z | Savatni ochib, hamma xatni o'chirish | Har bir xatni birma-bir ochib o'qish | Yangi xat yozib, o'ziga yuborish
 
 # 63
 **Taqdimot tuzilishi:** titul (mavzu, muallif) → reja → asosiy qism (har slaydda bitta g'oya) → xulosa → savollar/manbalar.
 **Maket (layout):** "Sarlavha va kontent", "Ikki kontent", "Faqat sarlavha".
-? Titul slaydda nima bo'ladi? | Mavzu va muallif | Xulosa | Manbalar
-? Reja slaydi nima uchun? | Tinglovchiga yo'nalish berish | Bezak | Kerak emas
-? "Ikki kontent" maketi qachon qulay? | Ikki narsani solishtirishda | Titulda | Hech qachon
-? Xulosa slaydida? | Asosiy fikrlar qisqacha | Yangi mavzu | Bo'sh
-? 6×6 qoidasi? | Slaydda 6 qatordan, qatorda 6 so'zdan ko'p emas | 6 ta rasm | 6 ta slayd
-? Manbalar slaydi qayerda? | Oxirida | Boshida | O'rtada
-? Har slaydda nechta asosiy g'oya? | Bitta | O'nta | Hech qancha
-? Slayd maketini o'zgartirish qayerda? | Bosh sahifa → Maket | Fayl | Ko'rib chiqish
+? Titul slaydda nima bo'ladi? | Mavzu va muallif | Xulosa va savollar | Manbalar ro'yxati | Jadval va diagramma
+? Reja slaydi nima uchun? | Tinglovchiga yo'nalish berish | Taqdimot hajmini oshirish | Manbalarni ko'rsatish | Animatsiyani boshlash
+? "Ikki kontent" maketi qachon qulay? | Ikki narsani solishtirishda | Mavzu nomini yozishda | Bitta katta rasm qo'yishda | Taqdimotni yakunlashda
+? Xulosa slaydida? | Asosiy fikrlar qisqacha | Yangi mavzu va ta'rif | Muallif rasmi va yoshi | Taqdimot rejasi
+? 6×6 qoidasi? | Slaydda 6 qatordan, qatorda 6 so'zdan ko'p emas | Taqdimotda 6 ta slayd, slaydda 6 ta rasm bo'lsin | Har slaydda 6 xil shrift, 6 xil rang bo'lsin | Har slayd 6 daqiqa, jami 6 ta slayd bo'lsin
+? Manbalar slaydi qayerda? | Oxirida | Boshida | O'rtada | Titulda
+? Har slaydda nechta asosiy g'oya? | Bitta | O'nta | Hech qancha | Kamida beshta
+? Slayd maketini o'zgartirish qayerda? | Bosh sahifa → Maket | Dizayn → Mavzular | Ko'rinish → Masshtab | Qo'yish → Shakllar
 
 # 64
 **Vizual ierarxiya** — ko'z avval eng muhimini ko'rishi: katta sarlavha → asosiy rasm → qisqa matn. Yordam beradi: o'lcham, rang, kontrast, joylashuv.
 **Ovoz:** Qo'yish → Audio; avtomatik yoki bosganda ijro.
-? Eng muhim element qanday bo'lishi kerak? | Eng katta va ko'zga tashlanadigan | Eng kichik | Burchakda yashiringan
-? Slaydga musiqa qo'shish? | Qo'yish → Audio | Dizayn | O'tishlar
-? Matn rasm ustida o'qilishi uchun? | Matn ostiga yarim shaffof fon | Rasmni o'chirish | Kichik shrift
-? Bir slayddagi ranglar soni? | Cheklangan (2–3) | Iloji boricha ko'p | Bitta kulrang
-? Ovoz avtomatik ijro bo'lishi uchun? | Ijro sozlamasida "Avtomatik" | Imkoni yo'q | Ctrl+P
-? Matnni ro'yxat qilib berishning foydasi? | O'qish oson | Uzun bo'ladi | Kerak emas
-? Rasm sifati past bo'lsa? | Kattaroq aniqlikdagi rasm topiladi | Cho'ziladi | Hech narsa
-? Vizual ierarxiya nimaga yordam beradi? | Ma'lumotni tez tushunishga | Fayl hajmiga | Ovozga
+? Eng muhim element qanday bo'lishi kerak? | Eng katta va ko'zga tashlanadigan | Eng kichik va xira rangda | Slaydning eng chetida joylashgan | Boshqalari bilan bir xil o'lchamda
+? Slaydga musiqa qo'shish? | Qo'yish → Audio | Dizayn → Fon | Ko'rinish → Eslatma | Fayl → Eksport
+? Matn rasm ustida o'qilishi uchun? | Matn ostiga yarim shaffof fon | Rasm yorqinligini yanada oshirish | Matnni rasm rangida yozish | Matn shriftini kichraytirish
+? Bir slayddagi ranglar soni? | Cheklangan (2–3) | Kamida 8–10 ta | Faqat bitta kulrang | Har so'zga alohida
+? Ovoz avtomatik ijro bo'lishi uchun? | Ijro sozlamasida "Avtomatik" | O'tish sozlamasida "Tezkor" | Dizayn sozlamasida "Fon" | Shrift sozlamasida "Qalin"
+? Matnni ro'yxat qilib berishning foydasi? | O'qish oson | Matn uzayadi | Fayl kichrayadi | Ovoz qo'shiladi
+? Rasm sifati past bo'lsa? | Kattaroq aniqlikdagi rasm topiladi | Shu rasm yanada cho'ziladi | Rasm ustiga matn yoziladi | Rasm ikki marta nusxalanadi
+? Vizual ierarxiya nimaga yordam beradi? | Ma'lumotni tez tushunishga | Fayl hajmini kamaytirishga | Ovoz sifatini oshirishga | Slaydlarni chop etishga
 
 # 65
 **O'tish (transition)** — slaydlar orasida; **animatsiya** — obyektlarda: kirish, ajratish (urg'u), chiqish, harakat yo'li. **Animatsiya paneli** — tartib va vaqtni sozlash.
-? Obyekt slayddan chiqib ketishi qaysi guruh? | Chiqish (Exit) | Kirish | Urg'u
-? Obyektga urg'u berish (lipillash)? | Ajratish (Emphasis) | Chiqish | O'tish
-? Obyekt belgilangan yo'l bo'ylab harakati? | Harakat yo'li (Motion path) | Kirish | O'tish
-? Animatsiyalar tartibini ko'rish? | Animatsiya paneli | Fayl | Dizayn
-? "Oldingisi bilan birga" nima? | Animatsiya bir vaqtda boshlanadi | Bosganda | Hech qachon
-? Animatsiya davomiyligi nimani belgilaydi? | Effekt tezligini | Rangni | O'lchamni
-? Rasmiy taqdimotda qanday animatsiya? | Kam va sokin | Ko'p va shovqinli | Hamma effekt
-? Slaydga o'tish ovozini qo'shish mumkinmi? | Ha | Yo'q | Faqat birinchi slaydga
+? Obyekt slayddan chiqib ketishi qaysi guruh? | Chiqish (Exit) | Kirish (Entrance) | Urg'u (Emphasis) | O'tish (Transition)
+? Obyektga urg'u berish (lipillash)? | Ajratish (Emphasis) | Kirish (Entrance) | Chiqish (Exit) | O'tish (Transition)
+? Obyekt belgilangan yo'l bo'ylab harakati? | Harakat yo'li (Motion path) | Ajratish (Emphasis) | O'tish (Transition) | Kirish (Entrance)
+? Animatsiyalar tartibini ko'rish? | Animatsiya paneli | Dizayn variantlari | Slaydlar saralagichi | Eslatmalar maydoni
+? "Oldingisi bilan birga" nima? | Animatsiya bir vaqtda boshlanadi | Animatsiya sichqoncha bosilganda boshlanadi | Animatsiya oldingisi tugagach boshlanadi | Animatsiya faqat slayd oxirida boshlanadi
+? Animatsiya davomiyligi nimani belgilaydi? | Effekt tezligini | Obyekt rangini | Obyekt o'lchamini | Slaydlar sonini
+? Rasmiy taqdimotda qanday animatsiya? | Kam va sokin | Ko'p va tez aylanuvchi | Har harfga alohida | Baland ovozli
+? Slaydga o'tish ovozini qo'shish mumkinmi? | Ha | Yo'q, faqat animatsiyaga | Faqat oxirgi slaydga | Faqat videoga
 
 # 66
 **Giperhavola:** matn yoki rasmni tanlab → Qo'yish → Havola → "Ushbu hujjatdagi joy" (slayd) yoki web-manzil. **Harakat tugmalari:** Qo'yish → Shakllar → oxirgi guruh (Keyingi, Oldingi, Bosh).
 **Interaktiv viktorina:** savol slaydi → javob tugmalari → "To'g'ri"/"Xato" slaydlariga havola.
-? Slayddagi matnni boshqa slaydga bog'lash? | Giperhavola → "Ushbu hujjatdagi joy" | Animatsiya | O'tish
-? Harakat tugmasi "Bosh" nima qiladi? | Birinchi slaydga o'tkazadi | Oxirgisiga | Yopadi
-? Interaktiv taqdimotda tinglovchi nima qiladi? | O'zi tugmalarni bosib tanlaydi | Faqat tomosha | Hech narsa
-? Havolani olib tashlash? | O'ng tugma → Havolani olib tashlash | Delete hamma slayd | Imkoni yo'q
-? Web-saytga havola? | Manzilni (URL) kiritish | Imkoni yo'q | Rasm qo'yish
-? Havola ko'rsatish rejimida ishlaydimi? | Ha | Yo'q | Faqat tahrirda
-? Interaktiv viktorinada "Xato" slaydidan qaytish? | Savol slaydiga havola | Taqdimotni yopish | Imkoni yo'q
-? Harakat tugmalari qayerda? | Qo'yish → Shakllar ro'yxati oxirida | Fayl | Ko'rinish
+? Slayddagi matnni boshqa slaydga bog'lash? | Giperhavola → "Ushbu hujjatdagi joy" | Giperhavola → "Yangi hujjat yaratish" | O'tish → "Barchasiga qo'llash" | Animatsiya → "Harakat yo'li"
+? Harakat tugmasi "Bosh" nima qiladi? | Birinchi slaydga o'tkazadi | Oxirgi slaydga o'tkazadi | Keyingi slaydga o'tkazadi | Taqdimotni yopadi
+? Interaktiv taqdimotda tinglovchi nima qiladi? | O'zi tugmalarni bosib tanlaydi | Slaydlarni faqat tomosha qiladi | Slaydlar matnini o'zgartiradi | Taqdimotni chop etadi
+? Havolani olib tashlash? | O'ng tugma → Havolani olib tashlash | O'ng tugma → Slaydni o'chirish | Ikki marta bosish → Shriftni o'zgartirish | Bosh sahifa → Maketni tiklash
+? Web-saytga havola? | Manzilni (URL) kiritish | Slayd raqamini kiritish | Fayl nomini kiritish | Sayt rasmini qo'yish
+? Havola ko'rsatish rejimida ishlaydimi? | Ha | Yo'q | Faqat tahrirda | Faqat chop etganda
+? Interaktiv viktorinada "Xato" slaydidan qaytish? | Savol slaydiga havola | Taqdimotni boshidan ochish | Keyingi "Xato" slaydiga havola | Tugmasiz bo'sh slayd qoldirish
+? Harakat tugmalari qayerda? | Qo'yish → Shakllar ro'yxati oxirida | Dizayn → Mavzular ro'yxatida | Ko'rinish → Slaydlar saralagichida | Fayl → Parametrlar ichida

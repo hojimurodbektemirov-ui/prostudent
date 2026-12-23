@@ -28,7 +28,9 @@
     $$('[data-ready]').forEach(b => b.onclick = async () => {
       const B = bank().find(x => x.id === b.dataset.ready); if (!B) return; b.disabled = true;
       try {
-        const mine = (await Q().list()).find(z => z.mine && z.title === B.t);
+        /* Oldin saqlangan nusxa faqat tayyor savollar bilan aynan bir xil bo'lsa ishlatiladi: eskirgan yoki tahrirlangan nusxa o'rniga yangisi saqlanadi */
+        const sig = qs => qs.map(q => JSON.stringify([q.q, q.o[q.a], q.o.slice().sort()])).sort().join('\n'), now = sig(toLive(B.qs));
+        const mine = (await Q().list()).find(z => z.mine && z.title === B.t && sig(z.questions) === now);
         const id = mine ? mine.id : (await Q().save(null, B.t, toLive(B.qs))).id;
         const g = await Q().create(id); location.hash = 'oyin-' + g.id;
       } catch (x) { b.disabled = false; alertMsg(x.message); }

@@ -36,8 +36,8 @@ Word oynasining qismlari (rus tilida):
     Q(`Yangi abzac boshlash uchun qaysi tugma?`, `Enter`, [`Space`, `Tab`, `Shift`]),
     Q(`Kursordan chapdagi belgini o'chiradigan tugma?`, `Backspace`, [`Delete`, `Esc`, `Home`]),
     Q(`Word hujjatining kengaytmasi?`, `.docx`, [`.xlsx`, `.pptx`, `.txt`]),
-    Q(`So'zlar soni qayerda ko'rinadi?`, `Pastdagi holat satrida (Число слов)`, [`Lentada`, `Sarlavhada`, `Ko'rinmaydi`]),
-    Q(`Qator oxirida Enter bosish kerakmi?`, `Yo'q, Word o'zi keyingi qatorga o'tkazadi`, [`Ha, har doim`, `Faqat 10 so'zdan keyin`, `Faqat sarlavhada`]),
+    Q(`So'zlar soni qayerda ko'rinadi?`, `Pastdagi holat satrida (Число слов)`, [`Yuqoridagi lentada (Главная)`, `Oynaning sarlavha satrida`, `Файл menyusidagi Печать bo'limida`]),
+    Q(`Qator oxirida Enter bosish kerakmi?`, `Yo'q, Word o'zi keyingi qatorga o'tkazadi`, [`Ha, har bir qatordan keyin bosiladi`, `Ha, 10 ta so'zdan keyin bosiladi`, `Yo'q, uning o'rniga Tab bosiladi`]),
     Q(`Saqlash tugmalari?`, `Ctrl+S`, [`Ctrl+P`, `Ctrl+Z`, `Ctrl+N`])
   ],
   prac: { type: 'doc', html: P('<br>'),
@@ -75,9 +75,9 @@ Belgilangan matn bilan:
     Q(`Bitta so'zni belgilash uchun?`, `Ikki marta bosish`, [`Bir marta bosish`, `Uch marta bosish`, `Ctrl+A`]),
     Q(`Butun abzacni belgilash uchun?`, `Uch marta bosish`, [`Ikki marta bosish`, `Shift+Enter`, `F2`]),
     Q(`Butun hujjatni belgilash?`, `Ctrl+A`, [`Ctrl+B`, `Ctrl+S`, `Ctrl+H`]),
-    Q(`Matnni boshqa joyga ko'chirish uchun avval?`, `Ctrl+X (Вырезать)`, [`Ctrl+C`, `Delete`, `Ctrl+Z`]),
-    Q(`Qizil to'lqinli chiziq nimani bildiradi?`, `Imlo xatosini`, [`Qalin matnni`, `Havolani`, `Sarlavhani`]),
-    Q(`«Отменить» nima?`, `Oxirgi amalni bekor qilish`, [`Hujjatni yopish`, `Nusxa olish`, `Qaytadan bajarish`])
+    Q(`Matnni boshqa joyga ko'chirish uchun avval?`, `Ctrl+X (Вырезать)`, [`Ctrl+C (Копировать)`, `Ctrl+V (Вставить)`, `Ctrl+Z (Отменить)`]),
+    Q(`Qizil to'lqinli chiziq nimani bildiradi?`, `Imlo xatosini`, [`Matn qalinligini`, `Havola borligini`, `Sarlavha ekanini`]),
+    Q(`«Отменить» nima?`, `Oxirgi amalni bekor qilish`, [`Hujjatni saqlamay yopish`, `Belgilangandan nusxa olish`, `Amalni qaytadan bajarish`])
   ],
   prac: { type: 'doc', html: P('Toshknet O\'zbekistonning poytaxti.') + P('Bu gap ortiqcha, uni o\'chiring.') + P('Shaharda ko\'plab muzeylar, bog\'lar va teatrlar bor.') + P('Toshkent metrosi 1977-yilda ochilgan.'),
     task: `<p>Matnni tahrirlang:</p><ol><li>«Toshknet» xatosini <b>Toshkent</b> ga tuzating.</li><li>«Bu gap ortiqcha…» abzacini butunlay o'chiring (uch marta bosib belgilang, Delete).</li><li>Oxiriga yangi abzac qo'shing: <b>Men Toshkentni yaxshi ko'raman.</b></li></ol>`,
@@ -111,10 +111,10 @@ Sarlavha odatda kattaroq (16–20 pt) va qalin bo'ladi. Muhim so'zlarni ajratish
   quiz: [
     Q(`«Полужирный» nima?`, `Qalin yozuv`, [`Qiya yozuv`, `Tagiga chizilgan`, `Kichik harf`]),
     Q(`Shrift o'lchami qaysi birlikda?`, `Punkt (pt)`, [`Santimetr`, `Piksel`, `Foiz`]),
-    Q(`Rasmiy hujjatlar uchun odatiy shrift?`, `Times New Roman, 14 pt`, [`Comic Sans, 20 pt`, `Courier, 8 pt`, `Istalgan`]),
+    Q(`Rasmiy hujjatlar uchun odatiy shrift?`, `Times New Roman, 14 pt`, [`Comic Sans MS, 20 pt`, `Courier New, 8 pt`, `Arial Black, 24 pt`]),
     Q(`Курсив tugmalar birikmasi?`, `Ctrl+I`, [`Ctrl+K`, `Ctrl+U`, `Ctrl+B`]),
-    Q(`Formatlashdan oldin nima qilinadi?`, `Matn belgilanadi`, [`Hujjat saqlanadi`, `Sahifa almashtiriladi`, `Hech narsa`]),
-    Q(`«Цвет выделения текста» nima?`, `Matn ortini marker kabi bo'yash`, [`Matn rangini o'zgartirish`, `Sahifa rangi`, `Chegara`])
+    Q(`Formatlashdan oldin nima qilinadi?`, `Matn belgilanadi`, [`Hujjat saqlanadi`, `Sahifa almashtiriladi`, `Kursor boshiga qo'yiladi`]),
+    Q(`«Цвет выделения текста» nima?`, `Matn ortini marker kabi bo'yash`, [`Harflarning rangini o'zgartirish`, `Butun sahifa fonini bo'yash`, `Matn atrofiga chegara chizish`])
   ],
   prac: { type: 'doc', html: P('Bahor keldi') + P('Bahorda daraxtlar uyg\'onadi, gullar ochiladi va qushlar qaytib keladi. Bu fasl juda muhim, chunki dehqonlar ekin ekishni boshlaydi.'),
     task: `<ul><li>Sarlavha <b>Bahor keldi</b>: qalin, o'lchami <b>20</b>, rangi qizil yoki ko'k (qora emas).</li><li>«<b>gullar</b>» so'zi qiya (Курсив).</li><li>«<b>muhim</b>» so'zi tagiga chizilgan (Ч).</li><li>Ikkinchi abzac shrifti <b>Times New Roman</b>.</li></ul>`,
@@ -151,11 +151,11 @@ Tekislash **butun abzacga** ta'sir qiladi. Shuning uchun abzac ichini bossangiz 
 - Sana va imzo **по правому краю**`),
   quiz: [
     Q(`Sarlavha odatda qanday tekislanadi?`, `По центру`, [`По левому краю`, `По правому краю`, `По ширине`]),
-    Q(`«По ширине» nima?`, `Matnni ikki chetga tekis taqsimlash`, [`Markazga`, `Faqat o'ngga`, `Shriftni kengaytirish`]),
+    Q(`«По ширине» nima?`, `Matnni ikki chetga tekis taqsimlash`, [`Matnni sahifa o'rtasiga yig'ish`, `Matnni faqat o'ng chetga surish`, `Harflar orasini kengaytirish`]),
     Q(`Imzo va sana qanday tekislanadi?`, `По правому краю`, [`По центру`, `По ширине`, `По левому краю`]),
     Q(`Markazga tekislash tugmalari?`, `Ctrl+E`, [`Ctrl+C`, `Ctrl+M`, `Ctrl+L`]),
     Q(`Maktab hujjatlari uchun odatiy qatorlar oralig'i?`, `1,5`, [`1,0`, `3,0`, `0,5`]),
-    Q(`Tekislash nimaga ta'sir qiladi?`, `Butun abzacga`, [`Faqat bitta so'zga`, `Butun hujjatga`, `Faqat sarlavhaga`])
+    Q(`Tekislash nimaga ta'sir qiladi?`, `Butun abzacga`, [`Bitta so'zga`, `Butun hujjatga`, `Faqat sarlavhaga`])
   ],
   prac: { type: 'doc', html: P('Ariza') + P('Men, 7-A sinf o\'quvchisi Aliyev Bobur, maktab kutubxonasidan bir hafta davomida «O\'tkan kunlar» kitobini olib turishga ruxsat berishingizni so\'rayman. Kitobni o\'z vaqtida va butun holatda qaytarishga va\'da beraman.') + P('15.10.2026, Aliyev B.'),
     task: `<ul><li><b>Ariza</b> sarlavhasi: markazda.</li><li>Asosiy matn: <b>по ширине</b> va qatorlar oralig'i <b>1,5</b>.</li><li>Sana va imzo: <b>o'ngda</b>.</li></ul>`,
@@ -191,7 +191,7 @@ Yoki avval matnni yozib, qatorlarni belgilab, so'ng tugmani bosing.
     Q(`Ovqat tayyorlash qadamlari uchun?`, `Нумерация`, [`Маркеры`, `Jadval`, `Oddiy matn`]),
     Q(`Ro'yxatni tugatish uchun?`, `Ikki marta Enter`, [`Esc`, `Ctrl+Enter`, `Delete`]),
     Q(`Bandni ichkariga surish?`, `Tab`, [`Space`, `Shift`, `Enter`]),
-    Q(`Nima uchun raqamlarni qo'lda yozmaslik kerak?`, `Word raqamlarni o'zi yangilaydi`, [`Qo'lda yozish taqiqlangan`, `Raqamlar ko'rinmaydi`, `Farqi yo'q`]),
+    Q(`Nima uchun raqamlarni qo'lda yozmaslik kerak?`, `Word raqamlarni o'zi yangilaydi`, [`Qo'lda yozilgan raqamlar chop etilmaydi`, `Word qo'lda raqam yozishni taqiqlaydi`, `Qo'lda yozilgan raqam qizil bo'lib qoladi`]),
     Q(`«Маркированный список» o'zbekcha?`, `Belgili ro'yxat`, [`Raqamli ro'yxat`, `Jadval`, `Sarlavha`])
   ],
   prac: { type: 'doc', html: P('Xarid ro\'yxati:') + P('<br>') + P('Choy damlash tartibi:') + P('<br>'),
@@ -224,7 +224,7 @@ Yoki avval matnni yozib, qatorlarni belgilab, so'ng tugmani bosing.
 > Referat yoki loyiha ishida doim sarlavha stillaridan foydalaning.`),
   quiz: [
     Q(`Asosiy bo'lim sarlavhasi uchun stil?`, `Заголовок 1`, [`Обычный`, `Заголовок 2`, `Цитата`]),
-    Q(`Stil ishlatishning afzalligi?`, `Mundarija avtomatik tuziladi va hamma sarlavha bir xil bo'ladi`, [`Hujjat kichrayadi`, `Rang chiroyli bo'ladi`, `Hech qanday`]),
+    Q(`Stil ishlatishning afzalligi?`, `Mundarija avtomatik tuziladi va hamma sarlavha bir xil bo'ladi`, [`Hujjat hajmi ikki baravar kichrayadi va tez ochiladi`, `Matndagi imlo xatolari avtomatik tuzatib boriladi`, `Hujjat o'zi saqlanib, nusxasi ham olib boriladi`]),
     Q(`Mundarija ruscha?`, `Оглавление`, [`Содержание файла`, `Колонтитул`, `Сноска`]),
     Q(`Oddiy matn stili?`, `Обычный`, [`Простой`, `Заголовок 1`, `Текст`]),
     Q(`Kichik sarlavha (bo'lim ichida) uchun?`, `Заголовок 2`, [`Заголовок 1`, `Обычный`, `Название`]),
@@ -262,7 +262,7 @@ Word'dagi jadval hisoblamaydi. Hisob-kitob kerak bo'lsa, Excel ishlatiladi.
   quiz: [
     Q(`Jadval qaysi vkladkadan qo'shiladi?`, `Вставка`, [`Главная`, `Макет`, `Рецензирование`]),
     Q(`Keyingi katakka o'tish?`, `Tab`, [`Enter`, `Space`, `Ctrl`]),
-    Q(`Oxirgi katakda Tab bosilsa?`, `Yangi satr qo'shiladi`, [`Jadval o'chadi`, `Hech narsa`, `Yangi sahifa`]),
+    Q(`Oxirgi katakda Tab bosilsa?`, `Yangi satr qo'shiladi`, [`Jadval o'chib ketadi`, `Yangi ustun qo'shiladi`, `Yangi sahifa ochiladi`]),
     Q(`Jadval sarlavha satri odatda qanday?`, `Qalin`, [`Qiya`, `Kichik`, `Rangsiz`]),
     Q(`Hisob-kitobli jadval uchun qaysi dastur yaxshi?`, `Excel`, [`Word`, `PowerPoint`, `Paint`]),
     Q(`3×4 jadvalda nechta katak?`, `12`, [`7`, `34`, `9`])
@@ -295,9 +295,9 @@ Izoh odatda **markazda** va kichikroq shriftda bo'ladi. Ссылки → **Вс�
 > Internetdan olingan rasmning manbasini ko'rsating, bu mualliflik huquqi talabi.`),
   quiz: [
     Q(`Rasm qaysi vkladkadan qo'yiladi?`, `Вставка`, [`Главная`, `Макет`, `Вид`]),
-    Q(`Rasm proporsiyasini buzmay kattalashtirish?`, `Burchakdagi markerni tortish`, [`Yon markerni tortish`, `Ctrl+B`, `Delete`]),
-    Q(`«Обтекание текстом» nima?`, `Rasm va matnning o'zaro joylashuvi`, [`Rasm rangi`, `Rasm nomi`, `Rasm o'lchami`]),
-    Q(`Rasm izohi qanday yoziladi?`, `1-rasm. Nomi`, [`Rasm: 1`, `#1`, `Izoh kerak emas`]),
+    Q(`Rasm proporsiyasini buzmay kattalashtirish?`, `Burchakdagi markerni tortish`, [`Yon tomondagi markerni tortish`, `Ustiga ikki marta bosish`, `Yuqoridagi markerni tortish`]),
+    Q(`«Обтекание текстом» nima?`, `Rasm va matnning o'zaro joylashuvi`, [`Rasmning rangi va yorqinligi`, `Rasm ostidagi nom va raqam`, `Rasmning eni va bo'yi`]),
+    Q(`Rasm izohi qanday yoziladi?`, `1-rasm. Nomi`, [`Rasm: 1, nomi`, `Nomi (1-rasm)`, `#1 rasm nomi`]),
     Q(`Izoh odatda qanday tekislanadi?`, `Markazda`, [`O'ngda`, `Chapda`, `По ширине`]),
     Q(`Internetdan olingan rasm uchun nima ko'rsatiladi?`, `Manba`, [`Rasm hajmi`, `Rang`, `Hech narsa`])
   ],
@@ -333,8 +333,8 @@ Kolontitul **bir marta** yoziladi va hamma sahifada takrorlanadi.
   quiz: [
     Q(`Yotiq (gorizontal) sahifa?`, `Альбомная`, [`Книжная`, `Узкая`, `Обычная`]),
     Q(`Hoshiyalar ruscha?`, `Поля`, [`Отступы`, `Границы`, `Края`]),
-    Q(`Har sahifa tepasidagi takrorlanuvchi yozuv?`, `Верхний колонтитул`, [`Нижний колонтитул`, `Сноска`, `Заголовок 1`]),
-    Q(`Sahifa raqamini qo'yish?`, `Вставка → Номер страницы`, [`Qo'lda har sahifaga yozish`, `Главная → Нумерация`, `Макет → Поля`]),
+    Q(`Har sahifa tepasidagi takrorlanuvchi yozuv?`, `Верхний колонтитул`, [`Нижний колонтитул`, `Концевая сноска`, `Название объекта`]),
+    Q(`Sahifa raqamini qo'yish?`, `Вставка → Номер страницы`, [`Главная → Нумерация`, `Макет → Поля страницы`, `Вид → Номер страницы`]),
     Q(`Ориентация qaysi vkladkada?`, `Макет`, [`Главная`, `Вставка`, `Вид`]),
     Q(`Odatiy qog'oz o'lchami?`, `A4`, [`A3`, `A5`, `B5`])
   ],
@@ -366,12 +366,12 @@ Kolontitul **bir marta** yoziladi va hamma sahifada takrorlanadi.
 - Rangni me'yorida ishlating.
 - Bo'sh joy ham dizaynning bir qismi: matnni tiqilinch qilmang.`),
   quiz: [
-    Q(`E'lon sarlavhasi uchun eng yaxshi format?`, `Заголовок 1, markazda`, [`Oddiy matn, chapda`, `Kichik qiya`, `Jadval ichida`]),
+    Q(`E'lon sarlavhasi uchun eng yaxshi format?`, `Заголовок 1, markazda`, [`Обычный, chapda`, `Заголовок 3, o'ngda`, `Цитата, markazda`]),
     Q(`Tadbir dasturi uchun qaysi ro'yxat?`, `Нумерация`, [`Маркеры`, `Ro'yxat kerak emas`, `Колонтитул`]),
-    Q(`Bitta hujjatda nechta shrift tavsiya etiladi?`, `2–3 tadan ko'p emas`, [`Iloji boricha ko'p`, `Faqat 1`, `Har abzacda boshqa`]),
+    Q(`Bitta hujjatda nechta shrift tavsiya etiladi?`, `2–3 tadan ko'p emas`, [`Iloji boricha ko'p`, `Har abzacda boshqa`, `Kamida 5–6 ta`]),
     Q(`Imzo qayerda?`, `O'ngda`, [`Markazda`, `Tepada`, `Jadvalda`]),
     Q(`Maktab nomi har sahifada chiqishi uchun?`, `Колонтитул`, [`Har sahifaga yozish`, `Сноска`, `Заголовок 2`]),
-    Q(`E'londagi asosiy ma'lumot?`, `Qachon, qayerda, kim uchun`, [`Faqat rasm`, `Faqat sarlavha`, `Kolontitul`])
+    Q(`E'londagi asosiy ma'lumot?`, `Qachon, qayerda, kim uchun`, [`Muallif, sinf, uning bahosi`, `Shrift, rang, rasm o'lchami`, `Faqat sarlavha va chiroyli rasm`])
   ],
   prac: { type: 'doc', html: P('<br>'),
     task: `<p>«<b>Bilimlar bayrami</b>» tadbiri haqida e'lon tayyorlang:</p><ol><li>Sarlavha «Bilimlar bayrami»: <b>Заголовок 1</b>, markazda.</li><li>Sana va joy yozilgan abzac (masalan «1-sentyabr, 9:00, maktab hovlisi»).</li><li>Dastur: <b>нумерация</b> bilan kamida 3 band.</li><li>Kamida 2×3 jadval (masalan sinf va vaqt).</li><li>Bitta rasm.</li><li><b>Нижний колонтитул</b>: maktab nomi (ZIS).</li><li>Oxirgi abzac «Ma'muriyat»: o'ngda.</li></ol>`,

@@ -42,12 +42,12 @@ Asosiy tushunchalar:
 
 **Yozuv qo'shish:** jadvalning eng pastki **✱** belgili satriga yoziladi. Access yozuvni **avtomatik saqlaydi**.`),
   quiz: [
-    Q(`Jadval satri Access'da qanday ataladi?`, `Запись (yozuv)`, [`Поле`, `Ячейка`, `Строка формул`]),
-    Q(`Jadval ustuni?`, `Поле (maydon)`, [`Запись`, `Ключ`, `Форма`]),
+    Q(`Jadval satri Access'da qanday ataladi?`, `Запись (yozuv)`, [`Поле (maydon)`, `Ключ (kalit)`, `Форма (shakl)`]),
+    Q(`Jadval ustuni?`, `Поле (maydon)`, [`Запись (yozuv)`, `Ключ (kalit)`, `Отчет (hisobot)`]),
     Q(`Har yozuvni yagona aniqlovchi maydon?`, `Ключевое поле`, [`Первое поле`, `Счетчик записей`, `Заголовок`]),
-    Q(`Yangi yozuv qayerga kiritiladi?`, `✱ belgili oxirgi satrga`, [`Birinchi satrga`, `Konstruktorga`, `Hisobotga`]),
-    Q(`Access Excel'dan nimasi bilan farq qiladi?`, `Maydon turlari qat'iy, xato ma'lumot kiritilmaydi`, [`Formulalari ko'p`, `Diagramma chizadi`, `Farqi yo'q`]),
-    Q(`«СУБД» nima?`, `Ma'lumotlar bazasini boshqarish tizimi`, [`Jadval nomi`, `Fayl turi`, `Shrift`])
+    Q(`Yangi yozuv qayerga kiritiladi?`, `✱ belgili oxirgi satrga`, [`Jadvalning eng birinchi satriga`, `Kalit belgili ustunga`, `Konstruktor rejimiga`]),
+    Q(`Access Excel'dan nimasi bilan farq qiladi?`, `Maydon turlari qat'iy, xato ma'lumot kiritilmaydi`, [`Formulalari Excel'nikidan ko'p va qulayroq`, `Unda diagramma chizish ancha oson`, `Unda faqat matnli ma'lumot saqlanadi`]),
+    Q(`«СУБД» nima?`, `Ma'lumotlar bazasini boshqarish tizimi`, [`Elektron jadvallar bilan hisoblash dasturi`, `Kompyuterni boshqaruvchi operatsion tizim`, `Matnli hujjatlarni tahrirlash dasturi`])
   ],
   prac: { type: 'db', tables: PUP(),
     task: `<p><b>Ученики</b> jadvali ochiq. Pastdagi <b>✱</b> qatoriga ikkita yangi o'quvchi qo'shing (Фамилия, Имя, Класс, Город). Код o'zi qo'yiladi.</p>`,
@@ -82,8 +82,8 @@ Asosiy tushunchalar:
     Q(`Kerakli ma'lumotni topuvchi obyekt?`, `Запросы`, [`Таблицы`, `Отчеты`, `Модули`]),
     Q(`Chop etish uchun obyekt?`, `Отчеты`, [`Формы`, `Запросы`, `Таблицы`]),
     Q(`Jadval tuzilishini o'zgartirish rejimi?`, `Конструктор`, [`Режим таблицы`, `Режим формы`, `Предварительный просмотр`]),
-    Q(`Access fayl kengaytmasi?`, `.accdb`, [`.xlsx`, `.docx`, `.mdbx`]),
-    Q(`Obyektlar ro'yxati qayerda?`, `Область навигации (chapda)`, [`Lentada`, `Holat satrida`, `Sarlavhada`])
+    Q(`Access fayl kengaytmasi?`, `.accdb`, [`.xlsx`, `.docx`, `.pptx`]),
+    Q(`Obyektlar ro'yxati qayerda?`, `Область навигации (chapda)`, [`Область задач (o'ngda)`, `Строка состояния (pastda)`, `Лента (yuqorida)`])
   ],
   prac: { type: 'db', tables: (() => { const t = PUP(); t['Ученики'].rows[2]['Город'] = 'Buxora'; t['Ученики'].rows.push({ 'Код': 9, 'Фамилия': 'Toshev', 'Имя': 'Sardor', 'Класс': 7, 'Город': 'Samarqand', 'ДатаРождения': D(8, 3, 2012) }); return t; })(),
     task: `<ol><li>Saidov Jasurning shahri xato yozilgan: <b>Buxora</b> → <b>Buxoro</b> qilib tuzating.</li><li>Toshev Sardor ikki marta kiritilgan. Oxirgi (Код = 9) yozuvni o'chiring: chapdagi ▸ bilan tanlang, <b>Главная → Удалить запись</b>.</li><li>Malika Rahimovaning sinfini <b>10</b> ga o'zgartiring.</li></ol>`,
@@ -120,8 +120,8 @@ Asosiy tushunchalar:
     Q(`Telefon raqami uchun tur?`, `Короткий текст`, [`Числовой`, `Денежный`, `Счетчик`]),
     Q(`Kitob narxi uchun?`, `Денежный`, [`Короткий текст`, `Логический`, `Дата и время`]),
     Q(`«Kitob qaytarildimi?» (ha/yo'q) uchun?`, `Логический`, [`Короткий текст`, `Числовой`, `Счетчик`]),
-    Q(`Yangi jadval tuzilishini yaratish?`, `Создание → Конструктор таблиц`, [`Главная → Вставить`, `Файл → Печать`, `Запрос → Выполнить`]),
-    Q(`Короткий текст necha belgigacha?`, `255`, [`10`, `1000`, `Cheksiz`])
+    Q(`Yangi jadval tuzilishini yaratish?`, `Создание → Конструктор таблиц`, [`Главная → Режим таблицы`, `Создание → Мастер отчетов`, `Внешние данные → Excel`]),
+    Q(`Короткий текст necha belgigacha?`, `255`, [`10`, `1000`, `64`])
   ],
   prac: { type: 'db', tables: {},
     task: `<p>Bo'sh bazada <b>Создание → Конструктор таблиц</b> bilan <b>Книги</b> nomli jadval yarating. Maydonlar:</p><table><tr><th>Имя поля</th><th>Тип данных</th></tr><tr><td>Код</td><td>Счетчик</td></tr><tr><td>Название</td><td>Короткий текст</td></tr><tr><td>Автор</td><td>Короткий текст</td></tr><tr><td>Год</td><td>Числовой</td></tr><tr><td>Цена</td><td>Денежный</td></tr></table>`,
@@ -151,12 +151,12 @@ Kalit maydon jadvallarni **bog'lash** (связи) uchun ham kerak: masalan «В
 
 > Pasport seriyasi, JShShIR, ID karta raqami ham hayotdagi «kalit maydonlar».`),
   quiz: [
-    Q(`Kalit maydon qiymati qanday bo'ladi?`, `Takrorlanmaydi va bo'sh bo'lmaydi`, [`Har doim matn`, `Har doim 0`, `Istalgancha takrorlanadi`]),
-    Q(`Nima uchun Фамилия kalit bo'la olmaydi?`, `Familiyalar takrorlanishi mumkin`, [`Familiya uzun`, `Kirill harfida`, `Bo'la oladi`]),
+    Q(`Kalit maydon qiymati qanday bo'ladi?`, `Takrorlanmaydi va bo'sh bo'lmaydi`, [`Doim matn ko'rinishida bo'ladi`, `Istalgancha takrorlanishi mumkin`, `Bo'sh qolsa ham bo'laveradi`]),
+    Q(`Nima uchun Фамилия kalit bo'la olmaydi?`, `Familiyalar takrorlanishi mumkin`, [`Familiya juda uzun bo'lishi mumkin`, `Familiya faqat kirillcha yoziladi`, `Familiya sonlardan iborat emas`]),
     Q(`Kalit uchun eng qulay tur?`, `Счетчик`, [`Логический`, `Длинный текст`, `Дата и время`]),
-    Q(`Kalit qayerda qo'yiladi?`, `Конструктор rejimida`, [`Режим таблицы`, `Отчет`, `Форма`]),
-    Q(`Kalit maydon yana nima uchun kerak?`, `Jadvallarni bog'lash uchun`, [`Rang berish uchun`, `Chop etish uchun`, `Hech narsa`]),
-    Q(`Hayotdagi kalit maydonga misol?`, `ID karta raqami`, [`Ism`, `Ko'z rangi`, `Sevimli fan`])
+    Q(`Kalit qayerda qo'yiladi?`, `Конструктор rejimida`, [`Отчет rejimida`, `Форма rejimida`, `Таблица rejimida`]),
+    Q(`Kalit maydon yana nima uchun kerak?`, `Jadvallarni bog'lash uchun`, [`Jadvalni bo'yash uchun`, `Jadvalni chop etish uchun`, `Faylni parollash uchun`]),
+    Q(`Hayotdagi kalit maydonga misol?`, `ID karta raqami`, [`Ismi`, `Tug'ilgan oyi`, `Sevimli fani`])
   ],
   prac: { type: 'db', tables: (() => { const t = PUP(); t['Ученики'].fields.forEach(f => { f.key = false; }); return t; })(),
     task: `<ol><li><b>Ученики</b> jadvalini <b>Конструктор</b> da oching (Главная → Конструктор).</li><li><b>Код</b> maydonini 🔑 <b>ключевое поле</b> qiling.</li><li>Yangi maydon qo'shing: <b>Телефон</b>, turi <b>Короткий текст</b>.</li></ol>`,
@@ -185,11 +185,11 @@ Kalit maydon jadvallarni **bog'lash** (связи) uchun ham kerak: masalan «В
 - Bir xil narsani bir xil yozing: «Toshkent», «Тошкент» emas.
 - Ortiqcha bo'sh joy qoldirmang.`),
   quiz: [
-    Q(`Числовой maydonga «ikki ming» yozilsa?`, `Xato: qiymat ma'lumot turiga mos emas`, [`2000 deb saqlanadi`, `0 bo'ladi`, `Matn sifatida saqlanadi`]),
-    Q(`Счетчик maydoni qanday to'ldiriladi?`, `Avtomatik`, [`Qo'lda`, `Formula bilan`, `Bo'sh qoladi`]),
-    Q(`Sana qaysi ko'rinishda kiritiladi?`, `01.09.2026`, [`2026 sentyabr 1`, `1/9`, `sentyabr`]),
-    Q(`Keyingi maydonga o'tish?`, `Tab yoki Enter`, [`Esc`, `Ctrl+Z`, `F5`]),
-    Q(`Nima uchun bir xil yozish muhim?`, `Qidiruv va so'rovlar to'g'ri ishlashi uchun`, [`Chiroyli bo'lishi uchun`, `Fayl kichrayishi uchun`, `Muhim emas`]),
+    Q(`Числовой maydonga «ikki ming» yozilsa?`, `Xato: qiymat ma'lumot turiga mos emas`, [`Qiymat avtomatik 2000 soniga aylanadi`, `Qiymat matn bo'lib saqlanib qoladi`, `Maydon turi o'zi matnga o'zgaradi`]),
+    Q(`Счетчик maydoni qanday to'ldiriladi?`, `Avtomatik`, [`Qo'lda yoziladi`, `Formula bilan`, `So'rov orqali`]),
+    Q(`Sana qaysi ko'rinishda kiritiladi?`, `01.09.2026`, [`2026.sentyabr`, `1-sentyabr`, `01/2026`]),
+    Q(`Keyingi maydonga o'tish?`, `Tab yoki Enter`, [`Esc yoki Delete`, `Ctrl+Z yoki F5`, `Shift yoki Alt`]),
+    Q(`Nima uchun bir xil yozish muhim?`, `Qidiruv va so'rovlar to'g'ri ishlashi uchun`, [`Fayl hajmi kichikroq bo'lishi uchun`, `Jadval chiroyliroq ko'rinishi uchun`, `Access faylni ochishga ruxsat berishi uchun`]),
     Q(`Yangi yozuv qatorida qaysi belgi bor?`, `✱`, [`▸`, `🔑`, `#`])
   ],
   prac: { type: 'db', tables: { 'Книги': { fields: BOOKF(), rows: [] } },
@@ -220,9 +220,9 @@ Sana maydonlarida:
 **Jadvalni saralash** (Режим таблицы): ustun sarlavhasini bosing yoki **Главная → По возрастанию / По убыванию**.`),
   quiz: [
     Q(`Ha/Yo'q qiymatli tur?`, `Логический`, [`Короткий текст`, `Числовой`, `Счетчик`]),
-    Q(`Логический maydon jadvalda qanday ko'rinadi?`, `Katakcha ☑`, [`Matn «Ha»`, `Son 1`, `Rang`]),
-    Q(`So'rovda sana qanday yoziladi?`, `#01.09.2026#`, [`"01.09.2026"`, `01.09.2026 (belgisiz)`, `[01.09.2026]`]),
-    Q(`Sentyabr oyidagi sanalar sharti?`, `Between #01.09.2026# And #30.09.2026#`, [`>сентябрь`, `Like "09"`, `=9`]),
+    Q(`Логический maydon jadvalda qanday ko'rinadi?`, `Katakcha ☑`, [`Matn «Ha»`, `Son 1`, `Ro'yxat ▾`]),
+    Q(`So'rovda sana qanday yoziladi?`, `#01.09.2026#`, [`"01.09.2026"`, `(01.09.2026)`, `[01.09.2026]`]),
+    Q(`Sentyabr oyidagi sanalar sharti?`, `Between #01.09.2026# And #30.09.2026#`, [`Between "01.09.2026" And "30.09.2026"`, `Like "сентябрь 2026"`, `>#01.09.2026# Or <#30.09.2026#`]),
     Q(`Jadvalni kamayish bo'yicha saralash?`, `По убыванию`, [`По возрастанию`, `Фильтр`, `Удалить`]),
     Q(`«Сдана» maydoni uchun mos tur?`, `Логический`, [`Дата и время`, `Денежный`, `Длинный текст`])
   ],
@@ -255,12 +255,12 @@ So'rov ma'lumotni **nusxalamaydi**: jadval o'zgarsa, so'rov natijasi ham yangila
 **Режим SQL**: Access so'rovni **SQL** tilida yozib qo'yadi:
 *SELECT Фамилия, Класс FROM Ученики ORDER BY Фамилия;*`),
   quiz: [
-    Q(`So'rov yaratish yo'li?`, `Создание → Конструктор запросов`, [`Главная → Запрос`, `Файл → Новый`, `Вставка → Запрос`]),
+    Q(`So'rov yaratish yo'li?`, `Создание → Конструктор запросов`, [`Главная → Режим таблицы`, `Создание → Конструктор отчетов`, `Файл → Создать → Запрос`]),
     Q(`Natijani ko'rish tugmasi?`, `! Выполнить`, [`Сохранить`, `Вид`, `Конструктор`]),
-    Q(`«Вывод на экран» ☐ bo'lsa?`, `Maydon natijada ko'rinmaydi`, [`Maydon o'chadi`, `Xato chiqadi`, `Saralanmaydi`]),
-    Q(`So'rov ma'lumotni nusxalaydimi?`, `Yo'q, jadvaldan har safar oladi`, [`Ha, alohida saqlaydi`, `Faqat birinchi marta`, `Faqat raqamlarni`]),
+    Q(`«Вывод на экран» ☐ bo'lsa?`, `Maydon natijada ko'rinmaydi`, [`Maydon jadvaldan o'chadi`, `So'rov xato chiqaradi`, `Maydon saralanmaydi`]),
+    Q(`So'rov ma'lumotni nusxalaydimi?`, `Yo'q, jadvaldan har safar oladi`, [`Ha, alohida jadvalga saqlaydi`, `Ha, lekin faqat birinchi marta`, `Yo'q, uni o'chirib tashlaydi`]),
     Q(`SQL da saralash so'zi?`, `ORDER BY`, [`SORT`, `WHERE`, `FROM`]),
-    Q(`So'rovni saqlash?`, `Ctrl+S (Сохранить)`, [`F5`, `Esc`, `Ctrl+Z`])
+    Q(`So'rovni saqlash?`, `Ctrl+S (Сохранить)`, [`Ctrl+Z (Отменить)`, `Ctrl+P (Печать)`, `Ctrl+F (Найти)`])
   ],
   prac: { type: 'db', tables: PUP(),
     task: `<p>So'rov yarating: <b>Ученики</b> jadvalidan faqat <b>Фамилия</b>, <b>Имя</b>, <b>Класс</b> maydonlari, <b>Фамилия bo'yicha o'sish tartibida</b>. Bajaring (! Выполнить) va <b>Список</b> nomi bilan saqlang.</p>`,
@@ -294,8 +294,8 @@ Matn qo'shtirnoqda yoziladi, sana **#** ichida.`),
   quiz: [
     Q(`Familiyasi «S» bilan boshlanuvchilar?`, `Like "S*"`, [`="S"`, `>S`, `Between S`]),
     Q(`8 va 9-sinflar?`, `Between 8 And 9`, [`8-9`, `>8 And <9`, `"8,9"`]),
-    Q(`Toshkent yoki Buxoro?`, `"Toshkent" Or "Buxoro"`, [`"Toshkent" And "Buxoro"`, `Toshkent,Buxoro`, `Like "Toshkent Buxoro"`]),
-    Q(`Ikki maydondagi shart bir qatorda bo'lsa?`, `И (ikkalasi ham bajarilishi kerak)`, [`ИЛИ`, `Faqat birinchisi`, `Xato`]),
+    Q(`Toshkent yoki Buxoro?`, `"Toshkent" Or "Buxoro"`, [`"Toshkent" And "Buxoro"`, `"Toshkent, Buxoro"`, `Like "Toshkent Buxoro"`]),
+    Q(`Ikki maydondagi shart bir qatorda bo'lsa?`, `И (ikkalasi ham bajarilishi kerak)`, [`ИЛИ (bittasi bajarilsa ham yetarli)`, `НЕ (ikkalasi ham bajarilmasligi kerak)`, `Faqat birinchi shart hisobga olinadi`]),
     Q(`Sana sharti qanday yoziladi?`, `>#01.01.2012#`, [`>"01.01.2012"`, `>01.01.2012`, `>[01.01.2012]`]),
     Q(`Bo'sh qiymatlarni topish?`, `Is Null`, [`= ""`, `Empty`, `Null()`])
   ],
@@ -331,9 +331,9 @@ Matn qo'shtirnoqda yoziladi, sana **#** ichida.`),
     Q(`Yozuvlarni birma-bir ko'rish oynasi?`, `Форма`, [`Отчет`, `Запрос`, `Таблица`]),
     Q(`Chop etish uchun obyekt?`, `Отчет`, [`Форма`, `Макрос`, `Запрос`]),
     Q(`Forma qayerdan yaratiladi?`, `Создание → Форма`, [`Главная → Форма`, `Файл → Форма`, `Конструктор запросов`]),
-    Q(`«Запись: 3 из 8» nimani bildiradi?`, `8 ta yozuvdan 3-chisi ko'rinmoqda`, [`3 ta yozuv o'chgan`, `8-sinf, 3-o'quvchi`, `Xato`]),
-    Q(`Hisobot nimaga asoslanishi mumkin?`, `Jadval yoki so'rovga`, [`Faqat formaga`, `Faqat rasmga`, `Hech narsaga`]),
-    Q(`Chop etishdan oldin ko'rish?`, `Предварительный просмотр`, [`Конструктор`, `Режим таблицы`, `SQL`])
+    Q(`«Запись: 3 из 8» nimani bildiradi?`, `8 ta yozuvdan 3-chisi ko'rinmoqda`, [`3 ta yozuv o'chgan, 8 tasi qolgan`, `8-sinfning 3-o'quvchisi ochilgan`, `3 ta jadvalda 8 tadan yozuv bor`]),
+    Q(`Hisobot nimaga asoslanishi mumkin?`, `Jadval yoki so'rovga`, [`Faqat formaga`, `Faqat makrosga`, `Rasm yoki faylga`]),
+    Q(`Chop etishdan oldin ko'rish?`, `Предварительный просмотр`, [`Режим конструктора`, `Режим таблицы`, `Мастер отчетов`])
   ],
   prac: { type: 'db', tables: PUP(),
     task: `<ol><li><b>Ученики</b> jadvali ochiq turganda <b>Создание → Форма</b> ni bosing. Formada ◀ ▶ bilan yozuvlarni ko'rib chiqing.</li><li>Chapdan yana <b>Ученики</b> jadvalini oching va <b>Создание → Отчет</b> ni bosing.</li></ol>`,
@@ -363,10 +363,10 @@ Tabriklaymiz: endi siz Word, Excel, PowerPoint va Access asoslarini bilasiz!`),
   quiz: [
     Q(`Narxi 50 000 dan qimmat sharti?`, `>50000`, [`<50000`, `=50000`, `Like "50000*"`]),
     Q(`Eng qimmati birinchi chiqishi uchun saralash?`, `по убыванию`, [`по возрастанию`, `(отсутствует)`, `Фильтр`]),
-    Q(`Kitob kodi uchun tur va kalit?`, `Счетчик, 🔑`, [`Короткий текст, kalitsiz`, `Денежный`, `Логический`]),
+    Q(`Kitob kodi uchun tur va kalit?`, `Счетчик, 🔑`, [`Числовой, kalitsiz`, `Денежный, 🔑`, `Логический, 🔑`]),
     Q(`Muallif maydoni turi?`, `Короткий текст`, [`Числовой`, `Счетчик`, `Дата и время`]),
     Q(`Ro'yxatni chop etish uchun?`, `Отчет`, [`Форма`, `Запрос`, `Конструктор`]),
-    Q(`So'rov natijasini tekshirish usuli?`, `Qo'lda sanab solishtirish`, [`Tekshirib bo'lmaydi`, `Faylni qayta ochish`, `SQL ni o'chirish`])
+    Q(`So'rov natijasini tekshirish usuli?`, `Qo'lda sanab solishtirish`, [`Bazani yopib, qayta ochish`, `So'rov nomini o'zgartirish`, `SQL matnini o'chirib ko'rish`])
   ],
   prac: { type: 'db', tables: {},
     task: `<ol><li><b>Книги</b> jadvali: Код (Счетчик, 🔑), Название, Автор (Короткий текст), Год (Числовой), Цена (Денежный).</li><li>Kamida 6 ta kitob kiriting, kamida 2 tasining narxi 50 000 dan qimmat bo'lsin.</li><li><b>Дорогие</b> so'rovi: Название va Цена, sharti <code>&gt;50000</code>, Цена bo'yicha <b>по убыванию</b>.</li><li>Книги bo'yicha <b>Отчет</b>.</li></ol>`,

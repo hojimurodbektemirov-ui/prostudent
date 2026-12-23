@@ -1,374 +1,374 @@
 # 1
 **Xotira turlari:** **RAM (tezkor xotira)** — ishlayotgan dasturlar uchun, tok o'chsa tozalanadi; **doimiy xotira (HDD/SSD)** — fayllar uzoq saqlanadi; **ROM** — kompyuterni ishga tushiruvchi dastur.
 **O'lchov birliklari:** 1 bayt = 8 bit; 1 KB = 1024 bayt; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB.
-? 1 bayt necha bit? | 8 | 10 | 1024
-? 1 TB necha GB? | 1024 | 100 | 8
-? SSD ning HDD dan afzalligi? | Tezroq va harakatlanuvchi qismsiz | Arzonroq doim | Sekinroq
-? Protsessor yana qanday ataladi? | CPU (markaziy protsessor) | RAM | GPU xolos
-? Tasvirlarni qayta ishlovchi protsessor? | GPU (videokarta) | CPU | ROM
-? 3 GHz protsessor soniyasiga taxminan qancha takt bajaradi? | 3 milliard | 3 ming | 3 million
-? RAM ko'p bo'lsa nima yaxshilanadi? | Bir vaqtda ko'p dastur tez ishlaydi | Ekran kattalashadi | Ovoz balandlashadi
-? Bit qanday qiymat oladi? | 0 yoki 1 | 0 dan 9 gacha | Istalgan harf
+? 1 bayt necha bit? | 8 | 10 | 1024 | 16
+? 1 TB necha GB? | 1024 | 100 | 8 | 1000
+? SSD ning HDD dan afzalligi? | Tezroq va harakatlanuvchi qismsiz | Arzonroq va har doim sig'imi kattaroq | Sekinroq, lekin ancha og'irroq | Ichida aylanuvchi disk va kallak bor
+? Protsessor yana qanday ataladi? | CPU (markaziy protsessor) | RAM (tezkor xotira) | GPU (grafik protsessor) | PSU (quvvat manbai)
+? Tasvirlarni qayta ishlovchi protsessor? | GPU (videokarta) | CPU (markaziy protsessor) | ROM (doimiy xotira) | SSD (saqlash diski)
+? 3 GHz protsessor soniyasiga taxminan qancha takt bajaradi? | 3 milliard | 3 ming | 3 million | 3 trillion
+? RAM ko'p bo'lsa nima yaxshilanadi? | Bir vaqtda ko'p dastur tez ishlaydi | Kompyuter o'chganda ham ma'lumot qoladi | Diskda fayllar uchun joy ko'payadi | Monitor tasviri kattaroq bo'ladi
+? Bit qanday qiymat oladi? | 0 yoki 1 | 0 dan 9 gacha | Istalgan harf | 0 dan 255 gacha
 
 # 2
 **Tartibli ishlash qoidalari:** fanlar bo'yicha papkalar (Informatika/2026/Loyiha), tushunarli nomlar, keraksiz fayllarni o'chirish, muhimlarini zaxiralash.
 **Xavfli kengaytmalar:** `.exe`, `.bat`, `.scr` — dastur; notanish manbadan ochmang. Kengaytmalarni ko'rsatishni yoqing (Ko'rinish → Fayl kengaytmalari).
-? `.exe` fayl nima? | Bajariladigan dastur | Rasm | Matn
-? Fayl kengaytmalarini ko'rsatish nima uchun foydali? | Soxta "rasm.jpg.exe" kabi fayllarni sezish | Chiroyli | Kerak emas
-? `.txt` qanday fayl? | Oddiy matn | Video | Dastur
-? Papkani "Ko'rinish" bo'yicha jadval shaklida ko'rish nima beradi? | Hajm, sana, turni ko'rish | Fayllarni o'chiradi | Hech narsa
-? Fayllarni sana bo'yicha saralash qayerda? | Papka oynasida ustun sarlavhasini bosib | Word'da | Paint'da
-? Fayllarni izlash? | Papka oynasidagi qidiruv maydoni | Pusk tugmasini o'chirish | Imkoni yo'q
-? `.rar` va `.zip` nima? | Arxiv fayllar | Rasmlar | Dasturlar
-? Arxivdan chiqarish nima deyiladi? | Ochish (Extract) | Kodlash | Formatlash
+? `.exe` fayl nima? | Bajariladigan dastur | Oddiy matnli hujjat | Siqilgan rasm | Video yozuvi
+? Fayl kengaytmalarini ko'rsatish nima uchun foydali? | Soxta "rasm.jpg.exe" kabi fayllarni sezish | Fayllarni kichikroq hajmga tez siqish | Papkalarni alifbo bo'yicha avtomatik nomlash | O'chirilgan fayllarni savatdan tiklash
+? `.txt` qanday fayl? | Oddiy matn | Video | Dastur | Taqdimot
+? Papkani "Ko'rinish" bo'yicha jadval shaklida ko'rish nima beradi? | Hajm, sana, turni ko'rish | Fayl mazmunini tahrirlash | Fayllarni avtomatik siqish | O'chirilgan fayllarni tiklash
+? Fayllarni sana bo'yicha saralash qayerda? | Papka oynasida ustun sarlavhasini bosib | Fayl nomini ikki marta bosib | Savatni ochib, "Tiklash" ni bosib | Papka nomini o'zgartirib
+? Fayllarni izlash? | Papka oynasidagi qidiruv maydoni | Savatdagi "Tiklash" tugmasi | Vazifalar paneli soati | Papkaning "Xossalar" oynasi
+? `.rar` va `.zip` nima? | Arxiv fayllar | Rasmlar | Dasturlar | Videolar
+? Arxivdan chiqarish nima deyiladi? | Ochish (Extract) | Siqish (Compress) | Nusxalash (Copy) | Formatlash (Format)
 
 # 3
 **Tahrirlash usullari:** kiritish rejimi (Insert) va almashtirish rejimi; Shift+Enter — qator uzilishi (xatboshisiz); Ctrl+Enter — sahifa uzilishi; Ctrl+Backspace — so'zni o'chirish.
 **Yashirin belgilarni ko'rsatish (¶)** — bo'sh joy va Enter'larni ko'rish.
-? ¶ tugmasi nimani ko'rsatadi? | Yashirin formatlash belgilarini | Rasmni | Diagrammani
-? Shift+Enter nima qiladi? | Yangi qator, lekin o'sha xatboshi ichida | Yangi sahifa | Saqlaydi
-? Ortiqcha bo'sh joylarni qanday topamiz? | ¶ yoqib ko'ramiz | Chop etib | Imkoni yo'q
-? So'zlar orasida nechta bo'sh joy bo'lishi kerak? | Bitta | Uchta | Ko'p
-? Matnni boshqa hujjatdan formatsiz joylash? | Joylash → "Faqat matn" | Ctrl+B | Ctrl+Z
-? Kursorni hujjat boshiga olib borish? | Ctrl+Home | Home | Esc
-? Belgilanganni kichik/katta harfga o'tkazish? | Shift+F3 | Ctrl+K | F1
-? Tahrirlash inglizcha? | Editing | Printing | Saving
+? ¶ tugmasi nimani ko'rsatadi? | Yashirin formatlash belgilarini | Hujjatdagi imlo xatolarini | Sahifa raqamlari va sanani | O'chirilgan matnlarni
+? Shift+Enter nima qiladi? | Yangi qator, lekin o'sha xatboshi ichida | Yangi sahifa ochib, kursorni ko'chiradi | Yangi xatboshi boshlab, raqam qo'yadi | Belgilangan qatorni butunlay o'chiradi
+? Ortiqcha bo'sh joylarni qanday topamiz? | ¶ yoqib ko'ramiz | F7 ni bosamiz | Ctrl+B ni bosamiz | Masshtabni oshiramiz
+? So'zlar orasida nechta bo'sh joy bo'lishi kerak? | Bitta | Uchta | Ko'p | Ikkita
+? Matnni boshqa hujjatdan formatsiz joylash? | Joylash → "Faqat matn" | Joylash → "Rasm sifatida" | Joylash → "Asl format" | Ctrl+V → Ctrl+B
+? Kursorni hujjat boshiga olib borish? | Ctrl+Home | Home | Esc | Ctrl+End
+? Belgilanganni kichik/katta harfga o'tkazish? | Shift+F3 | Ctrl+K | F1 | Alt+F4
+? Tahrirlash inglizcha? | Editing | Printing | Saving | Drawing
 
 # 4
 **Xatboshi parametrlari:** chekinish (birinchi qator), tekislash, qator oralig'i (1; 1,15; 1,5; 2), xatboshidan oldin/keyin interval.
 **Rasmiy hujjat:** Times New Roman 14, oraliq 1,5, eni bo'yicha tekislash, birinchi qator 1,25 sm.
-? Birinchi qator chekinishi nima? | Xatboshi boshidagi bo'sh joy | Sahifa raqami | Sarlavha
-? Rasmiy hujjat uchun qator oralig'i? | 1,5 | 3 | 0,5
-? Qator oralig'ini 2 qilsak? | Qatorlar orasi ikki baravar | Shrift kattalashadi | Matn o'chadi
-? Xatboshidan keyingi interval nima uchun? | Xatboshilarni ajratib ko'rsatish | Rang uchun | Kerak emas
-? O'ngga tekislash tugmalari? | Ctrl+R | Ctrl+L | Ctrl+E
-? Markazga tekislash? | Ctrl+E | Ctrl+R | Ctrl+J
-? Eni bo'yicha tekislash? | Ctrl+J | Ctrl+E | Ctrl+L
-? Chekinishni chizg'ich orqali o'zgartirsa bo'ladimi? | Ha, markerlarni surib | Yo'q | Faqat Paint'da
+? Birinchi qator chekinishi nima? | Xatboshi boshidagi bo'sh joy | Ikki xatboshi orasidagi masofa | Sahifaning o'ng tomondagi hoshiyasi | Harflar orasidagi masofa
+? Rasmiy hujjat uchun qator oralig'i? | 1,5 | 3 | 0,5 | 5
+? Qator oralig'ini 2 qilsak? | Qatorlar orasi ikki baravar | Harflar o'lchami ikki baravar | Matn ikki ustunga bo'linadi | Sahifa ikki nusxa bo'ladi
+? Xatboshidan keyingi interval nima uchun? | Xatboshilarni ajratib ko'rsatish | Harflarni kattaroq ko'rsatish | Matnni ikki ustunga bo'lish | Sahifa raqamini joylashtirish
+? O'ngga tekislash tugmalari? | Ctrl+R | Ctrl+L | Ctrl+E | Ctrl+J
+? Markazga tekislash? | Ctrl+E | Ctrl+R | Ctrl+J | Ctrl+L
+? Eni bo'yicha tekislash? | Ctrl+J | Ctrl+E | Ctrl+L | Ctrl+R
+? Chekinishni chizg'ich orqali o'zgartirsa bo'ladimi? | Ha, markerlarni surib | Yo'q, faqat klaviaturada | Ha, faqat jadval ichida | Yo'q, u faqat o'lchaydi
 
 # 5
 **Uslub (style)** — tayyor format to'plami: "Sarlavha 1", "Sarlavha 2", "Oddiy". Uslub o'zgarsa — hujjatdagi hamma shunday matn o'zgaradi.
 **Mundarija:** Havolalar → Mundarija — sarlavha uslublaridan avtomatik tuziladi.
-? Mundarija nimadan avtomatik yig'iladi? | Sarlavha uslublaridan | Rasmlardan | Jadvaldan
-? "Sarlavha 2" nima uchun? | Kichik bo'lim sarlavhasi | Asosiy matn | Rasm izohi
-? Uslubni o'zgartirsak nima bo'ladi? | Shu uslubdagi barcha matn o'zgaradi | Faqat bitta so'z | Hech narsa
-? Mundarija qaysi bo'limda? | Havolalar (References) | Dizayn | Maket
-? Sahifa raqamlari o'zgarsa mundarija? | "Yangilash" bosiladi | O'zi o'chadi | Qayta yoziladi
-? Navigatsiya paneli nimani ko'rsatadi? | Hujjat sarlavhalari tuzilmasini | Fayllarni | Rasmlarni
-? Uslublarning afzalligi? | Bir xil va tez formatlash | Sekinlashtiradi | Hech qanday
-? Hujjat strukturasi nima? | Bo'lim va sarlavhalar tartibi | Fayl hajmi | Shrift nomi
+? Mundarija nimadan avtomatik yig'iladi? | Sarlavha uslublaridan | Rasm izohlaridan | Qalin so'zlardan | Sahifa raqamlaridan
+? "Sarlavha 2" nima uchun? | Kichik bo'lim sarlavhasi | Hujjatning asosiy nomi | Oddiy asosiy matn | Rasm ostidagi izoh
+? Uslubni o'zgartirsak nima bo'ladi? | Shu uslubdagi barcha matn o'zgaradi | Faqat kursor turgan so'z o'zgaradi | Hujjatdagi barcha rasmlar o'zgaradi | Faqat keyingi yozilgan matn o'zgaradi
+? Mundarija qaysi bo'limda? | Havolalar (References) | Dizayn (Design) | Maket (Layout) | Ko'rib chiqish (Review)
+? Sahifa raqamlari o'zgarsa mundarija? | "Yangilash" bosiladi | Mundarija o'chib ketadi | Hujjat qayta ochiladi | Uslub almashtiriladi
+? Navigatsiya paneli nimani ko'rsatadi? | Hujjat sarlavhalari tuzilmasini | Kompyuterdagi fayllar ro'yxatini | Hujjatdagi imlo xatolarini | Matndagi shriftlar ro'yxatini
+? Uslublarning afzalligi? | Bir xil va tez formatlash | Fayl hajmini kamaytirish | Matnni tez tarjima qilish | Rasmlarni avtomatik joylash
+? Hujjat strukturasi nima? | Bo'lim va sarlavhalar tartibi | Fayl hajmi va turi | Shrift nomi va o'lchami | Sahifa o'lchami va yo'nalishi
 
 # 6
 **Yangilik maqolasi tuzilishi:** sarlavha, qisqa kirish (lid), asosiy matn, rasm va izoh, manba, sana.
 **Bezash:** 2 ta shrift, bitta asosiy rang, rasm matnga mos.
-? Yangilik maqolasining kirish qismi nima deyiladi? | Lid | Kolontitul | Legend
-? Yangilikda albatta nima bo'lishi kerak? | Manba va sana | Parol | Reklama
-? Rasm ostida nima yoziladi? | Qisqa izoh | Uzun maqola | Hech narsa
-? Yangilikni qanday tekshiramiz? | Rasmiy manbadan | Mish-mishdan | Tekshirmaymiz
-? Hujjat uchun nechta shrift yetarli? | 2 ta | 10 ta | 6 ta
-? Yangilik sarlavhasi qanday bo'lsin? | Qisqa va mazmunli | Juda uzun | Tushunarsiz
-? IT yangiligiga misol? | Yangi telefon taqdimoti | Ob-havo bashorati | Futbol natijasi
-? Ustunli matn (gazeta uslubi) qayerda? | Maket → Ustunlar | Qo'yish | Fayl
+? Yangilik maqolasining kirish qismi nima deyiladi? | Lid | Kolontitul | Legend | Mundarija
+? Yangilikda albatta nima bo'lishi kerak? | Manba va sana | Rasm va jadval | Parol va login | Reklama va havola
+? Rasm ostida nima yoziladi? | Qisqa izoh | Uzun maqola | Hech narsa | Sahifa raqami
+? Yangilikni qanday tekshiramiz? | Rasmiy manbadan | Do'stimizdan so'rab | Izohlarni o'qib | Sarlavhasiga qarab
+? Hujjat uchun nechta shrift yetarli? | 2 ta | 10 ta | 6 ta | 8 ta
+? Yangilik sarlavhasi qanday bo'lsin? | Qisqa va mazmunli | Uzun va batafsil | Sirli va noaniq | Faqat bosh harfli
+? IT yangiligiga misol? | Yangi telefon taqdimoti | Shahardagi ob-havo | Futbol o'yini natijasi | Yangi kitob do'koni
+? Ustunli matn (gazeta uslubi) qayerda? | Maket → Ustunlar | Qo'yish → Jadval | Dizayn → Hoshiya | Fayl → Ma'lumot
 
 # 7
 **Matnni o'rash turlari:** matnda (inline), kvadrat atrofida, zich, matn ortida, matn oldida, yuqori-pastda.
 **Sahifa hoshiyasi:** Dizayn → Sahifa chegaralari (chiziq yoki rasmli chegara).
-? "Matn ortida" o'rash qachon kerak? | Rasm fon bo'lganda | Hech qachon | Har doim
-? "Yuqori va pastda" o'rash nima qiladi? | Rasm yon tomonlarida matn bo'lmaydi | Rasm yo'qoladi | Matn rasm ustida
-? Rasmni aniq joyga qo'yish uchun qaysi o'rash qulay? | Kvadrat yoki zich | Matnda (inline) | Hech qaysi
-? Rasmga uslub (ramka, soya) qayerdan? | Rasm formati → Rasm uslublari | Fayl | Ko'rib chiqish
-? Hoshiya faqat birinchi sahifada bo'lishi mumkinmi? | Ha, sozlamada | Yo'q | Faqat oxirgida
-? Rasm yonidagi matn joylashuvi inglizcha? | Text wrapping | Spell check | Header
-? Rasm hujjatda "sakrab" ketsa? | O'rash turini o'zgartiramiz | Rasmni o'chiramiz | Kompyuterni o'chiramiz
-? Rasm o'lchamini aniq sm da kiritsa bo'ladimi? | Ha, Format → O'lcham | Yo'q | Faqat foizda
+? "Matn ortida" o'rash qachon kerak? | Rasm fon bo'lganda | Rasm jadval ichida bo'lsa | Rasm matnni yopsa | Rasm kichik bo'lsa
+? "Yuqori va pastda" o'rash nima qiladi? | Rasm yon tomonlarida matn bo'lmaydi | Matn rasm ustidan yozilib ketadi | Rasm matnning orqasiga o'tadi | Matn rasmning to'rt tomonidan oqadi
+? Rasmni aniq joyga qo'yish uchun qaysi o'rash qulay? | Kvadrat yoki zich | Matnda (qator ichida) | Matn ortida (fon) | Yuqori va pastda
+? Rasmga uslub (ramka, soya) qayerdan? | Rasm formati → Rasm uslublari | Maket → Sahifa maydonlari | Ko'rib chiqish → Izohlar | Bosh sahifa → Uslublar
+? Hoshiya faqat birinchi sahifada bo'lishi mumkinmi? | Ha, sozlamada | Yo'q, hech qachon | Faqat oxirgisida | Yo'q, faqat hammasida
+? Rasm yonidagi matn joylashuvi inglizcha? | Text wrapping | Spell check | Header | Page border
+? Rasm hujjatda "sakrab" ketsa? | O'rash turini o'zgartiramiz | Shrift o'lchamini oshiramiz | Sahifa raqamini o'chiramiz | Hujjat nomini o'zgartiramiz
+? Rasm o'lchamini aniq sm da kiritsa bo'ladimi? | Ha, Format → O'lcham | Yo'q, faqat sudrab bo'ladi | Yo'q, faqat foizda bo'ladi | Ha, Fayl → Chop etish
 
 # 8
 **Shakl formati:** to'ldirish, kontur, soya, aks, yorug'lik, 3D. **Tekislash:** bir nechta shaklni chapga/markazga tekislash, teng taqsimlash. **Guruhlash:** Ctrl+G.
-? Shakllarni guruhlash tugmalari (Word/PowerPoint)? | Ctrl+G | Ctrl+B | Ctrl+P
-? Shakllarni teng masofada joylash? | "Teng taqsimlash" | Guruhlash | O'chirish
-? Shaklga matn qo'shish? | Shaklni o'ng tugma → Matn qo'shish | Imkoni yo'q | Faqat rasm
-? Shaklni boshqa shaklga o'zgartirish mumkinmi? | Ha, "Shaklni o'zgartirish" | Yo'q | Faqat rangini
-? Bir xil formatni boshqa shaklga o'tkazish? | Format nusxalash (cho'tka) | Ctrl+Z | Delete
-? Strelkani ikki shakl orasida bog'lash nima deyiladi? | Ulagich (connector) | Ramka | Shrift
-? Guruhni ajratish? | Ctrl+Shift+G | Ctrl+G | Esc
-? Shakl orqa fonga o'tishi uchun? | "Orqaga olib o'tish" | "Oldinga" | O'chirish
+? Shakllarni guruhlash tugmalari (Word/PowerPoint)? | Ctrl+G | Ctrl+B | Ctrl+P | Ctrl+D
+? Shakllarni teng masofada joylash? | "Teng taqsimlash" | Guruhlash | O'chirish | "Orqaga o'tkazish"
+? Shaklga matn qo'shish? | Shaklni o'ng tugma → Matn qo'shish | Shaklni ikki marta bosish → Kontur | Shaklni o'ng tugma → Guruhlash | Shaklni belgilash → Delete
+? Shaklni boshqa shaklga o'zgartirish mumkinmi? | Ha, "Shaklni o'zgartirish" | Yo'q, faqat rangini bo'ladi | Yo'q, yangidan chizish kerak | Ha, "Shaklni guruhlash"
+? Bir xil formatni boshqa shaklga o'tkazish? | Format nusxalash (cho'tka) | Guruhlash (Group) buyrug'i | Kesish (Cut) buyrug'i | Tekislash (Align) buyrug'i
+? Strelkani ikki shakl orasida bog'lash nima deyiladi? | Ulagich (connector) | Kontur (outline) | Soya (shadow) | Hoshiya (border)
+? Guruhni ajratish? | Ctrl+Shift+G | Ctrl+G | Esc | Ctrl+Shift+S
+? Shakl orqa fonga o'tishi uchun? | "Orqaga olib o'tish" | "Oldinga olib chiqish" | "Guruhni ajratish" | "Shaklni o'zgartirish"
 
 # 9
 **E'lon/poster formulasi:** **Nima?** (IT klub), **Qachon?** (sana, vaqt), **Qayerda?** (xona), **Kim uchun?** (5–7-sinflar), **Chaqiriq** ("Ro'yxatdan o'ting!"), QR-kod.
-? E'londa "Qachon?" savoliga javob? | Sana va vaqt | Xona raqami | Klub nomi
-? Chaqiriq (call to action) misoli? | "Bugunoq yoziling!" | "IT klub" | "Xona 12"
-? E'londa QR-kod nima uchun? | Tez ro'yxatdan o'tish havolasi | Bezak | Kerak emas
-? Posterni uzoqdan o'qish uchun? | Katta, qalin sarlavha | Kichik shrift | Ko'p matn
-? Poster ranglari soni? | 2–3 ta asosiy | 15 ta | Bitta kulrang
-? Poster markazida nima bo'lishi yaxshi? | Asosiy rasm yoki sarlavha | Kichik izoh | Bo'sh joy
-? E'lon kimga mo'ljallanganini qayerda yozamiz? | "Kim uchun" qatorida | Hech qayerda | Faylda
-? Posterni tekshirishning oddiy usuli? | 3 soniyada tushunarli ekanini tekshirish | Rangini sanash | Hajmini o'lchash
+? E'londa "Qachon?" savoliga javob? | Sana va vaqt | Xona raqami | Klub nomi | Rahbar ismi
+? Chaqiriq (call to action) misoli? | "Bugunoq yoziling!" | "Klub 2020-yilda ochilgan" | "IT klub, 12-xona" | "Dars soat 15:00 da"
+? E'londa QR-kod nima uchun? | Tez ro'yxatdan o'tish havolasi | Poster rangini ajratib turish | Poster muallifini yashirish | Matn shriftini kattalashtirish
+? Posterni uzoqdan o'qish uchun? | Katta, qalin sarlavha | Ko'p va batafsil matn | Mayda, kursiv shrift | Xira, och kulrang fon
+? Poster ranglari soni? | 2–3 ta asosiy | 8–10 ta har xil | 15 tadan ko'p | Bitta och kulrang
+? Poster markazida nima bo'lishi yaxshi? | Asosiy rasm yoki sarlavha | Telefon raqami va manzil | Kichik izoh va sana | Muallif ismi va sinfi
+? E'lon kimga mo'ljallanganini qayerda yozamiz? | "Kim uchun" qatorida | "Qayerda" qatorida | "Kimdan" qatorida | Faylning nomida
+? Posterni tekshirishning oddiy usuli? | 3 soniyada tushunarli ekanini tekshirish | Nechta rang borligini sanab chiqish | Fayl hajmini boshqasiga solishtirish | Barcha so'zlarni sanab chiqish
 
 # 10
 **Auditoriya** — hujjatni kim o'qishi. Kichik bolalar — rasm ko'p, oddiy so'zlar; ota-onalar — aniq ma'lumot, rasmiy uslub; tengdoshlar — qiziqarli, zamonaviy.
 **Kontrast va o'qilishi:** to'q fon — och matn; yorqin ranglarni ko'p ishlatmang.
-? 1-sinf o'quvchilari uchun hujjat qanday? | Katta harf, rasm ko'p, sodda | Ko'p jadval | Mayda shrift
-? Ota-onalar uchun hujjatda nima muhim? | Aniq sana, vaqt, mas'ul shaxs | Mem rasmlar | Jargon so'zlar
-? Ko'rish qobiliyati past odamlar uchun? | Kattaroq shrift va yuqori kontrast | Kichik shrift | Och kulrang matn
-? Rasmiy hujjatda qaysi shrift mos? | Oddiy (Times, Arial) | Bezakli qo'lyozma | Rasmli shrift
-? Qaysi rang juftligi qiyin o'qiladi? | Sariq fonda oq | Oq fonda qora | Qora fonda oq
-? Auditoriya nima? | Hujjat mo'ljallangan odamlar | Xona | Fayl turi
-? Tengdoshlar uchun e'lon uslubi? | Qiziqarli va qisqa | Rasmiy buyruq | Juda uzun
-? Bitta hujjatni ikki auditoriyaga moslash? | Uslub va tilni o'zgartirish | Hech narsa qilmaslik | Faqat rangini
+? 1-sinf o'quvchilari uchun hujjat qanday? | Katta harf, rasm ko'p, sodda | Mayda harf, matn ko'p, rasmiy | Ko'p jadval, raqam va atamalar | Uzun abzaslar, rasmsiz
+? Ota-onalar uchun hujjatda nima muhim? | Aniq sana, vaqt, mas'ul shaxs | Hazil rasmlar va stikerlar | O'yin natijalari va ballar | Texnik atama va qisqartmalar
+? Ko'rish qobiliyati past odamlar uchun? | Kattaroq shrift va yuqori kontrast | Kichik shrift va och fon | Och kulrang matn va oq fon | Bezakli shrift va ko'p rang
+? Rasmiy hujjatda qaysi shrift mos? | Oddiy (Times, Arial) | Bezakli (qo'lyozma) | Hazil (Comic Sans) | Rasmli (Webdings)
+? Qaysi rang juftligi qiyin o'qiladi? | Sariq fonda oq | Oq fonda qora | Qora fonda oq | To'q ko'k fonda oq
+? Auditoriya nima? | Hujjat mo'ljallangan odamlar | Hujjat saqlangan papka | Hujjatni yozgan muallif | Hujjat chop etilgan qog'oz
+? Tengdoshlar uchun e'lon uslubi? | Qiziqarli va qisqa | Rasmiy va buyruqsimon | Uzun va ilmiy | Quruq va atamali
+? Bitta hujjatni ikki auditoriyaga moslash? | Uslub va tilni o'zgartirish | Fayl nomi va sanasini o'zgartirish | Faqat qog'oz o'lchamini almashtirish | Matnni o'zgarishsiz ikki marta yozish
 
 # 11
 **Ikki variant usuli:** bitta mazmun — ikki xil bezak. O'quvchilar uchun: emoji, yorqin sarlavha. Ota-onalar uchun: rasmiy til, aniq jadval (sana, vaqt, joy), aloqa telefoni.
-? Ota-onalar varag'ida aloqa ma'lumoti nima uchun? | Savol bo'lsa bog'lanish uchun | Bezak | Kerak emas
-? O'quvchilar varag'ida emoji ishlatsa bo'ladimi? | Ha, me'yorida | Yo'q | Faqat 50 ta
-? Ikkala variantda nima bir xil bo'ladi? | Asosiy ma'lumot (sana, joy) | Shrift | Rang
-? Jadval ota-onalar uchun nima uchun qulay? | Ma'lumot aniq va tartibli | Chiroyli xolos | Kerak emas
-? Variantlarni qanday nomlash? | elon_oquvchi.docx va elon_ota-ona.docx | 1 va 2 | yangi
-? Rasmiy varaqda murojaat? | "Hurmatli ota-onalar!" | "Salom bolalar!" | Murojaatsiz
-? Variantlarni solishtirish nima beradi? | Qaysi biri maqsadga mosligini ko'rish | Hech narsa | Fayl hajmini
-? Bir xabar — turli uslub: bu qanday ko'nikma? | Auditoriyaga moslash | Plagiat | Kodlash
+? Ota-onalar varag'ida aloqa ma'lumoti nima uchun? | Savol bo'lsa bog'lanish uchun | Varaq to'liq ko'rinishi uchun | Muallifni maqtash uchun | Matn uzunroq bo'lishi uchun
+? O'quvchilar varag'ida emoji ishlatsa bo'ladimi? | Ha, me'yorida | Yo'q, hech qachon | Ha, har so'zdan keyin | Faqat sarlavhasiz varaqda
+? Ikkala variantda nima bir xil bo'ladi? | Asosiy ma'lumot (sana, joy) | Sarlavha va murojaat uslubi | Shrift va ranglar | Rasmlar va emojilar
+? Jadval ota-onalar uchun nima uchun qulay? | Ma'lumot aniq va tartibli | Varaq hajmi kattaroq bo'ladi | Matnni o'qish shart bo'lmaydi | Ranglar ko'proq ishlatiladi
+? Variantlarni qanday nomlash? | elon_oquvchi.docx va elon_ota-ona.docx | elon.docx va elon(1).docx | yangi.docx va yangi2.docx | hujjat1.docx va asdf.docx
+? Rasmiy varaqda murojaat? | "Hurmatli ota-onalar!" | "Salom, do'stlar!" | "Hey, bolajonlar!" | "Diqqat, o'yinchilar!"
+? Variantlarni solishtirish nima beradi? | Qaysi biri maqsadga mosligini ko'rish | Qaysi biri uzunroq ekanini o'lchash | Fayllarning hajmini kamaytirish | Imlo xatolarini avtomatik tuzatish
+? Bir xabar — turli uslub: bu qanday ko'nikma? | Auditoriyaga moslash | Matnni shifrlash | Matnni formatlash | Matnni nusxalash
 
 # 12
 **Loyiha rejasi (SMART):** aniq, o'lchanadigan, erishiladigan, muhim, muddatli maqsad.
 **Reja:** maqsad (nima uchun), vazifalar (nima qilamiz), resurslar (nima kerak), muddat (qachon), natija (nima hosil bo'ladi).
-? Loyihaning "Qachon?" savoli nimani bildiradi? | Muddatni | Maqsadni | Resursni
-? SMART maqsadning "M" harfi? | O'lchanadigan (Measurable) | Musiqiy | Mayda
-? Vazifalar nima? | Maqsadga yetish uchun qilinadigan ishlar | Natija | Muddat
-? Resurslarga misol? | Kompyuter, vaqt, ma'lumot | Faqat pul | Hech narsa
-? "Yaxshi portfolio qilish" yaxshi maqsadmi? | Juda noaniq | Juda aniq | SMART
-? Aniqroq maqsad? | "Dekabrgacha 5 ta ishimni portfolio saytga joylash" | "Yaxshi bo'lish" | "Harakat qilish"
-? Natija nima? | Loyiha oxirida hosil bo'ladigan mahsulot | Birinchi qadam | Muammo
-? Reja nima uchun kerak? | Ishni tartibli va o'z vaqtida bajarish | Kerak emas | Vaqt yo'qotish
+? Loyihaning "Qachon?" savoli nimani bildiradi? | Muddatni | Maqsadni | Resursni | Ishtirokchini
+? SMART maqsadning "M" harfi? | O'lchanadigan (Measurable) | Mas'uliyatli (Manager) | Mavzuli (Matter) | Mashhur (Modern)
+? Vazifalar nima? | Maqsadga yetish uchun qilinadigan ishlar | Loyiha tugagach olinadigan mahsulot | Loyihani boshlash uchun sabab | Loyiha tugaydigan oxirgi sana
+? Resurslarga misol? | Kompyuter, vaqt, ma'lumot | Maqsad, sabab, muammo | Natija, baho, sertifikat | Sana, reja, sarlavha
+? "Yaxshi portfolio qilish" yaxshi maqsadmi? | Juda noaniq | O'lchasa bo'ladigan | To'liq aniq | Muddati belgilangan
+? Aniqroq maqsad? | "Dekabrgacha 5 ta ishimni portfolio saytga joylash" | "Portfoliomni eng zo'r va chiroyli qilish, hammaga yoqish" | "Imkon bo'lganda ishlarimni saytga joylab borish" | "Kelajakda juda yaxshi dasturchi bo'lib yetishish"
+? Natija nima? | Loyiha oxirida hosil bo'ladigan mahsulot | Loyiha boshida qo'yilgan savol | Loyiha uchun kerakli jihozlar | Loyihadagi vazifalar ro'yxati
+? Reja nima uchun kerak? | Ishni tartibli va o'z vaqtida bajarish | Loyiha mavzusini yashirib turish | Ishni oxirgi kunga qoldirish | Kerakli resurslarni ko'paytirish
 
 # 13
 **Raqamli portfolio** — eng yaxshi ishlaringiz to'plami: hujjatlar, rasmlar, loyihalar, sertifikatlar. Har bir ish uchun: nomi, sana, qisqa izoh (nima o'rgandingiz).
 **Format:** PDF, taqdimot yoki oddiy sayt.
-? Portfolioga qaysi ish qo'yiladi? | Eng yaxshi va tugallangan ishlar | Hamma qoralamalar | Begona ishlar
-? Har bir ish yonida nima yoziladi? | Nomi, sana va qisqa izoh | Faqat parol | Hech narsa
-? Portfolio qanday formatda bo'lishi mumkin? | PDF, taqdimot yoki sayt | Faqat qog'oz | MP3
-? Portfolio nima uchun kerak? | Yutuqlarni ko'rsatish va o'sishni kuzatish | Kerak emas | O'yin uchun
-? Portfolio titul sahifasida? | Ism, sinf, mavzu, rasm | Parol | Jadval
-? Portfolioni yangilab borish kerakmi? | Ha, yangi ishlar qo'shiladi | Yo'q | Har kuni o'chiriladi
-? Portfolioda sertifikat bo'lishi mumkinmi? | Ha | Yo'q | Faqat sport
-? "Men nimani o'rgandim" bo'limi nima beradi? | Fikrlash va o'z-o'zini baholash | Bezak | Hech narsa
+? Portfolioga qaysi ish qo'yiladi? | Eng yaxshi va tugallangan ishlar | Barcha qoralama va mashqlar | Do'stlarning eng yaxshi ishlari | Faqat eng oxirgi qilingan ish
+? Har bir ish yonida nima yoziladi? | Nomi, sana va qisqa izoh | Fayl hajmi va paroli | Kompyuter nomi va turi | Sinfdoshlarning ro'yxati
+? Portfolio qanday formatda bo'lishi mumkin? | PDF, taqdimot yoki sayt | Faqat qog'oz papkada | MP3 yoki WAV fayl | Faqat Excel jadvalda
+? Portfolio nima uchun kerak? | Yutuqlarni ko'rsatish va o'sishni kuzatish | Barcha fayllarga zaxira nusxa saqlash | Kompyuter xotirasini bo'shatish | Sinfdoshlar ishlarini baholash
+? Portfolio titul sahifasida? | Ism, sinf, mavzu, rasm | Parol, login, telefon | Mundarija, xulosa, izoh | Baholar, jadval, formula
+? Portfolioni yangilab borish kerakmi? | Ha, yangi ishlar qo'shiladi | Yo'q, bir marta tuziladi | Ha, eskilari har kuni o'chiriladi | Yo'q, faqat o'qituvchi yangilaydi
+? Portfolioda sertifikat bo'lishi mumkinmi? | Ha | Yo'q, taqiqlangan | Faqat sport uchun | Faqat asl nusxasi
+? "Men nimani o'rgandim" bo'limi nima beradi? | Fikrlash va o'z-o'zini baholash | Portfolio hajmini ko'paytirish | Ishlarni begonalardan himoyalash | Sahifalarni chiroyli bezash
 
 # 14
 **Rastr** (JPG, PNG, GIF, BMP) — piksellardan; kattalashtirsa sifat yo'qoladi. **Vektor** (SVG, AI) — chiziq va shakllar formulasidan; istalgancha kattalashtirsa ham aniq.
 **Import:** Qo'yish → Rasmlar yoki faylni hujjatga sudrab tashlash.
-? Logotipni bannerga kattalashtirish uchun qaysi format? | SVG (vektor) | JPG | GIF
-? Fotosurat qaysi turda? | Rastr | Vektor | Matn
-? SVG nimadan iborat? | Shakl va chiziq ta'riflaridan | Piksellardan | Ovozdan
-? Vektor muharririga misol? | Inkscape | Paint | Bloknot
-? Rastr rasmni juda kattalashtirsak? | Piksellar ko'rinadi (xira) | Aniqroq bo'ladi | Rang o'zgaradi
-? Rasmni hujjatga tez qo'shish? | Faylni oynaga sudrab tashlash | Imkoni yo'q | Chop etish
-? Ikonkalar uchun qaysi format qulay? | SVG yoki PNG | MP4 | DOCX
-? Rasm sifati (aniqligi) nima bilan bog'liq? | Piksellar soni (o'lcham) | Fayl nomi | Sana
+? Logotipni bannerga kattalashtirish uchun qaysi format? | SVG (vektor) | JPG (rastr) | GIF (animatsiya) | BMP (rastr)
+? Fotosurat qaysi turda? | Rastr | Vektor | Matn | Animatsiya
+? SVG nimadan iborat? | Shakl va chiziq ta'riflaridan | Rangli piksellar to'ridan | Siqilgan kadrlar ketma-ketligidan | Tovush to'lqinlari yozuvidan
+? Vektor muharririga misol? | Inkscape | Paint | Bloknot | Fotoalbom
+? Rastr rasmni juda kattalashtirsak? | Piksellar ko'rinadi (xira) | Aniqligi o'zi oshadi | Fayl nomi o'zgaradi | Vektorga aylanadi
+? Rasmni hujjatga tez qo'shish? | Faylni oynaga sudrab tashlash | Faylni savatga tashlash | Fayl nomini hujjatga yozish | Rasmni chop etib skanerlash
+? Ikonkalar uchun qaysi format qulay? | SVG yoki PNG | JPG yoki BMP | DOCX yoki PDF | MP4 yoki AVI
+? Rasm sifati (aniqligi) nima bilan bog'liq? | Piksellar soni (o'lcham) | Fayl nomi va turi | Yaratilgan sanasi | Saqlangan papkasi
 
 # 15
 **Rotate** — 90°/180°/erkin burchakka aylantirish. **Flip** — gorizontal (chap-o'ng) yoki vertikal (yuqori-past) akslantirish. **Crop** — kesish; nisbatda kesish (1:1, 16:9).
-? 16:9 nisbat qayerda ishlatiladi? | Keng ekran va video | Pasport surati | Kvadrat post
-? Kvadrat post uchun nisbat? | 1:1 | 4:3 | 16:9
-? Gorizontal akslantirishda nima almashadi? | Chap va o'ng | Yuqori va past | Ranglar
-? Matnli rasmni akslantirsak yozuv? | Teskari (o'qib bo'lmaydi) | O'zgarmaydi | Yo'qoladi
-? Ufq qiyshiq tushgan suratni tuzatish? | Kichik burchakka aylantirish | Kesish xolos | O'chirish
-? Crop'dan keyin kesilgan qismni qaytarsa bo'ladimi (saqlanmaguncha)? | Ha, Ctrl+Z | Yo'q | Faqat chop etib
-? Rotate inglizcha nima? | Aylantirish | Kesish | Akslantirish
-? Portret uchun kesish nisbati odatda? | 3:4 yoki 4:5 | 21:9 | 1:10
+? 16:9 nisbat qayerda ishlatiladi? | Keng ekran va video | Kvadrat ijtimoiy post | Pasport va guvohnoma surati | Vertikal kitob sahifasi
+? Kvadrat post uchun nisbat? | 1:1 | 4:3 | 16:9 | 3:4
+? Gorizontal akslantirishda nima almashadi? | Chap va o'ng | Yuqori va past | Ranglar | Eni va bo'yi
+? Matnli rasmni akslantirsak yozuv? | Teskari (o'qib bo'lmaydi) | Kattalashadi (aniqlashadi) | O'zgarmaydi (o'qiladi) | Tarjima qilinadi
+? Ufq qiyshiq tushgan suratni tuzatish? | Kichik burchakka aylantirish | Rasmni ko'zguda aks ettirish | Rasmni 90° ga aylantirish | Rasm hajmini kichraytirish
+? Crop'dan keyin kesilgan qismni qaytarsa bo'ladimi (saqlanmaguncha)? | Ha, Ctrl+Z | Yo'q, u butunlay ketadi | Ha, Ctrl+S | Ha, lekin faqat savatdan
+? Rotate inglizcha nima? | Aylantirish | Kesish | Akslantirish | Kattalashtirish
+? Portret uchun kesish nisbati odatda? | 3:4 yoki 4:5 | 16:9 yoki 21:9 | 1:10 yoki 2:9 | 2:1 yoki 3:1
 
 # 16
 **Piksel o'lchami:** eni × bo'yi (masalan 1280×720). **Foiz:** 50% — har tomoni yarmiga. **Proporsiyani saqlash** — eni o'zgarsa bo'yi ham mos o'zgaradi (qulf belgisi).
-? 800×600 rasmni 50% kichraytirsak? | 400×300 | 800×300 | 1600×1200
-? 1000×500 rasm eni 500 bo'lsa, proporsiya saqlansa bo'yi? | 250 | 500 | 1000
-? Proporsiya saqlanmasa nima bo'ladi? | Rasm cho'ziladi yoki siqiladi | Hech narsa | Rang o'zgaradi
-? Rasm kichraytirilsa fayl hajmi? | Odatda kamayadi | Oshadi | O'zgarmaydi
-? 200% kattalashtirish nimani bildiradi? | Har tomoni 2 baravar | 200 piksel | Yarmi
-? Kichik rasmni katta qilsa sifati? | Pasayadi | Oshadi | O'zgarmaydi
-? Rasm o'lchamini qayerda ko'ramiz? | Fayl xususiyatlarida (Properties) | Nomida | Ko'rinmaydi
-? Saytga yuklash uchun 6000×4000 suratni nima qilish kerak? | Kichraytirish | Kattalashtirish | O'zgartirmaslik
+? 800×600 rasmni 50% kichraytirsak? | 400×300 | 800×300 | 1600×1200 | 400×600
+? 1000×500 rasm eni 500 bo'lsa, proporsiya saqlansa bo'yi? | 250 | 500 | 1000 | 750
+? Proporsiya saqlanmasa nima bo'ladi? | Rasm cho'ziladi yoki siqiladi | Rasm ranglari teskari bo'ladi | Rasm chetlari kesilib qoladi | Rasm oq-qora bo'lib qoladi
+? Rasm kichraytirilsa fayl hajmi? | Odatda kamayadi | Odatda oshadi | Ikki baravar oshadi | Hech o'zgarmaydi
+? 200% kattalashtirish nimani bildiradi? | Har tomoni 2 baravar | Har tomoni 200 piksel | Har tomoni 20 baravar | Har tomoni yarmiga teng
+? Kichik rasmni katta qilsa sifati? | Pasayadi | Oshadi | O'zgarmaydi | Ikki baravar oshadi
+? Rasm o'lchamini qayerda ko'ramiz? | Fayl xususiyatlarida (Properties) | Fayl kengaytmasida (.png) | Savat oynasida (Recycle Bin) | Fayl nomining oxirida
+? Saytga yuklash uchun 6000×4000 suratni nima qilish kerak? | Kichraytirish | Kattalashtirish | O'zgartirmaslik | Nomini o'zgartirish
 
 # 17
 **4 variant mashqi:** asl rasm → 1) kesilgan; 2) aylantirilgan; 3) o'lchami kichraytirilgan; 4) akslantirilgan yoki rangi o'zgartirilgan. Har biri alohida nom bilan.
 **Qoida:** asl rasmni o'zgartirmang — nusxada ishlang.
-? Asl rasmni nima uchun saqlab qolamiz? | Xato bo'lsa qayta boshlash uchun | Kerak emas | Hajm uchun
-? Variantlar nomi misoli? | rasm_v1_kesilgan.png | 1.png | yangi.png
-? Oq-qora variant qanday hosil qilinadi? | Rang to'yinganligini 0 qilib yoki filtr bilan | Kesib | Aylantirib
-? Variantlarni solishtirish uchun qulay usul? | Yonma-yon jadvalda ko'rsatish | Hammasini o'chirish | Bittasini qoldirish
-? "Saqlash boshqacha" nima uchun kerak? | Aslini buzmay yangi fayl yaratish | Faylni o'chirish | Chop etish
-? Rasmning yorqinligini o'zgartirish qayerda? | Rasm formati → Tuzatishlar | Fayl | Maket
-? Variantlar qaysi papkada? | Loyiha papkasi ichida tartibli | Ish stolida tartibsiz | Savatda
-? Bitta rasmning bir nechta varianti nima uchun kerak? | Eng mosini tanlash uchun | Kerak emas | Joy egallash uchun
+? Asl rasmni nima uchun saqlab qolamiz? | Xato bo'lsa qayta boshlash uchun | Fayl hajmini kamaytirish uchun | Papkani to'ldirib turish uchun | Rasm nomini eslab qolish uchun
+? Variantlar nomi misoli? | rasm_v1_kesilgan.png | rasm.png (oxirgisi) | yangi_yangi_1.png | asdfgh_qwerty.png
+? Oq-qora variant qanday hosil qilinadi? | Rang to'yinganligini 0 qilib yoki filtr bilan | Rasm o'lchamini 50% ga kichraytirib | Rasmni 180° ga aylantirib yoki akslantirib | Rasm chetlarini kesib yoki ramka qo'yib
+? Variantlarni solishtirish uchun qulay usul? | Yonma-yon jadvalda ko'rsatish | Har birini alohida papkaga yashirish | Faqat fayl nomlarini o'qib chiqish | Faqat hajmlarini solishtirish
+? "Saqlash boshqacha" nima uchun kerak? | Aslini buzmay yangi fayl yaratish | Aslini o'chirib, joy bo'shatish | Rasmni internetga avtomatik yuklash | Faylni savatdan qayta tiklash
+? Rasmning yorqinligini o'zgartirish qayerda? | Rasm formati → Tuzatishlar | Fayl → Ma'lumot | Maket → Maydonlar | Ko'rinish → Masshtab
+? Variantlar qaysi papkada? | Loyiha papkasi ichida tartibli | Savatda, vaqtincha saqlanadi | Ish stolida, aralash holda | Har biri boshqa diskda
+? Bitta rasmning bir nechta varianti nima uchun kerak? | Eng mosini tanlash uchun | Kompyuter xotirasini to'ldirish uchun | Rasm sifatini oshirish uchun | Aslini yo'qotib yuborish uchun
 
 # 18
 **Versiya nazorati** — ishning bosqichlarini saqlash: `insho_v1.docx`, `insho_v2.docx`, `insho_final.docx`. **Backup (zaxira)** — boshqa joydagi nusxa.
 **Bilasizmi?** Dasturchilar versiyalarni **Git** dasturi bilan boshqaradi; har bir o'zgarish tarixi saqlanadi.
-? Versiya nazorati nima uchun kerak? | Oldingi holatga qaytish imkoni | Joy tejash | Kerak emas
-? Dasturchilar versiyalarni qaysi dastur bilan boshqaradi? | Git | Paint | Excel
-? "insho_v3" nimani bildiradi? | Inshoning 3-versiyasi | 3 ta insho | 3-sinf
-? Zaxira nusxani qayerda saqlash yaxshi? | Boshqa qurilma yoki bulutda | Xuddi shu papkada | Hech qayerda
-? Google Docs'da versiyalar tarixi bormi? | Ha | Yo'q | Faqat pullik
-? "final" so'zi nimani bildiradi? | Yakuniy versiya | Birinchi qoralama | Xato fayl
-? Har bir versiyaga sana qo'shish foydasi? | Qachon o'zgarganini bilish | Kerak emas | Fayl kattalashadi
-? 3-2-1 zaxira qoidasi? | 3 nusxa, 2 xil vosita, 1 tasi boshqa joyda | 3 ta parol | 1 ta fayl
+? Versiya nazorati nima uchun kerak? | Oldingi holatga qaytish imkoni | Fayl hajmini ikki baravar kamaytirish | Kompyuterni tezlashtirish | Matnni avtomatik tarjima qilish
+? Dasturchilar versiyalarni qaysi dastur bilan boshqaradi? | Git | Paint | Excel | Word
+? "insho_v3" nimani bildiradi? | Inshoning 3-versiyasi | Inshoning 3-sahifasi | Uchta alohida insho | 3-sinf uchun insho
+? Zaxira nusxani qayerda saqlash yaxshi? | Boshqa qurilma yoki bulutda | Xuddi shu diskdagi savatda | Xuddi shu papkaning o'zida | Faqat tezkor xotirada (RAM)
+? Google Docs'da versiyalar tarixi bormi? | Ha | Yo'q | Faqat pullik | Faqat telefonda
+? "final" so'zi nimani bildiradi? | Yakuniy versiya | Birinchi qoralama | Zaxira nusxasi | Sinov versiyasi
+? Har bir versiyaga sana qo'shish foydasi? | Qachon o'zgarganini bilish | Fayl hajmini kamaytirish | Fayl turini o'zgartirish | Muallif kimligini bilish
+? 3-2-1 zaxira qoidasi? | 3 nusxa, 2 xil vosita, 1 tasi boshqa joyda | 3 ta papka, 2 ta fayl, 1 ta parol bitta diskda | 3 kunda 1 marta, 2 ta nusxa bitta joyda | 3 ta parol, 2 ta login, 1 ta kompyuter
 
 # 19
 **Loyiha papka tizimi:** `Loyiha/01_Hujjatlar`, `02_Rasmlar`, `03_Taqdimot`, `99_Zaxira`. Raqamli prefiks — papkalar tartibli turadi.
 **Sana formati:** `2026-11-27` (yil-oy-kun) — fayllar sana bo'yicha to'g'ri saralanadi.
-? Papka nomidagi "01_" nima uchun? | Tartib bo'yicha saralash uchun | Bezak | Kerak emas
-? Qaysi sana formati to'g'ri saralanadi? | 2026-11-27 | 27.11.26 | 27 noyabr
-? Zaxira papkasini qayerga nusxalash? | Fleshka yoki bulutga | Savatga | Hech qayerga
-? Bulutli saqlash afzalligi? | Istalgan qurilmadan kirish | Internet kerak emas | Cheksiz bepul doim
-? Avtomatik zaxira nima? | Dastur o'zi muntazam nusxa oladi | Qo'lda ko'chirish | O'chirish
-? Fayllarni tartibli saqlashning foydasi? | Tez topish va yo'qotmaslik | Kerak emas | Joy oshadi
-? Jamoaviy loyihada papkani qanday ulashamiz? | Bulutda umumiy papka | Har kim alohida | Ulashmaymiz
-? Eski versiyalarni qachon o'chirish mumkin? | Loyiha tugab, final saqlangandan keyin | Darhol | Hech qachon
+? Papka nomidagi "01_" nima uchun? | Tartib bo'yicha saralash uchun | Papkani parol bilan himoyalash uchun | Papka hajmini ko'rsatish uchun | Papkadagi fayl sonini bildirish uchun
+? Qaysi sana formati to'g'ri saralanadi? | 2026-11-27 | 27.11.26 | 27 noyabr | 11-27-2026
+? Zaxira papkasini qayerga nusxalash? | Fleshka yoki bulutga | Savatga yoki RAMga | Xuddi shu papkaga | Vaqtinchalik (Temp) papkaga
+? Bulutli saqlash afzalligi? | Istalgan qurilmadan kirish | Internetsiz ham doim ishlaydi | Hajmi har doim cheksiz va bepul | Parol umuman kerak bo'lmaydi
+? Avtomatik zaxira nima? | Dastur o'zi muntazam nusxa oladi | Foydalanuvchi qo'lda ko'chiradi | Eski fayllar o'zi o'chib ketadi | Dastur faqat bir marta nusxa oladi
+? Fayllarni tartibli saqlashning foydasi? | Tez topish va yo'qotmaslik | Kompyuter ekranini kattalashtirish | Fayl turini avtomatik o'zgartirish | Internet tezligini oshirish
+? Jamoaviy loyihada papkani qanday ulashamiz? | Bulutda umumiy papka | Har kim o'z kompyuterida | Bitta fleshkada navbatma-navbat | Faqat rahbar kompyuterida
+? Eski versiyalarni qachon o'chirish mumkin? | Loyiha tugab, final saqlangandan keyin | Loyiha boshlanishidan oldin | Birinchi versiya yozilishi bilan | Final hali tayyor bo'lmaganda
 
 # 21
 **Elektron jadval:** katak (C4), satr (4), ustun (C), diapazon (B2:D6 = 3 ustun × 5 satr = 15 katak), varaq, kitob.
 **Nom maydoni** — faol katak manzili; **formula satri** — katak tarkibi.
-? B2:D6 da nechta katak? | 15 | 12 | 20
-? C3:C10 da nechta katak? | 8 | 7 | 10
-? A1:D1 qanday diapazon? | Bitta satrdagi 4 katak | 4 ta satr | Bitta katak
-? Bir nechta varaqni bir faylda saqlash mumkinmi? | Ha | Yo'q | Faqat ikkita
-? Faol katak manzili qayerda? | Nom maydonida | Holat satrida | Lentada
-? Satrni o'chirish? | Satr raqamini o'ng tugma → O'chirish | Delete xolos | Imkoni yo'q
-? Satr qo'shish? | O'ng tugma → Qo'yish | Ctrl+Z | F5
-? Juda katta jadvalda sarlavha ko'rinib turishi uchun? | Satrni qotirish (Freeze Panes) | Yashirish | O'chirish
+? B2:D6 da nechta katak? | 15 | 12 | 20 | 18
+? C3:C10 da nechta katak? | 8 | 7 | 10 | 30
+? A1:D1 qanday diapazon? | Bitta satrdagi 4 katak | Bitta ustundagi 4 katak | A dan D gacha 4 ta ustun | Faqat A1 va D1 kataklar
+? Bir nechta varaqni bir faylda saqlash mumkinmi? | Ha | Yo'q | Faqat ikkita | Faqat bo'sh varaqni
+? Faol katak manzili qayerda? | Nom maydonida | Holat satrida | Lentada | Varaq yorlig'ida
+? Satrni o'chirish? | Satr raqamini o'ng tugma → O'chirish | Satrdagi biror katakda Delete ni bosish | Satr raqamini ikki marta bosish | Satrni belgilab, Enter bosish
+? Satr qo'shish? | O'ng tugma → Qo'yish | O'ng tugma → O'chirish | O'ng tugma → Nusxalash | Ikki marta bosish
+? Juda katta jadvalda sarlavha ko'rinib turishi uchun? | Satrni qotirish (Freeze Panes) | Satrni yashirish (Hide) | Satrni birlashtirish (Merge) | Satrni saralash (Sort)
 
 # 22
 **Ma'lumot turlari:** son (o'ngga), matn (chapga), sana (25.11.2026), foiz (15%), pul (so'm). **Format:** Bosh sahifa → Son formati.
 **Xato:** son chapga tekislansa — u matn sifatida yozilgan (masalan, bo'sh joy bilan).
-? 15% qanday ma'lumot turi? | Foiz | Matn | Sana
-? Telefon raqamini boshidagi 0 yo'qolmasligi uchun? | Matn formatida yozish | Son formati | Foiz
-? Sanani sonlar bilan hisoblasa bo'ladimi? | Ha, kunlar farqini topish mumkin | Yo'q | Faqat yilni
-? Excel kasr ajratgichi (o'zbek sozlamasi)? | Vergul (3,5) | Nuqta xolos | Bo'sh joy
-? Pul formati nima qo'shadi? | Valyuta belgisi va ajratgichlar | Rasm | Rang
-? Katakda ##### ko'rinsa? | Ustun tor, kengaytirish kerak | Xato son | Virus
-? Bugungi sanani tez yozish? | Ctrl+; | Ctrl+S | Ctrl+D
-? Matn sifatida yozilgan sonni qo'shsa? | Hisobga olinmasligi mumkin | To'g'ri qo'shiladi | Ikki baravar
+? 15% qanday ma'lumot turi? | Foiz | Matn | Sana | Pul birligi
+? Telefon raqamini boshidagi 0 yo'qolmasligi uchun? | Matn formatida yozish | Son formatida yozish | Foiz formatida yozish | Sana formatida yozish
+? Sanani sonlar bilan hisoblasa bo'ladimi? | Ha, kunlar farqini topish mumkin | Yo'q, sana faqat matn sifatida saqlanadi | Ha, lekin faqat yillarni qo'shish mumkin | Yo'q, faqat 1-sanalarni hisoblaydi
+? Excel kasr ajratgichi (o'zbek sozlamasi)? | Vergul (3,5) | Ikki nuqta (3:5) | Tire belgisi (3-5) | Bo'sh joy (3 5)
+? Pul formati nima qo'shadi? | Valyuta belgisi va ajratgichlar | Foiz belgisi va kasr chizig'i | Sana va soat ko'rsatkichi | Rang va qalin shrift
+? Katakda ##### ko'rinsa? | Ustun tor, kengaytirish kerak | Son noto'g'ri, o'chirish kerak | Formula xato, qayta yozish kerak | Fayl buzilgan, yopish kerak
+? Bugungi sanani tez yozish? | Ctrl+; | Ctrl+S | Ctrl+D | Ctrl+T
+? Matn sifatida yozilgan sonni qo'shsa? | Hisobga olinmasligi mumkin | Avtomatik songa aylanib qo'shiladi | Natija doim ikki baravar chiqadi | Excel fayli yopilib qoladi
 
 # 23
 **Sinf ro'yxati jadvali:** № | Familiya | Ism | Tug'ilgan sana | To'garak. Avtoto'ldirish, chegaralar, sarlavha qalin, ustun kengligi, **filtr** qo'shish.
-? № ustunini tez to'ldirish? | 1 va 2 ni yozib, markerni tortish | Har birini qo'lda | Formula yo'q
-? Familiya bo'yicha alifbo tartibi? | Saralash A→Z | Filtr | O'chirish
-? Faqat "Robototexnika" to'garagidagilarni ko'rish? | Filtr | Saralash | Diagramma
-? Jadvalni "Jadval sifatida formatlash" nima beradi? | Tayyor uslub va filtrlar | Rasm | Hech narsa
-? Ustun kengligini matnga moslash? | Ustun chegarasini ikki marta bosish | F12 | Esc
-? Jadvalni chop etishda hammasi bir betga sig'ishi uchun? | "Bir betga sig'dirish" sozlamasi | Shriftni o'chirish | Imkoni yo'q
-? Ro'yxatda shaxsiy ma'lumotlarni kim ko'rishi kerak? | Faqat ruxsat etilganlar | Hamma | Internetdagi hamma
-? Bir xil familiyalarni topish? | Shartli formatlash → takrorlanuvchilar | O'chirish | Imkoni yo'q
+? № ustunini tez to'ldirish? | 1 va 2 ni yozib, markerni tortish | 1 ni yozib, F2 tugmasini bosish | 1 va 2 ni yozib, saralash | 1 dan boshlab hammasini qo'lda yozish
+? Familiya bo'yicha alifbo tartibi? | Saralash A→Z | Filtr | O'chirish | Birlashtirish
+? Faqat "Robototexnika" to'garagidagilarni ko'rish? | Filtr | Saralash | Diagramma | Guruhlash
+? Jadvalni "Jadval sifatida formatlash" nima beradi? | Tayyor uslub va filtrlar | Avtomatik diagramma va xulosa | Parol bilan himoyalash | Barcha formulalarni o'chirish
+? Ustun kengligini matnga moslash? | Ustun chegarasini ikki marta bosish | Ustun harfini bir marta bosish | Katakni ikki marta bosish | Satr raqamini o'ng tugma bilan bosish
+? Jadvalni chop etishda hammasi bir betga sig'ishi uchun? | "Bir betga sig'dirish" sozlamasi | "Ikki tomonlama chop etish" sozlamasi | "Tanlanganini chop etish" sozlamasi | "Sahifa raqami" sozlamasi
+? Ro'yxatda shaxsiy ma'lumotlarni kim ko'rishi kerak? | Faqat ruxsat etilganlar | Butun maktab o'quvchilari | Havolani topgan har kim | Barcha ota-onalar
+? Bir xil familiyalarni topish? | Shartli formatlash → takrorlanuvchilar | Saralash → rang bo'yicha saralash | Avtoyig'indi → takrorlar soni | Chegaralar → barcha chegaralar
 
 # 24
 **Amallar tartibi:** avval qavs, keyin * va /, so'ng + va −. `=(A1+A2)*2`. **Katak manzili** bilan formula: son o'zgarsa natija yangilanadi.
-? =2+3*4 natijasi? | 14 | 20 | 24
-? =(2+3)*4 natijasi? | 20 | 14 | 9
-? =10-4/2 natijasi? | 8 | 3 | 6
-? A1=5, B1=3 bo'lsa =A1*B1-A1? | 10 | 15 | 2
-? Darajaga ko'tarish belgisi? | ^ | ** | x
-? =2^3 natijasi? | 8 | 6 | 5
-? Formulada xato bo'lsa nima chiqadi? | #NAME? kabi xato kodi | 0 | Bo'sh
-? Formulani ko'rish uchun qaysi joy? | Formula satri | Holat satri | Varaq nomi
+? =2+3*4 natijasi? | 14 | 20 | 24 | 11
+? =(2+3)*4 natijasi? | 20 | 14 | 9 | 24
+? =10-4/2 natijasi? | 8 | 3 | 6 | 7
+? A1=5, B1=3 bo'lsa =A1*B1-A1? | 10 | 15 | 2 | 8
+? Darajaga ko'tarish belgisi? | ^ | ** | x | %
+? =2^3 natijasi? | 8 | 6 | 5 | 9
+? Formulada xato bo'lsa nima chiqadi? | #NAME? kabi xato kodi | #OK! kabi tasdiq kodi | Har doim 0 soni | "Xato" degan ovoz
+? Formulani ko'rish uchun qaysi joy? | Formula satri | Holat satri | Nom maydoni | Varaq yorlig'i
 
 # 25
 **Nisbiy manzil** (A1) — nusxalanganda o'zgaradi. **Mutlaq manzil** ($A$1) — o'zgarmaydi. **F4** — $ belgisini qo'yadi.
 **Misol:** C2 = `=B2*$F$1` (F1 — chegirma foizi), pastga tortilsa C3 = `=B3*$F$1`.
-? $A$1 qanday manzil? | Mutlaq | Nisbiy | Aralash
-? $ belgisini tez qo'yish tugmasi? | F4 | F2 | F5
-? =A1*$B$1 ni pastga nusxalasak keyingi qatorda? | =A2*$B$1 | =A2*$B$2 | =A1*$B$1
-? Kurs (1$ = 12 700 so'm) bitta katakda bo'lsa, formulada qanday manzil? | Mutlaq | Nisbiy | Farqi yo'q
-? A$1 qanday manzil? | Aralash (satr qotirilgan) | Mutlaq | Nisbiy
-? =B2+C2 ni o'ngga nusxalasak? | =C2+D2 | =B3+C3 | O'zgarmaydi
-? Nisbiy manzilning afzalligi? | Har qatorga moslashadi | Hech qachon o'zgarmaydi | Tezroq
-? Katak tahrirlash tugmasi? | F2 | F4 | F12
+? $A$1 qanday manzil? | Mutlaq | Nisbiy | Aralash | Diapazonli
+? $ belgisini tez qo'yish tugmasi? | F4 | F2 | F5 | F9
+? =A1*$B$1 ni pastga nusxalasak keyingi qatorda? | =A2*$B$1 | =A2*$B$2 | =A1*$B$1 | =A2*$C$1
+? Kurs (1$ = 12 700 so'm) bitta katakda bo'lsa, formulada qanday manzil? | Mutlaq | Nisbiy | Farqi yo'q | Diapazon (B2:B9)
+? A$1 qanday manzil? | Aralash (satr qotirilgan) | Mutlaq (hammasi qotirilgan) | Nisbiy (hech biri qotmagan) | Aralash (ustun qotirilgan)
+? =B2+C2 ni o'ngga nusxalasak? | =C2+D2 | =B3+C3 | O'zgarmaydi | =B2+C3
+? Nisbiy manzilning afzalligi? | Har qatorga moslashadi | Hamma qatorda bir xil turadi | Boshqa faylga havola qiladi | Kursni qotirib qo'yadi
+? Katak tahrirlash tugmasi? | F2 | F4 | F12 | F9
 
 # 26
 **Hisob jadvali:** Mahsulot | Narx | Miqdor | Summa (=B2*C2) | Jami (=SUM(D2:D10)). Chegirma: =D2*(1-$F$1).
-? Narx 5000, miqdor 3 bo'lsa summa? | 15000 | 5003 | 8000
-? Jami summani topish funksiyasi? | SUM | MAX | COUNT
-? 20% chegirma bilan 10 000 so'mlik mahsulot narxi? | 8000 | 2000 | 12000
-? QQS 12% qo'shilgan narx formulasi (narx A2 da)? | =A2*1,12 | =A2+12 | =A2/12
-? Mahsulotlar sonini sanash? | =COUNT(...) yoki COUNTA | =SUM | =MAX
-? Eng qimmat mahsulot narxi? | =MAX(B2:B10) | =MIN | =AVERAGE
-? Pul ustunlarini qanday formatlaymiz? | Pul (valyuta) formatida | Matn | Sana
-? Hisobda xato kamayishi uchun? | Formulalardan foydalanamiz | Qo'lda hisoblaymiz | Taxmin qilamiz
+? Narx 5000, miqdor 3 bo'lsa summa? | 15000 | 5003 | 8000 | 12500
+? Jami summani topish funksiyasi? | SUM | MAX | COUNT | AVERAGE
+? 20% chegirma bilan 10 000 so'mlik mahsulot narxi? | 8000 | 2000 | 12000 | 9800
+? QQS 12% qo'shilgan narx formulasi (narx A2 da)? | =A2*1,12 | =A2+12 | =A2/12 | =A2*0,12
+? Mahsulotlar sonini sanash? | =COUNT(...) yoki COUNTA | =SUM(...) yoki AVERAGE | =MAX(...) yoki MIN | =A1*B1 yoki A1+B1
+? Eng qimmat mahsulot narxi? | =MAX(B2:B10) | =MIN(B2:B10) | =SUM(B2:B10) | =AVERAGE(B2:B10)
+? Pul ustunlarini qanday formatlaymiz? | Pul (valyuta) formatida | Foiz (%) formatida | Sana (kun.oy) formatida | Matn (@) formatida
+? Hisobda xato kamayishi uchun? | Formulalardan foydalanamiz | Kalkulyatorda hisoblaymiz | Kataklarni birlashtiramiz | Natijani qo'lda yozamiz
 
 # 27
 **Diagramma elementlari:** sarlavha, o'qlar va ularning nomlari, legend (ranglar izohi), ma'lumot yorliqlari, to'r chiziqlari.
 **Tanlash:** solishtirish — ustunli; vaqt — chiziqli; ulush — doiraviy.
-? Sinflar bo'yicha o'quvchilar sonini solishtirish? | Ustunli | Doiraviy | Chiziqli
-? Byudjet ulushlari (ovqat, transport...) uchun? | Doiraviy | Chiziqli | Nuqtali
-? To'r chiziqlari nima uchun? | Qiymatlarni aniqroq o'qish | Bezak | Kerak emas
-? Vertikal o'q odatda nimani ko'rsatadi? | Qiymatlarni (son) | Toifalarni | Sarlavhani
-? Gorizontal o'q odatda nimani ko'rsatadi? | Toifa yoki vaqtni | Qiymatni | Legendni
-? Diagramma sarlavhasi misoli? | "5-sinflar o'rtacha bahosi" | "Diagramma 1" | Bo'sh
-? Diagrammadagi ranglar ma'nosini nima tushuntiradi? | Legend | Sarlavha | O'q
-? Chiziqli diagrammada nuqtalar qanday ulanadi? | Chiziq bilan ketma-ket | Ulanmaydi | Tasodifan
+? Sinflar bo'yicha o'quvchilar sonini solishtirish? | Ustunli | Doiraviy | Chiziqli | Nuqtali
+? Byudjet ulushlari (ovqat, transport...) uchun? | Doiraviy | Chiziqli | Nuqtali | Gistogramma
+? To'r chiziqlari nima uchun? | Qiymatlarni aniqroq o'qish | Ustunlarni ranglarga ajratish | Diagramma turini almashtirish | Jadvaldagi xatoni topish
+? Vertikal o'q odatda nimani ko'rsatadi? | Qiymatlarni (son) | Toifalarni (nomlar) | Ranglar izohini | Diagramma nomini
+? Gorizontal o'q odatda nimani ko'rsatadi? | Toifa yoki vaqtni | Son qiymatlarini | Ranglar ma'nosini | Diagramma nomini
+? Diagramma sarlavhasi misoli? | "5-sinflar o'rtacha bahosi" | "Diagramma 1 (yangi nusxa)" | "Ustunli diagramma turi" | "Excel varag'idagi jadval"
+? Diagrammadagi ranglar ma'nosini nima tushuntiradi? | Legend | Sarlavha | O'q | To'r chizig'i
+? Chiziqli diagrammada nuqtalar qanday ulanadi? | Chiziq bilan ketma-ket | Hammasi markazga ulanadi | Ustunlar bilan to'ldiriladi | Faqat birinchi va oxirgisi
 
 # 28
 **Statistik hisobot:** ma'lumot yig'ish → jadval → hisob (o'rtacha, eng katta/kichik) → diagramma → xulosa.
 **Funksiyalar:** AVERAGE, MAX, MIN, COUNT, COUNTIF (`=COUNTIF(B2:B30;">=80")` — 80 va undan yuqori ballar soni).
-? COUNTIF nima qiladi? | Shartga mos kataklarni sanaydi | Yig'adi | O'rtachani topadi
-? =COUNTIF(B2:B30;">=80") nimani sanaydi? | 80 va undan katta qiymatlar sonini | 80 dan kichiklarni | Hammasini
-? Bo'sh bo'lmagan kataklarni sanash? | COUNTA | COUNT | SUM
-? Eng past ball? | MIN | MAX | SUM
-? Hisobotning so'nggi qismi? | Xulosa va tavsiyalar | Sarlavha | Parol
-? Hisobotni Word'ga o'tkazish uchun diagrammani? | Nusxalab joylaymiz | Qayta chizamiz | Imkoni yo'q
-? Median nima? | Tartiblangan qatordagi o'rta qiymat | Yig'indi | Eng katta son
-? O'rtacha 4,2 bo'lsa bu nimani anglatadi? | Umumiy daraja "yaxshi"ga yaqin | Hamma 4,2 olgan | Hech narsa
+? COUNTIF nima qiladi? | Shartga mos kataklarni sanaydi | Shartga mos kataklarni o'chiradi | Hamma kataklarni ko'paytiradi | Eng katta katakni topadi
+? =COUNTIF(B2:B30;">=80") nimani sanaydi? | 80 va undan katta qiymatlar sonini | 80 dan kichik qiymatlar yig'indisini | 80 dan katta qiymatlar o'rtachasini | B2 dan B30 gacha hamma kataklarni
+? Bo'sh bo'lmagan kataklarni sanash? | COUNTA | COUNT | SUM | MAX
+? Eng past ball? | MIN | MAX | SUM | AVERAGE
+? Hisobotning so'nggi qismi? | Xulosa va tavsiyalar | Titul va mundarija | Jadval va diagramma | Mavzu va maqsad
+? Hisobotni Word'ga o'tkazish uchun diagrammani? | Nusxalab joylaymiz | Matnga aylantiramiz | Formulaga aylantiramiz | Qo'lda qayta chizamiz
+? Median nima? | Tartiblangan qatordagi o'rta qiymat | Barcha sonlar yig'indisining yarmi | Eng ko'p takrorlangan qiymat | Eng katta va kichik qiymat farqi
+? O'rtacha 4,2 bo'lsa bu nimani anglatadi? | Umumiy daraja "yaxshi"ga yaqin | Har bir o'quvchi aynan 4,2 olgan | Eng yuqori baho 4,2 bo'lgan | Sinfda 42 ta o'quvchi bor
 
 # 29
 **Ma'lumotlar bazasi:** **jadval** (O'quvchilar), **yozuv** (bitta o'quvchi qatori), **maydon** (Ism, Yosh), **kalit maydon** (ID — takrorlanmaydi).
 **Turlar:** matn, son, sana, mantiqiy (ha/yo'q), hisoblagich.
-? Kalit maydon qanday bo'ladi? | Har yozuvda noyob | Hamma yozuvda bir xil | Bo'sh
-? Bitta o'quvchi haqidagi satr? | Yozuv | Maydon | Jadval
-? "Tug'ilgan sana" maydoni turi? | Sana | Matn | Mantiqiy
-? "Sport bilan shug'ullanadimi?" maydoni turi? | Mantiqiy | Sana | Son
-? MBBT (ma'lumotlar bazasini boshqarish tizimi)ga misol? | Microsoft Access | Paint | Word
-? ID maydoni avtomatik raqamlansa, bu qanday tur? | Hisoblagich | Matn | Sana
-? Jadvalda bir xil ikkita yozuv bo'lsa muammo? | Chalkashlik, xato hisob | Yaxshi | Hech narsa
-? Bir nechta bog'langan jadvaldan iborat baza nima deyiladi? | Relyatsion | Rasmli | Ovozli
+? Kalit maydon qanday bo'ladi? | Har yozuvda noyob | Hamma yozuvda bir xil | Bo'sh | Faqat matnli
+? Bitta o'quvchi haqidagi satr? | Yozuv | Maydon | Jadval | Kalit
+? "Tug'ilgan sana" maydoni turi? | Sana | Matn | Mantiqiy | Son
+? "Sport bilan shug'ullanadimi?" maydoni turi? | Mantiqiy | Sana | Son | Matn
+? MBBT (ma'lumotlar bazasini boshqarish tizimi)ga misol? | Microsoft Access | Microsoft PowerPoint | Microsoft Paint | Adobe Photoshop
+? ID maydoni avtomatik raqamlansa, bu qanday tur? | Hisoblagich | Matn | Sana | Mantiqiy
+? Jadvalda bir xil ikkita yozuv bo'lsa muammo? | Chalkashlik, xato hisob | Baza tezroq ishlaydi | Kalit avtomatik o'chadi | Jadval nomi o'zgaradi
+? Bir nechta bog'langan jadvaldan iborat baza nima deyiladi? | Relyatsion | Rasmli | Ovozli | Ierarxik
 
 # 30
 **Kutubxona bazasi modeli:** Kitoblar(ID, Nomi, Muallif, Yili, Janr, Bormi). Har maydon turini to'g'ri tanlash, 10 ta yozuv kiritish.
 **Excel'da** ham oddiy baza sifatida yuritish mumkin: sarlavha + filtr.
-? "Muallif" maydoni turi? | Matn | Son | Mantiqiy
-? "Sahifalar soni" maydoni turi? | Son | Sana | Matn
-? Kitob ID nima uchun? | Har kitobni noyob aniqlash | Bezak | Kerak emas
-? Bir muallifning hamma kitoblarini topish? | Muallif maydoni bo'yicha filtr | Saralash xolos | Imkoni yo'q
-? Bazaga yozuv qo'shish nima? | Yangi qator kiritish | Ustun o'chirish | Faylni yopish
-? Janr maydoni qiymatlariga misol? | Ertak, sarguzasht, ilmiy | 2026 | Ha/Yo'q
-? Kitob berilganda "Bormi" maydoni? | "Yo'q" ga o'zgaradi | O'chadi | O'zgarmaydi
-? Bazani yuritishda nima muhim? | Ma'lumot aniq va yangilangan bo'lishi | Rangli bo'lishi | Ko'p bo'sh joy
+? "Muallif" maydoni turi? | Matn | Son | Mantiqiy | Sana
+? "Sahifalar soni" maydoni turi? | Son | Sana | Matn | Mantiqiy
+? Kitob ID nima uchun? | Har kitobni noyob aniqlash | Kitob narxini hisoblash | Kitob janrini ko'rsatish | Kitob muallifini yozish
+? Bir muallifning hamma kitoblarini topish? | Muallif maydoni bo'yicha filtr | Yili maydoni bo'yicha saralash | ID maydoni bo'yicha filtr | Janr maydoni bo'yicha guruhlash
+? Bazaga yozuv qo'shish nima? | Yangi qator kiritish | Yangi ustun kiritish | Yangi jadval nomlash | Eski qatorni tahrirlash
+? Janr maydoni qiymatlariga misol? | Ertak, sarguzasht, ilmiy | 2019, 2022, 2026 | Ha, yo'q, ha | 120 bet, 300 bet
+? Kitob berilganda "Bormi" maydoni? | "Yo'q" ga o'zgaradi | "Ha" ga o'zgaradi | Sana bilan almashadi | O'zgarmay qoladi
+? Bazani yuritishda nima muhim? | Ma'lumot aniq va yangilangan bo'lishi | Jadval ranglarining chiroyli bo'lishi | Maydon nomlarining uzun bo'lishi | Bir yozuvning bir necha marta kiritilishi
 
 # 31
 **So'rov (query)** — bazadan shartga mos yozuvlarni tanlash. Taqqoslash: `=`, `<>` (teng emas), `>`, `<`, `>=`, `<=`.
 **Misol:** Janr = "Ertak"; Yili >= 2020.
-? "Teng emas" belgisi? | <> | >= | ==
-? "Yili 2020 va undan keyin" sharti? | >= 2020 | > 2020 | = 2020
-? Query nima qaytaradi? | Shartga mos yozuvlarni | Hamma yozuvlarni o'chiradi | Rasm
-? "Janr = Ertak" qaysi yozuvlarni topadi? | Faqat ertaklarni | Ertak bo'lmaganlarni | Hammasini
-? Query asl ma'lumotni o'zgartiradimi? | Yo'q, faqat tanlab ko'rsatadi | Ha, o'chiradi | Ha, ko'paytiradi
-? Ma'lumotlar bazasi so'rovlari tili? | SQL | HTML | CSS
-? "Yoshi < 12" shartiga 12 yoshli mos keladimi? | Yo'q | Ha | Ba'zan
-? Excel'da query o'rniga nima ishlatiladi? | Filtr | Diagramma | Formatlash
+? "Teng emas" belgisi? | <> | >= | == | =<
+? "Yili 2020 va undan keyin" sharti? | >= 2020 | > 2020 | = 2020 | <= 2020
+? Query nima qaytaradi? | Shartga mos yozuvlarni | Hamma yozuvlarni o'chirib | Faqat jadval nomini | Shartga mos kelmaganlarni
+? "Janr = Ertak" qaysi yozuvlarni topadi? | Faqat ertaklarni | Ertakdan boshqa hammasini | Faqat birinchi yozuvni | Janri yozilmaganlarni
+? Query asl ma'lumotni o'zgartiradimi? | Yo'q, faqat tanlab ko'rsatadi | Ha, mos yozuvlarni o'chiradi | Ha, yozuvlar tartibini buzadi | Yo'q, lekin yangi jadvalni almashtiradi
+? Ma'lumotlar bazasi so'rovlari tili? | SQL | HTML | CSS | XML
+? "Yoshi < 12" shartiga 12 yoshli mos keladimi? | Yo'q | Ha | Ba'zan | Faqat OR bilan
+? Excel'da query o'rniga nima ishlatiladi? | Filtr | Diagramma | Formatlash | Chegaralar
 
 # 32
 **AND (va)** — ikkala shart ham bajarilishi kerak (natija torayadi). **OR (yoki)** — kamida bittasi (natija kengayadi).
 **Misol:** Yoshi > 11 AND Baho >= 4.
-? OR da qachon yozuv tanlanadi? | Kamida bitta shart bajarilsa | Ikkala shart bajarilsa xolos | Hech qachon
-? Natijani kengaytiradigan operator? | OR | AND | NOT
-? Yoshi=12, Baho=3. "Yoshi>11 AND Baho>=4"? | Mos emas | Mos | Xato
-? Yoshi=12, Baho=3. "Yoshi>11 OR Baho>=4"? | Mos | Mos emas | Xato
-? NOT nima qiladi? | Shartni inkor qiladi | Qo'shadi | Ko'paytiradi
-? "Ball 70 dan 90 gacha" qanday yoziladi? | Ball>=70 AND Ball<=90 | Ball>=70 OR Ball<=90 | Ball=80
-? AND inglizcha so'z, o'zbekcha? | Va | Yoki | Emas
-? Ikki shartli filtr Excel'da qayerda? | Filtr → Maxsus filtr (Custom) | Fayl | Ko'rinish
+? OR da qachon yozuv tanlanadi? | Kamida bitta shart bajarilsa | Faqat ikkala shart bajarilsa | Hech bir shart bajarilmasa | Faqat birinchi shart bajarilsa
+? Natijani kengaytiradigan operator? | OR | AND | NOT | Hech qaysi
+? Yoshi=12, Baho=3. "Yoshi>11 AND Baho>=4"? | Mos emas | Mos | Xato | Faqat birinchisi mos
+? Yoshi=12, Baho=3. "Yoshi>11 OR Baho>=4"? | Mos | Mos emas | Xato | Aniqlab bo'lmaydi
+? NOT nima qiladi? | Shartni inkor qiladi | Shartlarni birlashtiradi | Shartni takrorlaydi | Shartni saralaydi
+? "Ball 70 dan 90 gacha" qanday yoziladi? | Ball>=70 AND Ball<=90 | Ball>=70 OR Ball<=90 | Ball<=70 AND Ball>=90 | NOT Ball=70 AND Ball=90
+? AND inglizcha so'z, o'zbekcha? | Va | Yoki | Emas | Agar
+? Ikki shartli filtr Excel'da qayerda? | Filtr → Maxsus filtr (Custom) | Saralash → Kattadan kichikka | Formula → Avtoyig'indi (Sum) | Ko'rinish → Satrni qotirish
 
 # 33
 **Excel'da 2 shartli filtr:** ustun filtri → "Son filtrlari" → "Katta" / "Orasida"; ikkinchi ustunda ham filtr — ikkala ustun filtri birga ishlaydi (AND).
-? Ikki ustunda filtr qo'yilsa ular qanday birlashadi? | AND (ikkalasi ham) | OR | Faqat birinchisi
-? "Orasida" (between) filtri nima? | Ikki qiymat oralig'idagilar | Teng emas | Bo'sh kataklar
-? Filtrni olib tashlash? | Filtr belgisi → "Filtrni tozalash" | Ma'lumotni o'chirish | Faylni yopish
-? Filtrlangan qatorlar o'chib ketadimi? | Yo'q, vaqtincha yashiriladi | Ha | Ba'zan
-? Filtr natijasini boshqa varaqqa nusxalash? | Ko'rinadigan kataklarni nusxalab joylash | Imkoni yo'q | Chop etib
-? Matn filtri "... bilan boshlanadi" misoli? | "A" bilan boshlanuvchi ismlar | Raqamlar | Ranglar
-? Rang bo'yicha filtrlash mumkinmi? | Ha | Yo'q | Faqat qizil
-? Filtr qo'yilgan ustun qanday belgilanadi? | Voronka belgisi | Yulduzcha | Rangsiz
+? Ikki ustunda filtr qo'yilsa ular qanday birlashadi? | AND (ikkalasi ham) | OR (kamida bittasi) | NOT (hech qaysisi) | Faqat birinchisi ishlaydi
+? "Orasida" (between) filtri nima? | Ikki qiymat oralig'idagilar | Eng katta 10 ta qiymat | Berilgan songa teng emaslar | O'rtachadan yuqorilari
+? Filtrni olib tashlash? | Filtr belgisi → "Filtrni tozalash" | Saralash belgisi → "A dan Z gacha" | Satr raqami → "O'chirish" | Varaq yorlig'i → "Yashirish"
+? Filtrlangan qatorlar o'chib ketadimi? | Yo'q, vaqtincha yashiriladi | Ha, butunlay o'chadi | Yo'q, oxiriga ko'chadi | Ha, savatga tushadi
+? Filtr natijasini boshqa varaqqa nusxalash? | Ko'rinadigan kataklarni nusxalab joylash | Butun varaqni nomini o'zgartirib saqlash | Filtrni o'chirib, hammasini nusxalash | Yashirin qatorlarni belgilab, o'chirish
+? Matn filtri "... bilan boshlanadi" misoli? | "A" bilan boshlanuvchi ismlar | 80 dan katta barcha ballar | Sariq rangdagi barcha kataklar | "A" bilan tugaydigan ismlar
+? Rang bo'yicha filtrlash mumkinmi? | Ha | Yo'q | Faqat qizil | Faqat sonli ustunda
+? Filtr qo'yilgan ustun qanday belgilanadi? | Voronka belgisi | Yulduzcha belgisi | Yig'indi (Σ) | Qulf belgisi

@@ -57,16 +57,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <p>AI ning "super kuchlari": ko'radi (rasmni taniydi), eshitadi (nutqni tushunadi), o'qiydi va yozadi (matn bilan ishlaydi), bashorat qiladi (keyin nima bo'lishini taxmin qiladi).</p>
 <p>Muhim: AI tirik emas, his-tuyg'usi yo'q. U juda ko'p misollardan naqsh (qonuniyat) topadigan aqlli dastur, xolos.</p>`,
   quiz: [
-    Q(`AI qaysi so'zlarning qisqartmasi?`, `Artificial Intelligence`, [`Apple Internet`, `Auto Information`], `Sun'iy intellekt.`),
-    Q(`"Sun'iy" so'zi nimani bildiradi?`, `Odam yasagan`, [`Tabiiy`, `Tez`], `Tabiatda o'zi paydo bo'lmagan.`),
-    Q(`Qaysi biri AI ga misol?`, `Yuzni tanib qulfni ochadigan telefon`, [`Oddiy chiroq o'chirgichi`, `Qog'oz kalkulyator`], `Yuzni tanish o'rganish orqali ishlaydi.`),
-    Q(`Kalkulyator nega AI emas?`, `U o'rganmaydi, faqat tayyor qoidani bajaradi`, [`U juda kichik`, `Unda tugma bor`], `Qoida doim bir xil.`),
-    Q(`AI qanday o'rganadi?`, `Ko'p misollardan`, [`Uxlab`, `Ovqat yeb`], `Misollardan naqsh topadi.`),
-    Q(`AI ning his-tuyg'usi bormi?`, `Yo'q, u dastur`, [`Ha, xursand bo'ladi`, `Faqat kechasi`], `U tirik emas.`),
-    Q(`YouTube tavsiyalari nimaga asoslanadi?`, `Siz ko'rgan videolarga`, [`Tasodifga, hech narsaga qaramaydi`, `Ob-havoga`], `AI sizning qiziqishingizni o'rganadi.`),
-    Q(`AI ning "super kuchlari"dan biri?`, `Rasmni tanish`, [`Uchish`, `Ko'rinmas bo'lish`], `Ko'rish, eshitish, o'qish, bashorat.`),
-    Q(`Naqsh (qonuniyat) nima?`, `Takrorlanadigan o'xshashlik`, [`Rasm chizish`, `Kompyuter qismi`], `Masalan: mushuklarning hammasida mo'ylov bor.`),
-    Q(`"Intellekt" so'zining ma'nosi?`, `Aql`, [`Kompyuter`, `Internet`], `Intellekt: aql, fahm.`)
+    Q(`AI qaysi so'zlarning qisqartmasi?`, `Artificial Intelligence`, [`Automatic Internet`, `Advanced Information`, `Active Interface`], `Sun'iy intellekt.`),
+    Q(`"Sun'iy" so'zi nimani bildiradi?`, `Odam yasagan`, [`Tabiiy`, `Zamonaviy`, `Kuchli`], `Tabiatda o'zi paydo bo'lmagan.`),
+    Q(`Qaysi biri AI ga misol?`, `Yuzni tanib qulfni ochadigan telefon`, [`Tugma bilan yonadigan oddiy chiroq`, `Sonlarni qo'shadigan kalkulyator`, `Vaqtni ko'rsatadigan devor soati`], `Yuzni tanish o'rganish orqali ishlaydi.`),
+    Q(`Kalkulyator nega AI emas?`, `U o'rganmaydi, faqat tayyor qoidani bajaradi`, [`U juda kichik, xotirasi yetmaydi`, `Unda ekran bor, lekin kamera yo'q`, `U faqat son bilan ishlaydi, matn bilan emas`], `Qoida doim bir xil.`),
+    Q(`AI qanday o'rganadi?`, `Ko'p misollardan`, [`Bitta qoidadan`, `Foydalanuvchi buyrug'idan`, `Internet tezligidan`], `Misollardan naqsh topadi.`),
+    Q(`AI ning his-tuyg'usi bormi?`, `Yo'q, u dastur`, [`Ha, biz kabi xafa bo'ladi`, `Ha, lekin yashiradi`, `Yo'q, hali yosh`], `U tirik emas.`),
+    Q(`YouTube tavsiyalari nimaga asoslanadi?`, `Siz ko'rgan videolarga`, [`Kanal egasining xohishiga`, `Telefoningiz rangiga`, `Tasodifiy tanlovga`], `AI sizning qiziqishingizni o'rganadi.`),
+    Q(`AI ning "super kuchlari"dan biri?`, `Rasmni tanish`, [`His qilish`, `Orzu qilish`, `Charchash`], `Ko'rish, eshitish, o'qish, bashorat.`),
+    Q(`Naqsh (qonuniyat) nima?`, `Takrorlanadigan o'xshashlik`, [`Tasodifiy, aralash belgilar`, `Bir marta uchragan xato`, `Kompyuterning xotirasi`], `Masalan: mushuklarning hammasida mo'ylov bor.`),
+    Q(`"Intellekt" so'zining ma'nosi?`, `Aql`, [`Kompyuter`, `Internet`, `Robot`], `Intellekt: aql, fahm.`)
   ],
   prac: { type: 'lab', task: `Har bir narsa uchun tanlang: u <b>AI</b> bilan ishlaydimi yoki <b>oddiy dastur/qurilma</b>mi? Keyin "Tekshirish" ni bosing.`,
     lab: sorter([
@@ -89,16 +89,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <ul><li>📸 <b>Kamera</b>: yuzni topib, fokusni to'g'rilaydi.</li><li>🎵 <b>Musiqa ilovalari</b>: sizga yoqadigan qo'shiqlarni taklif qiladi.</li><li>🗺️ <b>Xarita</b>: tirbandlikni bashorat qilib, tez yo'lni topadi.</li><li>🚗 <b>O'zi yuradigan mashina</b>: yo'lni, odamlarni va svetoforni "ko'radi".</li><li>🏥 <b>Shifoxona</b>: rentgen rasmlarida kasallik belgilarini topishga yordam beradi.</li><li>🌾 <b>Qishloq xo'jaligi</b>: dron rasmlaridan qaysi o'simlik kasal ekanini aniqlaydi.</li><li>📚 <b>Ta'lim</b>: savollarga tushuntirish beradi, tarjima qiladi.</li></ul>
 <p>AI ning asosiy vazifalari bir nechta: <b>tanish</b> (bu nima?), <b>bashorat qilish</b> (keyin nima bo'ladi?), <b>tavsiya qilish</b> (sizga nima yoqadi?) va <b>yaratish</b> (yangi matn yoki rasm).</p>`,
   quiz: [
-    Q(`Xarita ilovasida AI nima qiladi?`, `Tirbandlikni bashorat qilib yo'l topadi`, [`Ko'chalarni bo'yaydi`, `Mashinani yuvadi`], `Bashorat.`),
-    Q(`Musiqa ilovasidagi AI?`, `Yoqadigan qo'shiqlarni tavsiya qiladi`, [`Qo'shiqni o'chiradi`, `Telefonni zaryadlaydi`], `Tavsiya.`),
-    Q(`Shifoxonada AI nimaga yordam beradi?`, `Rentgen rasmlarini tahlil qilishga`, [`Ovqat pishirishga`, `Pol yuvishga`], `Tasvirni tanish.`),
-    Q(`O'zi yuradigan mashina nimani "ko'radi"?`, `Yo'l, odamlar, svetofor`, [`Faqat radioni`, `Hech narsani`], `Kompyuter ko'rishi.`),
-    Q(`"Keyin nima bo'ladi?" savoliga javob beruvchi vazifa?`, `Bashorat`, [`Tanish`, `Bo'yash`], `Prognoz.`),
-    Q(`"Bu nima?" vazifasi?`, `Tanish`, [`Yaratish`, `Tavsiya`], `Masalan: rasmda mushuk.`),
-    Q(`Yangi rasm yoki matn yaratish?`, `Generativ AI`, [`Kalkulyator`, `Fonar`], `Generativ: yaratuvchi.`),
-    Q(`Dron va AI qishloq xo'jaligida?`, `Kasal o'simliklarni aniqlaydi`, [`Sigir boqadi`, `Yomg'ir yog'diradi`], `Rasm tahlili.`),
-    Q(`Kamera yuzni topishi qaysi vazifa?`, `Tanish`, [`Bashorat`, `Tavsiya`], `Yuzni aniqlash.`),
-    Q(`AI faqat telefonda bormi?`, `Yo'q, ko'p sohalarda`, [`Ha`, `Faqat o'yinlarda`], `Tibbiyot, transport, ta'lim...`)
+    Q(`Xarita ilovasida AI nima qiladi?`, `Tirbandlikni bashorat qilib yo'l topadi`, [`Ko'chalarning nomini o'zi o'zgartiradi`, `Haydovchining o'rniga jarima to'laydi`, `Mashinaning benzinini hisoblab quyadi`], `Bashorat.`),
+    Q(`Musiqa ilovasidagi AI?`, `Yoqadigan qo'shiqlarni tavsiya qiladi`, [`Qo'shiq ovozini balandlatadi`, `Qo'shiqni telefonga yuklab beradi`, `Qo'shiqning muallifini o'zgartiradi`], `Tavsiya.`),
+    Q(`Shifoxonada AI nimaga yordam beradi?`, `Rentgen rasmlarini tahlil qilishga`, [`Bemorlarni navbatsiz qabul qilishga`, `Shifokor o'rniga davolashga`, `Xonalarni isitib turishga`], `Tasvirni tanish.`),
+    Q(`O'zi yuradigan mashina nimani "ko'radi"?`, `Yo'l, odamlar, svetofor`, [`Faqat bosib o'tgan yo'lini`, `Faqat oldidagi mashinani`, `Haydovchining fikrini`], `Kompyuter ko'rishi.`),
+    Q(`"Keyin nima bo'ladi?" savoliga javob beruvchi vazifa?`, `Bashorat`, [`Tanish`, `Bo'yash`, `Tavsiya`], `Prognoz.`),
+    Q(`"Bu nima?" vazifasi?`, `Tanish`, [`Yaratish`, `Tavsiya`, `Bashorat`], `Masalan: rasmda mushuk.`),
+    Q(`Yangi rasm yoki matn yaratish?`, `Generativ AI`, [`Tavsiya AI`, `Tanuvchi AI`, `Kalkulyator`], `Generativ: yaratuvchi.`),
+    Q(`Dron va AI qishloq xo'jaligida?`, `Kasal o'simliklarni aniqlaydi`, [`Bulutlarni ko'paytirib beradi`, `Hosilni bozorda sotadi`, `Yerni o'zi haydaydi`], `Rasm tahlili.`),
+    Q(`Kamera yuzni topishi qaysi vazifa?`, `Tanish`, [`Bashorat`, `Tavsiya`, `Yaratish`], `Yuzni aniqlash.`),
+    Q(`AI faqat telefonda bormi?`, `Yo'q, ko'p sohalarda`, [`Ha, faqat telefonda`, `Yo'q, faqat robotlarda`, `Ha, u boshqa joyda ishlamaydi`], `Tibbiyot, transport, ta'lim...`)
   ],
   prac: { type: 'lab', task: `Har bir joy uchun AI u yerda <b>nima qilishini</b> tanlang.`,
     lab: matcher([
@@ -119,16 +119,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <ul><li>❓ Uchadimi? → <b>Ha</b>: qush 🐦</li><li>❓ <b>Yo'q</b> bo'lsa: Suvda suzadimi? → <b>Ha</b>: baliq 🐟</li><li>❓ <b>Yo'q</b> bo'lsa: Oyog'i bormi? → <b>Ha</b>: it 🐕, <b>Yo'q</b>: ilon 🐍</li></ul>
 <p>Muammo: dunyo juda murakkab. Mushukni rasmdan tanish uchun hamma qoidani yozib bo'lmaydi (mushuk yotgan, yugurgan, qorong'ida...). Shuning uchun olimlar kompyuterga qoidani <b>o'zi topishni</b> o'rgatishdi. Bu <b>mashinali o'qitish</b> (machine learning) deyiladi. Keyingi darslarda shuni ko'ramiz.</p>`,
   quiz: [
-    Q(`Oddiy dastur nima bilan ishlaydi?`, `Odam yozgan qoidalar bilan`, [`O'zi o'ylab topgan qoidalar bilan`, `Hech narsasiz`], `Dasturchi yozadi.`),
-    Q(`Qaror daraxti nima?`, `Ha/Yo'q savollar zanjiri`, [`Haqiqiy daraxt`, `Rasm chizish dasturi`], `Savollar orqali qaror.`),
-    Q(`"Agar qizil bo'lsa, to'xta" bu?`, `Qoida`, [`Rasm`, `Ma'lumot bazasi`], `Agar-unda.`),
-    Q(`Daraxtda "Uchadimi?" → Ha. Javob?`, `Qush`, [`Baliq`, `Ilon`], `Uchadigan hayvon.`),
-    Q(`Uchmaydi, suvda suzadi. Kim?`, `Baliq`, [`Qush`, `It`], `Ikkinchi savol.`),
-    Q(`Uchmaydi, suzmaydi, oyog'i yo'q?`, `Ilon`, [`It`, `Qush`], `Oxirgi barg.`),
-    Q(`Nega hamma narsaga qoida yozib bo'lmaydi?`, `Dunyo juda murakkab`, [`Kompyuter qoidani yoqtirmaydi`, `Qoidalar taqiqlangan`], `Holatlar cheksiz ko'p.`),
-    Q(`Qoidani o'zi topadigan dastur nima deyiladi?`, `Mashinali o'qitish`, [`Kalkulyator`, `Brauzer`], `Machine learning.`),
-    Q(`Qaror daraxtida har bir savolning nechta javobi bor?`, `Ikkita: Ha yoki Yo'q`, [`O'nta`, `Bitta`], `Ikkilik savol.`),
-    Q(`Daraxtning oxiridagi javoblar nima deyiladi?`, `Barglar (natija)`, [`Ildiz`, `Shox`], `Yakuniy qaror.`)
+    Q(`Oddiy dastur nima bilan ishlaydi?`, `Odam yozgan qoidalar bilan`, [`O'zi o'ylab topgan qoidalar bilan`, `Misollardan topgan qoidalar bilan`, `Tasodifiy tanlangan qoidalar bilan`], `Dasturchi yozadi.`),
+    Q(`Qaror daraxti nima?`, `Ha/Yo'q savollar zanjiri`, [`Neyronlar va og'irliklar tarmog'i`, `Rasmlar to'plami`, `Misollar jadvali`], `Savollar orqali qaror.`),
+    Q(`"Agar qizil bo'lsa, to'xta" bu?`, `Qoida`, [`Rasm`, `Ma'lumot bazasi`, `Bashorat`], `Agar-unda.`),
+    Q(`Daraxtda "Uchadimi?" → Ha. Javob?`, `Qush`, [`Baliq`, `Ilon`, `It`], `Uchadigan hayvon.`),
+    Q(`Uchmaydi, suvda suzadi. Kim?`, `Baliq`, [`Qush`, `It`, `Ilon`], `Ikkinchi savol.`),
+    Q(`Uchmaydi, suzmaydi, oyog'i yo'q?`, `Ilon`, [`It`, `Qush`, `Baliq`], `Oxirgi barg.`),
+    Q(`Nega hamma narsaga qoida yozib bo'lmaydi?`, `Dunyo juda murakkab`, [`Qoidalar xotiraga sig'maydi`, `Kompyuter tez o'chadi`, `Qoidalarni o'qib bo'lmaydi`], `Holatlar cheksiz ko'p.`),
+    Q(`Qoidani o'zi topadigan dastur nima deyiladi?`, `Mashinali o'qitish`, [`Oddiy dasturlash`, `Kompyuter ko'rishi`, `Qaror qabul qilish`], `Machine learning.`),
+    Q(`Qaror daraxtida har bir savolning nechta javobi bor?`, `Ikkita: Ha yoki Yo'q`, [`Bitta: faqat Ha`, `Uchta: Ha, Yo'q, Balki`, `Har safar har xil`], `Ikkilik savol.`),
+    Q(`Daraxtning oxiridagi javoblar nima deyiladi?`, `Barglar (natija)`, [`Ildizlar (savol)`, `Shoxlar (yo'l)`, `Tugunlar (shart)`], `Yakuniy qaror.`)
   ],
   prac: { type: 'lab', task: `Qaror daraxtini to'ldiring: savollar va javoblarni shunday tanlangki, 4 ta hayvonning har biri <b>o'z</b> bargiga tushsin.`,
     lab: (host, done) => {
@@ -162,16 +162,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <ol><li><b>Ko'p</b>: 3 ta rasmdan o'rganib bo'lmaydi, minglab kerak.</li><li><b>To'g'ri</b>: mushuk rasmiga "it" deb yozilsa, AI chalkashadi.</li><li><b>Har xil</b>: faqat oq mushuklarni ko'rsatsangiz, AI qora mushukni tanimaydi.</li></ol>
 <div class="note">Dasturchilar aytadi: "Yomon ma'lumot kirsa, yomon natija chiqadi".</div>`,
   quiz: [
-    Q(`AI nimadan o'rganadi?`, `Ma'lumotdan (misollardan)`, [`Havodan`, `Elektrdan`], `Data.`),
-    Q(`Yorliq (label) nima?`, `Misolning to'g'ri javobi`, [`Kompyuter nomi`, `Rasm rangi`], `"Bu mushuk".`),
-    Q(`Ma'lumotga misol?`, `Rasmlar, matnlar, ovozlar`, [`Faqat sonlar`, `Faqat videolar`], `Hammasi ma'lumot.`),
-    Q(`Mushuk rasmiga "it" yorlig'i qo'yilsa?`, `AI chalkashadi`, [`AI tezlashadi`, `Hech narsa bo'lmaydi`], `Xato ma'lumot.`),
-    Q(`Faqat oq mushuklardan o'rgangan AI?`, `Qora mushukni tanimasligi mumkin`, [`Hamma mushukni taniydi`, `It bo'lib qoladi`], `Ma'lumot har xil bo'lishi kerak.`),
-    Q(`Yaxshi ma'lumot qanday?`, `Ko'p, to'g'ri, har xil`, [`Kam va bir xil`, `Faqat bitta rasm`], `Uch qoida.`),
-    Q(`"Yomon ma'lumot kirsa..."`, `yomon natija chiqadi`, [`yaxshi natija chiqadi`, `kompyuter o'chadi`], `Garbage in, garbage out.`),
-    Q(`Yorliqlarni kim qo'yadi?`, `Ko'pincha odamlar`, [`Quyosh`, `Printer`], `Ma'lumotni belgilash ishi.`),
-    Q(`AI ni o'rgatish uchun nechta misol kerak?`, `Ko'p (minglab)`, [`1 ta`, `3 ta`], `Qancha ko'p bo'lsa, shuncha yaxshi.`),
-    Q(`Bola va AI o'rganishining o'xshashligi?`, `Ikkalasi ham ko'p misol ko'rib o'rganadi`, [`O'xshashligi yo'q`, `Ikkalasi ham uxlaydi`], `Misollar orqali.`)
+    Q(`AI nimadan o'rganadi?`, `Ma'lumotdan (misollardan)`, [`Dasturchining kayfiyatidan`, `Kompyuterning tezligidan`, `Ekranning o'lchamidan`], `Data.`),
+    Q(`Yorliq (label) nima?`, `Misolning to'g'ri javobi`, [`Misolning tartib raqami`, `Misolning fayl nomi`, `Misoldagi xato`], `"Bu mushuk".`),
+    Q(`Ma'lumotga misol?`, `Rasmlar, matnlar, ovozlar`, [`Klaviatura, sichqoncha, ekran`, `Qoida, buyruq, dastur`, `Protsessor, xotira, disk`], `Hammasi ma'lumot.`),
+    Q(`Mushuk rasmiga "it" yorlig'i qo'yilsa?`, `AI chalkashadi`, [`AI tezlashadi`, `Hech narsa bo'lmaydi`, `AI o'zi tuzatadi`], `Xato ma'lumot.`),
+    Q(`Faqat oq mushuklardan o'rgangan AI?`, `Qora mushukni tanimasligi mumkin`, [`Hamma mushukni bir xil yaxshi taniydi`, `Faqat itlarni taniy boshlaydi`, `Oq rangni umuman ko'rmaydi`], `Ma'lumot har xil bo'lishi kerak.`),
+    Q(`Yaxshi ma'lumot qanday?`, `Ko'p, to'g'ri, har xil`, [`Ko'p, lekin bir xil`, `Kam, lekin chiroyli`, `Tez yig'ilgan, tekshirilmagan`], `Uch qoida.`),
+    Q(`"Yomon ma'lumot kirsa..."`, `yomon natija chiqadi`, [`natija doim to'g'ri bo'ladi`, `AI uni o'zi tuzatadi`, `AI tezroq o'rganadi`], `Garbage in, garbage out.`),
+    Q(`Yorliqlarni kim qo'yadi?`, `Ko'pincha odamlar`, [`Quyosh`, `Printer`, `Foydalanuvchi telefoni`], `Ma'lumotni belgilash ishi.`),
+    Q(`AI ni o'rgatish uchun nechta misol kerak?`, `Ko'p (minglab)`, [`1 ta`, `3 ta`, `Bitta yaxshisi`], `Qancha ko'p bo'lsa, shuncha yaxshi.`),
+    Q(`Bola va AI o'rganishining o'xshashligi?`, `Ikkalasi ham ko'p misol ko'rib o'rganadi`, [`Ikkalasi ham faqat qoidani yodlab oladi`, `Ikkalasi ham bir marta ko'rib, o'rganadi`, `Ikkalasi ham his-tuyg'u bilan o'rganadi`], `Misollar orqali.`)
   ],
   prac: { type: 'lab', task: `Siz "ma'lumot belgilovchi"siz! Har bir rasmga to'g'ri yorliq qo'ying: <b>Meva</b> yoki <b>Sabzavot</b>. AI aynan shunday ma'lumotlardan o'rganadi.`,
     lab: sorter([
@@ -188,16 +188,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <p>Bu yerda AI ga hech kim qoida yozmadi. U faqat <b>misollar</b> (o'quv ma'lumoti) ko'rdi. Misollar qancha yaxshi joylashgan bo'lsa, javob shuncha to'g'ri bo'ladi.</p>
 <p>Ikki bosqich bor: <b>o'qitish</b> (misollarni ko'rsatish) va <b>sinash</b> (yangi narsalarda tekshirish).</p>`,
   quiz: [
-    Q(`"Eng yaqin qo'shni" usulida yangi narsa qanday yorliq oladi?`, `Eng yaqin misolning yorlig'ini`, [`Tasodifiy yorliqni`, `Eng uzoq misolnikini`], `Eng o'xshashi.`),
-    Q(`Bu usulda qoidani kim yozadi?`, `Hech kim, misollar yetarli`, [`Dasturchi har birini`, `O'qituvchi`], `Misollardan o'rganadi.`),
-    Q(`Mashinali o'qitishning ikki bosqichi?`, `O'qitish va sinash`, [`Yozish va o'chirish`, `Yoqish va o'chirish`], `Train / test.`),
-    Q(`Belgilarga misol (hayvonlar uchun)?`, `Quloq uzunligi, og'irlik`, [`Ismi`, `Tug'ilgan kuni`], `O'lchanadigan xususiyatlar.`),
-    Q(`O'xshash narsalar grafikda qanday turadi?`, `Bir-biriga yaqin`, [`Juda uzoq`, `Ko'rinmaydi`], `Guruh bo'lib.`),
-    Q(`Noto'g'ri joylashgan misol nima qiladi?`, `AI ni chalg'itadi`, [`Yordam beradi`, `Hech narsa`], `Yomon ma'lumot.`),
-    Q(`O'quv ma'lumoti nima?`, `AI o'rganadigan misollar`, [`Sinov savollari`, `Kompyuter xotirasi`], `Training data.`),
-    Q(`Sinash nima uchun kerak?`, `AI to'g'ri ishlashini tekshirish uchun`, [`Vaqt o'tkazish uchun`, `Kerak emas`], `Yangi misollarda tekshiriladi.`),
-    Q(`"Menga do'stingni ayt..." maqoli qaysi usulga o'xshaydi?`, `Eng yaqin qo'shni`, [`Kalkulyator`, `Qaror daraxti`], `O'xshashlik bo'yicha.`),
-    Q(`Ko'proq to'g'ri misollar qo'shilsa?`, `AI aniqroq ishlaydi`, [`AI yomonlashadi`, `O'zgarmaydi`], `Ma'lumot ko'paydi.`)
+    Q(`"Eng yaqin qo'shni" usulida yangi narsa qanday yorliq oladi?`, `Eng yaqin misolning yorlig'ini`, [`Eng uzoq misolning yorlig'ini`, `Birinchi kiritilgan yorliqni`, `Tasodifiy tanlangan yorliqni`], `Eng o'xshashi.`),
+    Q(`Bu usulda qoidani kim yozadi?`, `Hech kim, misollar yetarli`, [`Dasturchi har bir misolga`, `Yorliq qo'ygan odam`, `Foydalanuvchining o'zi`], `Misollardan o'rganadi.`),
+    Q(`Mashinali o'qitishning ikki bosqichi?`, `O'qitish va sinash`, [`Yozish va chop etish`, `Saqlash va o'chirish`, `Yig'ish va bo'yash`], `Train / test.`),
+    Q(`Belgilarga misol (hayvonlar uchun)?`, `Quloq uzunligi, og'irlik`, [`Egasining ismi, manzili`, `Tug'ilgan kuni, yili`, `Rasmning fayl nomi`], `O'lchanadigan xususiyatlar.`),
+    Q(`O'xshash narsalar grafikda qanday turadi?`, `Bir-biriga yaqin`, [`Bir-biridan uzoq`, `Doim bir chiziqda`, `Aralash, tartibsiz`], `Guruh bo'lib.`),
+    Q(`Noto'g'ri joylashgan misol nima qiladi?`, `AI ni chalg'itadi`, [`AI ni tezlashtiradi`, `AI ni aniqroq qiladi`, `Hech narsani o'zgartirmaydi`], `Yomon ma'lumot.`),
+    Q(`O'quv ma'lumoti nima?`, `AI o'rganadigan misollar`, [`AI bergan javoblar`, `Sinov uchun olingan savollar`, `Dasturchi yozgan qoidalar`], `Training data.`),
+    Q(`Sinash nima uchun kerak?`, `AI to'g'ri ishlashini tekshirish uchun`, [`AI ga yangi yorliqlar qo'yish uchun`, `Ma'lumotlarni ko'paytirish uchun`, `Keraksiz misollarni o'chirish uchun`], `Yangi misollarda tekshiriladi.`),
+    Q(`"Menga do'stingni ayt..." maqoli qaysi usulga o'xshaydi?`, `Eng yaqin qo'shni`, [`Kalkulyator`, `Qaror daraxti`, `Neyron tarmoq`], `O'xshashlik bo'yicha.`),
+    Q(`Ko'proq to'g'ri misollar qo'shilsa?`, `AI aniqroq ishlaydi`, [`AI sekin va xato ishlaydi`, `AI eski misollarni unutadi`, `Hech narsa o'zgarmaydi`], `Ma'lumot ko'paydi.`)
   ],
   prac: { type: 'lab', task: `AI ni o'zingiz o'qiting! Yuqoridan guruhni tanlang va maydonga bosib misollar qo'ying. Uchta ❓ hayvonni AI to'g'ri tanishi kerak (ularning haqiqiy javobi kulrang yozilgan). Har guruhdan kamida 2 ta misol qo'ying.`,
     lab: (host, done) => {
@@ -233,16 +233,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <div class="note">Yaxshi belgi: bir guruhda bir xil, boshqa guruhda boshqacha bo'ladi.</div>
 <p>Zamonaviy AI (neyron tarmoqlar) belgilarni ko'pincha o'zi topadi: millionlab rasm ko'rib, "quloq", "mo'ylov", "ko'z shakli" kabi naqshlarni o'zi ajratadi.</p>`,
   quiz: [
-    Q(`Belgi (xususiyat) nima?`, `Narsani tavsiflovchi o'lchov`, [`Rasm nomi`, `Kompyuter qismi`], `Masalan: og'irlik.`),
-    Q(`Mushuk va itni farqlash uchun foydali belgi?`, `Ovozi`, [`Ko'zlar soni`, `Egasining ismi`], `Miyov va vov.`),
-    Q(`Ko'zlar soni nega foydasiz?`, `Ikkalasida ham 2 ta`, [`Ko'z ko'rinmaydi`, `Sanab bo'lmaydi`], `Farq qilmaydi.`),
-    Q(`Yaxshi belgi qanday?`, `Guruhlarni aniq ajratadi`, [`Hamma uchun bir xil`, `Tasodifiy`], `Farqlovchi.`),
-    Q(`Olma va bananni farqlash uchun foydali belgi?`, `Shakli`, [`Meva ekanligi`, `Do'kondagi narxi`], `Dumaloq va uzunchoq.`),
-    Q(`Neyron tarmoqlar belgilarni qanday topadi?`, `Ko'p misollardan o'zi`, [`Faqat odam yozsa`, `Topa olmaydi`], `Avtomatik.`),
-    Q(`Belgining boshqa nomi?`, `Xususiyat`, [`Yorliq`, `Natija`], `Feature.`),
-    Q(`Yorliq va belgi farqi?`, `Belgi tavsif, yorliq to'g'ri javob`, [`Farqi yo'q`, `Yorliq o'lchov`], `Feature va label.`),
-    Q(`"Dumi bormi?" mushuk va itni farqlaydimi?`, `Yo'q`, [`Ha`, `Faqat yozda`], `Ikkalasida bor.`),
-    Q(`Odam va AI uchun ham belgilar muhimmi?`, `Ha, biz ham belgilarga qarab taniymiz`, [`Yo'q`, `Faqat AI uchun`], `Masalan, ovozdan tanish.`)
+    Q(`Belgi (xususiyat) nima?`, `Narsani tavsiflovchi o'lchov`, [`Narsaning to'g'ri javobi`, `Narsaning rasmi yoki nomi`, `AI bergan bashorat`], `Masalan: og'irlik.`),
+    Q(`Mushuk va itni farqlash uchun foydali belgi?`, `Ovozi`, [`Ko'zlar soni`, `Egasining ismi`, `Oyoqlar soni`], `Miyov va vov.`),
+    Q(`Ko'zlar soni nega foydasiz?`, `Ikkalasida ham 2 ta`, [`Ko'z ko'rinmaydi`, `Sanab bo'lmaydi`, `Ko'z rangi har xil`], `Farq qilmaydi.`),
+    Q(`Yaxshi belgi qanday?`, `Guruhlarni aniq ajratadi`, [`Hammada bir xil bo'ladi`, `O'lchab bo'lmaydi`, `Tasodifan o'zgaradi`], `Farqlovchi.`),
+    Q(`Olma va bananni farqlash uchun foydali belgi?`, `Shakli`, [`Meva ekanligi`, `Do'kondagi joyi`, `Yeyilishi`], `Dumaloq va uzunchoq.`),
+    Q(`Neyron tarmoqlar belgilarni qanday topadi?`, `Ko'p misollardan o'zi`, [`Dasturchi yozgan ro'yxatdan`, `Foydalanuvchidan so'rab`, `Tasodifiy tanlab`], `Avtomatik.`),
+    Q(`Belgining boshqa nomi?`, `Xususiyat`, [`Yorliq`, `Natija`, `Bashorat`], `Feature.`),
+    Q(`Yorliq va belgi farqi?`, `Belgi tavsif, yorliq to'g'ri javob`, [`Belgi to'g'ri javob, yorliq esa tavsif`, `Ikkalasi ham bir xil narsa`, `Belgi rasm, yorliq ovoz`], `Feature va label.`),
+    Q(`"Dumi bormi?" mushuk va itni farqlaydimi?`, `Yo'q`, [`Ha`, `Faqat yozda`, `Faqat mushukni`], `Ikkalasida bor.`),
+    Q(`Odam va AI uchun ham belgilar muhimmi?`, `Ha, biz ham belgilarga qarab taniymiz`, [`Yo'q, biz faqat nomiga qaraymiz`, `Yo'q, belgilar faqat AI uchun`, `Ha, lekin faqat bolalar uchun`], `Masalan, ovozdan tanish.`)
   ],
   prac: { type: 'lab', task: `Vazifa: AI <b>mushuk 🐱 va itni 🐶</b> farqlashi kerak. Har bir belgi foydalimi yoki foydasizmi?`,
     lab: sorter([
@@ -265,16 +265,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <p><b>O'qitish</b> degani: og'irliklarni shunday tanlashki, neyron hamma misolda to'g'ri javob bersin. Kompyuter buni o'zi minglab marta ozgina-ozgina to'g'rilab qiladi. ChatGPT kabi katta modellarda shunday "og'irliklar" <b>milliardlab</b>!</p>
 <p>Ko'p neyronlar qatlam-qatlam ulansa, <b>neyron tarmoq</b> hosil bo'ladi.</p>`,
   quiz: [
-    Q(`Sun'iy neyron nimadan ilhomlangan?`, `Miyadagi asab hujayrasidan`, [`Kompyuter sichqonchasidan`, `Daraxtdan`], `Biologik neyron.`),
-    Q(`Og'irlik nimani bildiradi?`, `Kirishning muhimligini`, [`Neyron vaznini kilogrammda`, `Rangini`], `Weight.`),
-    Q(`Xalaqit beradigan narsaning og'irligi qanday?`, `Manfiy`, [`Juda katta musbat`, `Doim 0`], `Javobni kamaytiradi.`),
-    Q(`Yig'indi chegaradan katta bo'lsa?`, `"Ha"`, [`"Yo'q"`, `Neyron o'chadi`], `Faollashadi.`),
-    Q(`3·1 + (−4)·1 = ?`, `−1`, [`7`, `1`], `3 − 4.`),
-    Q(`O'qitish nima degani?`, `Og'irliklarni to'g'rilash`, [`Neyronni o'chirish`, `Kirishlarni yashirish`], `Javoblar to'g'ri bo'lguncha.`),
-    Q(`Ko'p neyronlar ulansa nima hosil bo'ladi?`, `Neyron tarmoq`, [`Internet`, `Daraxt`], `Neural network.`),
-    Q(`Kirishlar qanday qiymatlar bo'lishi mumkin (bizning misolda)?`, `1 (ha) yoki 0 (yo'q)`, [`Faqat 100`, `Harflar`], `Ikkilik.`),
-    Q(`Katta AI modellarida nechta og'irlik bo'ladi?`, `Milliardlab`, [`2 ta`, `10 ta`], `Juda katta.`),
-    Q(`Og'irliklarni kim tanlaydi (katta modellarda)?`, `Kompyuter o'qitish jarayonida o'zi`, [`Har birini odam`, `Tasodifan, o'zgarmaydi`], `Avtomatik o'qitish.`)
+    Q(`Sun'iy neyron nimadan ilhomlangan?`, `Miyadagi asab hujayrasidan`, [`Kompyuter protsessoridan`, `Elektr lampochkasidan`, `O'rgimchak to'ridan`], `Biologik neyron.`),
+    Q(`Og'irlik nimani bildiradi?`, `Kirishning muhimligini`, [`Neyronning xotira hajmini`, `Kirishlarning umumiy sonini`, `Javobning tezligini`], `Weight.`),
+    Q(`Xalaqit beradigan narsaning og'irligi qanday?`, `Manfiy`, [`Musbat`, `Nolga teng`, `Juda katta`], `Javobni kamaytiradi.`),
+    Q(`Yig'indi chegaradan katta bo'lsa?`, `"Ha"`, [`"Yo'q"`, `Neyron o'chadi`, `"Bilmayman"`], `Faollashadi.`),
+    Q(`3·1 + (−4)·1 = ?`, `−1`, [`7`, `1`, `−7`], `3 − 4.`),
+    Q(`O'qitish nima degani?`, `Og'irliklarni to'g'rilash`, [`Neyronlar sonini kamaytirish`, `Kirishlarni yashirish`, `Chegarani olib tashlash`], `Javoblar to'g'ri bo'lguncha.`),
+    Q(`Ko'p neyronlar ulansa nima hosil bo'ladi?`, `Neyron tarmoq`, [`Internet`, `Daraxt`, `Qaror daraxti`], `Neural network.`),
+    Q(`Kirishlar qanday qiymatlar bo'lishi mumkin (bizning misolda)?`, `1 (ha) yoki 0 (yo'q)`, [`0 dan 100 gacha har qanday son`, `faqat 1 (ha)`, `−1 yoki −4`], `Ikkilik.`),
+    Q(`Katta AI modellarida nechta og'irlik bo'ladi?`, `Milliardlab`, [`2 ta`, `10 ta`, `Minglab, xolos`], `Juda katta.`),
+    Q(`Og'irliklarni kim tanlaydi (katta modellarda)?`, `Kompyuter o'qitish jarayonida o'zi`, [`Har birini dasturchi qo'lda yozib chiqadi`, `Foydalanuvchi savol berib`, `Ular tasodifan, o'zgarmaydi`], `Avtomatik o'qitish.`)
   ],
   prac: { type: 'lab', task: `Neyronni o'qiting! Og'irliklar va chegarani suring, shunda neyron jadvaldagi <b>hamma</b> holatda kerakli javobni bersin (✓ yashil bo'lsin).`,
     lab: (host, done) => {
@@ -306,16 +306,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <ul><li><b>Qiyalik</b>: chiziq qanchalik tik ko'tariladi.</li><li><b>Boshlanish</b>: chiziq qayerdan boshlanadi.</li></ul>
 <div class="note">Kompyuter qiyalik va boshlanishni avtomatik, minglab marta ozgina o'zgartirib, eng kichik xatoni topadi. Mashqda buni siz qo'lda qilasiz.</div>`,
   quiz: [
-    Q(`Xato nima?`, `AI javobi va to'g'ri javob farqi`, [`Kompyuter buzilishi`, `Yomon internet`], `Error.`),
-    Q(`O'qitishda AI nima qiladi?`, `Xatoni kamaytiradi`, [`Xatoni oshiradi`, `Hech narsa`], `Asta-sekin.`),
-    Q(`Basketbol misolida to'p chapga ketsa?`, `Keyingi safar biroz o'ngga otamiz`, [`Otishni to'xtatamiz`, `Ko'zni yumamiz`], `To'g'rilash.`),
-    Q(`Chiziq nuqtalarga yaqin o'tsa xato?`, `Kichik`, [`Katta`, `O'zgarmaydi`], `Yaxshi moslashgan.`),
-    Q(`Og'irliklar qanday o'zgartiriladi?`, `Ozgina-ozgina, ko'p marta`, [`Bir martada butunlay`, `Hech qachon`], `Qadam-baqadam.`),
-    Q(`Qiyalik nima?`, `Chiziqning tikligi`, [`Chiziq rangi`, `Nuqtalar soni`], `Slope.`),
-    Q(`Nuqtalar bu misolda nima?`, `Ma'lumot (misollar)`, [`Xatolar`, `Bezak`], `Haqiqiy o'quvchilar.`),
-    Q(`Chiziq nima?`, `AI ning bashorat qoidasi`, [`Xato`, `Chegara`], `Model.`),
-    Q(`O'qitish qachon tugaydi?`, `Xato yetarlicha kichik bo'lganda`, [`Kompyuter qizib ketganda`, `Darhol`], `Maqsadga yetganda.`),
-    Q(`Ko'proq o'qigan o'quvchi bali (bu misolda)?`, `Yuqoriroq`, [`Pastroq`, `Bir xil`], `Chiziq ko'tariladi.`)
+    Q(`Xato nima?`, `AI javobi va to'g'ri javob farqi`, [`AI ning javob berish tezligi`, `Kompyuterning buzilgan qismi`, `Ma'lumotlar soni va hajmi`], `Error.`),
+    Q(`O'qitishda AI nima qiladi?`, `Xatoni kamaytiradi`, [`Xatoni oshiradi`, `Hech narsa`, `Xatoni yashiradi`], `Asta-sekin.`),
+    Q(`Basketbol misolida to'p chapga ketsa?`, `Keyingi safar biroz o'ngga otamiz`, [`Keyingi safar yana chaproqqa otamiz`, `Keyingi safar xuddi shunday otamiz`, `To'pni almashtirib otamiz`], `To'g'rilash.`),
+    Q(`Chiziq nuqtalarga yaqin o'tsa xato?`, `Kichik`, [`Katta`, `O'zgarmaydi`, `Cheksiz`], `Yaxshi moslashgan.`),
+    Q(`Og'irliklar qanday o'zgartiriladi?`, `Ozgina-ozgina, ko'p marta`, [`Bir martada, butunlay`, `Har safar tasodifiy`, `Umuman o'zgartirilmaydi`], `Qadam-baqadam.`),
+    Q(`Qiyalik nima?`, `Chiziqning tikligi`, [`Chiziqning uzunligi`, `Chiziqning rangi`, `Nuqtalar soni`], `Slope.`),
+    Q(`Nuqtalar bu misolda nima?`, `Ma'lumot (misollar)`, [`Xatolar yig'indisi`, `AI ning javoblari`, `Qoidalar ro'yxati`], `Haqiqiy o'quvchilar.`),
+    Q(`Chiziq nima?`, `AI ning bashorat qoidasi`, [`AI ning o'quv ma'lumoti`, `AI ning xotirasi`, `AI ning yorlig'i`], `Model.`),
+    Q(`O'qitish qachon tugaydi?`, `Xato yetarlicha kichik bo'lganda`, [`Ma'lumotlar butunlay o'chirilganda`, `Birinchi misoldan keyin`, `Xato eng katta bo'lganda`], `Maqsadga yetganda.`),
+    Q(`Ko'proq o'qigan o'quvchi bali (bu misolda)?`, `Yuqoriroq`, [`Pastroq`, `Bir xil`, `Nolga teng`], `Chiziq ko'tariladi.`)
   ],
   prac: { type: 'lab', task: `Chiziqni nuqtalarga moslang: <b>qiyalik</b> va <b>boshlanish</b> ni surib, <b>o'rtacha xato</b> 0.6 dan kichik bo'lsin.`,
     lab: (host, done) => {
@@ -346,16 +346,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <p>Eng oddiy usul: kompyuterda har bir harfning <b>andozasi</b> bor. Siz chizgan rasm qaysi andozaga ko'proq mos kelsa (ko'proq katakchalar bir xil bo'lsa), AI o'shani tanlaydi.</p>
 <p>Kompyuter ko'rishi qayerda ishlatiladi: yuzni tanish, mashina raqamini o'qish, qo'lyozmani matnga aylantirish, tibbiy rasmlar.</p>`,
   quiz: [
-    Q(`Piksel nima?`, `Rasmning eng mayda kvadratchasi`, [`Kamera nomi`, `Rang nomi`], `Pixel.`),
-    Q(`Kompyuter uchun rasm nima?`, `Sonlar jadvali`, [`Hikoya`, `Ovoz`], `Har piksel son.`),
-    Q(`Oq-qora rasmda qora piksel (bizning misolda)?`, `1`, [`0`, `100`], `Qora = 1.`),
-    Q(`Rangli pikselda nechta son bor?`, `3 ta (qizil, yashil, ko'k)`, [`1 ta`, `10 ta`], `RGB.`),
-    Q(`Andoza bilan solishtirishda AI qaysi javobni tanlaydi?`, `Eng ko'p mos keladiganini`, [`Birinchisini`, `Tasodifiysini`], `Eng o'xshash.`),
-    Q(`AI rasmda avval nimalarni topadi?`, `Chiziq, burchak kabi oddiy naqshlarni`, [`Darhol ismni`, `Ovozni`], `Oddiydan murakkabga.`),
-    Q(`Mashina raqamini o'qish qaysi soha?`, `Kompyuter ko'rishi`, [`Musiqa`, `Kalkulyator`], `Computer vision.`),
-    Q(`Telefon rasmida taxminan nechta piksel?`, `Millionlab`, [`10 ta`, `100 ta`], `Megapiksel.`),
-    Q(`Qo'lyozmani matnga aylantirish?`, `Kompyuter ko'rishi`, [`Spam filtri`, `Budilnik`], `Matnni tanish.`),
-    Q(`Piksel qancha ko'p bo'lsa rasm?`, `Aniqroq`, [`Xiraroq`, `Kichikroq`], `Yuqori sifat.`)
+    Q(`Piksel nima?`, `Rasmning eng mayda kvadratchasi`, [`Rasmning yuqori chap burchagi`, `Rasmning umumiy o'lchami`, `Rasm saqlangan fayl`], `Pixel.`),
+    Q(`Kompyuter uchun rasm nima?`, `Sonlar jadvali`, [`Matnlar ro'yxati`, `Chiziqlar to'plami`, `Bitta katta son`], `Har piksel son.`),
+    Q(`Oq-qora rasmda qora piksel (bizning misolda)?`, `1`, [`0`, `100`, `−1`], `Qora = 1.`),
+    Q(`Rangli pikselda nechta son bor?`, `3 ta (qizil, yashil, ko'k)`, [`1 ta (faqat kulrang)`, `2 ta (qora va oq)`, `7 ta (kamalak ranglari)`], `RGB.`),
+    Q(`Andoza bilan solishtirishda AI qaysi javobni tanlaydi?`, `Eng ko'p mos keladiganini`, [`Eng kam mos keladiganini`, `Ro'yxatdagi birinchisini`, `Tasodifiy birini`], `Eng o'xshash.`),
+    Q(`AI rasmda avval nimalarni topadi?`, `Chiziq, burchak kabi oddiy naqshlarni`, [`Rasmdagi odamning ismini darhol`, `Rasm olingan joy va vaqtni`, `Rasmning umumiy ma'nosini`], `Oddiydan murakkabga.`),
+    Q(`Mashina raqamini o'qish qaysi soha?`, `Kompyuter ko'rishi`, [`Tabiiy til (matn)`, `Ovozni tanish`, `Tavsiya tizimi`], `Computer vision.`),
+    Q(`Telefon rasmida taxminan nechta piksel?`, `Millionlab`, [`10 ta`, `100 ta`, `Yuzlab`], `Megapiksel.`),
+    Q(`Qo'lyozmani matnga aylantirish?`, `Kompyuter ko'rishi`, [`Tavsiya tizimi`, `Kayfiyat tahlili`, `Tarjimon dastur`], `Matnni tanish.`),
+    Q(`Piksel qancha ko'p bo'lsa rasm?`, `Aniqroq`, [`Xiraroq`, `Kichikroq`, `Yorug'roq`], `Yuqori sifat.`)
   ],
   prac: { type: 'lab', task: `5×5 maydonga katakchalarni bosib chizing. Avval <b>X</b> harfini chizing, AI uni tanisin. Keyin tozalab <b>O</b> ni chizing.`,
     lab: (host, done) => {
@@ -389,16 +389,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <div class="note">Zamonaviy AI bundan ancha aqlli: "yomon emas" yaxshi ma'noda ekanini ham tushunadi, chunki u so'zlarni gapdagi o'rni bilan birga o'rganadi.</div>
 <p>Matn bilan ishlaydigan AI sohasi <b>tabiiy tilni qayta ishlash</b> (NLP) deyiladi: tarjima, chatbotlar, imlo tekshirish shu sohada.</p>`,
   quiz: [
-    Q(`Kayfiyat tahlili nima qiladi?`, `Matn ijobiy yoki salbiy ekanini aniqlaydi`, [`Matnni o'chiradi`, `Rasm chizadi`], `Sentiment analysis.`),
-    Q(`"Ajoyib, juda yoqdi!" qanday?`, `Ijobiy`, [`Salbiy`, `Neytral`], `Yaxshi so'zlar.`),
-    Q(`"Yomon, tez buzildi" qanday?`, `Salbiy`, [`Ijobiy`, `Neytral`], `Yomon so'zlar.`),
-    Q(`Yaxshi va yomon so'zlar teng bo'lsa?`, `Neytral`, [`Ijobiy`, `Xato`], `Muvozanat.`),
-    Q(`Matn bilan ishlovchi AI sohasi?`, `NLP (tabiiy tilni qayta ishlash)`, [`Kompyuter ko'rishi`, `Robototexnika`], `Natural Language Processing.`),
-    Q(`NLP ga misol?`, `Tarjimon`, [`Fonar`, `Kalkulyator`], `Til bilan ishlaydi.`),
-    Q(`"Yomon emas" oddiy so'z sanashda xato bo'lishi mumkinmi?`, `Ha, "yomon" so'zi sanaladi`, [`Yo'q, doim to'g'ri`, `Bu so'z emas`], `Kontekst muhim.`),
-    Q(`Do'konlar nega kayfiyat tahlilidan foydalanadi?`, `Minglab sharhni tez tahlil qilish uchun`, [`Narxni oshirish uchun`, `Sharhlarni yashirish uchun`], `Tezlik.`),
-    Q(`Zamonaviy AI so'zlarni qanday o'rganadi?`, `Gapdagi o'rni bilan birga`, [`Alohida, ma'nosiz`, `Faqat birinchi harfini`], `Kontekst.`),
-    Q(`Yangi so'z ro'yxatga qo'shilsa?`, `Dastur uni ham hisobga oladi`, [`Dastur buziladi`, `Hech narsa o'zgarmaydi`], `Lug'at kengayadi.`)
+    Q(`Kayfiyat tahlili nima qiladi?`, `Matn ijobiy yoki salbiy ekanini aniqlaydi`, [`Matnni boshqa tilga tarjima qiladi`, `Matndagi imlo xatolarini tuzatadi`, `Matnni kim yozganini topadi`], `Sentiment analysis.`),
+    Q(`"Ajoyib, juda yoqdi!" qanday?`, `Ijobiy`, [`Salbiy`, `Neytral`, `Aniqlab bo'lmaydi`], `Yaxshi so'zlar.`),
+    Q(`"Yomon, tez buzildi" qanday?`, `Salbiy`, [`Ijobiy`, `Neytral`, `Aniqlab bo'lmaydi`], `Yomon so'zlar.`),
+    Q(`Yaxshi va yomon so'zlar teng bo'lsa?`, `Neytral`, [`Ijobiy`, `Xato`, `Ijobiyroq`], `Muvozanat.`),
+    Q(`Matn bilan ishlovchi AI sohasi?`, `NLP (tabiiy tilni qayta ishlash)`, [`CV (kompyuter ko'rishi sohasi)`, `AR (qo'shimcha reallik)`, `IoT (aqlli buyumlar)`], `Natural Language Processing.`),
+    Q(`NLP ga misol?`, `Tarjimon`, [`Fonar`, `Kalkulyator`, `Yuzni tanish`], `Til bilan ishlaydi.`),
+    Q(`"Yomon emas" oddiy so'z sanashda xato bo'lishi mumkinmi?`, `Ha, "yomon" so'zi sanaladi`, [`Yo'q, "emas" so'zi hal qiladi`, `Yo'q, dastur ma'noni tushunadi`, `Yo'q, chunki u ijobiy so'z`], `Kontekst muhim.`),
+    Q(`Do'konlar nega kayfiyat tahlilidan foydalanadi?`, `Minglab sharhni tez tahlil qilish uchun`, [`Yomon sharhlarni o'chirib tashlash uchun`, `Mahsulot narxini avtomatik oshirish uchun`, `Mijozlarning ismini bilib olish uchun`], `Tezlik.`),
+    Q(`Zamonaviy AI so'zlarni qanday o'rganadi?`, `Gapdagi o'rni bilan birga`, [`Alohida, bitta-bitta`, `Faqat birinchi harfidan`, `Alifbo tartibida`], `Kontekst.`),
+    Q(`Yangi so'z ro'yxatga qo'shilsa?`, `Dastur uni ham hisobga oladi`, [`Dastur eski so'zlarni unutadi`, `Dastur uni e'tiborsiz qoldiradi`, `Dastur uni tarjima qiladi`], `Lug'at kengayadi.`)
   ],
   prac: { type: 'lab', task: `Analizator so'z ro'yxatlari bilan ishlaydi. Ro'yxatlarga yetishmayotgan so'zlarni qo'shing (vergul bilan), shunda <b>hamma</b> sharhlar to'g'ri aniqlansin.`,
     lab: (host, done) => {
@@ -431,16 +431,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <h3>2. AI chatbot</h3>
 <p>ChatGPT kabi botlar tayyor javoblar ro'yxatiga ega emas. Ular juda ko'p matndan o'rganib, javobni har safar <b>yangidan tuzadi</b>. Shuning uchun deyarli har qanday savolga javob bera oladi (lekin ba'zan xato ham qiladi!).</p>`,
   quiz: [
-    Q(`Chatbot nima?`, `Odam bilan yozishadigan dastur`, [`Robot-changyutgich`, `O'yin konsoli`], `Chat + bot.`),
-    Q(`Qoidali chatbot nimani qidiradi?`, `Kalit so'zlarni`, [`Rasmlarni`, `Ovozni`], `Keywords.`),
-    Q(`Kalit so'z topilmasa?`, `"Tushunmadim" deydi`, [`O'chib qoladi`, `Tasodifiy javob beradi`], `Standart javob.`),
-    Q(`Qoidali bot nimani biladi?`, `Faqat o'rgatilgan narsani`, [`Hamma narsani`, `Hech narsani`], `Qoidalar bilan cheklangan.`),
-    Q(`ChatGPT javobni qanday tuzadi?`, `Har safar yangidan, o'rgangan bilimidan`, [`Tayyor ro'yxatdan oladi`, `Internetdan nusxa ko'chiradi, xolos`], `Generativ.`),
-    Q(`AI chatbot xato qilishi mumkinmi?`, `Ha`, [`Yo'q, hech qachon`, `Faqat kechasi`], `Tekshirish kerak.`),
-    Q(`Telegram botlar qaysi turga kiradi?`, `Chatbot`, [`Kalkulyator`, `Brauzer`], `Yozishadi.`),
-    Q(`"isming" kalit so'zi bo'lgan savol?`, `"Sening isming nima?"`, [`"Soat necha?"`, `"Salom!"`], `Kalit so'z bor.`),
-    Q(`Botga yangi qoida qo'shilsa?`, `U ko'proq savolga javob bera oladi`, [`U kamroq biladi`, `O'zgarmaydi`], `Bilim kengayadi.`),
-    Q(`Chatbot qayerda foydali?`, `Bank, do'kon, maktab yordamchisi sifatida`, [`Hech qayerda`, `Faqat o'yinda`], `Ko'p sohada.`)
+    Q(`Chatbot nima?`, `Odam bilan yozishadigan dastur`, [`Yuzni taniydigan dastur`, `Rasm chizadigan dastur`, `Matnni tarjima qiladigan dastur`], `Chat + bot.`),
+    Q(`Qoidali chatbot nimani qidiradi?`, `Kalit so'zlarni`, [`Imlo xatolarni`, `Uzun gaplarni`, `Tinish belgilarini`], `Keywords.`),
+    Q(`Kalit so'z topilmasa?`, `"Tushunmadim" deydi`, [`Dastur o'chib qoladi`, `Savolni takrorlaydi`, `Internetdan izlaydi`], `Standart javob.`),
+    Q(`Qoidali bot nimani biladi?`, `Faqat o'rgatilgan narsani`, [`Internetdagi hamma narsani`, `Odam bilgan hamma narsani`, `Faqat oxirgi savolni`], `Qoidalar bilan cheklangan.`),
+    Q(`ChatGPT javobni qanday tuzadi?`, `Har safar yangidan, o'rgangan bilimidan`, [`Tayyor javoblar ro'yxatidan tanlab oladi`, `Internetdagi matnni aynan ko'chiradi`, `Har bir savolni odamga yuborib so'raydi`], `Generativ.`),
+    Q(`AI chatbot xato qilishi mumkinmi?`, `Ha`, [`Yo'q, hech qachon`, `Faqat kechasi`, `Faqat ingliz tilida`], `Tekshirish kerak.`),
+    Q(`Telegram botlar qaysi turga kiradi?`, `Chatbot`, [`Kalkulyator`, `Brauzer`, `Kompyuter ko'rishi`], `Yozishadi.`),
+    Q(`"isming" kalit so'zi bo'lgan savol?`, `"Sening isming nima?"`, [`"Soat necha bo'ldi?"`, `"Qayerda yashaysan?"`, `"Bugun havo qanday?"`], `Kalit so'z bor.`),
+    Q(`Botga yangi qoida qo'shilsa?`, `U ko'proq savolga javob bera oladi`, [`U eski qoidalarini unutib yuboradi`, `U savollarga sekinroq javob beradi`, `U o'zi yangi qoida yoza boshlaydi`], `Bilim kengayadi.`),
+    Q(`Chatbot qayerda foydali?`, `Bank, do'kon, maktab yordamchisi sifatida`, [`Faqat telefonni zaryadlash va yoqishda`, `Rasmlarni bo'yash va qirqishda`, `Kompyuterni virusdan tozalashda`], `Ko'p sohada.`)
   ],
   prac: { type: 'lab', task: `O'z chatbotingizni yarating! Qoidalar qo'shing (kalit so'z → javob). Pastdagi 5 ta sinov savolining <b>hammasiga</b> bot javob bera olsin. Keyin bot bilan o'zingiz gaplashib ko'ring.`,
     lab: (host, done) => {
@@ -475,16 +475,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <p>Bunday AI <b>generativ</b> (yaratuvchi) deyiladi. Rasm chizadigan AI lar ham bor: siz tasvirlaysiz, u yangi rasm yaratadi.</p>
 <p>Muhim: model "tushunib" emas, <b>ehtimollik</b> bo'yicha yozadi. Shuning uchun ishonarli eshitiladigan, lekin noto'g'ri gap ham yozib qo'yishi mumkin.</p>`,
   quiz: [
-    Q(`Til modeli doim nimani bashorat qiladi?`, `Keyingi so'zni`, [`Ob-havoni`, `Rasm rangini`], `Next word.`),
-    Q(`ChatGPT nimadan o'rgangan?`, `Milliardlab gapdan`, [`Faqat bitta kitobdan`, `Hech narsadan`], `Juda katta matnlar.`),
-    Q(`Telefon klaviaturasi so'z taklif qilishi nimaga o'xshaydi?`, `Til modeliga`, [`Kalkulyatorga`, `Fonarga`], `Kichik til modeli.`),
-    Q(`Generativ AI nima?`, `Yangi matn yoki rasm yaratuvchi AI`, [`Faqat sanaydigan dastur`, `Antivirus`], `Generate: yaratish.`),
-    Q(`Model javobni qanday yozadi?`, `So'zma-so'z`, [`Bir zumda tayyor nusxadan`, `Harflarni tasodifan`], `Ketma-ket.`),
-    Q(`Nega model xato yozishi mumkin?`, `U ehtimollik bo'yicha yozadi`, [`U charchaydi`, `Internet sekin`], `Ishonarli, lekin noto'g'ri.`),
-    Q(`"Xayrli ..." dan keyin eng ehtimolli so'z?`, `tong`, [`stol`, `yugur`], `Ko'p uchraydigan birikma.`),
-    Q(`Katta til modellariga misol?`, `ChatGPT, Gemini, Claude`, [`Paint, Word`, `Excel, Calculator`], `LLM.`),
-    Q(`Rasm chizadigan AI ham generativmi?`, `Ha`, [`Yo'q`, `Faqat qora-oq`], `Yangi rasm yaratadi.`),
-    Q(`Model "ehtimollik" bo'yicha tanlaydi degani?`, `Ko'p uchragan variantni tanlaydi`, [`Doim birinchi so'zni`, `Hech narsa tanlamaydi`], `Statistika.`)
+    Q(`Til modeli doim nimani bashorat qiladi?`, `Keyingi so'zni`, [`Savol bergan odamni`, `Matndagi xatoni`, `Gapning uzunligini`], `Next word.`),
+    Q(`ChatGPT nimadan o'rgangan?`, `Milliardlab gapdan`, [`Bitta katta lug'atdan`, `Faqat foydalanuvchidan`, `Dasturchi yozgan qoidadan`], `Juda katta matnlar.`),
+    Q(`Telefon klaviaturasi so'z taklif qilishi nimaga o'xshaydi?`, `Til modeliga`, [`Rasm modeliga`, `Qaror daraxtiga`, `Kompyuter ko'rishiga`], `Kichik til modeli.`),
+    Q(`Generativ AI nima?`, `Yangi matn yoki rasm yaratuvchi AI`, [`Yuz va ovozni taniydigan AI`, `Tirbandlikni bashorat qiluvchi AI`, `Video tavsiya qiluvchi AI`], `Generate: yaratish.`),
+    Q(`Model javobni qanday yozadi?`, `So'zma-so'z`, [`Bir zumda tayyor nusxadan`, `Harflarni tasodifan`, `Butun gapni birdaniga`], `Ketma-ket.`),
+    Q(`Nega model xato yozishi mumkin?`, `U ehtimollik bo'yicha yozadi`, [`U savolni o'qiy olmaydi`, `U atayin aldaydi`, `Uning xotirasi yo'q`], `Ishonarli, lekin noto'g'ri.`),
+    Q(`"Xayrli ..." dan keyin eng ehtimolli so'z?`, `tong`, [`stol`, `yugur`, `qalam`], `Ko'p uchraydigan birikma.`),
+    Q(`Katta til modellariga misol?`, `ChatGPT, Gemini, Claude`, [`Chrome, Firefox, Opera`, `Windows, Android, Linux`, `Telegram, YouTube, Zoom`], `LLM.`),
+    Q(`Rasm chizadigan AI ham generativmi?`, `Ha`, [`Yo'q`, `Faqat qora-oq`, `Faqat matn yozsa`], `Yangi rasm yaratadi.`),
+    Q(`Model "ehtimollik" bo'yicha tanlaydi degani?`, `Ko'p uchragan variantni tanlaydi`, [`Doim eng uzun variantni tanlaydi`, `Eng kam uchragan variantni tanlaydi`, `Variantni odamdan so'raydi`], `Statistika.`)
   ],
   prac: { type: 'lab', task: `Siz til modelisiz! Model kichik matndan o'rgangan. Har qadamda <b>eng ehtimolli</b> (eng katta foizli) so'zni tanlab, kamida 5 so'zli gap tuzing.`,
     lab: (host, done) => {
@@ -519,16 +519,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <ol><li>🎭 <b>Rol</b>: "Sen ... sifatida" yoki "Sen o'qituvchisan".</li><li>🎯 <b>Vazifa</b>: aniq fe'l: tushuntir, yoz, tuz, sanab ber.</li><li>👦 <b>Kim uchun</b>: "6-sinf o'quvchisi uchun", "boshlovchilar uchun".</li><li>📋 <b>Shakl</b>: ro'yxat, jadval, qisqa, qadamlar.</li><li>🔢 <b>Aniqlik</b>: raqamlar: "5 ta band", "100 so'z".</li></ol>
 <div class="note">AI javobi yoqmasa, aniqlashtiring: "Qisqaroq yoz", "Misol qo'sh", "Oddiyroq tushuntir".</div>`,
   quiz: [
-    Q(`Prompt nima?`, `AI ga yoziladigan so'rov`, [`Kompyuter qismi`, `Virus`], `Prompt.`),
-    Q(`Yaxshi promptga misol?`, `"6-sinf uchun fotosintezni 5 bandda tushuntir"`, [`"Fotosintez"`, `"Bir narsa yoz"`], `Aniq va to'liq.`),
-    Q(`"Sen tarix o'qituvchisisan" bu qaysi qism?`, `Rol`, [`Shakl`, `Raqam`], `Role.`),
-    Q(`"Jadval ko'rinishida yoz" bu qaysi qism?`, `Shakl`, [`Rol`, `Kim uchun`], `Format.`),
-    Q(`"5 ta misol keltir" dagi 5 nima beradi?`, `Aniqlik`, [`Rol`, `Hech narsa`], `Raqam aniqlik beradi.`),
-    Q(`"Boshlang'ich sinf uchun" bu?`, `Kim uchun (auditoriya)`, [`Vazifa`, `Shakl`], `Audience.`),
-    Q(`Javob yoqmasa nima qilish kerak?`, `Promptni aniqlashtirish`, [`AI ni o'chirish`, `Kompyuterni urish`], `Qayta so'rash.`),
-    Q(`Qaysi so'z vazifani bildiradi?`, `Tushuntir`, [`Fotosintez`, `6-sinf`], `Fe'l.`),
-    Q(`Qisqa prompt doim yaxshimi?`, `Yo'q, aniqlik muhim`, [`Ha, doim`, `Faqat 1 so'z bo'lsa`], `To'liq prompt yaxshi.`),
-    Q(`Prompt yozish nima uchun muhim ko'nikma?`, `AI dan foydali javob olish uchun`, [`Tez yozish uchun`, `Muhim emas`], `Kelajak ko'nikmasi.`)
+    Q(`Prompt nima?`, `AI ga yoziladigan so'rov`, [`AI beradigan tayyor javob`, `AI o'qigan ma'lumot`, `AI dagi xatolik`], `Prompt.`),
+    Q(`Yaxshi promptga misol?`, `"6-sinf uchun fotosintezni 5 bandda tushuntir"`, [`"Fotosintez haqida menga hamma narsani yozib ber"`, `"Biologiyadan biror qiziq narsa yozib ber"`, `"Fotosintez, tezroq, iltimos"`], `Aniq va to'liq.`),
+    Q(`"Sen tarix o'qituvchisisan" bu qaysi qism?`, `Rol`, [`Shakl`, `Raqam`, `Vazifa`], `Role.`),
+    Q(`"Jadval ko'rinishida yoz" bu qaysi qism?`, `Shakl`, [`Rol`, `Kim uchun`, `Vazifa`], `Format.`),
+    Q(`"5 ta misol keltir" dagi 5 nima beradi?`, `Aniqlik`, [`Rol`, `Auditoriya`, `Manba`], `Raqam aniqlik beradi.`),
+    Q(`"Boshlang'ich sinf uchun" bu?`, `Kim uchun (auditoriya)`, [`Rol (kim sifatida)`, `Shakl (ko'rinish)`, `Vazifa (nima qilish)`], `Audience.`),
+    Q(`Javob yoqmasa nima qilish kerak?`, `Promptni aniqlashtirish`, [`Xuddi shu promptni takrorlash`, `Birinchi javobni ko'chirish`, `Yangi telefon olish`], `Qayta so'rash.`),
+    Q(`Qaysi so'z vazifani bildiradi?`, `Tushuntir`, [`Fotosintez`, `6-sinf`, `Jadval shaklida`], `Fe'l.`),
+    Q(`Qisqa prompt doim yaxshimi?`, `Yo'q, aniqlik muhim`, [`Ha, doim eng yaxshisi`, `Yo'q, faqat uzuni ishlaydi`, `Ha, AI uzunini o'qimaydi`], `To'liq prompt yaxshi.`),
+    Q(`Prompt yozish nima uchun muhim ko'nikma?`, `AI dan foydali javob olish uchun`, [`AI ni tezroq o'chirish uchun`, `Internetni tejash uchun`, `AI ga yangi bilim qo'shish uchun`], `Kelajak ko'nikmasi.`)
   ],
   prac: { type: 'lab', task: `O'zingiz prompt yozing (istalgan mavzuda). Tekshiruvchi uni 5 qism bo'yicha baholaydi. Kamida <b>4 ta</b> qism bo'lsin.`,
     lab: (host, done) => {
@@ -561,16 +561,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <h3>Aqlli foydalanuvchi qoidalari</h3>
 <ol><li>Muhim faktlarni (sana, raqam, ism) <b>darslik yoki ishonchli saytdan</b> tekshiring.</li><li>AI dan manba so'rang va u manba haqiqatan bormi, qarang.</li><li>Shubhali javobga "Ishonchingiz komilmi?" deb qayta so'rang.</li></ol>`,
   quiz: [
-    Q(`Gallyutsinatsiya nima?`, `AI ning ishonch bilan noto'g'ri gapirishi`, [`AI ning uxlashi`, `Kompyuter virusi`], `Hallucination.`),
-    Q(`Nega AI gallyutsinatsiya qiladi?`, `Ehtimollik bo'yicha yozadi, haqiqatni tekshirmaydi`, [`Atayin aldaydi`, `Internet yo'q`], `Mexanizm.`),
-    Q(`Muhim faktni qanday tekshirish kerak?`, `Darslik yoki ishonchli saytdan`, [`Yana o'sha AI dan so'rab, xolos`, `Tekshirmaslik`], `Boshqa manba.`),
-    Q(`AI eng yangi xabarlarni doim biladimi?`, `Yo'q, bilmasligi mumkin`, [`Ha, doim`, `Faqat sport xabarlarini`], `Eskirgan ma'lumot.`),
-    Q(`AI javobi juda ishonchli eshitilsa, demak u to'g'rimi?`, `Shart emas`, [`Ha, albatta`, `Doim xato`], `Ohang ≠ haqiqat.`),
-    Q(`Noxolislik nima?`, `Bir tomonlama fikr`, [`Tez ishlash`, `Rangli javob`], `Bias.`),
-    Q(`AI dan manba so'radingiz. Keyin nima qilasiz?`, `Manba haqiqatan bormi, tekshiraman`, [`Darhol ishonaman`, `O'chirib tashlayman`], `Manba ham to'qilgan bo'lishi mumkin.`),
-    Q(`AI ni nima deb bilish to'g'ri?`, `Yordamchi, lekin tekshirib turiladigan`, [`Hech qachon xato qilmaydigan o'qituvchi`, `Foydasiz o'yinchoq`], `Muvozanat.`),
-    Q(`"Ishonchingiz komilmi?" deb so'rash nima beradi?`, `AI ba'zan xatosini tuzatadi`, [`AI xafa bo'ladi`, `Hech narsa`], `Qayta tekshirish.`),
-    Q(`Uy vazifasidagi sanani AI aytdi. To'g'ri yo'l?`, `Darslikdan tekshirish`, [`Ko'chirib yozish`, `O'qituvchidan yashirish`], `Tekshirish odati.`)
+    Q(`Gallyutsinatsiya nima?`, `AI ning ishonch bilan noto'g'ri gapirishi`, [`AI ning savolga javob bermay qolishi`, `AI ning juda sekin ishlab qolishi`, `AI ning bir xil javobni takrorlashi`], `Hallucination.`),
+    Q(`Nega AI gallyutsinatsiya qiladi?`, `Ehtimollik bo'yicha yozadi, haqiqatni tekshirmaydi`, [`Foydalanuvchini atayin aldaydi, sinab ko'radi`, `Savolni o'qimay, tasodifiy matn chiqaradi`, `Internet tezligi yetmay qoladi`], `Mexanizm.`),
+    Q(`Muhim faktni qanday tekshirish kerak?`, `Darslik yoki ishonchli saytdan`, [`Boshqa AI dan so'rash orqali`, `O'sha AI dan qayta so'rab`, `Javobning uzunligiga qarab`], `Boshqa manba.`),
+    Q(`AI eng yangi xabarlarni doim biladimi?`, `Yo'q, bilmasligi mumkin`, [`Ha, har soniyada biladi`, `Yo'q, hech qachon bilmaydi`, `Ha, agar tez so'ralsa`], `Eskirgan ma'lumot.`),
+    Q(`AI javobi juda ishonchli eshitilsa, demak u to'g'rimi?`, `Shart emas`, [`Ha, albatta`, `Doim xato`, `Ha, uzun bo'lsa`], `Ohang ≠ haqiqat.`),
+    Q(`Noxolislik nima?`, `Bir tomonlama fikr`, [`Juda sekin ishlash`, `Aniq va to'g'ri javob`, `Ko'p tilda gapirish`], `Bias.`),
+    Q(`AI dan manba so'radingiz. Keyin nima qilasiz?`, `Manba haqiqatan bormi, tekshiraman`, [`Manba bor ekan, darhol ishonaman`, `Manbani o'qimay, ko'chiraman`, `Manbani boshqa AI ga yuboraman`], `Manba ham to'qilgan bo'lishi mumkin.`),
+    Q(`AI ni nima deb bilish to'g'ri?`, `Yordamchi, lekin tekshirib turiladigan`, [`Hech qachon xato qilmaydigan ustoz`, `Doim yolg'on gapiradigan dastur`, `O'rnimizga o'ylaydigan aql`], `Muvozanat.`),
+    Q(`"Ishonchingiz komilmi?" deb so'rash nima beradi?`, `AI ba'zan xatosini tuzatadi`, [`AI doim o'sha javobni qaytaradi`, `AI javobni o'chirib tashlaydi`, `AI to'g'ri ekanini isbotlaydi`], `Qayta tekshirish.`),
+    Q(`Uy vazifasidagi sanani AI aytdi. To'g'ri yo'l?`, `Darslikdan tekshirish`, [`Shundayligicha yozish`, `AI dan yana bir so'rash`, `Sanani yozmay ketish`], `Tekshirish odati.`)
   ],
   prac: { type: 'lab', task: `AI bir nechta gap yozdi. Qaysilari <b>to'g'ri</b>, qaysilari <b>gallyutsinatsiya</b> (xato)?`,
     lab: sorter([
@@ -597,16 +597,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <h3>🤝 Hurmat</h3>
 <p>AI yordamida boshqalarni masxara qiladigan rasm yoki yolg'on xabar yasash mumkin emas. Bu odamlarga zarar yetkazadi.</p>`,
   quiz: [
-    Q(`AI ga parolingizni yozish mumkinmi?`, `Yo'q`, [`Ha`, `Faqat kechasi`], `Shaxsiy ma'lumot.`),
-    Q(`AI yozgan inshoni o'zingizniki deb topshirish?`, `Aldov, mumkin emas`, [`Normal holat`, `Faqat 5-sinfda mumkin`], `Halollik.`),
-    Q(`AI dan to'g'ri foydalanish?`, `Tushunmagan mavzuni so'rab o'rganish`, [`Hamma vazifani unga yozdirish`, `Do'stlarni masxara qilish`], `O'rganish vositasi.`),
-    Q(`Deepfake nima?`, `AI yasagan soxta rasm yoki video`, [`Chuqur suv`, `Yangi o'yin`], `Soxta kontent.`),
-    Q(`Hayratlanarli videoni ko'rdingiz. Nima qilasiz?`, `Ulashishdan oldin tekshiraman`, [`Darhol hammaga yuboraman`, `Unga ishonaman`], `Tekshirish.`),
-    Q(`Qaysi ma'lumot shaxsiy?`, `Uy manzili`, [`Sevimli rang`, `Sevimli fan`], `Xavfli ma'lumot.`),
-    Q(`AI yordam bergan bo'lsa?`, `Buni ochiq aytish kerak`, [`Yashirish kerak`, `Hech narsa demaslik`], `Ochiqlik.`),
-    Q(`AI yordamida boshqalarni masxara qilish?`, `Mumkin emas, zarar yetkazadi`, [`Kulgili, mumkin`, `Faqat do'stlarni mumkin`], `Hurmat.`),
-    Q(`Yozgan narsalaringiz qayerda saqlanishi mumkin?`, `Kompaniya serverlarida`, [`Hech qayerda`, `Faqat yuragingizda`], `Maxfiylik.`),
-    Q(`AI qanday vosita?`, `Kuchli, lekin to'g'ri ishlatish kerak`, [`Xavfsiz, o'ylamasa ham bo'ladi`, `Foydasiz`], `Mas'uliyat.`)
+    Q(`AI ga parolingizni yozish mumkinmi?`, `Yo'q`, [`Ha`, `Faqat kechasi`, `Kuchli bo'lsa ha`], `Shaxsiy ma'lumot.`),
+    Q(`AI yozgan inshoni o'zingizniki deb topshirish?`, `Aldov, mumkin emas`, [`Halol, chunki savol meniki`, `Mumkin, bir so'zi o'zgarsa`, `Mumkin, baho yaxshi bo'lsa`], `Halollik.`),
+    Q(`AI dan to'g'ri foydalanish?`, `Tushunmagan mavzuni so'rab o'rganish`, [`Hamma vazifani unga yozdirish`, `Nazorat ishida yashirin so'rash`, `Javobini o'qimay ko'chirish`], `O'rganish vositasi.`),
+    Q(`Deepfake nima?`, `AI yasagan soxta rasm yoki video`, [`Kuchli parol o'ylab topish usuli`, `Rasm sifatini oshiruvchi dastur`, `Telefonni himoyalovchi antivirus`], `Soxta kontent.`),
+    Q(`Hayratlanarli videoni ko'rdingiz. Nima qilasiz?`, `Ulashishdan oldin tekshiraman`, [`Do'stlarga yuborib, fikrini so'rayman`, `Darhol hammaga tarqataman`, `Izohlari ko'p bo'lsa, ishonaman`], `Tekshirish.`),
+    Q(`Qaysi ma'lumot shaxsiy?`, `Uy manzili`, [`Sevimli rang`, `Sevimli fan`, `Sevimli kitob`], `Xavfli ma'lumot.`),
+    Q(`AI yordam bergan bo'lsa?`, `Buni ochiq aytish kerak`, [`Buni hech kimga aytmaslik kerak`, `AI ni muallif deb yozish kerak`, `Faqat so'rashsa, rad etish kerak`], `Ochiqlik.`),
+    Q(`AI yordamida boshqalarni masxara qilish?`, `Mumkin emas, zarar yetkazadi`, [`Hazil bo'lsa, mumkin`, `Ismini yozmasa, mumkin`, `Do'st bo'lsa, zarari yo'q`], `Hurmat.`),
+    Q(`Yozgan narsalaringiz qayerda saqlanishi mumkin?`, `Kompaniya serverlarida`, [`Faqat telefon ekranida`, `Hech qayerda, o'chib ketadi`, `Faqat sizning xotirangizda`], `Maxfiylik.`),
+    Q(`AI qanday vosita?`, `Kuchli, lekin to'g'ri ishlatish kerak`, [`Xavfsiz, o'ylamasdan ishlatsa bo'ladi`, `Zararli, umuman ishlatmaslik kerak`, `O'rnimizga qaror qiladigan`], `Mas'uliyat.`)
   ],
   prac: { type: 'lab', task: `Har bir holat uchun tanlang: bu <b>to'g'ri</b> ishmi yoki <b>noto'g'ri</b>?`,
     lab: sorter([
@@ -629,16 +629,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <h3>Kelajak uchun eng muhim ko'nikmalar</h3>
 <ol><li>🧠 Mustaqil fikrlash va tekshirish.</li><li>💻 Dasturlash va matematika asoslari.</li><li>🎨 Ijodkorlik: yangi g'oya topish.</li><li>🤝 Jamoada ishlash va muloqot.</li><li>📚 Butun umr o'rganish.</li></ol>`,
   quiz: [
-    Q(`AI modellarini kim yaratadi?`, `AI muhandisi`, [`Pochtachi`, `Oshpaz`], `AI engineer.`),
-    Q(`Ma'lumotlardan xulosa chiqaruvchi?`, `Data scientist`, [`Haydovchi`, `Rassom`], `Ma'lumotlar mutaxassisi.`),
-    Q(`AI uchun yorliq qo'yuvchi?`, `Ma'lumot belgilovchi`, [`Futbolchi`, `Sotuvchi`], `Data labeler.`),
-    Q(`AI kasblarni faqat yo'q qiladimi?`, `Yo'q, yangi kasblar ham yaratadi`, [`Ha, hammasini`, `Kasblarga ta'siri yo'q`], `Yangi imkoniyatlar.`),
-    Q(`Shifokor AI dan qanday foydalanadi?`, `Rasm tahlilida yordamchi sifatida`, [`Bemorni AI ga topshirib ketadi`, `Foydalanmaydi`], `Yordamchi.`),
-    Q(`Kelajak uchun muhim ko'nikma?`, `Mustaqil fikrlash`, [`Hech narsa o'rganmaslik`, `Faqat yodlash`], `Tanqidiy fikrlash.`),
-    Q(`AI ni nima deb bilish kerak?`, `Ish quroli`, [`Raqib`, `Sehr`], `Vosita.`),
-    Q(`AI xavfsizligi mutaxassisi nima qiladi?`, `AI zarar yetkazmasligini tekshiradi`, [`AI ni o'chiradi`, `Kompyuter sotadi`], `AI safety.`),
-    Q(`AI sohasiga tayyorlanish uchun nimani o'rganish foydali?`, `Dasturlash va matematika`, [`Faqat o'yin o'ynash`, `Hech narsa`], `Asos.`),
-    Q(`"Butun umr o'rganish" nima uchun muhim?`, `Texnologiya tez o'zgaradi`, [`Maktab tugamaydi`, `Muhim emas`], `Moslashish.`)
+    Q(`AI modellarini kim yaratadi?`, `AI muhandisi`, [`Pochtachi`, `Oshpaz`, `Grafik dizayner`], `AI engineer.`),
+    Q(`Ma'lumotlardan xulosa chiqaruvchi?`, `Data scientist`, [`Web-dizayner`, `Tizim administratori`, `Tarjimon`], `Ma'lumotlar mutaxassisi.`),
+    Q(`AI uchun yorliq qo'yuvchi?`, `Ma'lumot belgilovchi`, [`Dastur sinovchisi`, `Kompyuter ustasi`, `Veb-dizayner`], `Data labeler.`),
+    Q(`AI kasblarni faqat yo'q qiladimi?`, `Yo'q, yangi kasblar ham yaratadi`, [`Ha, hamma kasblar yo'qoladi`, `Yo'q, kasblarga ta'siri yo'q`, `Ha, faqat yangilari qoladi`], `Yangi imkoniyatlar.`),
+    Q(`Shifokor AI dan qanday foydalanadi?`, `Rasm tahlilida yordamchi sifatida`, [`Bemorni to'liq AI ga topshirib qo'yadi`, `AI aytganini tekshirmay bajaradi`, `Faqat navbat yozish uchun ishlatadi`], `Yordamchi.`),
+    Q(`Kelajak uchun muhim ko'nikma?`, `Mustaqil fikrlash`, [`Tayyor javobni ko'chirish`, `Hamma narsani yodlash`, `Tez yozish`], `Tanqidiy fikrlash.`),
+    Q(`AI ni nima deb bilish kerak?`, `Ish quroli`, [`Raqib`, `Sehr`, `Yaqin do'st`], `Vosita.`),
+    Q(`AI xavfsizligi mutaxassisi nima qiladi?`, `AI zarar yetkazmasligini tekshiradi`, [`AI ga yangi rasmlar chizdiradi`, `AI ni do'konlarda sotadi`, `AI javoblarini tarjima qiladi`], `AI safety.`),
+    Q(`AI sohasiga tayyorlanish uchun nimani o'rganish foydali?`, `Dasturlash va matematika`, [`Tez yozish va chizish`, `Sport va jismoniy tarbiya`, `Faqat kompyuter o'yinlari`], `Asos.`),
+    Q(`"Butun umr o'rganish" nima uchun muhim?`, `Texnologiya tez o'zgaradi`, [`Kasblar hech qachon o'zgarmaydi`, `Bilim o'zi yangilanadi`, `Kompyuter eskirmaydi`], `Moslashish.`)
   ],
   prac: { type: 'lab', task: `Har bir kasb egasi AI dan <b>qanday foydalanishi</b> mumkinligini tanlang.`,
     lab: matcher([
@@ -658,16 +658,16 @@ KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'li
 <ol><li>🎯 <b>Muammo</b>: qanday muammoni hal qilamiz? (Masalan: maktab oshxonasida ovqat ko'p isrof bo'lyapti.)</li><li>📦 <b>Ma'lumot</b>: AI nimadan o'rganadi? (Har kungi ovqat va qolgan porsiyalar soni.)</li><li>🤖 <b>AI nima qiladi</b>: tanish, bashorat, tavsiya yoki yaratish? (Ertaga nechta porsiya kerakligini bashorat qiladi.)</li><li>✅ <b>Tekshirish</b>: AI to'g'ri ishlayotganini qanday bilamiz? (Bashoratni haqiqiy son bilan solishtiramiz.)</li><li>🛡️ <b>Xavfsizlik</b>: qanday qoida kerak? (O'quvchilarning ismi saqlanmaydi.)</li></ol>
 <p>Pastdagi mashqda o'z g'oyangizni yozing. Natijada chiroyli <b>loyiha kartasi</b> paydo bo'ladi. Uni chop etib, sinfda taqdim qilishingiz mumkin!</p>`,
   quiz: [
-    Q(`AI loyiha nimadan boshlanadi?`, `Muammoni aniqlashdan`, [`Kompyuter sotib olishdan`, `Logodan`], `Avval muammo.`),
-    Q(`"AI nimadan o'rganadi?" savoli qaysi qism?`, `Ma'lumot`, [`Xavfsizlik`, `Muammo`], `Data.`),
-    Q(`Oshxona misolida AI nima qiladi?`, `Kerakli porsiyani bashorat qiladi`, [`Ovqat pishiradi`, `Idish yuvadi`], `Bashorat.`),
-    Q(`AI to'g'ri ishlashini qanday bilamiz?`, `Natijani haqiqiy qiymat bilan solishtirib`, [`Taxmin qilib`, `Bilib bo'lmaydi`], `Tekshirish.`),
-    Q(`Xavfsizlik qoidasiga misol?`, `Shaxsiy ma'lumot saqlanmaydi`, [`Hamma ma'lumot ochiq`, `Parol yo'q`], `Maxfiylik.`),
-    Q(`AI ning 4 asosiy vazifasi?`, `Tanish, bashorat, tavsiya, yaratish`, [`Yugurish, sakrash, uchish, suzish`, `Yozish, o'chirish, nusxa, chop`], `Kursda o'rgandik.`),
-    Q(`Yaxshi ma'lumot qanday bo'ladi?`, `Ko'p, to'g'ri, har xil`, [`Kam`, `Bir xil`], `4-dars.`),
-    Q(`Loyihani kimga taqdim qilish mumkin?`, `Sinf va o'qituvchiga`, [`Hech kimga`, `Faqat AI ga`], `Taqdimot.`),
-    Q(`AI loyihada odamning roli?`, `Muammo tanlash, tekshirish va mas'uliyat`, [`Roli yo'q`, `Faqat tugma bosish`], `Odam boshqaradi.`),
-    Q(`Kurs davomida qaysi mavzuni o'rgandik?`, `Hammasi: ma'lumot, neyron, prompt, xavfsizlik`, [`Faqat rasm chizish`, `Faqat o'yin`], `To'liq kurs.`)
+    Q(`AI loyiha nimadan boshlanadi?`, `Muammoni aniqlashdan`, [`Kod yozishdan`, `Logo chizishdan`, `Taqdimot qilishdan`], `Avval muammo.`),
+    Q(`"AI nimadan o'rganadi?" savoli qaysi qism?`, `Ma'lumot`, [`Xavfsizlik`, `Muammo`, `Taqdimot`], `Data.`),
+    Q(`Oshxona misolida AI nima qiladi?`, `Kerakli porsiyani bashorat qiladi`, [`Ovqatni o'zi pishirib tarqatadi`, `O'quvchilarga baho qo'yadi`, `Oshpazga maosh hisoblaydi`], `Bashorat.`),
+    Q(`AI to'g'ri ishlashini qanday bilamiz?`, `Natijani haqiqiy qiymat bilan solishtirib`, [`Foydalanuvchilar sonini sanab ko'rib`, `Javob qanchalik tez kelganiga qarab`, `AI ning o'zidan "to'g'rimi?" deb so'rab`], `Tekshirish.`),
+    Q(`Xavfsizlik qoidasiga misol?`, `Shaxsiy ma'lumot saqlanmaydi`, [`Hamma ma'lumot ochiq turadi`, `Parol hammaga beriladi`, `Ism va manzil so'raladi`], `Maxfiylik.`),
+    Q(`AI ning 4 asosiy vazifasi?`, `Tanish, bashorat, tavsiya, yaratish`, [`Yozish, o'chirish, nusxalash, chop etish`, `Yig'ish, saqlash, uzatish, o'chirish`, `Ko'paytirish, bo'lish, qo'shish, ayirish`], `Kursda o'rgandik.`),
+    Q(`Yaxshi ma'lumot qanday bo'ladi?`, `Ko'p, to'g'ri, har xil`, [`Ko'p, lekin bir xil`, `Kam, lekin tez`, `Yorliqsiz, aralash`], `4-dars.`),
+    Q(`Loyihani kimga taqdim qilish mumkin?`, `Sinf va o'qituvchiga`, [`Hech kimga`, `Faqat AI ga`, `Faqat begonalarga`], `Taqdimot.`),
+    Q(`AI loyihada odamning roli?`, `Muammo tanlash, tekshirish va mas'uliyat`, [`Hammasini AI ga topshirib, kutib turish`, `Faqat dasturga nom va logo tanlash`, `AI bergan javobni o'zgartirmay olish`], `Odam boshqaradi.`),
+    Q(`Kurs davomida qaysi mavzuni o'rgandik?`, `Hammasi: ma'lumot, neyron, prompt, xavfsizlik`, [`Kompyuterni yig'ish, ta'mirlash va sotish`, `Faqat rasm chizish va video montaj qilish`, `Hammasi: Word, Excel, PowerPoint, Paint`], `To'liq kurs.`)
   ],
   prac: { type: 'lab', task: `O'z AI loyihangizni rejalashtiring. Har bir maydonga kamida 15 belgi yozing, so'ng "Loyiha kartasini yaratish" ni bosing.`,
     lab: (host, done) => {

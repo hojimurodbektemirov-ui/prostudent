@@ -7,8 +7,8 @@ Biz har kuni, har daqiqada **axborot** bilan o'ralganmiz.
 - Do'stingizning tabassumi ham axborot: u xursand!
 Axborotni ko'zimiz, qulog'imiz va boshqa sezgi a'zolarimiz orqali qabul qilamiz.
 > Atrofingizga diqqat bilan qarang: hamma joyda axborot bor.
-? Yo'l belgisi nima beradi? | Axborot | Ovqat | Issiqlik
-? Qaysi biri axborot manbasi? | Darslik | Bo'sh stakan | Tosh
+? Yo'l belgisi nima beradi? | Axborot | Ovqat | Issiqlik | Tovush
+? Qaysi biri axborot manbasi? | Darslik | Bo'sh stakan | Tosh | Quruq shox
 
 # 2
 **Ma'lumot** va **axborot** bir xil emas.
@@ -16,8 +16,8 @@ Axborotni ko'zimiz, qulog'imiz va boshqa sezgi a'zolarimiz orqali qabul qilamiz.
 - **Axborot** — ma'lumotga ma'no berilganda hosil bo'ladi: "Bugun havo harorati +3 daraja, iliq kiyining."
 "25" — shunchaki son (ma'lumot). "Sinfimizda 25 o'quvchi bor" — axborot.
 > Ma'lumot + ma'no = axborot.
-? "Sinfda 25 o'quvchi bor" — bu nima? | Axborot | Faqat ma'lumot | Hech narsa
-? Ma'lumot qachon axborotga aylanadi? | Unga ma'no berilganda | O'chirilganda | Hech qachon
+? "Sinfda 25 o'quvchi bor" — bu nima? | Axborot | Faqat ma'lumot | Hech narsa | Buyruq
+? Ma'lumot qachon axborotga aylanadi? | Unga ma'no berilganda | Qog'ozga yozilganda | Kompyuterda saqlanganda | Boshqa joyga ko'chirilganda
 
 # 3
 Ma'lumotlar kompyuterda **fayl** ko'rinishida saqlanadi. Fayllar **papka**larga joylanadi, xuddi daftarlar portfelda turgani kabi.
@@ -27,8 +27,8 @@ Papka yaratish:
 3. Nom yozing, masalan "Mening papkam", va **Enter** ni bosing.
 Word'da faylni saqlash: **Ctrl + S** yoki **Fayl → Saqlash**.
 > Faylga tushunarli nom bering: "1-uy vazifa", "Mening rasmim".
-? Fayllar qayerga joylanadi? | Papkaga | Monitorga | Sichqonchaga
-? Saqlashning tezkor tugmalari? | Ctrl + S | Ctrl + P | Alt + F4
+? Fayllar qayerga joylanadi? | Papkaga | Monitorga | Sichqonchaga | Kursorga
+? Saqlashning tezkor tugmalari? | Ctrl + S | Ctrl + P | Alt + F4 | Ctrl + C
 
 # 4
 **Ma'lumotni qayta ishlash** — uni o'zgartirish, tartiblash, hisoblash yoki yangi xulosa chiqarish.
@@ -37,8 +37,8 @@ Word'da faylni saqlash: **Ctrl + S** yoki **Fayl → Saqlash**.
 - Hisoblash: 3 kun × 2 soat = 6 soat.
 Kompyuter qayta ishlashni juda tez bajaradi.
 > Tartiblangan ma'lumotdan kerakli narsani topish oson.
-? "olma, anor, uzum" alifbo tartibida qanday bo'ladi? | anor, olma, uzum | uzum, olma, anor | olma, uzum, anor
-? Qaysi biri qayta ishlash? | Sonlarni tartiblash | Daftarni yopish | Uxlash
+? "olma, anor, uzum" alifbo tartibida qanday bo'ladi? | anor, olma, uzum | uzum, olma, anor | olma, uzum, anor | anor, uzum, olma
+? Qaysi biri qayta ishlash? | Sonlarni tartiblash | Kitobni javonga qo'yish | Daftarni yopish | Xatni jo'natish
 
 # 5
 Kerakli axborotni topish — **axborot izlash**.
@@ -48,8 +48,8 @@ Internetda izlash uchun **brauzer** (Chrome, Edge, Firefox) va **qidiruv tizimi*
 3. **Enter** ni bosing va natijalarni o'qing.
 Qisqa va aniq so'z bilan izlang. Bir nechta saytni solishtiring.
 > Internetdagi hamma narsa ham to'g'ri emas. Kattalardan so'rab tekshiring.
-? Internetda izlash uchun nima kerak? | Brauzer | Printer | Karnay
-? Qanday so'z bilan izlash yaxshi? | Qisqa va aniq | Juda uzun gap | Hech narsa yozmasdan
+? Internetda izlash uchun nima kerak? | Brauzer | Printer | Karnay | Skaner
+? Qanday so'z bilan izlash yaxshi? | Qisqa va aniq | Juda uzun gap | Bitta harf | Tasodifiy so'z
 
 # 6
 Axborotni **matn** ko'rinishida taqdim etish uchun **Word** dasturidan foydalanamiz.
@@ -58,8 +58,8 @@ Axborotni **matn** ko'rinishida taqdim etish uchun **Word** dasturidan foydalana
 - Gap bosh harf bilan boshlanadi va nuqta bilan tugaydi.
 Rang va o'lcham **Главная / Home** bo'limidagi tugmalar orqali o'zgartiriladi.
 > Chiroyli bezalgan matnni o'qish yoqimli va oson.
-? Matnni qalin qilish tugmasi? | B | I | U
-? Sarlavha qanday bo'lishi kerak? | Ajralib turadigan | Juda kichik | Ko'rinmaydigan
+? Matnni qalin qilish tugmasi? | B | I | U | S
+? Sarlavha qanday bo'lishi kerak? | Ajralib turadigan | Matn bilan bir xil | Matndan kichikroq | Fon rangida
 
 # 7
 Axborotni **grafik**, ya'ni rasm ko'rinishida ham taqdim etish mumkin. Rasm so'zdan tezroq tushuniladi.
@@ -71,8 +71,8 @@ Axborotni **grafik**, ya'ni rasm ko'rinishida ham taqdim etish mumkin. Rasm so'z
 - **O'chirg'ich** — ortiqchasini o'chirish.
 Rasmni saqlash: **Fayl → Saqlash**.
 > "Bir rasm ming so'zga teng".
-? Yopiq joyni rang bilan to'ldiradigan asbob? | Bo'yoq chelak | Qalam | O'chirg'ich
-? Rasm chizish dasturi qaysi? | Paint | Word | Kalkulyator
+? Yopiq joyni rang bilan to'ldiradigan asbob? | Bo'yoq chelak | Qalam | O'chirg'ich | Cho'tka
+? Rasm chizish dasturi qaysi? | Paint | Word | Kalkulyator | Brauzer
 
 # 8
 **Takrorlash.** Bu chorakda o'rgandik:
@@ -80,10 +80,10 @@ Rasmni saqlash: **Fayl → Saqlash**.
 - Fayl va papka, saqlash.
 - Ma'lumotni qayta ishlash va izlash.
 - Word va Paint'da axborotni taqdim etish.
-? Ma'lumot + ma'no = ? | Axborot | Fayl | Papka
-? Internetda nima orqali izlaymiz? | Qidiruv tizimi | Paint | Kalkulyator
-? Fayllar qayerda saqlanadi? | Papkada | Klaviaturada | Monitorda
-? Paint'da yopiq joyni bo'yash asbobi? | Bo'yoq chelak | Qalam | Shakl
+? Ma'lumot + ma'no = ? | Axborot | Fayl | Papka | Kod
+? Internetda nima orqali izlaymiz? | Qidiruv tizimi | Paint | Kalkulyator | Matn muharriri
+? Fayllar qayerda saqlanadi? | Papkada | Klaviaturada | Monitorda | Kursorda
+? Paint'da yopiq joyni bo'yash asbobi? | Bo'yoq chelak | Qalam | Shakl | O'chirg'ich
 
 # 9
 **Loyiha: "To'garak tanlash — qiziqish tomon yo'l".**
@@ -94,8 +94,8 @@ Loyiha bosqichlari:
 3. Kelajakda bu bilim qanday foydali bo'ladi?
 4. Word'da 5 gap yozing va mos rasm qo'shing (**Вставка / Insert → Рисунки / Pictures**).
 > Yaxshi loyiha — aniq maqsad, chiroyli bezak va o'z fikringiz.
-? Word'da rasm qayerdan qo'shiladi? | Insert (Вставка) | Fayl → Chiqish | Saqlash
-? Loyihada nima muhim? | O'z fikringiz | Faqat rang | Hech narsa
+? Word'da rasm qayerdan qo'shiladi? | Insert (Вставка) | Fayl → Chiqish | View (Вид) | Home → Bold
+? Loyihada nima muhim? | O'z fikringiz | Rang va bezak | Sahifalar soni | Tez tugatish
 
 # 10
 **Kompyuter tarmog'i** — bir-biriga ulangan kompyuterlar. Ular axborot almashadi.
@@ -104,8 +104,8 @@ Loyiha bosqichlari:
 - **Internet** — butun dunyodagi eng katta tarmoq.
 Tarmoq orqali fayl, xabar, rasm va video yuboriladi.
 > Tarmoq — kompyuterlar o'rtasidagi "yo'l".
-? Simsiz tarmoq nima deyiladi? | Wi-Fi | Printer | Klaviatura
-? Eng katta tarmoq qaysi? | Internet | Sinf tarmog'i | Uy tarmog'i
+? Simsiz tarmoq nima deyiladi? | Wi-Fi | Printer | Klaviatura | USB
+? Eng katta tarmoq qaysi? | Internet | Sinf tarmog'i | Uy tarmog'i | Maktab tarmog'i
 
 # 11
 **Kodlash** — axborotni boshqa belgilar bilan ifodalash.
@@ -116,8 +116,8 @@ Kodlashga misollar:
 - Shtrix-kod: do'kondagi mahsulot chiziqlari.
 - Kompyuter: hamma narsa 0 va 1 bilan.
 > Kodlash axborotni saqlash va uzatishni qulay qiladi.
-? A=1, B=2, D=3 bo'lsa, "DA" qanday kodlanadi? | 3 1 | 1 3 | 2 2
-? Do'kondagi mahsulotda qanday kod bor? | Shtrix-kod | Morze | Hech qanday
+? A=1, B=2, D=3 bo'lsa, "DA" qanday kodlanadi? | 3 1 | 1 3 | 2 2 | 4 1
+? Do'kondagi mahsulotda qanday kod bor? | Shtrix-kod | Morze | Hech qanday | Sezar kodi
 
 # 12
 **Shifrlash** — axborotni begonalar tushunmasligi uchun kodlash.
@@ -125,8 +125,8 @@ Kodlashga misollar:
 "KIT" → har harf bittaga suriladi.
 Shifrni ochish uchun **kalit**ni bilish kerak: "har harfni bittaga orqaga sur".
 > Shifr — maxfiy xat, kalit — uni ochadigan narsa.
-? Shifrlash nima uchun kerak? | Begonalar o'qimasligi uchun | Matnni bo'yash uchun | O'chirish uchun
-? Shifrni ochish uchun nima kerak? | Kalit | Rang | Rasm
+? Shifrlash nima uchun kerak? | Begonalar o'qimasligi uchun | Matn chiroyli ko'rinishi uchun | Matnni qisqartirish uchun | Xabar tez yetib borishi uchun
+? Shifrni ochish uchun nima kerak? | Kalit | Rang | Rasm | Skaner
 
 # 13
 **Tarmoqda axborot uzatish** qanday bo'ladi?
@@ -135,8 +135,8 @@ Shifrni ochish uchun **kalit**ni bilish kerak: "har harfni bittaga orqaga sur".
 3. Do'stingizning qurilmasi uni qabul qilib, yana matnga aylantiradi.
 Bu bir necha soniyada bo'ladi, hatto do'stingiz boshqa davlatda bo'lsa ham!
 > Jo'natuvchi → tarmoq → qabul qiluvchi.
-? Xabar tarmoqda qanday ko'rinishda yuboriladi? | 0 va 1 raqamlari | Qog'oz | Ovoz
-? Xabarni oluvchi kim? | Qabul qiluvchi | Jo'natuvchi | Tarmoq
+? Xabar tarmoqda qanday ko'rinishda yuboriladi? | 0 va 1 raqamlari | Kichik qog'oz varaqlar | Rangli bo'yoqlar | A va B harflari
+? Xabarni oluvchi kim? | Qabul qiluvchi | Jo'natuvchi | Tarmoq | Kanal
 
 # 14
 **Tarmoqda xavfsizlik qoidalari:**
@@ -146,18 +146,18 @@ Bu bir necha soniyada bo'ladi, hatto do'stingiz boshqa davlatda bo'lsa ham!
 - Notanish odam yozsa — kattalarga ayting.
 - Shubhali faylni ochmang.
 > Internetda ham real hayotdagi kabi ehtiyot bo'ling.
-? Notanish odam manzilingizni so'rasa? | Bermaysiz va kattalarga aytasiz | Darhol yozasiz | Rasm yuborasiz
-? Notanish havolani nima qilamiz? | Bosmaymiz | Darhol bosamiz | Hammaga yuboramiz
+? Notanish odam manzilingizni so'rasa? | Bermaysiz va kattalarga aytasiz | Faqat ko'cha nomini aytasiz | Uning manzilini ham so'raysiz | Manzilni xabar qilib yozasiz
+? Notanish havolani nima qilamiz? | Bosmaymiz | Darhol bosamiz | Hammaga yuboramiz | Saqlab qo'yamiz
 
 # 15
 **Takrorlash.** Bu chorakda o'rgandik:
 - Kompyuter tarmoqlari, Wi-Fi va Internet.
 - Kodlash va shifrlash.
 - Tarmoqda axborot uzatish va xavfsizlik.
-? Wi-Fi qanday tarmoq? | Simsiz | Simli | Qog'oz
-? Shifrni ochish uchun nima kerak? | Kalit | Printer | Rasm
-? Parolni kimga aytamiz? | Hech kimga | Do'stga | Notanishga
-? Shtrix-kod nima? | Mahsulot kodi | Rasm | O'yin
+? Wi-Fi qanday tarmoq? | Simsiz | Simli | Qog'oz | Kabelli
+? Shifrni ochish uchun nima kerak? | Kalit | Printer | Rasm | Kabel
+? Parolni kimga aytamiz? | Hech kimga | Do'stga | Notanishga | Sinfdoshga
+? Shtrix-kod nima? | Mahsulot kodi | Rasm | O'yin | Maxfiy parol
 
 # 16
 **Loyiha: "Axborotni himoya qilish — xavfsizlikning kaliti".**
@@ -167,8 +167,8 @@ Word'da plakat tayyorlaymiz:
 3. Mavzuga mos **rasm**.
 4. Sahifa chetiga **ramka** (Дизайн → Границы страниц / Page Borders).
 > Plakat qisqa va aniq bo'lsin: uzoqdan ham o'qilsin.
-? Ro'yxat qilish uchun qaysi tugma? | Bullets (Маркеры) | Saqlash | Chop etish
-? Plakat qanday bo'lishi kerak? | Qisqa va aniq | Juda uzun | Rangsiz va kichik
+? Ro'yxat qilish uchun qaysi tugma? | Bullets (Маркеры) | Bold (Жирный) | Table (Таблица) | Center (По центру)
+? Plakat qanday bo'lishi kerak? | Qisqa va aniq | Uzun va batafsil | Kichik va rangsiz | Rasmsiz va mayda
 
 # 17
 **Ijtimoiy tarmoqlar** — odamlar xabar, rasm va video almashadigan saytlar: Telegram, Instagram, YouTube.
@@ -180,16 +180,16 @@ Xavfi:
 - Notanish odamlar.
 Ko'p ijtimoiy tarmoqlardan **13 yoshdan** keyin foydalanish mumkin.
 > Ijtimoiy tarmoqdan ota-ona ruxsati va nazorati bilan foydalaning.
-? Ijtimoiy tarmoqqa misol? | Telegram | Paint | Kalkulyator
-? Ijtimoiy tarmoqning xavfi? | Notanish odamlar | Qarindoshlar bilan aloqa | Foydali darslar
+? Ijtimoiy tarmoqqa misol? | Telegram | Paint | Kalkulyator | Word
+? Ijtimoiy tarmoqning xavfi? | Notanish odamlar | Yaqinlar bilan suhbat | Foydali darslar | Yangiliklarni o'qish
 
 # 18
 **Raqamli iz** — internetda qoldirgan barcha izlarimiz: yozgan xabarlar, qo'ygan rasmlar, layklar, izlagan so'zlar.
 Raqamli iz **uzoq vaqt saqlanadi**, hatto o'chirsangiz ham kimdir nusxa olgan bo'lishi mumkin.
 Shuning uchun internetga hech narsani o'ylamasdan qo'ymang.
 > Qo'yishdan oldin o'ylang: "Buni 10 yildan keyin ham ko'rishsa, uyalmaymanmi?"
-? Raqamli izga misol? | Internetga qo'ygan rasm | Daftardagi rasm | Uydagi gul
-? Raqamli iz qancha saqlanadi? | Uzoq vaqt | 1 daqiqa | Darhol yo'qoladi
+? Raqamli izga misol? | Internetga qo'ygan rasm | Daftarga chizgan rasm | Devorga ilgan surat | Kitobga qo'ygan xatcho'p
+? Raqamli iz qancha saqlanadi? | Uzoq vaqt | 1 daqiqa | Darhol yo'qoladi | 1 soat
 
 # 19
 **Raqamli xavfsizlik** — internetda o'zimizni va ma'lumotlarimizni himoya qilish.
@@ -199,8 +199,8 @@ Kuchli parol qoidalari:
 - Ism yoki tug'ilgan kunni parol qilmang.
 - Har xil saytga har xil parol.
 > "123456" — eng yomon parol!
-? Qaysi parol kuchliroq? | Qalam_2026! | 123456 | aziza
-? Parol kamida nechta belgi bo'lsin? | 8 | 2 | 1
+? Qaysi parol kuchliroq? | Qalam_2026! | 123456 | aziza | Aziza2017
+? Parol kamida nechta belgi bo'lsin? | 8 | 2 | 1 | 4
 
 # 20
 **Kiberbulling** — internetda kimnidir haqorat qilish, qo'rqitish, masxara qilish.
@@ -211,8 +211,8 @@ Agar sizga shunday bo'lsa:
 4. Bezorini bloklang.
 O'zingiz ham hech kimni internetda xafa qilmang.
 > Ekran ortida ham tirik odam bor.
-? Kiberbulling nima? | Internetda haqorat qilish | Kompyuter o'yini | Dars
-? Kiberbullingga uchrasangiz kimga aytasiz? | Ota-ona yoki o'qituvchiga | Hech kimga | Bezoriga
+? Kiberbulling nima? | Internetda haqorat qilish | Internetda o'yin o'ynash | Internetda dars o'tish | Internetda rasm izlash
+? Kiberbullingga uchrasangiz kimga aytasiz? | Ota-ona yoki o'qituvchiga | Internetdagi notanishga | Haqorat qilganning o'ziga | Hech kimga aytmayman
 
 # 21
 **QR-kod** — kvadrat shaklidagi maxsus rasmli kod. Uning ichida sayt manzili, matn yoki telefon raqami yashiringan bo'ladi.
@@ -222,16 +222,16 @@ QR-kodni o'qish:
 3. Paydo bo'lgan havolani bosing.
 QR-kodlar do'konlarda, kitoblarda, chiptalarda uchraydi.
 > Notanish QR-kodni skanerlashdan oldin kattalardan so'rang.
-? QR-kodni nima bilan o'qiymiz? | Telefon kamerasi | Qalam | Quloq
-? QR-kod ichida nima bo'lishi mumkin? | Sayt manzili | Ovqat | Pul
+? QR-kodni nima bilan o'qiymiz? | Telefon kamerasi | Kompyuter karnayi | Telefon mikrofoni | Printer tugmasi
+? QR-kod ichida nima bo'lishi mumkin? | Sayt manzili | Ovqat | Pul | Virusni o'chirish
 
 # 22
 **Virtual muzey** — internet orqali muzeyni uyda o'tirib ko'rish.
 Kompyuter yoki telefon ekranida xonalar bo'ylab "yurish", eksponatlarni yaqindan ko'rish mumkin.
 Mashhur virtual muzeylar: Luvr (Fransiya), Ermitaj (Rossiya), O'zbekiston davlat tarix muzeyi.
 > Virtual muzey — bepul va uzoqqa bormasdan sayohat.
-? Virtual muzeyni qanday ko'ramiz? | Internet orqali | Faqat borib | Ko'rib bo'lmaydi
-? Virtual muzeyning foydasi? | Uydan turib ko'rish | Pul to'lash | Navbat kutish
+? Virtual muzeyni qanday ko'ramiz? | Internet orqali | Muzeyga borib | Kitobdan o'qib | Radio orqali
+? Virtual muzeyning foydasi? | Uydan turib ko'rish | Chipta sotib olish | Navbatda turish | Buyumni ushlab ko'rish
 
 # 23
 **Qo'shimcha reallik (AR)** — haqiqiy dunyo rasmiga kompyuter yaratgan narsalarni qo'shish.
@@ -241,8 +241,8 @@ Misollar:
 - Pokemon GO o'yini.
 - Mebelni xonada sinab ko'rish ilovalari.
 > AR = haqiqiy dunyo + virtual narsa.
-? Kameradagi kulgili niqob — bu? | Qo'shimcha reallik | Printer | Kod
-? AR nima? | Haqiqiy dunyoga virtual narsa qo'shish | Faqat rasm | Faqat ovoz
+? Kameradagi kulgili niqob — bu? | Qo'shimcha reallik | Virtual reallik | Raqamli iz | Shifrlash
+? AR nima? | Haqiqiy dunyoga virtual narsa qo'shish | Butunlay virtual dunyoga kirish | Haqiqiy narsani chizib olish | Kamerasiz rasm ko'rish
 
 # 24
 **Virtual reallik (VR)** — butunlay kompyuter yaratgan dunyo. Unga maxsus **VR ko'zoynak** (shlem) orqali kiriladi.
@@ -252,18 +252,18 @@ VR qayerda foydali:
 - Ta'lim va sayohatda.
 - O'yinlarda.
 > AR — dunyoga qo'shimcha, VR — butunlay yangi dunyo.
-? VR uchun nima kerak? | Maxsus ko'zoynak | Printer | Klaviatura
-? VR qayerda foydali? | Uchuvchilarni o'qitishda | Ovqat pishirishda | Uxlashda
+? VR uchun nima kerak? | Maxsus ko'zoynak | Printer va qog'oz | Oddiy quloqchin | Kuchli fonar
+? VR qayerda foydali? | Uchuvchilarni o'qitishda | Matn yozishda | Telefon zaryadlashda | Xat yuborishda
 
 # 25
 **Takrorlash.** Bu chorakda o'rgandik:
 - Ijtimoiy tarmoqlar, raqamli iz va raqamli xavfsizlik.
 - Kiberbulling va unga qarshi harakatlar.
 - QR-kod, virtual muzey, AR va VR.
-? Kuchli parol qaysi? | Kitob_2026! | 1111 | ali
-? AR va VR farqi? | AR dunyoga qo'shadi, VR yangi dunyo yaratadi | Farqi yo'q | Ikkalasi printer
-? Raqamli iz nima? | Internetdagi izlarimiz | Oyoq izi | Rasm
-? Kiberbullingda nima qilamiz? | Kattalarga aytamiz | Javob qaytaramiz | Jim yuramiz
+? Kuchli parol qaysi? | Kitob_2026! | 11111111 | alisher | kitobkitob
+? AR va VR farqi? | AR dunyoga qo'shadi, VR yangi dunyo yaratadi | AR yangi dunyo yaratadi, VR dunyoga qo'shadi | Ikkalasi ham butunlay virtual | AR kompyuterda, VR kitobda
+? Raqamli iz nima? | Internetdagi izlarimiz | Kompyuter ekranidagi chang | Telefondagi barmoq izi | Daftardagi yozuvlarimiz
+? Kiberbullingda nima qilamiz? | Kattalarga aytamiz | O'zimiz ham haqorat qilamiz | Hech kimga aytmaymiz | Hammaga tarqatamiz
 
 # 26
 **Loyiha.** Mavzu tanlang: QR-kod, virtual muzey, AR yoki VR.
@@ -275,8 +275,8 @@ VR qayerda foydali:
 5. **Xulosa** — o'z fikringiz.
 Yangi slayd: **Главная → Создать слайд / New Slide**.
 > Slaydda matn kam, rasm ko'p bo'lsin.
-? Taqdimot qaysi dasturda tayyorlanadi? | PowerPoint | Paint | Kalkulyator
-? Birinchi slaydda nima bo'ladi? | Mavzu nomi va ism | Xulosa | Hech narsa
+? Taqdimot qaysi dasturda tayyorlanadi? | PowerPoint | Paint | Kalkulyator | Brauzer
+? Birinchi slaydda nima bo'ladi? | Mavzu nomi va ism | Xulosa va rahmat | Manbalar ro'yxati | Faqat uzun matn
 
 # 27
 **Kompyuter turlari:**
@@ -287,8 +287,8 @@ Yangi slayd: **Главная → Создать слайд / New Slide**.
 - **Server** — internetdagi saytlarni saqlaydigan katta kompyuter.
 Word'da jadval: **Insert → Table** (Вставка → Таблица).
 > Har bir kompyuter turi o'z vazifasi uchun qulay.
-? Saytlarni saqlaydigan katta kompyuter? | Server | Planshet | Kalkulyator
-? Word'da jadval qayerdan qo'shiladi? | Insert → Table | Fayl → Chiqish | Ko'rinish
+? Saytlarni saqlaydigan katta kompyuter? | Server | Planshet | Kalkulyator | Smartfon
+? Word'da jadval qayerdan qo'shiladi? | Insert → Table | Fayl → Chiqish | Home → Bold | Insert → Picture
 
 # 28
 Kompyuter qurilmalari ikki guruhga bo'linadi:
@@ -297,8 +297,8 @@ Kompyuter qurilmalari ikki guruhga bo'linadi:
 **Chiqarish qurilmalari** (axborot kompyuterdan chiqadi):
 - Monitor, printer, karnay, quloqchin, proyektor.
 > Kiritish — kompyuterga, chiqarish — kompyuterdan.
-? Mikrofon qanday qurilma? | Kiritish | Chiqarish | Hech qaysi
-? Printer qanday qurilma? | Chiqarish | Kiritish | Hech qaysi
+? Mikrofon qanday qurilma? | Kiritish | Chiqarish | Hech qaysi | Saqlash
+? Printer qanday qurilma? | Chiqarish | Kiritish | Hech qaysi | Saqlash
 
 # 29
 **Dasturiy ta'minot** — kompyuterdagi barcha dasturlar. Dasturisiz kompyuter shunchaki temir.
@@ -309,8 +309,8 @@ Kompyuter qurilmalari ikki guruhga bo'linadi:
 - **Brauzer** — internet.
 - **Kalkulyator** — hisoblash.
 > Har bir dastur bitta ish uchun mo'ljallangan.
-? Kompyuterni boshqaradigan dastur? | Operatsion tizim | Paint | Kalkulyator
-? Internetga kirish dasturi? | Brauzer | Word | Paint
+? Kompyuterni boshqaradigan dastur? | Operatsion tizim | Paint | Kalkulyator | Matn muharriri
+? Internetga kirish dasturi? | Brauzer | Word | Paint | PowerPoint
 
 # 30
 **Aqlli texnologiyalar** — o'zi vaziyatni sezib, qaror qabul qiladigan qurilmalar.
@@ -320,8 +320,8 @@ Kompyuter qurilmalari ikki guruhga bo'linadi:
 - **Robot changyutgich** — uyni o'zi tozalaydi.
 - **Ovozli yordamchi** — savolga javob beradi.
 > Aqlli qurilma ichida kichik kompyuter va sezgichlar (datchiklar) bor.
-? Qadamni sanaydigan qurilma? | Aqlli soat | Oddiy qalam | Kitob
-? Aqlli qurilma ichida nima bor? | Kichik kompyuter va sezgichlar | Hech narsa | Suv
+? Qadamni sanaydigan qurilma? | Aqlli soat | Oddiy qalam | Kitob | Devor soati
+? Aqlli qurilma ichida nima bor? | Kichik kompyuter va sezgichlar | Katta monitor va klaviatura | Faqat batareya va chiroq | Printer va qog'oz
 
 # 31
 **Robot** — dastur bo'yicha ishlaydigan mashina.
@@ -331,8 +331,8 @@ Kompyuter qurilmalari ikki guruhga bo'linadi:
 - Uyda chang yutadi.
 Robotning qismlari: **sezgichlar** (ko'rish, eshitish), **protsessor** (o'ylash), **motorlar** (harakat).
 > Robotni inson yaratadi va unga dastur yozadi.
-? Robotga nima ishlash yo'lini ko'rsatadi? | Dastur | Shamol | Rang
-? Robot nimani sezgichlar bilan qiladi? | Ko'radi va eshitadi | Uxlaydi | Ovqatlanadi
+? Robotga nima ishlash yo'lini ko'rsatadi? | Dastur | Shamol | Rang | Batareya
+? Robot nimani sezgichlar bilan qiladi? | Ko'radi va eshitadi | Gapiradi va kuladi | Buyruqlarni yozadi | Tokni saqlab turadi
 
 # 32
 **Onlayn ta'lim** — internet orqali o'qish.
@@ -345,18 +345,18 @@ Qiyinchiligi:
 - O'zini nazorat qilish kerak.
 Onlayn ta'limga misol: video darslar, ta'lim platformalari — xuddi siz hozir foydalanayotgan platforma kabi!
 > Onlayn darsda ham jadval tuzing va tanaffus qiling.
-? Onlayn ta'lim uchun nima kerak? | Internet | Faqat daftar | Faqat qalam
-? Onlayn ta'limning foydasi? | Darsni qayta ko'rish mumkin | Internet kerak | Hech qanday
+? Onlayn ta'lim uchun nima kerak? | Internet | Faqat daftar | Faqat qalam | Printer
+? Onlayn ta'limning foydasi? | Darsni qayta ko'rish mumkin | Internet va qurilma kerak | Ko'z tez charchaydi | Kitob kerak emas
 
 # 33
 **Takrorlash.** Bu chorakda o'rgandik:
 - Kompyuter turlari, kiritish va chiqarish qurilmalari.
 - Dasturiy ta'minot.
 - Aqlli texnologiyalar, robotlar va onlayn ta'lim.
-? Kamera qanday qurilma? | Kiritish | Chiqarish | Dastur
-? Windows nima? | Operatsion tizim | Rasm | Printer
-? Robot changyutgich — bu? | Aqlli texnologiya | Kitob | O'yinchoq mashina
-? Monitor qanday qurilma? | Chiqarish | Kiritish | Dastur
+? Kamera qanday qurilma? | Kiritish | Chiqarish | Dastur | Tarmoq
+? Windows nima? | Operatsion tizim | Rasm | Printer | Ijtimoiy tarmoq
+? Robot changyutgich — bu? | Aqlli texnologiya | Dasturlash tili | Oddiy asbob | Ijtimoiy tarmoq
+? Monitor qanday qurilma? | Chiqarish | Kiritish | Dastur | Saqlash
 
 # 34
 **Yil yakuni!** 3-sinfda o'rgandik:
@@ -365,7 +365,7 @@ Onlayn ta'limga misol: video darslar, ta'lim platformalari — xuddi siz hozir f
 - Raqamli dunyo: ijtimoiy tarmoqlar, AR, VR, QR-kod.
 - Kompyuter qurilmalari, dasturlar, robotlar.
 Yakuniy ish: eng qiziq mavzu haqida 4–5 gap yozib, rasm bilan bezang.
-? QR-kodni nima bilan o'qiymiz? | Telefon kamerasi | Klaviatura | Printer
-? Qaysi biri kiritish qurilmasi? | Skaner | Karnay | Monitor
-? Shifrlash nima uchun kerak? | Axborotni yashirish uchun | Bo'yash uchun | O'chirish uchun
-? Kuchli parolda nima bo'ladi? | Harf, raqam va belgilar | Faqat ism | Faqat 1111
+? QR-kodni nima bilan o'qiymiz? | Telefon kamerasi | Klaviatura tugmasi | Printer | Karnay
+? Qaysi biri kiritish qurilmasi? | Skaner | Karnay | Monitor | Printer
+? Shifrlash nima uchun kerak? | Axborotni yashirish uchun | Axborotni ko'paytirish uchun | Axborotni chop etish uchun | Axborotni bezash uchun
+? Kuchli parolda nima bo'ladi? | Harf, raqam va belgilar | Ism va tug'ilgan yil | Faqat bir xil raqam | Faqat kichik harflar

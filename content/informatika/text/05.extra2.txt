@@ -1,361 +1,361 @@
 # 35
 **Algoritm turlari:** **chiziqli** (ketma-ket), **tarmoqlanuvchi** (shartga qarab), **takrorlanuvchi** (sikl).
 **Misol:** "Agar bugun shanba bo'lsa, to'garakka bor" — tarmoqlanuvchi; "10 marta o'tirib-tur" — takrorlanuvchi.
-? "10 marta o'tirib-tur" qanday algoritm? | Takrorlanuvchi | Chiziqli | Tarmoqlanuvchi
-? "Agar yomg'ir yog'sa, soyabon ol" qanday algoritm? | Tarmoqlanuvchi | Chiziqli | Takrorlanuvchi
-? Algoritm albatta tugashi nima deyiladi? | Cheklilik | Aniqlik | Ommaviylik
-? Algoritmni boshqa ijrochi ham bajara olishi uchun u qanday bo'lsin? | Aniq va tushunarli | Uzun | Rasmli xolos
-? Navigatordagi yo'l — bu nima? | Algoritm | Rasm | Jadval
-? Algoritmni ifodalash usullari? | So'z bilan, blok-sxema, dastur | Faqat qo'shiq | Faqat rasm
-? Kompyuter dasturi nima? | Kompyuter tilida yozilgan algoritm | Monitor | Fayl turi
-? Kundalik algoritm misoli? | Choy damlash | Osmon rangi | Kitob nomi
+? "10 marta o'tirib-tur" qanday algoritm? | Takrorlanuvchi | Chiziqli | Tarmoqlanuvchi | Aralash
+? "Agar yomg'ir yog'sa, soyabon ol" qanday algoritm? | Tarmoqlanuvchi | Chiziqli | Takrorlanuvchi | Ommaviy
+? Algoritm albatta tugashi nima deyiladi? | Cheklilik | Aniqlik | Ommaviylik | Diskretlik
+? Algoritmni boshqa ijrochi ham bajara olishi uchun u qanday bo'lsin? | Aniq va tushunarli | Uzun va murakkab | Qisqa, lekin noaniq | Faqat rasmlardan iborat
+? Navigatordagi yo'l — bu nima? | Algoritm | Diagramma | Ma'lumot | Formula
+? Algoritmni ifodalash usullari? | So'z bilan, blok-sxema, dastur | Faqat rasm va suratlar bilan | Faqat raqam va jadvallar bilan | Ovoz, musiqa va video bilan
+? Kompyuter dasturi nima? | Kompyuter tilida yozilgan algoritm | Kompyuter ichidagi qurilma | Kompyuter xotirasidagi rasm | Kompyuterni yoqish tugmasi
+? Kundalik algoritm misoli? | Choy damlash | Choy narxi | Choynak rangi | Choy zavodi
 
 # 36
 **Ijrochi** buyruqlar tizimidagi buyruqlarnigina bajaradi. **Robot uchun:** "oldinga N", "o'ngga buril", "chapga buril".
 **Muhit** — ijrochi ishlaydigan joy (katakli maydon, labirint).
-? Ijrochi ishlaydigan joy nima deyiladi? | Muhit | Sahna xolos | Fayl
-? Robot "oldinga 3, o'ngga, oldinga 2" — jami necha katak yurdi? | 5 | 3 | 6
-? Robot bilmagan buyruq berilsa nima bo'ladi? | Bajarmaydi (xato) | O'zicha bajaradi | Tezlashadi
-? Ikkita "o'ngga buril" buyrug'i robotni qaysi tomonga qaratadi? | Teskari tomonga | O'ngga | Chapga
-? To'rtta "o'ngga buril" dan keyin? | Boshlang'ich yo'nalish | Teskari | O'ngga
-? Buyruqlar tizimi nima? | Ijrochi biladigan buyruqlar to'plami | Parollar ro'yxati | Fayl
-? Labirintda eng qisqa yo'lni topish nima uchun foydali? | Kam buyruq, tez bajariladi | Uzunroq bo'ladi | Kerak emas
-? Robotga buyruqni kim beradi? | Dasturchi | Muhit | Labirint
+? Ijrochi ishlaydigan joy nima deyiladi? | Muhit | Sahna xolos | Fayl | Dastur
+? Robot "oldinga 3, o'ngga, oldinga 2" — jami necha katak yurdi? | 5 | 3 | 6 | 4
+? Robot bilmagan buyruq berilsa nima bo'ladi? | Bajarmaydi (xato) | O'xshash buyruqni tanlaydi | Yangi buyruqni o'rganadi | Uni ikki marta bajaradi
+? Ikkita "o'ngga buril" buyrug'i robotni qaysi tomonga qaratadi? | Teskari tomonga | O'ng tomonga | Chap tomonga | Avvalgi tomonga
+? To'rtta "o'ngga buril" dan keyin? | Boshlang'ich yo'nalish | Teskari yo'nalish | O'ng tomonga | Chap tomonga
+? Buyruqlar tizimi nima? | Ijrochi biladigan buyruqlar to'plami | Ijrochi yurgan yo'llar xaritasi | Ijrochi qilgan xatolar ro'yxati | Ijrochi ishlaydigan joy nomi
+? Labirintda eng qisqa yo'lni topish nima uchun foydali? | Kam buyruq, tez bajariladi | Ko'p buyruq, uzoq bajariladi | Robot yangi buyruq o'rganadi | Labirint kattalashib boradi
+? Robotga buyruqni kim beradi? | Dasturchi | Muhit | Labirint | Marra nuqtasi
 
 # 37
 **Blok-sxema belgilari:** **oval** — boshlash/tugatish; **to'rtburchak** — harakat; **romb** — shart; **parallelogramm** — ma'lumot kiritish/chiqarish; **strelka** — yo'nalish.
-? Natijani chiqarish qaysi shaklda? | Parallelogramm | Romb | Oval
-? Rombdan nechta chiqish bor? | 2 ta (ha/yo'q) | 1 ta | 4 ta
-? "S = a + b" qaysi shaklga yoziladi? | To'rtburchak | Romb | Parallelogramm
-? "a ni kirit" qaysi shaklda? | Parallelogramm | Oval | To'rtburchak
-? "a > b ?" qaysi shaklda? | Romb | To'rtburchak | Oval
-? Strelka nimani ko'rsatadi? | Bajarilish tartibini | Rangni | Xatoni
-? Blok-sxemaning afzalligi? | Algoritm ko'rgazmali bo'ladi | Kodni yashiradi | Uzun bo'ladi
-? Sikl blok-sxemada qanday ko'rinadi? | Strelka orqaga qaytadi | Ikkita oval | Romb yo'q
+? Natijani chiqarish qaysi shaklda? | Parallelogramm | Romb | Oval | To'rtburchak
+? Rombdan nechta chiqish bor? | 2 ta (ha/yo'q) | 1 ta (faqat "ha") | 3 ta (ha/yo'q/balki) | 4 ta (har burchakdan)
+? "S = a + b" qaysi shaklga yoziladi? | To'rtburchak | Romb | Parallelogramm | Oval
+? "a ni kirit" qaysi shaklda? | Parallelogramm | Oval | To'rtburchak | Romb
+? "a > b ?" qaysi shaklda? | Romb | To'rtburchak | Oval | Parallelogramm
+? Strelka nimani ko'rsatadi? | Bajarilish tartibini | Ma'lumot turini | Xato joyini | Shakl nomini
+? Blok-sxemaning afzalligi? | Algoritm ko'rgazmali bo'ladi | Dastur tezroq ishlaydi | Xatolar o'zi tuzaladi | Kod o'zi yoziladi
+? Sikl blok-sxemada qanday ko'rinadi? | Strelka orqaga qaytadi | Ikkita oval ketma-ket turadi | Strelka faqat pastga boradi | Parallelogramm takrorlanadi
 
 # 38
 **Aylantirish tartibi:** 1) qadamlarni yozing; 2) har qadam uchun mos shaklni tanlang; 3) strelkalar bilan ulang; 4) "ha"/"yo'q" yo'llarini belgilang; 5) bajarib tekshiring.
 **Misol:** "Ikki sonning kattasini top": kirit a, b → a > b? → ha: chiqar a; yo'q: chiqar b → tugatish.
-? a = 7, b = 3 bo'lsa "a > b?" ga javob? | Ha | Yo'q | Bilmaymiz
-? a = 2, b = 9 bo'lsa algoritm nimani chiqaradi? | 9 | 2 | 11
-? Romb chiqishlari qanday belgilanadi? | "Ha" va "Yo'q" | 1 va 1 | Belgilanmaydi
-? Blok-sxemani tekshirish usuli? | Turli qiymatlar bilan bajarib ko'rish | Bir marta qarash | Rangiga qarash
-? Bir blok-sxemada nechta "Boshlash" bo'ladi? | Bitta | Ikkita | Har qadamda
-? Blok-sxema chizish uchun qulay onlayn vosita? | draw.io | Kalkulyator | Musiqa pleyer
-? Strelkalar kesishmasligi nima uchun yaxshi? | Sxema tushunarli bo'ladi | Kerak emas | Chiroyli emas
-? Juft yoki toq ekanini aniqlash uchun qaysi shakl kerak? | Romb (shart) | Faqat oval | Faqat parallelogramm
+? a = 7, b = 3 bo'lsa "a > b?" ga javob? | Ha | Yo'q | Bilmaymiz | Ikkalasi teng
+? a = 2, b = 9 bo'lsa algoritm nimani chiqaradi? | 9 | a = 2, b = 9 | 7 | 11
+? Romb chiqishlari qanday belgilanadi? | "Ha" va "Yo'q" | "Bosh" va "Oxir" | "Kirit" va "Chiqar" | "A" va "B"
+? Blok-sxemani tekshirish usuli? | Turli qiymatlar bilan bajarib ko'rish | Shakllar sonini sanab chiqish | Bir marta tez qarab chiqish | Shakllar rangini solishtirish
+? Bir blok-sxemada nechta "Boshlash" bo'ladi? | Bitta | Ikkita | Har qadamda | Uchta
+? Blok-sxema chizish uchun qulay onlayn vosita? | draw.io | Kalkulyator | Musiqa pleyer | PowerDVD
+? Strelkalar kesishmasligi nima uchun yaxshi? | Sxema tushunarli bo'ladi | Dastur tezroq ishlaydi | Shakllar soni kamayadi | Xatolar o'zi tuzaladi
+? Juft yoki toq ekanini aniqlash uchun qaysi shakl kerak? | Romb (shart) | Oval (boshlash) | Parallelogramm (kiritish) | To'rtburchak (amal)
 
 # 39
 **Guruhlash** — ma'lumotni umumiy belgisi bo'yicha ajratish (meva/sabzavot, sinflar bo'yicha). **Diagramma** — guruhlangan sonlarni rasmda ko'rsatish.
 **Diagramma turlari:** ustunli, chiziqli, doiraviy, piktogramma.
-? Chiziqli diagramma nimani yaxshi ko'rsatadi? | Vaqt bo'yicha o'zgarishni | Qismlar ulushini | Matnni
-? Meva va sabzavotlarni ajratish nima? | Guruhlash | Kodlash | Chop etish
-? Doiraviy diagramma nimani ko'rsatadi? | Butunning qismlarini | Vaqtni | Manzilni
-? Diagramma nomi nima uchun kerak? | Nimani ko'rsatishini tushuntirish uchun | Bezak | Kerak emas
-? Ustunli diagramma nimani solishtiradi? | Miqdorlarni | Ranglarni | Ovozlarni
-? Diagrammadagi legend (izoh) nima? | Ranglar nimani bildirishi | Sarlavha | Raqam
-? Guruhlashning foydasi? | Ma'lumot tartibli va tushunarli bo'ladi | Ma'lumot yo'qoladi | Hech qanday
-? Haftalik harorat o'zgarishi uchun qaysi diagramma? | Chiziqli | Doiraviy | Piktogramma
+? Chiziqli diagramma nimani yaxshi ko'rsatadi? | Vaqt bo'yicha o'zgarishni | Butunning qismlari ulushini | So'zlarning ma'nosini | Kataklarning manzilini
+? Meva va sabzavotlarni ajratish nima? | Guruhlash | Saralash | Shifrlash | Nusxalash
+? Doiraviy diagramma nimani ko'rsatadi? | Butunning qismlarini | Vaqt bo'yicha o'zgarishni | Kataklar manzilini | Formulalar xatosini
+? Diagramma nomi nima uchun kerak? | Nimani ko'rsatishini tushuntirish uchun | Hisob-kitobni tezlashtirish uchun | Ma'lumotlarni yashirib turish uchun | Ustunlar rangini o'zgartirish uchun
+? Ustunli diagramma nimani solishtiradi? | Miqdorlarni | Formulalarni | Manzillarni | Shriftlarni
+? Diagrammadagi legend (izoh) nima? | Ranglar nimani bildirishi | Diagrammaning nomi va sanasi | Eng katta ustun balandligi | O'qlardagi sonlar oralig'i
+? Guruhlashning foydasi? | Ma'lumot tartibli va tushunarli bo'ladi | Ma'lumot avtomatik ko'payib boradi | Ma'lumot faqat rasmga aylanadi | Ma'lumotni tekshirish shart bo'lmaydi
+? Haftalik harorat o'zgarishi uchun qaysi diagramma? | Chiziqli | Doiraviy | Piktogramma | Halqasimon
 
 # 40
 **Excel oynasi:** formula satri (fx), nom maydoni (katak manzili), ustun harflari, qator raqamlari, varaqlar (Sheet1, Sheet2), holat satri.
 **Kitob** — Excel fayli; **varaq** — undagi sahifa.
-? Formula satri qanday belgilanadi? | fx | ABC | 123
-? Excel fayli nima deyiladi? | Kitob (Workbook) | Varaq | Katak
-? Yangi varaq qo'shish? | Pastdagi "+" tugmasi | Ctrl+B | F5
-? Katakdagi formulani qayerda ko'ramiz? | Formula satrida | Holat satrida | Ko'rinmaydi
-? Varaq nomini o'zgartirish? | Nomini ikki marta bosish | F1 | Esc
-? Excel'da nechta ustun bo'lishi mumkin? | 16 384 ta | 10 ta | 26 ta
-? Ustun kengligini o'zgartirish? | Ustun sarlavhasi chegarasini sudrash | F12 | Imkoni yo'q
-? Holat satrida nima ko'rinadi? | Belgilangan sonlar yig'indisi va o'rtachasi | Parol | Fayl nomi
+? Formula satri qanday belgilanadi? | fx | ABC | 123 | Σx
+? Excel fayli nima deyiladi? | Kitob (Workbook) | Varaq (Worksheet) | Katak (Cell) | Slayd (Slide)
+? Yangi varaq qo'shish? | Pastdagi "+" tugmasi | Lentadagi "fx" tugmasi | Yuqoridagi "×" tugmasi | Klaviaturadagi F5
+? Katakdagi formulani qayerda ko'ramiz? | Formula satrida | Nom maydonida | Varaq yorlig'ida | Holat satrida
+? Varaq nomini o'zgartirish? | Nomini ikki marta bosish | Nomini bir marta bosish | Nomi ustida Esc bosish | A1 katagiga yozish
+? Excel'da nechta ustun bo'lishi mumkin? | 16 384 ta | 256 ta | 26 ta | 1 000 ta
+? Ustun kengligini o'zgartirish? | Ustun sarlavhasi chegarasini sudrash | Katak ichini ikki marta bosish | Varaq nomini o'zgartirish | Formula satrini kengaytirish
+? Holat satrida nima ko'rinadi? | Belgilangan sonlar yig'indisi va o'rtachasi | Belgilangan katakning formulasi va shrifti | Faylning nomi va yaratilgan sanasi | Kitobdagi hamma varaqlar nomi
 
 # 41
 **Katak** — B3; **satr** — 3; **ustun** — B; **diapazon** — kataklar to'plami: `A1:C5` (A1 dan C5 gacha). Diapazondagi kataklar soni = ustunlar × qatorlar.
-? A1:C5 diapazonda nechta katak? | 15 | 8 | 5
-? B2:B6 da nechta katak? | 5 | 4 | 6
-? A1:A10 qanday diapazon? | Bitta ustundagi 10 ta katak | 10 ta ustun | Bitta katak
-? Diapazon qanday yoziladi? | Boshlang'ich va oxirgi katak ":" bilan | "+" bilan | "/" bilan
-? D ustunidan keyingi ustun? | E | C | F
-? Butun ustunni belgilash? | Ustun harfini bosish | Ctrl+S | Enter
-? Bir nechta qo'shni katakni belgilash? | Sichqoncha bilan sudrash | F5 | Esc
-? A1:B2 da nechta katak? | 4 | 2 | 3
+? A1:C5 diapazonda nechta katak? | 15 | 8 | 5 | 10
+? B2:B6 da nechta katak? | 5 | 4 | 6 | 8
+? A1:A10 qanday diapazon? | Bitta ustundagi 10 ta katak | Bitta satrdagi 10 ta katak | Butun A ustuni | A1 va A10 — 2 ta katak
+? Diapazon qanday yoziladi? | Boshlang'ich va oxirgi katak ":" bilan | Boshlang'ich va oxirgi katak "+" bilan | Faqat boshlang'ich katak "=" bilan | Ustun harfi va satr raqami "/" bilan
+? D ustunidan keyingi ustun? | E | C | F | DA
+? Butun ustunni belgilash? | Ustun harfini bosish | Satr raqamini bosish | A1 katagini bosish | Varaq nomini bosish
+? Bir nechta qo'shni katakni belgilash? | Sichqoncha bilan sudrash | Katakni ikki marta bosish | Sichqoncha g'ildiragini aylantirish | Varaq yorlig'ini bosish
+? A1:B2 da nechta katak? | 4 | 2 | 3 | 6
 
 # 42
 **Jadval yaratish:** 1-qator — sarlavhalar; ma'lumotlarni kiritish; ustun kengligini moslash; chegaralar (ramka); sarlavhani qalin qilish; **Enter** — pastga, **Tab** — o'ngga.
-? Katakka yozib Tab bossak qayerga o'tamiz? | O'ngdagi katakka | Pastdagi katakka | Varaq oxiriga
-? Katakka yozib Enter bossak? | Pastdagi katakka | O'ngga | Yuqoriga
-? Jadvalga chegara chizish? | Chegaralar (Borders) tugmasi | Ctrl+Z | Bo'yash xolos
-? Matn katakka sig'masa? | Ustunni kengaytiramiz yoki matnni o'raymiz | O'chiramiz | Rangini o'zgartiramiz
-? Katak ichidagi yozuvni o'chirish? | Delete | Ctrl+B | F5
-? Sana kiritish formati? | 25.11.2026 | 25 noyabr yigirma | 2026/xx
-? Sarlavhalarni ajratib ko'rsatish? | Qalin va fon rangi bilan | Kichik shrift | Yashirish
-? Jadvalni saqlash formati? | .xlsx | .png | .mp3
+? Katakka yozib Tab bossak qayerga o'tamiz? | O'ngdagi katakka | Pastdagi katakka | Chapdagi katakka | Yuqoridagi katakka
+? Katakka yozib Enter bossak? | Pastdagi katakka | O'ngdagi katakka | Chapdagi katakka | Yuqoridagi katakka
+? Jadvalga chegara chizish? | Chegaralar (Borders) tugmasi | Saralash (Sort) tugmasi | Filtr (Filter) tugmasi | Ulash (Merge) tugmasi
+? Matn katakka sig'masa? | Ustunni kengaytiramiz yoki matnni o'raymiz | Satrni o'chiramiz yoki matnni bo'yaymiz | Varaq nomini o'zgartirib qo'yamiz | Matnni formulaga aylantiramiz
+? Katak ichidagi yozuvni o'chirish? | Delete | Ctrl+B | F5 | Ctrl+C
+? Sana kiritish formati? | 25.11.2026 | 25/noyabr/26-yil | 2026,25,11 | noyabr 25-kun
+? Sarlavhalarni ajratib ko'rsatish? | Qalin va fon rangi bilan | Kichik va kursiv shrift bilan | Pastki satrga ko'chirish bilan | Formula satriga yozish bilan
+? Jadvalni saqlash formati? | .xlsx | .png | .mp3 | .docx
 
 # 43
 **Piktogramma** — sonni takrorlanuvchi belgilar bilan ko'rsatish (1 ta olma belgisi = 10 kg).
 **Hisoblash:** belgilar soni × bitta belgi qiymati.
-? 1 belgi = 5 dona, 4 belgi = ? | 20 dona | 9 dona | 4 dona
-? 1 belgi = 10 kg, 25 kg ni qanday ko'rsatamiz? | 2,5 belgi (yarim belgi bilan) | 25 belgi | 1 belgi
-? Piktogramma kimlar uchun qulay? | Hammaga, ayniqsa yosh bolalarga | Faqat olimlarga | Hech kimga
-? Piktogrammada kalit (izoh) nima uchun kerak? | Bitta belgi qiymatini bildirish | Bezak | Kerak emas
-? 1 belgi = 100 kishi, 7 belgi = ? | 700 kishi | 107 kishi | 70 kishi
-? Piktogrammada belgilar qanday bo'lishi kerak? | Bir xil o'lchamda | Har xil o'lchamda | Rangsiz
-? 60 ta kitobni 1 belgi = 20 kitob bilan ko'rsatsak necha belgi? | 3 | 60 | 20
-? Piktogramma qaysi diagramma turiga o'xshaydi? | Ustunli | Doiraviy | Chiziqli emas, hech biriga
+? 1 belgi = 5 dona, 4 belgi = ? | 20 dona | 9 dona | 4 dona | 25 dona
+? 1 belgi = 10 kg, 25 kg ni qanday ko'rsatamiz? | 2,5 belgi (yarim belgi bilan) | 25 belgi (har kg uchun bitta) | 5 belgi (har biri 5 kg dan) | 2 belgi (qolgani yozilmaydi)
+? Piktogramma kimlar uchun qulay? | Hammaga, ayniqsa yosh bolalarga | Faqat olimlar va muhandislarga | Faqat Excel biladigan odamlarga | Faqat kattalar va o'qituvchilarga
+? Piktogrammada kalit (izoh) nima uchun kerak? | Bitta belgi qiymatini bildirish | Belgilar rangini tanlash | Belgilar sonini kamaytirish | Diagramma nomini yashirish
+? 1 belgi = 100 kishi, 7 belgi = ? | 700 kishi | 107 kishi | 70 kishi | 1 000 kishi
+? Piktogrammada belgilar qanday bo'lishi kerak? | Bir xil o'lchamda | Qiymatga qarab har xil o'lchamda | Har qatorda boshqa rasm | Faqat oq-qora rangda
+? 60 ta kitobni 1 belgi = 20 kitob bilan ko'rsatsak necha belgi? | 3 | 60 | 20 | 6
+? Piktogramma qaysi diagramma turiga o'xshaydi? | Ustunli | Doiraviy | Nuqtali | Halqasimon
 
 # 44
 **Formula** "=" bilan boshlanadi. Amallar: + − * /. **Funksiyalar:** `=SUM(A1:A5)` — yig'indi, `=AVERAGE(...)` — o'rtacha, `=MAX(...)`, `=MIN(...)`.
 **Afzallik:** son o'zgarsa, natija avtomatik qayta hisoblanadi.
-? =AVERAGE(A1:A4) nima hisoblaydi? | O'rtacha qiymat | Yig'indi | Eng kattasini
-? =MAX(B1:B10) nima qaytaradi? | Eng katta qiymat | Eng kichik | Soni
-? Excel'da ko'paytirish belgisi? | * | x | ·
-? A1=4, A2=6 bo'lsa =A1+A2? | 10 | 46 | 2
-? A1=8, A2=2 bo'lsa =A1/A2? | 4 | 6 | 16
-? Formuladagi son o'zgarsa natija? | Avtomatik yangilanadi | O'zgarmaydi | Xato beradi
-? Avto-yig'indi tugmasi belgisi? | Σ | % | @
-? =MIN(3;9;1) natijasi? | 1 | 3 | 9
+? =AVERAGE(A1:A4) nima hisoblaydi? | O'rtacha qiymat | Umumiy yig'indi | Kataklar soni | Eng katta qiymat
+? =MAX(B1:B10) nima qaytaradi? | Eng katta qiymat | Eng kichik qiymat | O'rtacha qiymat | Kataklar soni
+? Excel'da ko'paytirish belgisi? | * | x | · | :
+? A1=4, A2=6 bo'lsa =A1+A2? | 10 | 46 | 2 | 24
+? A1=8, A2=2 bo'lsa =A1/A2? | 4 | 6 | 16 | 10
+? Formuladagi son o'zgarsa natija? | Avtomatik yangilanadi | O'zgarmay qoladi | Xato bo'lib chiqadi | Qo'lda yangilanadi
+? Avto-yig'indi tugmasi belgisi? | Σ | % | @ | √
+? =MIN(3;9;1) natijasi? | 1 | 3 | 9 | 13
 
 # 45
 **Formulani nusxalash:** katakning pastki o'ng burchagidagi **to'ldirish markerini** pastga sudrash — formula har qatorga moslashadi (C2 → C3 → C4).
 **Misol:** E2 = `=B2+C2+D2`, pastga tortilsa E3 = `=B3+C3+D3`.
-? Formulani pastga sudrasak manzillar qanday o'zgaradi? | Qator raqami moslashadi | O'zgarmaydi | Ustun harfi o'chadi
-? To'ldirish markeri qayerda? | Katakning pastki o'ng burchagida | Yuqori chapda | Formula satrida
-? O'rtacha ballni hisoblash formulasi? | =AVERAGE(B2:D2) | =SUM(B2:D2)*2 | =MAX(B2:D2)
-? "#DIV/0!" xatosi nimani bildiradi? | Nolga bo'lish | Yig'indi | Hammasi to'g'ri
-? Eng yuqori ballni topish? | =MAX(...) | =MIN(...) | =COUNT(...)
-? Natijalarni ballar bo'yicha tartiblash? | Saralash (kamayish bo'yicha) | Filtr | O'chirish
-? 1, 2, 3 ... raqamlashni tez qilish? | 1 va 2 yozib, markerni tortish | Har birini qo'lda | Imkoni yo'q
-? Kasr sonlarni yaxlitlash ko'rinishi? | "Kasr xonalarini kamaytirish" tugmasi | O'chirish | Ctrl+Z
+? Formulani pastga sudrasak manzillar qanday o'zgaradi? | Qator raqami moslashadi | Ustun harfi moslashadi | Manzillar o'zgarmaydi | Formula songa aylanadi
+? To'ldirish markeri qayerda? | Katakning pastki o'ng burchagida | Katakning yuqori chap burchagida | Formula satrining boshida | Ustun sarlavhasining o'ngida
+? O'rtacha ballni hisoblash formulasi? | =AVERAGE(B2:D2) | =SUM(B2:D2) | =MAX(B2:D2) | =COUNT(B2:D2)
+? "#DIV/0!" xatosi nimani bildiradi? | Nolga bo'lish | Yig'indi | Hammasi to'g'ri | Katak bo'sh
+? Eng yuqori ballni topish? | =MAX(...) | =MIN(...) | =COUNT(...) | =SUM(...)
+? Natijalarni ballar bo'yicha tartiblash? | Saralash (kamayish bo'yicha) | Saralash (A dan Z gacha) | Yig'indi (AutoSum) | Guruhlash (Group)
+? 1, 2, 3 ... raqamlashni tez qilish? | 1 va 2 yozib, markerni tortish | 1 yozib, Enter ni ushlab turish | 1 yozib, F5 tugmasini bosish | 1 va 2 yozib, Delete bosish
+? Kasr sonlarni yaxlitlash ko'rinishi? | "Kasr xonalarini kamaytirish" tugmasi | "Kasr xonalarini ko'paytirish" tugmasi | "Kataklarni birlashtirish" tugmasi | "Foiz ko'rinishi" (%) tugmasi
 
 # 46
 **Diagramma qo'shish:** ma'lumot diapazonini belgilang → Qo'yish → diagramma turi. Keyin **diagramma nomi**, **o'q nomlari**, **legend** qo'shiladi.
-? Diagramma o'qlari nima deyiladi? | Gorizontal (X) va vertikal (Y) | Chap va o'ng | Yuqori va past
-? Diagrammani boshqa joyga ko'chirish? | Sudrash yoki "Diagrammani ko'chirish" | Imkoni yo'q | Qayta chizish
-? Diagramma turini keyin o'zgartirsa bo'ladimi? | Ha | Yo'q | Faqat rangini
-? Diagramma uchun qaysi ma'lumot belgilanadi? | Sarlavhalar bilan sonlar | Faqat sarlavha | Bo'sh kataklar
-? Ma'lumot o'zgarsa diagramma? | Avtomatik yangilanadi | O'zgarmaydi | O'chadi
-? Diagramma nomini qanday o'zgartiramiz? | Nomni bosib yangidan yozish | Imkoni yo'q | Faylni qayta nomlash
-? Legend qayerda joylashishi mumkin? | O'ng, past, yuqori, chapda | Faqat o'ngda | Hech qayerda
-? O'q nomiga misol? | "Ball", "O'quvchilar" | "Rasm" | "Fayl"
+? Diagramma o'qlari nima deyiladi? | Gorizontal (X) va vertikal (Y) | Diagonal (D) va aylana (O) | Satr (R) va ustun (C) | Bosh (A) va oxir (Z)
+? Diagrammani boshqa joyga ko'chirish? | Sudrash yoki "Diagrammani ko'chirish" | Ikki marta bosish yoki "Diagramma turi" | Delete yoki "Diagrammani tozalash" | F2 yoki "Diagrammani saralash"
+? Diagramma turini keyin o'zgartirsa bo'ladimi? | Ha | Yo'q, hech qachon | Faqat saqlanguncha | Faqat rangini
+? Diagramma uchun qaysi ma'lumot belgilanadi? | Sarlavhalar bilan sonlar | Faqat sarlavhalar qatori | Yonidagi bo'sh kataklar | Faqat birinchi katak
+? Ma'lumot o'zgarsa diagramma? | Avtomatik yangilanadi | Eski holida qoladi | Butunlay o'chib ketadi | Rangi o'zgaradi
+? Diagramma nomini qanday o'zgartiramiz? | Nomni bosib yangidan yozish | Varaq nomini o'zgartirish | Faylni qayta nomlash | Legendni o'chirib tashlash
+? Legend qayerda joylashishi mumkin? | O'ng, past, yuqori, chapda | Faqat diagramma ichida | Faqat o'ng tomonda | Faqat alohida varaqda
+? O'q nomiga misol? | "Ball", "O'quvchilar" | "Excel", "Varaq" | "Ustunli", "Doiraviy" | "Qizil", "Yashil"
 
 # 47
 **Ustunli** — miqdorlarni solishtirish (sinflar bo'yicha ball). **Doiraviy** — butunning ulushlari (sinfdagi sevimli fanlar %). **Chiziqli** — vaqt bo'yicha o'zgarish (oylik harorat).
-? Oylik o'quvchilar sonining o'zgarishi uchun? | Chiziqli | Doiraviy | Piktogramma
-? Doiraviy diagrammada qismlar yig'indisi? | 100% | 50% | Istalgancha
-? 5 ta sinf natijasini solishtirish? | Ustunli | Doiraviy | Matn
-? Doiraviy diagramma qachon noqulay? | Qismlar juda ko'p bo'lsa | Qismlar 3 ta bo'lsa | Hech qachon
-? Gorizontal ustunli diagramma nima deyiladi? | Chiziqli emas, "polosali" (bar) | Doiraviy | Nuqtali
-? Doiraviy diagrammada eng katta bo'lak nimani bildiradi? | Eng ko'p ulushni | Eng kamini | Hech narsani
-? Bir nechta qator ma'lumotni solishtirish? | Guruhlangan ustunli diagramma | Doiraviy | Bitta ustun
-? Har oy necha kitob o'qilganini ko'rsatish? | Ustunli yoki chiziqli | Doiraviy xolos | Hech qaysi
+? Oylik o'quvchilar sonining o'zgarishi uchun? | Chiziqli | Doiraviy | Piktogramma | Halqasimon
+? Doiraviy diagrammada qismlar yig'indisi? | 100% | 50% | Istalgancha | 10%
+? 5 ta sinf natijasini solishtirish? | Ustunli | Doiraviy | Matn | Halqasimon
+? Doiraviy diagramma qachon noqulay? | Qismlar juda ko'p bo'lsa | Qismlar 3 ta bo'lsa | Yig'indi 100% bo'lsa | Qismlar har xil rangda bo'lsa
+? Gorizontal ustunli diagramma nima deyiladi? | Polosali (bar) | Doiraviy (pie) | Nuqtali (scatter) | Chiziqli (line)
+? Doiraviy diagrammada eng katta bo'lak nimani bildiradi? | Eng ko'p ulushni | Eng kam ulushni | O'rtacha ulushni | Birinchi ulushni
+? Bir nechta qator ma'lumotni solishtirish? | Guruhlangan ustunli diagramma | Oddiy doiraviy diagramma | Bitta ustunli diagramma | Bitta halqali diagramma
+? Har oy necha kitob o'qilganini ko'rsatish? | Ustunli yoki chiziqli | Doiraviy yoki halqa | Faqat piktogramma | Nuqtali yoki doiraviy
 
 # 48
 **Tahrirlash:** ustun rangini o'zgartirish (ustunni tanlab → To'ldirish), **ma'lumot yorliqlari** (ustun ustidagi son), diagramma uslubi, shrift o'lchami, fon.
-? Faqat bitta ustun rangini o'zgartirish uchun? | O'sha ustunni ikki marta bosib tanlash | Butun diagrammani o'chirish | Imkoni yo'q
-? Ma'lumot yorliqlari nima ko'rsatadi? | Har ustunning aniq qiymatini | Sarlavhani | Legendni
-? Diagramma uslublari qayerda? | Diagramma konstruktori bo'limida | Fayl | Ko'rinish
-? Diagrammaga fon rangi berish mumkinmi? | Ha | Yo'q | Faqat oq
-? Ranglar ma'nosi tushunarli bo'lishi uchun? | Legend qo'shiladi | Hammasi bir rang | Rangsiz
-? Diagrammani Word'ga o'tkazish? | Nusxalab joylash | Imkoni yo'q | Chop etib skanerlash
-? Yaxshi diagramma qanday bo'ladi? | Aniq nomli, tushunarli, ortiqcha bezaksiz | Juda ko'p effektli | Nomsiz
-? O'q shkalasini (masalan 0–100) o'zgartirsa bo'ladimi? | Ha, o'q formatida | Yo'q | Faqat 0–10
+? Faqat bitta ustun rangini o'zgartirish uchun? | O'sha ustunni ikki marta bosib tanlash | Legendni bir marta bosib o'chirish | Diagramma nomini ikki marta bosish | Butun diagrammani bir marta bosish
+? Ma'lumot yorliqlari nima ko'rsatadi? | Har ustunning aniq qiymatini | Har ustunning rangi va shriftini | Diagrammaning nomi va sanasini | Ustunlarning tartib raqamini
+? Diagramma uslublari qayerda? | Diagramma konstruktori bo'limida | Ko'rib chiqish (Review) bo'limida | Formulalar (Formulas) bo'limida | Sahifa maketi (Layout) bo'limida
+? Diagrammaga fon rangi berish mumkinmi? | Ha | Yo'q, faqat oq | Faqat chop etganda | Faqat doiraviyda
+? Ranglar ma'nosi tushunarli bo'lishi uchun? | Legend qo'shiladi | Fon o'chiriladi | O'qlar yashiriladi | Shrift kattalashadi
+? Diagrammani Word'ga o'tkazish? | Nusxalab joylash | Imkoni yo'q | Chop etib skanerlash | Excel'da saqlab qo'yish
+? Yaxshi diagramma qanday bo'ladi? | Aniq nomli, tushunarli, ortiqcha bezaksiz | Rang-barang, 3D effektli va juda katta | Nomsiz, lekin ranglari ko'p va yorqin | Hamma jadvallar bitta rasmga yig'ilgan
+? O'q shkalasini (masalan 0–100) o'zgartirsa bo'ladimi? | Ha, o'q formatida | Yo'q, doim avtomatik | Ha, legend ichida | Faqat 0–10 oralig'ida
 
 # 49
 **Xulosa chiqarish:** eng katta/kichik qiymatlarni toping, solishtiring, o'zgarish tendensiyasini ko'ring, sababini o'ylang va qisqa xulosa yozing.
 **Statistika** — ma'lumotlarni yig'ish, tahlil qilish va xulosa chiqarish fani.
-? Diagrammada eng baland ustun nimani bildiradi? | Eng katta qiymatni | Eng kichikni | Hech narsani
-? Tendensiya nima? | Umumiy o'zgarish yo'nalishi (o'sish/pasayish) | Rang | Fayl
-? Xulosa qanday bo'lishi kerak? | Ma'lumotga asoslangan va qisqa | Taxminiy | Juda uzun
-? O'rtacha ball nimani ko'rsatadi? | Guruhning umumiy darajasini | Eng yaxshi o'quvchini | Eng yomonini
-? "Davomat 95%" nimani bildiradi? | Darslarning 95% ida qatnashgan | 95 ta dars | 95 o'quvchi
-? Sinf statistikasiga misol? | O'quvchilarning bo'y uzunligi | Ob-havo bashorati xolos | Parollar
-? Noto'g'ri ma'lumotdan chiqqan xulosa? | Noto'g'ri bo'ladi | To'g'ri bo'ladi | Farqi yo'q
-? Xulosa yozishda qaysi so'zlar foydali? | "Eng ko'p", "o'sdi", "kamaydi" | "Bilmayman" | "Hech narsa"
+? Diagrammada eng baland ustun nimani bildiradi? | Eng katta qiymatni | Eng kichik qiymatni | O'rtacha qiymatni | Oxirgi qiymatni
+? Tendensiya nima? | Umumiy o'zgarish yo'nalishi (o'sish/pasayish) | Eng katta va eng kichik qiymatlar farqi | Jadvaldagi satr va ustunlar soni | Diagrammaning rangi va shakli
+? Xulosa qanday bo'lishi kerak? | Ma'lumotga asoslangan va qisqa | Shaxsiy taxminga asoslangan va uzun | Do'stlar fikriga asoslangan | Raqamlarsiz va umumiy gapda
+? O'rtacha ball nimani ko'rsatadi? | Guruhning umumiy darajasini | Eng yaxshi o'quvchi ballini | Guruhdagi o'quvchilar sonini | Eng past va yuqori ball farqini
+? "Davomat 95%" nimani bildiradi? | Darslarning 95% ida qatnashgan | Darslarning 95% ida qatnashmagan | Jami 95 ta darsda qatnashgan | Sinfda 95 ta o'quvchi bor
+? Sinf statistikasiga misol? | O'quvchilarning bo'y uzunligi | O'quvchilarning parollari | Darslikning muqova rangi | Kompyuterning modeli
+? Noto'g'ri ma'lumotdan chiqqan xulosa? | Noto'g'ri bo'ladi | Baribir to'g'ri bo'ladi | Aniqroq bo'ladi | O'zi tuzalib ketadi
+? Xulosa yozishda qaysi so'zlar foydali? | "Eng ko'p", "o'sdi", "kamaydi" | "Balki", "menimcha", "bilmadim" | "Salom", "rahmat", "xayr" | "Chiroyli", "yorqin", "rangli"
 
 # 51
 **Scratch oynasi:** bloklar bo'limlari (Harakat, Ko'rinish, Ovoz, Hodisalar, Boshqaruv, Sensorlar, Operatorlar, O'zgaruvchilar), skript maydoni, **sahna** (480×360), spritlar ro'yxati.
 **Stage (sahna)** ning o'z skriptlari va fonlari bo'ladi.
-? "Agar ... bo'lsa" bloki qaysi bo'limda? | Boshqaruv (Control) | Harakat | Ovoz
-? "Tegib turibdimi?" bloki qaysi bo'limda? | Sensorlar (Sensing) | Ko'rinish | Hodisalar
-? Qo'shish va taqqoslash bloklari qaysi bo'limda? | Operatorlar | Harakat | Ovoz
-? Sahna o'lchami qancha? | 480 × 360 | 100 × 100 | 1920 × 1080
-? Hodisalar bloklari qaysi rangda? | Sariq | Ko'k | Yashil
-? Sahnada ham skript yozsa bo'ladimi? | Ha | Yo'q | Faqat rasm
-? Yangi fon qo'shish joyi? | Sahna panelidagi "Fon tanlash" | Sprayt ro'yxati | Bloklar
-? Scratch loyihasi kengaytmasi? | .sb3 | .docx | .xlsx
+? "Agar ... bo'lsa" bloki qaysi bo'limda? | Boshqaruv (Control) | Harakat | Ovoz | Ko'rinish
+? "Tegib turibdimi?" bloki qaysi bo'limda? | Sensorlar (Sensing) | Ko'rinish (Looks) | Hodisalar (Events) | Harakat (Motion)
+? Qo'shish va taqqoslash bloklari qaysi bo'limda? | Operatorlar | Harakat | Ovoz | Hodisalar
+? Sahna o'lchami qancha? | 480 × 360 | 100 × 100 | 1920 × 1080 | 640 × 480
+? Hodisalar bloklari qaysi rangda? | Sariq | Ko'k | Yashil | Pushti
+? Sahnada ham skript yozsa bo'ladimi? | Ha | Yo'q | Faqat rasm | Faqat ovoz
+? Yangi fon qo'shish joyi? | Sahna panelidagi "Fon tanlash" | Bloklar palitrasidagi "Ovoz" | Sprayt panelidagi "Kostyum" | Yuqoridagi "Fayl" menyusi
+? Scratch loyihasi kengaytmasi? | .sb3 | .docx | .xlsx | .png
 
 # 52
 **Koordinatalar:** x: −240 (chap) … 240 (o'ng); y: −180 (past) … 180 (yuqori). Bloklar: "x ni 10 ga o'zgartir", "x: 0 y: 0 ga bor", "1 soniyada x: y: ga sirpan".
-? Sahnaning o'ng cheti x qiymati? | 240 | 180 | 0
-? Sahnaning past cheti y qiymati? | −180 | 180 | −240
-? Spraytni chapga siljitish uchun x? | Kamayadi | Oshadi | O'zgarmaydi
-? "x: 0 y: 0 ga bor" spraytni qayerga qo'yadi? | Markazga | Chap burchakka | Yuqoriga
-? Silliq harakat uchun qaysi blok? | "... soniyada ... ga sirpan" | "bor" | "yashir"
-? y ni 10 ga o'zgartirsak sprayt? | Yuqoriga siljiydi | Pastga | Chapga
-? Sprayt (100; −50) da. U sahnaning qaysi qismida? | O'ng pastda | Chap yuqorida | Markazda
-? Koordinatalar qayerda ko'rinadi? | Sprayt ma'lumotlari panelida | Bloklar ichida | Ko'rinmaydi
+? Sahnaning o'ng cheti x qiymati? | 240 | 180 | 0 | 480
+? Sahnaning past cheti y qiymati? | −180 | 180 | −240 | 0
+? Spraytni chapga siljitish uchun x? | Kamayadi | Oshadi | O'zgarmaydi | Nolga teng bo'ladi
+? "x: 0 y: 0 ga bor" spraytni qayerga qo'yadi? | Markazga | Chap burchakka | Yuqoriga | O'ng chetga
+? Silliq harakat uchun qaysi blok? | "... soniyada ... ga sirpan" | "x: ... y: ... ga bor" | "... qadam yur" | "... gradusga buril"
+? y ni 10 ga o'zgartirsak sprayt? | Yuqoriga siljiydi | Pastga siljiydi | O'ngga siljiydi | Chapga siljiydi
+? Sprayt (100; −50) da. U sahnaning qaysi qismida? | O'ng pastda | Chap yuqorida | Markazda | O'ng yuqorida
+? Koordinatalar qayerda ko'rinadi? | Sprayt ma'lumotlari panelida | Bloklar palitrasining ichida | Ovozlar bo'limi ichida | Yashil bayroq yonida
 
 # 53
 **Labirint o'yini:** strelka tugmalari bilan boshqarish ("... tugmasi bosilganda"), devorga tekkanda orqaga qaytarish ("agar rangga tegsa → x ni −5 ga o'zgartir"), marraga yetganda "G'alaba!" deyish.
-? Devorga tegishni tekshirish bloki? | "... rangga tegyaptimi?" | "yashir" | "ovoz chal"
-? Strelka bosilganda harakat qaysi hodisa bilan? | "... tugmasi bosilganda" | "Bayroq bosilganda" xolos | "Sprayt bosilganda"
-? Devorga tekkanda nima qilish mantiqiy? | Orqaga qaytarish | Tezlashtirish | Hech narsa
-? Marraga yetganini qanday bilamiz? | Marra rangiga yoki spraytiga tegishini tekshirib | Taxmin qilib | Bilib bo'lmaydi
-? O'yin boshida robot qayerga qo'yiladi? | Start nuqtasiga ("bor" bloki bilan) | Tasodifiy joyga | Marraga
-? Shart doim tekshirilishi uchun? | "doim" (forever) ichiga qo'yiladi | Bir marta | Kerak emas
-? Robot juda katta bo'lsa yo'lakdan o'tolmaydi. Nima qilamiz? | O'lchamini kichraytiramiz | Devorlarni o'chiramiz | Hech narsa
-? Labirintni nima bilan chizamiz? | Fon muharririda | Klaviaturada | Excel'da
+? Devorga tegishni tekshirish bloki? | "... rangga tegyaptimi?" | "rang effektini o'zgartir" | "keyingi kostyumga o't" | "sichqoncha tomonga qara"
+? Strelka bosilganda harakat qaysi hodisa bilan? | "... tugmasi bosilganda" | "Bayroq bosilganda" | "Ushbu sprayt bosilganda" | "Fon almashganda"
+? Devorga tekkanda nima qilish mantiqiy? | Orqaga qaytarish | Tezligini oshirish | Devorni o'chirish | Ball qo'shish
+? Marraga yetganini qanday bilamiz? | Marra rangiga yoki spraytiga tegishini tekshirib | Spraytning kostyumi raqamini sanab | O'yin boshidan 10 soniya kutib | Bosilgan strelkalar sonini hisoblab
+? O'yin boshida robot qayerga qo'yiladi? | Start nuqtasiga ("bor" bloki bilan) | Marra chizig'iga ("sirpan" bloki bilan) | Sahnaning tasodifiy joyiga | Oldingi o'yin tugagan joyga
+? Shart doim tekshirilishi uchun? | "doim" (forever) ichiga qo'yiladi | "kut" bloki ichiga qo'yiladi | "10 marta" ichiga qo'yiladi | Boshqa spraytga ko'chiriladi
+? Robot juda katta bo'lsa yo'lakdan o'tolmaydi. Nima qilamiz? | O'lchamini kichraytiramiz | Tezligini oshiramiz | Rangini o'zgartiramiz | Ovozini pasaytiramiz
+? Labirintni nima bilan chizamiz? | Fon muharririda | Ovoz muharririda | Bloklar palitrasida | O'zgaruvchilar bo'limida
 
 # 54
 **Yo'nalish (direction):** 90° — o'ngga, −90° — chapga, 0° — yuqoriga, 180° — pastga. "... gradusga buril" bloklari. **Ko'pburchak:** burilish burchagi = 360° / tomonlar soni.
-? Sprayt yuqoriga qarashi uchun yo'nalish? | 0 | 90 | 180
-? Teng tomonli uchburchak uchun burilish burchagi? | 120° | 60° | 90°
-? Oltiburchak uchun burilish? | 60° | 90° | 45°
-? Pastga qarash yo'nalishi? | 180 | 0 | −90
-? "15 gradus o'ngga buril" ni 24 marta? | To'liq aylanadi (360°) | Yarim aylanadi | Hech narsa
-? Sprayt chapga yurganda teskari ag'darilmasligi uchun? | Aylanish uslubi "chap-o'ng" | O'chirish | Yashirish
-? 5 burchakli yulduz uchun burilish (ichki)? | 144° | 72° | 90°
-? Yo'nalishni "sichqoncha tomonga qara" bilan berish mumkinmi? | Ha | Yo'q | Faqat klaviatura bilan
+? Sprayt yuqoriga qarashi uchun yo'nalish? | 0 | 90 | 180 | −90
+? Teng tomonli uchburchak uchun burilish burchagi? | 120° | 60° | 90° | 180°
+? Oltiburchak uchun burilish? | 60° | 90° | 45° | 30°
+? Pastga qarash yo'nalishi? | 180 | 0 | −90 | 90
+? "15 gradus o'ngga buril" ni 24 marta? | To'liq aylanadi (360°) | Yarim aylanadi (180°) | Chorak aylanadi (90°) | Ikki marta aylanadi (720°)
+? Sprayt chapga yurganda teskari ag'darilmasligi uchun? | Aylanish uslubi "chap-o'ng" | Aylanish uslubi "har tomonga" | Yo'nalish 0 gradus | Kostyumni almashtirish
+? 5 burchakli yulduz uchun burilish (ichki)? | 144° | 72° | 90° | 108°
+? Yo'nalishni "sichqoncha tomonga qara" bilan berish mumkinmi? | Ha | Yo'q, faqat gradus bilan | Faqat klaviatura bilan | Faqat sahna uchun
 
 # 55
 **Repeat (takrorla N marta)** — aniq son marta; **forever (doim)** — to'xtatilguncha; **repeat until (... gacha takrorla)** — shart bajarilguncha.
 **Misol:** "10 marta takrorla: 10 qadam yur, 36° buril" — o'nburchak.
-? Shart bajarilguncha takrorlash bloki? | "... gacha takrorla" (repeat until) | "doim" | "1 marta"
-? "4 marta: 100 qadam, 90° buril" nima chizadi? | Kvadrat | Uchburchak | Doira
-? 36 marta 10° burilsa? | To'liq aylana (360°) | Yarim | Hech narsa
-? Animatsiya uchun "kostyumni almashtir" qaysi sikl ichida qulay? | doim | Sikl kerak emas | 1 marta
-? Sikl ichida sikl nima deyiladi? | Ichma-ich sikl | Shart | O'zgaruvchi
-? "3 marta takrorla [2 marta takrorla [salom de]]" — necha marta "salom"? | 6 | 5 | 3
-? Sikl dasturni qanday qiladi? | Qisqa va tushunarli | Uzun | Xatoli
-? Doira chizishga yaqin shakl uchun? | 360 marta 1 qadam, 1° burilish | 4 marta 90° | 3 marta 120°
+? Shart bajarilguncha takrorlash bloki? | "... gacha takrorla" (repeat until) | "... marta takrorla" (repeat) | "doim takrorla" (forever) | "agar ... bo'lsa" (if)
+? "4 marta: 100 qadam, 90° buril" nima chizadi? | Kvadrat | Teng tomonli uchburchak | Oltiburchak | To'g'ri chiziq
+? 36 marta 10° burilsa? | To'liq aylana (360°) | Yarim aylana (180°) | Chorak aylana (90°) | Ikki aylana (720°)
+? Animatsiya uchun "kostyumni almashtir" qaysi sikl ichida qulay? | doim | Sikl kerak emas | 1 marta | agar
+? Sikl ichida sikl nima deyiladi? | Ichma-ich sikl | Shart | O'zgaruvchi | Cheksiz sikl
+? "3 marta takrorla [2 marta takrorla [salom de]]" — necha marta "salom"? | 6 | 5 | 3 | 9
+? Sikl dasturni qanday qiladi? | Qisqa va tushunarli | Uzun va chalkash | Rangli va sekin | Qisqa, lekin xatoli
+? Doira chizishga yaqin shakl uchun? | 360 marta 1 qadam, 1° burilish | 4 marta 100 qadam, 90° burilish | 3 marta 100 qadam, 120° burilish | 360 marta 1 qadam, burilishsiz
 
 # 56
 **Shart:** "agar ... bo'lsa" (if) va "agar ... bo'lsa, aks holda" (if-else). Shartlar: tegish, tugma bosilgani, taqqoslash (>, <, =).
-? "Agar ... aks holda" blokida nechta yo'l bor? | 2 ta | 1 ta | 3 ta
-? Taqqoslash bloklari qaysi bo'limda? | Operatorlar | Harakat | Ovoz
-? "Agar ball > 10 bo'lsa" — ball 12 bo'lsa? | Shart bajariladi | Bajarilmaydi | Xato
-? "Agar ball > 10" — ball 10 bo'lsa? | Bajarilmaydi | Bajariladi | Xato
-? Ikki shartni birga tekshirish? | "va" (and) bloki | "yoki" xolos | Imkoni yo'q
-? "yoki" (or) bloki qachon rost? | Kamida bittasi rost bo'lsa | Ikkalasi ham rost bo'lsa xolos | Hech qachon
-? "emas" (not) bloki nima qiladi? | Shartni teskarisiga aylantiradi | Qo'shadi | Takrorlaydi
-? Shartni bir marta tekshirsak va u keyin o'zgarsa? | Sezilmaydi, shuning uchun "doim" ichida tekshiramiz | Avtomatik seziladi | Xato chiqadi
+? "Agar ... aks holda" blokida nechta yo'l bor? | 2 ta | 1 ta | 3 ta | 4 ta
+? Taqqoslash bloklari qaysi bo'limda? | Operatorlar | Harakat | Ovoz | Hodisalar
+? "Agar ball > 10 bo'lsa" — ball 12 bo'lsa? | Shart bajariladi | Shart bajarilmaydi | Ball 10 ga tushadi | Dastur xato beradi
+? "Agar ball > 10" — ball 10 bo'lsa? | Bajarilmaydi | Bajariladi | Xato | Ball 11 bo'ladi
+? Ikki shartni birga tekshirish? | "va" (and) bloki | "yoki" (or) bloki | "emas" (not) bloki | "kut" (wait) bloki
+? "yoki" (or) bloki qachon rost? | Kamida bittasi rost bo'lsa | Faqat ikkalasi ham rost bo'lsa | Faqat ikkalasi ham yolg'on bo'lsa | Faqat birinchisi yolg'on bo'lsa
+? "emas" (not) bloki nima qiladi? | Shartni teskarisiga aylantiradi | Ikki shartni birga tekshiradi | Shartni o'chirib tashlaydi | Shartni ikki marta takrorlaydi
+? Shartni bir marta tekshirsak va u keyin o'zgarsa? | Sezilmaydi, shuning uchun "doim" ichida tekshiramiz | Dastur o'zi sezadi, "doim" bloki shart emas | Xato chiqib, dastur o'zi yopiladi va saqlanadi | Shart keyingi safar o'zi rost bo'lib qoladi
 
 # 57
 **O'zgaruvchi** — qiymat saqlovchi "quti" (Ball, Hayot, Vaqt). Bloklar: "Ballni 0 ga tenglashtir", "Ballni 1 ga o'zgartir", "Ball" (qiymati).
 **Ko'rinish:** o'zgaruvchi sahnada ko'rsatilishi yoki yashirilishi mumkin.
-? "Ballni 1 ga o'zgartir" nima qiladi? | Ballga 1 qo'shadi | Ballni 1 qiladi | Ayiradi
-? Hayot soni kamayishi uchun? | "Hayotni −1 ga o'zgartir" | "Hayotni 1 ga o'zgartir" | "Hayotni yashir"
-? O'zgaruvchi qayerda yaratiladi? | O'zgaruvchilar bo'limida "Yangi o'zgaruvchi" | Ovoz | Harakat
-? Ball = 5, "Ballni 3 ga o'zgartir" dan keyin? | 8 | 3 | 15
-? Ball = 5, "Ballni 3 ga tenglashtir" dan keyin? | 3 | 8 | 5
-? Hayot 0 bo'lganda nima qilinadi? | "O'yin tugadi" va to'xtatish | Davom etish | Ball qo'shish
-? O'zgaruvchi nomi qanday bo'lsin? | Ma'noli (Ball, Vaqt) | x123abc | Bo'sh
-? Taymer qaysi bo'limda? | Sensorlar | Harakat | Ko'rinish
+? "Ballni 1 ga o'zgartir" nima qiladi? | Ballga 1 qo'shadi | Ballni 1 ga tenglaydi | Balldan 1 ni ayiradi | Ballni 1 marta ko'rsatadi
+? Hayot soni kamayishi uchun? | "Hayotni −1 ga o'zgartir" | "Hayotni 1 ga o'zgartir" | "Hayotni 0 ga tenglashtir" | "Hayotni ko'rsat"
+? O'zgaruvchi qayerda yaratiladi? | O'zgaruvchilar bo'limida "Yangi o'zgaruvchi" | Harakat bo'limida "Yangi yo'nalish" | Ko'rinish bo'limida "Yangi kostyum" | Hodisalar bo'limida "Yangi xabar"
+? Ball = 5, "Ballni 3 ga o'zgartir" dan keyin? | 8 | 3 | 15 | 5
+? Ball = 5, "Ballni 3 ga tenglashtir" dan keyin? | 3 | 8 | 5 | 15
+? Hayot 0 bo'lganda nima qilinadi? | "O'yin tugadi" va to'xtatish | Ballni 0 qilib davom ettirish | Hayotni 1 taga ko'paytirish | Keyingi darajaga o'tkazish
+? O'zgaruvchi nomi qanday bo'lsin? | Ma'noli (Ball, Vaqt) | Qisqa kod (a1b2) | Har doim raqam | Sprayt nomi bilan bir xil
+? Taymer qaysi bo'limda? | Sensorlar | Harakat | Ko'rinish | Operatorlar
 
 # 58
 **Tipik xatolar:** blok bayroq hodisasiga ulanmagan; "doim" ichida "kut" yo'qligi sababli juda tez; o'zgaruvchi boshida 0 ga tenglashtirilmagan; noto'g'ri sprayt tanlangan.
 **Usul:** bloklarni bittalab bosib ishlatib ko'ring, "de" bloki bilan qiymatlarni ko'rsating.
-? Dastur bayroq bosilganda ishlamasa, birinchi nima tekshiriladi? | Bloklar hodisaga ulanganmi | Kompyuter rangi | Ovoz
-? Har o'yinda ball oshib ketaversa sabab? | Boshida 0 ga tenglashtirilmagan | Sahna kichik | Sprayt yo'q
-? Animatsiya juda tez bo'lsa? | "kut" bloki qo'shiladi | Sikl o'chiriladi | Sahna o'zgartiriladi
-? Qiymatni tekshirish uchun qulay blok? | "... de" (say) | "yashir" | "ovoz"
-? Kod noto'g'ri spraytda yozilsa? | Boshqa qahramon harakatlanadi | Hammasi to'g'ri | Sahna o'chadi
-? Bitta blokni bosib ishlatsa nima bo'ladi? | Faqat o'sha blok bajariladi | Hammasi | Hech narsa
-? Xatoni topgach nima qilamiz? | Tuzatib, qayta sinaymiz | Loyihani o'chiramiz | Boshqasini boshlaymiz
-? Debuglashda sabr nima uchun muhim? | Xato bosqichma-bosqich topiladi | Kerak emas | Vaqt yo'qotadi
+? Dastur bayroq bosilganda ishlamasa, birinchi nima tekshiriladi? | Bloklar hodisaga ulanganmi | Sahna foni chiroylimi | Spraytlar soni yetarlimi | Loyiha nomi to'g'rimi
+? Har o'yinda ball oshib ketaversa sabab? | Boshida 0 ga tenglashtirilmagan | Sahna foni juda och rangda | Spraytning kostyumi bitta | Loyiha hali saqlanmagan
+? Animatsiya juda tez bo'lsa? | "kut" bloki qo'shiladi | "doim" bloki qo'shiladi | "yur" bloki ko'paytiriladi | Fon almashtiriladi
+? Qiymatni tekshirish uchun qulay blok? | "... de" (say) | "yashirin" (hide) | "kut" (wait) | "sirpan" (glide)
+? Kod noto'g'ri spraytda yozilsa? | Boshqa qahramon harakatlanadi | Sahna foni o'zi almashadi | Loyiha nomi o'zgarib qoladi | Kod o'zi to'g'ri joyga o'tadi
+? Bitta blokni bosib ishlatsa nima bo'ladi? | Faqat o'sha blok bajariladi | Butun loyiha boshidan boshlanadi | Hamma spraytlar o'chadi | Blok palitraga qaytadi
+? Xatoni topgach nima qilamiz? | Tuzatib, qayta sinaymiz | Kodni boshidan qayta yozamiz | Yangi sprayt qo'shib qo'yamiz | Loyihani saqlab, yopamiz
+? Debuglashda sabr nima uchun muhim? | Xato bosqichma-bosqich topiladi | Xato vaqt o'tib o'zi yo'qoladi | Kompyuter sekin ishlashi mumkin | Kodni har safar qayta yozish kerak
 
 # 59
 **Mini Game rejasi:** qahramon (o'yinchi), maqsad (yig'ish/qochish), boshqaruv (strelkalar), ball (o'zgaruvchi), qiyinlik (tezlik oshadi), tugash sharti (vaqt yoki hayot), "G'alaba"/"Mag'lubiyat" ekrani.
-? O'yin qiyinligini qanday oshiramiz? | Vaqt o'tishi bilan tezlikni oshirib | Ballni kamaytirib xolos | Hech qanday
-? Tasodifiy joyda paydo bo'lish uchun? | "tasodifiy son ... dan ... gacha" | "bor 0 0" | "yashir"
-? O'yinni sinovchilarga berish nima uchun? | Xatolar va qiyin joylarni topish | Kerak emas | Maqtash uchun
-? "Mag'lubiyat" sharti misoli? | Hayot = 0 | Ball = 100 | Bayroq bosildi
-? O'yin oxirida hamma narsani to'xtatish bloki? | "hammasini to'xtat" | "yashir" | "kut"
-? O'yinga musiqa qo'shish bo'limi? | Ovoz (Sound) | Harakat | Operatorlar
-? Yaxshi o'yin qanday? | Tushunarli qoidali, qiziqarli, adolatli | Juda qiyin, qoidasiz | Bir soniyada tugaydigan
-? Loyihani taqdim etishda nima aytiladi? | Maqsad, qoidalar, qanday yaratilgani | Faqat ism | Hech narsa
+? O'yin qiyinligini qanday oshiramiz? | Vaqt o'tishi bilan tezlikni oshirib | Sahna fonini yorqinroq qilib | O'yinchiga ko'proq hayot berib | To'siqlar sonini kamaytirib
+? Tasodifiy joyda paydo bo'lish uchun? | "tasodifiy son ... dan ... gacha" | "x: 0 y: 0 ga bor" bloki bilan | "... soniya kut" bloki bilan | "... marta takrorla" bloki bilan
+? O'yinni sinovchilarga berish nima uchun? | Xatolar va qiyin joylarni topish | O'yin nomini o'zgartirish | Loyiha hajmini kamaytirish | O'yin kodini yashirish
+? "Mag'lubiyat" sharti misoli? | Hayot = 0 | Ball = 100 | Bayroq bosildi | Vaqt = 60
+? O'yin oxirida hamma narsani to'xtatish bloki? | "hammasini to'xtat" | "doim takrorla" | "keyingi fon" | "1 soniya kut"
+? O'yinga musiqa qo'shish bo'limi? | Ovoz (Sound) | Harakat (Motion) | Sensorlar (Sensing) | Operatorlar (Operators)
+? Yaxshi o'yin qanday? | Tushunarli qoidali, qiziqarli, adolatli | Chiroyli, lekin qoidasi tushunarsiz | Juda qiyin, hech kim yutolmaydigan | Bir xil, hech narsa o'zgarmaydigan
+? Loyihani taqdim etishda nima aytiladi? | Maqsad, qoidalar, qanday yaratilgani | Kompyuter narxi, modeli va rangi | Faqat spraytlarning nomlari | Faqat o'yinda olingan eng yuqori ball
 
 # 60
 **Internet** — tarmoqlar tarmog'i. **Sayt** — bir mavzudagi web-sahifalar to'plami. **Web-sahifa** — brauzerda ochiladigan hujjat (HTML).
 **Qidiruv tizimlari:** Google, Yandex, Bing. Operatorlar: "aniq ibora", `-so'z` (chiqarib tashlash), `site:uz`.
-? `-reklama` qidiruvda nima qiladi? | "reklama" so'zli natijalarni chiqarib tashlaydi | Qo'shadi | Hech narsa
-? `site:edu.uz` nima qiladi? | Faqat shu domendan izlaydi | Saytni o'chiradi | Rasm izlaydi
-? Web-sahifa qaysi tilda yoziladi? | HTML | Excel | Paint
-? Bitta saytda nechta sahifa bo'lishi mumkin? | Ko'p | Faqat bitta | Hech qancha
-? Bosh sahifa nima? | Saytning asosiy (birinchi) sahifasi | Oxirgi sahifa | Reklama
-? Qidiruv tizimi qanday ishlaydi? | Saytlarni oldindan indekslab, mosini topadi | Tasodifan | Odamlar qo'lda javob yozadi
-? Qidiruv natijalarida "Reklama" belgisi nimani bildiradi? | Pullik e'lon | Eng to'g'ri javob | Xato
-? Internet qachon paydo bo'lgan (ARPANET)? | 1969-yilda | 2010-yilda | 1800-yilda
+? `-reklama` qidiruvda nima qiladi? | "reklama" so'zli natijalarni chiqarib tashlaydi | faqat "reklama" so'zi bor natijalarni chiqaradi | "reklama" so'zini boshqa tilga tarjima qiladi | "reklama" so'zli natijalarni birinchi qo'yadi
+? `site:edu.uz` nima qiladi? | Faqat shu domendan izlaydi | Shu domendan boshqasini izlaydi | Shu saytni brauzerda ochadi | Shu saytni xatcho'pga qo'shadi
+? Web-sahifa qaysi tilda yoziladi? | HTML | Excel | Paint | Scratch
+? Bitta saytda nechta sahifa bo'lishi mumkin? | Ko'p | Faqat bitta | Hech qancha | Ko'pi bilan 10 ta
+? Bosh sahifa nima? | Saytning asosiy (birinchi) sahifasi | Saytning eng oxirgi (yakuniy) sahifasi | Saytning reklama joylangan sahifasi | Saytning faqat rasmlar sahifasi
+? Qidiruv tizimi qanday ishlaydi? | Saytlarni oldindan indekslab, mosini topadi | Har savolga xodimlar qo'lda javob yozadi | Barcha kompyuterlardagi fayllarni ochadi | Faqat bitta saytdagi ma'lumotni ko'rsatadi
+? Qidiruv natijalarida "Reklama" belgisi nimani bildiradi? | Pullik e'lon | Rasmiy sayt | Eng yangi xabar | Tekshirilgan
+? Internet qachon paydo bo'lgan (ARPANET)? | 1969-yilda | 2010-yilda | 1800-yilda | 1991-yilda
 
 # 61
 **URL tuzilishi:** `https://www.ziyonet.uz/uz/library` → **protokol** (https), **domen** (ziyonet.uz), **yo'l** (/uz/library).
 **Domen zonalari:** .uz (O'zbekiston), .com (tijorat), .org (tashkilot), .edu (ta'lim), .gov (davlat).
-? .org zonasi odatda kimniki? | Tashkilotlar | Davlat | Shaxsiy o'yinlar
-? URL'dagi "https" nima? | Protokol | Domen | Yo'l
-? Brauzer manzil satriga nima yoziladi? | URL | Parol | Fayl nomi
-? Mashhur brauzerlar? | Chrome, Firefox, Edge, Safari | Word, Excel | Paint, Scratch
-? Brauzerda yangi tab ochish? | Ctrl+T | Ctrl+N | Ctrl+B
-? Tabni yopish? | Ctrl+W | Ctrl+Q | Ctrl+Z
-? Sevimli saytni saqlash nima deyiladi? | Xatcho'p (bookmark) | Fayl | Parol
-? Yopilgan tabni qayta ochish? | Ctrl+Shift+T | Ctrl+T | F5
+? .org zonasi odatda kimniki? | Tashkilotlar | Davlat | Shaxsiy o'yinlar | Do'konlar
+? URL'dagi "https" nima? | Protokol | Domen | Fayl nomi | Papka
+? Brauzer manzil satriga nima yoziladi? | URL | Parol | Fayl nomi | Fayl turi
+? Mashhur brauzerlar? | Chrome, Firefox, Edge, Safari | Word, Excel, Access, PowerPoint | Paint, GIMP, Krita, Scratch | Windows, Linux, macOS, Android
+? Brauzerda yangi tab ochish? | Ctrl+T | Ctrl+N | Ctrl+B | Ctrl+W
+? Tabni yopish? | Ctrl+W | Ctrl+Q | Ctrl+Z | Ctrl+T
+? Sevimli saytni saqlash nima deyiladi? | Xatcho'p (bookmark) | Yuklama (download) | Tarix (history) | Kesh (cache)
+? Yopilgan tabni qayta ochish? | Ctrl+Shift+T | Ctrl+Shift+N | Ctrl+T | Ctrl+Shift+Delete
 
 # 62
 **Solishtirish usuli:** kamida 2–3 manba; muallif va sana bormi; rasmiy yoki ilmiy saytmi; reklama yoki fikr emasmi; manbalarni ro'yxatga yozing.
-? Ma'lumotning sanasi nima uchun muhim? | Eskirgan bo'lishi mumkin | Muhim emas | Chiroyli bo'lishi uchun
-? Muallifi noma'lum sayt qanchalik ishonchli? | Shubhali | Juda ishonchli | Eng yaxshisi
-? Manbalarni ro'yxatlash nima uchun? | Ma'lumot qayerdan olinganini ko'rsatish | Bezak | Kerak emas
-? Ikki manba bir-biriga zid bo'lsa? | Uchinchi ishonchli manbani tekshiramiz | Birinchisiga ishonamiz | Ikkalasini ham tashlaymiz
-? Fakt va fikr farqi? | Fakt tekshirsa bo'ladi, fikr — shaxsiy qarash | Farqi yo'q | Fikr doim to'g'ri
-? Wikipedia'dan foydalanganda? | Pastdagi manbalarni ham tekshiramiz | Ko'r-ko'rona ishonamiz | Umuman ishlatmaymiz
-? "100% kafolat, mo''jiza!" kabi sarlavhalar? | Shubhali, ehtiyot bo'lish kerak | Ishonchli | Ilmiy
-? Topilgan ma'lumotni o'z so'zlaringiz bilan yozish nima deyiladi? | Qayta ifodalash (parafraz) | Ko'chirish | Plagiat
+? Ma'lumotning sanasi nima uchun muhim? | Eskirgan bo'lishi mumkin | Sayt tezroq ochilishi uchun | Sahifa chiroyli ko'rinishi uchun | Matn uzunroq bo'lishi uchun
+? Muallifi noma'lum sayt qanchalik ishonchli? | Shubhali | Juda ishonchli | Har doim to'g'ri | Rasmiy manba
+? Manbalarni ro'yxatlash nima uchun? | Ma'lumot qayerdan olinganini ko'rsatish | Ish hajmini sun'iy oshirish | Matnni chiroyli bezash | Saytga reklama qilish
+? Ikki manba bir-biriga zid bo'lsa? | Uchinchi ishonchli manbani tekshiramiz | Birinchi topilganiga ishonamiz | Uzunroq yozilganini tanlaymiz | Ikkalasini ham ko'chirib yozamiz
+? Fakt va fikr farqi? | Fakt tekshirsa bo'ladi, fikr — shaxsiy qarash | Fikr tekshirsa bo'ladi, fakt — shaxsiy qarash | Fakt — uzun matn, fikr — qisqa gap | Ikkalasi ham faqat kitobda bo'ladi
+? Wikipedia'dan foydalanganda? | Pastdagi manbalarni ham tekshiramiz | Faqat birinchi gapini o'qiymiz | Matnni to'liq ko'chirib yozamiz | Faqat rasmlariga qarab xulosa qilamiz
+? "100% kafolat, mo''jiza!" kabi sarlavhalar? | Shubhali, ehtiyot bo'lish kerak | Ishonchli, tez ulashish kerak | Ilmiy maqola belgisi | Rasmiy davlat xabari
+? Topilgan ma'lumotni o'z so'zlaringiz bilan yozish nima deyiladi? | Qayta ifodalash (parafraz) | Iqtibos keltirish (sitata) | So'zma-so'z ko'chirish | Plagiat (o'zlashtirish)
 
 # 63
 **Email manzili:** `ism@domen` — masalan `ali.valiyev@gmail.com`. **Xat maydonlari:** Kimga (To), Nusxa (CC), Mavzu (Subject), Matn.
 **Xat tuzilishi:** salomlashish, asosiy fikr, xayrlashuv va imzo.
-? Email manzilida @ dan keyingi qism? | Pochta xizmati domeni | Ism | Parol
-? Xat nusxasini boshqa odamga ham yuborish maydoni? | CC (Nusxa) | Mavzu | Matn
-? Xat oxirida nima bo'ladi? | Xayrlashuv va imzo | Parol | Hech narsa
-? To'g'ri email manzili? | aziza@mail.uz | aziza.mail.uz | aziza@
-? Rasmiy xatda qanday murojaat? | "Hurmatli ..." | "Hey!" | Murojaatsiz
-? Xat yuborilmagan holda qayerda saqlanadi? | Qoralamalar (Drafts) | Kiruvchi | Savat
-? Kelgan xatlar papkasi? | Kiruvchi (Inbox) | Yuborilgan | Spam
-? Email yaratish uchun nima kerak? | Pochta xizmatida ro'yxatdan o'tish | Printer | Skaner
+? Email manzilida @ dan keyingi qism? | Pochta xizmati domeni | Foydalanuvchi ismi | Xatning mavzusi | Maxfiy parol
+? Xat nusxasini boshqa odamga ham yuborish maydoni? | CC (Nusxa) | To (Kimga) | Subject (Mavzu) | Inbox (Kiruvchi)
+? Xat oxirida nima bo'ladi? | Xayrlashuv va imzo | Xat mavzusi va sana | Parol va login | Fayllar ro'yxati
+? To'g'ri email manzili? | aziza@mail.uz | aziza.mail.uz | aziza@ | @aziza.uz
+? Rasmiy xatda qanday murojaat? | "Hurmatli ..." | "Hey, ..." | "Salom, og'ayni ..." | "Qalaysan ..."
+? Xat yuborilmagan holda qayerda saqlanadi? | Qoralamalar (Drafts) | Kiruvchi (Inbox) | Yuborilgan (Sent) | Savat (Trash)
+? Kelgan xatlar papkasi? | Kiruvchi (Inbox) | Yuborilgan (Sent) | Qoralamalar (Drafts) | Savat (Trash)
+? Email yaratish uchun nima kerak? | Pochta xizmatida ro'yxatdan o'tish | Kompyuterga printer ulash | Windows'ni qayta o'rnatish | Word'da hujjat yaratish
 
 # 64
 **Biriktirish:** qog'oz qisqichi (📎) belgisi → fayl tanlash. **Javob (Reply)** — yuboruvchiga; **Hammaga javob (Reply all)**; **Uzatish (Forward)** — boshqa odamga yuborish.
 **Hajm cheklovi:** ko'pincha 25 MB gacha; katta fayl — bulut havolasi bilan.
-? Javob tugmasi inglizcha? | Reply | Forward | Delete
-? Guruhdagi hammaga javob berish? | Reply all | Reply | Forward
-? 100 MB videoni yuborish usuli? | Bulutga yuklab havolani yuborish | Biriktirish | Imkoni yo'q
-? Biriktirilgan faylni ochishdan oldin? | Yuboruvchi tanishligini tekshiramiz | Darhol ochamiz | Hammaga yuboramiz
-? Uzatilgan xat mavzusida qanday belgi paydo bo'ladi? | Fwd: | Re: | Spam:
-? Javob xat mavzusida qanday belgi? | Re: | Fwd: | CC:
-? Xatni o'chirsak qayerga tushadi? | Savat (Trash) | Kiruvchi | Qoralama
-? Xatni keyinroq topish uchun nima qilamiz? | Papka yoki yorliq bilan tartiblaymiz | O'chiramiz | Chop etamiz
+? Javob tugmasi inglizcha? | Reply | Forward | Delete | Archive
+? Guruhdagi hammaga javob berish? | Reply all | Reply | Forward | Forward all
+? 100 MB videoni yuborish usuli? | Bulutga yuklab havolani yuborish | To'g'ridan-to'g'ri xatga biriktirish | Video nomini qisqartirib yuborish | Videoni Word hujjatiga joylash
+? Biriktirilgan faylni ochishdan oldin? | Yuboruvchi tanishligini tekshiramiz | Fayl nomini tarjima qilamiz | Xatni hammaga yuboramiz | Antivirusni o'chirib qo'yamiz
+? Uzatilgan xat mavzusida qanday belgi paydo bo'ladi? | Fwd: | Re: | Spam: | CC:
+? Javob xat mavzusida qanday belgi? | Re: | Fwd: | CC: | To:
+? Xatni o'chirsak qayerga tushadi? | Savat (Trash) | Kiruvchi (Inbox) | Qoralama (Drafts) | Yuborilgan (Sent)
+? Xatni keyinroq topish uchun nima qilamiz? | Papka yoki yorliq bilan tartiblaymiz | Barcha eski xatlarni o'chiramiz | Xatni o'zimizga qayta yuboramiz | Xat mavzusini o'chirib qo'yamiz
 
 # 65
 **Kuchli parol:** 12+ belgi, katta-kichik harf, raqam, belgi; har saytga alohida; parol menejeri. **Ikki bosqichli tasdiqlash** (SMS/ilova kodi).
 **Spam** — keraksiz ommaviy xatlar. **Phishing** — bank yoki xizmat nomidan soxta xat/sayt.
-? Parol menejeri nima? | Parollarni xavfsiz saqlovchi dastur | Parolni hammaga yuboruvchi | O'yin
-? Ikki bosqichli tasdiqlashda ikkinchi bosqich? | Telefonga kelgan kod | Ikkinchi parol bir xil | Ism
-? Phishing xatining belgisi? | Shoshiltirish, g'alati manzil, xatolar | Tanish do'st ovozi | Rasmiy dars
-? Spam xatni nima qilamiz? | "Spam" deb belgilaymiz va ochmaymiz | Javob yozamiz | Hammaga yuboramiz
-? Shaxsiy ma'lumotga nima kirmaydi? | Sevimli kitob janri | Pasport raqami | Uy manzili
-? Bitta parolni hamma saytda ishlatsak? | Biri buzilsa, hammasi xavf ostida | Xavfsizroq | Farqi yo'q
-? Bank hech qachon nimani so'ramaydi? | SMS kod va parolni | Ismingizni | Hech narsani
-? Kompyuterni himoyalash uchun? | Yangilanishlar va antivirus | Monitorni yopish | Klaviaturani tozalash
+? Parol menejeri nima? | Parollarni xavfsiz saqlovchi dastur | Parollarni topib, buzuvchi dastur | Parolni hammaga ko'rsatuvchi sayt | Kompyuterni tezlashtiruvchi dastur
+? Ikki bosqichli tasdiqlashda ikkinchi bosqich? | Telefonga kelgan kod | Xuddi shu parolni qayta yozish | Ism va familiya | Tug'ilgan sana
+? Phishing xatining belgisi? | Shoshiltirish, g'alati manzil, xatolar | To'g'ri manzil, tanish yuboruvchi | O'qituvchidan kelgan uy vazifasi | Xatda imzo va sana borligi
+? Spam xatni nima qilamiz? | "Spam" deb belgilaymiz va ochmaymiz | Havolasini ochib tekshirib ko'ramiz | "Yubormang" deb javob yozamiz | Do'stlarga ogohlantirib uzatamiz
+? Shaxsiy ma'lumotga nima kirmaydi? | Sevimli kitob janri | Pasport raqami | Uy manzili | Telefon raqami
+? Bitta parolni hamma saytda ishlatsak? | Biri buzilsa, hammasi xavf ostida | Eslab qolish oson va xavfsiz | Hisoblar tezroq ochiladi | Buzish qiyinlashadi
+? Bank hech qachon nimani so'ramaydi? | SMS kod va parolni | Ism va familiyangizni | Murojaat sababini | Filial manzilini
+? Kompyuterni himoyalash uchun? | Yangilanishlar va antivirus | Ekran yorqinligini pasaytirish | Fayllarni ish stoliga yig'ish | Antivirusni o'chirib qo'yish
 
 # 66
 **Plakat qoidalari:** 5–7 ta qisqa qoida, belgilar (🔒, ⚠️), katta sarlavha, kontrast ranglar, muallif. Word, PowerPoint yoki Canva'da tayyorlash, **PDF/PNG** formatda saqlash.
-? Plakat qoidalari qanday yoziladi? | Qisqa, buyruq shaklida | Uzun hikoya | Savol shaklida
-? Plakatni sinfdoshlarga yuborish formati? | PDF yoki PNG | DOCX xolos | MP3
-? Qoidalarni ajratib ko'rsatish usuli? | Belgi (ikonka) va raqamlash | Bir xil matn | Yashirish
-? Plakatga qaysi qoida mos? | "Parolingni hech kimga aytma" | "Kun bo'yi o'yna" | "Reklamani bos"
-? Plakat uchun qulay bepul onlayn vosita? | Canva | Kalkulyator | Bloknot
-? Plakatda manbaga havola nima uchun? | Qo'shimcha ma'lumot uchun | Bezak | Kerak emas
-? Plakatni chop etish uchun qaysi o'lcham? | A4 yoki A3 | A10 | Pochta markasi
-? Jamoaviy plakatda kimning ismi yoziladi? | Barcha mualliflarning | Faqat birining | Hech kimning
+? Plakat qoidalari qanday yoziladi? | Qisqa, buyruq shaklida | Uzun hikoya shaklida | Savol-javob shaklida | She'r shaklida
+? Plakatni sinfdoshlarga yuborish formati? | PDF yoki PNG | TXT yoki DOCX | MP3 yoki WAV | EXE yoki ZIP
+? Qoidalarni ajratib ko'rsatish usuli? | Belgi (ikonka) va raqamlash | Hammasini bitta abzasda yozish | Fon bilan bir xil rangda yozish | Juda mayda shriftda yozish
+? Plakatga qaysi qoida mos? | "Parolingni hech kimga aytma" | "Parolingni do'stingga ayt" | "Notanish havolani darhol och" | "Uy manzilingni hammaga yoz"
+? Plakat uchun qulay bepul onlayn vosita? | Canva | Kalkulyator | Bloknot | Media pleyer
+? Plakatda manbaga havola nima uchun? | Qo'shimcha ma'lumot uchun | Plakat hajmini oshirish uchun | Plakatni bezash uchun | Matnni qisqartirish uchun
+? Plakatni chop etish uchun qaysi o'lcham? | A4 yoki A3 | A10 | Pochta markasi | A7 yoki A8
+? Jamoaviy plakatda kimning ismi yoziladi? | Barcha mualliflarning | Faqat guruh sardorining | Faqat rasm chizganning | Faqat o'qituvchining
 
 # 67
 **HTML** — web-sahifa tuzilishi: `<h1>Sarlavha</h1>`, `<p>Matn</p>`. **Python** — dasturlash tili: `print("Salom!")`.
@@ -364,11 +364,11 @@
 print("Salom, dunyo!")
 print(2 + 3)
 ```
-? HTML'da sarlavha tegi? | <h1> | <p> | <img>
-? HTML'da xatboshi tegi? | <p> | <h1> | <a>
-? Python'da `print(2 + 3)` nimani chiqaradi? | 5 | 2 + 3 | 23
-? Python'da matn qanday yoziladi? | Qo'shtirnoq ichida | Qavssiz | Yulduzcha ichida
-? HTML teglari qanday yoziladi? | Burchakli qavslarda < > | Qo'shtirnoqda | Kvadrat qavsda
-? Python'da `print("2" + "3")` nima chiqaradi? | 23 | 5 | Xato
-? Web-sahifani qaysi dastur ko'rsatadi? | Brauzer | Excel | Paint
-? Yopuvchi teg qanday? | </p> | <p> | <<p>
+? HTML'da sarlavha tegi? | <h1> | <p> | <img> | <a>
+? HTML'da xatboshi tegi? | <p> | <h1> | <a> | <img>
+? Python'da `print(2 + 3)` nimani chiqaradi? | 5 | 2 + 3 | 23 | "5"
+? Python'da matn qanday yoziladi? | Qo'shtirnoq ichida | Kvadrat qavs ichida | Yulduzchalar ichida | Hech qanday belgisiz
+? HTML teglari qanday yoziladi? | Burchakli qavslarda < > | Kvadrat qavslarda [ ] | Qo'shtirnoqlarda " " | Yumaloq qavslarda ( )
+? Python'da `print("2" + "3")` nima chiqaradi? | 23 | 5 | Xato | 2 + 3
+? Web-sahifani qaysi dastur ko'rsatadi? | Brauzer | Excel | Paint | Printer
+? Yopuvchi teg qanday? | </p> | <p> | <<p> | <p/>

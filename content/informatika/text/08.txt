@@ -8,9 +8,9 @@
 - **Bilvosita (ikkilamchi)** — boshqalar yig'gan: kitob, sayt, statistika. + Tez va arzon; − eskirgan yoki maqsadga to'liq mos bo'lmasligi mumkin.
 **Axborot sifati**: aniqlik, dolzarblik, to'liqlik, ishonchlilik, tushunarlilik.
 > Ma'lumot → axborot → bilim: har bosqichda qiymat ortadi.
-? "36.6" — bu? | Ma'lumot | Bilim | Axborot sifati
-? So'rovnoma qanday manba? | Bevosita | Bilvosita | Bilimlar bazasi
-? Bilvosita manbaning kamchiligi? | Eskirgan bo'lishi mumkin | Juda qimmat | Ko'p mehnat talab qiladi
+? "36.6" — bu? | Ma'lumot | Bilim | Axborot sifati | Bilimlar tizimi
+? So'rovnoma qanday manba? | Bevosita | Bilvosita | Bilimlar bazasi | Kutubxona
+? Bilvosita manbaning kamchiligi? | Eskirgan bo'lishi mumkin | Topish juda qiyin bo'lishi | Doim qimmat bo'lishi | Ko'p mehnat talab qilishi
 
 # 2
 - **Kodlash** — ma'lumotni boshqa ko'rinishga o'tkazish (saqlash va uzatish uchun): "Toshkent" → "TSH", erkak/ayol → E/A. + Joy tejaladi, tez kiritiladi; − kodni bilmagan tushunmaydi, aniqlik yo'qolishi mumkin.
@@ -18,9 +18,9 @@
 **Simmetrik shifrlash** — bitta kalit bilan shifrlanadi va ochiladi (Sezar shifri, AES). Tez, lekin kalitni xavfsiz yetkazish muammo.
 **Asimmetrik shifrlash** — ikki kalit: **ochiq kalit** (hamma biladi, shifrlaydi) va **yopiq kalit** (faqat egasida, ochadi). RSA; https va messenjerlarda ishlatiladi.
 > Sezar shifri: har harf 3 ta suriladi: OLMA → ROPD.
-? Bitta kalit bilan shifrlash va ochish? | Simmetrik | Asimmetrik | Kodlash
-? Asimmetrik shifrlashda kim ochadi? | Yopiq kalit egasi | Hamma | Hech kim
-? https qaysi shifrlashdan foydalanadi? | Asimmetrik (va simmetrik) | Hech qanday | Faqat Sezar
+? Bitta kalit bilan shifrlash va ochish? | Simmetrik | Asimmetrik | Kodlash | Xeshlash
+? Asimmetrik shifrlashda kim ochadi? | Yopiq kalit egasi | Ochiq kalit egasi | Kalitsiz hamma | Xabarni yuborgan
+? https qaysi shifrlashdan foydalanadi? | Asimmetrik (va simmetrik) | Faqat Sezar shifridan | Faqat Morze kodidan | Hech qandayidan
 
 # 3
 **Ma'lumot to'g'riligini tekshirish** ikki xil:
@@ -33,8 +33,8 @@
 - **Verifikatsiya** — ma'lumot **manbaga mosmi**? (ko'chirishda xato bo'lmadimi)
 Validatsiya "13" yoshni qabul qiladi, lekin haqiqiy yosh 31 bo'lsa — buni faqat verifikatsiya topadi.
 > Validatsiya — mantiqiylikni, verifikatsiya — aniqlikni tekshiradi.
-? Yosh 6–18 oralig'ida bo'lishi — qaysi tekshiruv? | Diapazon | Uzunlik | Format
-? Ko'chirish xatosini topadigan tekshiruv? | Verifikatsiya | Validatsiya | Shifrlash
+? Yosh 6–18 oralig'ida bo'lishi — qaysi tekshiruv? | Diapazon | Uzunlik | Format | Mavjudlik
+? Ko'chirish xatosini topadigan tekshiruv? | Verifikatsiya | Validatsiya | Shifrlash | Kodlash
 
 # 4
 **Verifikatsiya usullari:**
@@ -42,8 +42,8 @@ Validatsiya "13" yoshni qabul qiladi, lekin haqiqiy yosh 31 bo'lsa — buni faqa
 2. **Ikki marta kiritish (double entry)** — ma'lumot ikki marta kiritiladi, kompyuter ikkalasini solishtiradi. Mos kelmasa — xato. Masalan, parolni "takrorlang" maydoni.
 Ikki marta kiritish ishonchliroq, lekin vaqt ko'proq ketadi.
 > Ro'yxatdan o'tishda parol va emailni ikki marta so'rash — verifikatsiya.
-? Parolni "takrorlang" maydoni qaysi usul? | Ikki marta kiritish | Vizual tekshirish | Diapazon
-? Vizual tekshirishning kamchiligi? | Odam ham xato qiladi | Juda qimmat | Kompyuter kerak emas
+? Parolni "takrorlang" maydoni qaysi usul? | Ikki marta kiritish | Vizual tekshirish | Diapazon | Format tekshiruvi
+? Vizual tekshirishning kamchiligi? | Odam ham xato qiladi | Kompyuter juda sekinlashadi | Faqat raqamlar uchun yaraydi | Maxsus dastur talab qiladi
 
 # 5
 **Apparat ta'minot (hardware)** — kompyuterning fizik qismlari.
@@ -53,8 +53,8 @@ Ikki marta kiritish ishonchliroq, lekin vaqt ko'proq ketadi.
 - **Chiqarish**: monitor, printer, karnay, proyektor.
 - **Saqlash**: flesh, tashqi disk.
 > Ona plata — barcha qismlarni bog'lovchi "asos".
-? Barcha ichki qismlarni bog'lovchi plata? | Ona plata | Videokarta | Quvvat bloki
-? Skaner qanday qurilma? | Kiritish | Chiqarish | Ichki
+? Barcha ichki qismlarni bog'lovchi plata? | Ona plata | Videokarta | Quvvat bloki | Qattiq disk
+? Skaner qanday qurilma? | Kiritish | Chiqarish | Ichki | Saqlash
 
 # 6
 **Xotira qurilmalari:**
@@ -65,8 +65,8 @@ Ikki marta kiritish ishonchliroq, lekin vaqt ko'proq ketadi.
 **Tizimli dasturiy ta'minot** — kompyuter ishini ta'minlaydi: **operatsion tizim** (Windows, Linux, Android), **drayverlar**, utilitlar.
 **Drayver** — OT ga ma'lum qurilma (printer, videokarta) bilan "gaplashish"ni o'rgatuvchi dastur.
 > Yangi printer ishlamasa — avval drayverini o'rnating.
-? Tok o'chganda tozalanadigan xotira? | RAM | ROM | SSD
-? OT ga qurilma bilan ishlashni o'rgatuvchi dastur? | Drayver | Brauzer | Antivirus
+? Tok o'chganda tozalanadigan xotira? | RAM | ROM | SSD | HDD
+? OT ga qurilma bilan ishlashni o'rgatuvchi dastur? | Drayver | Brauzer | Antivirus | Arxivator
 
 # 7
 **Amaliy dasturiy ta'minot** — foydalanuvchi vazifalari uchun: Word, Excel, brauzer, o'yinlar, grafik muharrirlar.
@@ -78,8 +78,8 @@ Asosiy amallar:
 - **Filtr va effektlar**, shovqinni kamaytirish.
 - O'lcham va format (JPG, PNG) bilan saqlash.
 > Asl faylni saqlab qo'ying — tahrirni nusxasida qiling.
-? Bepul foto muharrir? | GIMP | Word | Audacity
-? Rasmning alohida qismlari? | Qatlamlar | Kadrlar | Slaydlar
+? Bepul foto muharrir? | GIMP | Word | Audacity | Shotcut
+? Rasmning alohida qismlari? | Qatlamlar | Kadrlar | Slaydlar | Kataklar
 
 # 8
 **Video tahrirlash dasturlari**: DaVinci Resolve, Shotcut (bepul), CapCut, Adobe Premiere. Vazifasi: kesish, birlashtirish, o'tishlar, matn, musiqa, rang korreksiyasi, eksport (MP4).
@@ -88,8 +88,8 @@ Asosiy amallar:
 - **Vizual konstruktorlar**: WordPress, Wix, Tilda — kodsiz sayt.
 - **Brauzer + DevTools (F12)** — sahifani tekshirish.
 > Shu platformadagi Kod maydoni ham kichik veb-ishlab chiqish muhiti!
-? Bepul video muharrir? | Shotcut | Excel | Paint
-? HTML yozish uchun kod muharriri? | Visual Studio Code | Audacity | Photoshop
+? Bepul video muharrir? | Shotcut | Excel | Paint | GIMP
+? HTML yozish uchun kod muharriri? | Visual Studio Code | Adobe Photoshop | Microsoft Access | DaVinci Resolve
 
 # 9
 **Foydalanuvchi interfeysi (UI) boshqaruv elementlari:**
@@ -100,9 +100,9 @@ Asosiy amallar:
 **Buyurtma (custom) dastur** — maxsus tashkilot uchun yoziladi: aniq ehtiyojga mos, lekin qimmat va uzoq.
 **Tayyor (off-the-shelf) dastur** — hamma uchun sotiladi: arzon, tez o'rnatiladi, lekin ortiqcha yoki yetishmaydigan funksiyalar bo'lishi mumkin.
 > Bitta variantni tanlash uchun — radio tugma, bir nechtasi — checkbox.
-? Bir nechta variant tanlash elementi? | Checkbox | Radio tugma | Slayder
-? Arxivator qaysi turga kiradi? | Utilit | Amaliy o'yin | Drayver
-? Buyurtma dasturning kamchiligi? | Qimmat va uzoq | Hamma uchun bir xil | Juda arzon
+? Bir nechta variant tanlash elementi? | Checkbox | Radio tugma | Slayder | Matn maydoni
+? Arxivator qaysi turga kiradi? | Utilit | Operatsion tizim | Amaliy | Drayver
+? Buyurtma dasturning kamchiligi? | Qimmat va uzoq | Hamma uchun bir xil | Sifati har doim past | Darhol tayyor bo'ladi
 
 # 10
 **Loyiha ishi** bosqichlari:
@@ -113,8 +113,8 @@ Asosiy amallar:
 5. **Taqdimot** va **baholash**.
 Yaxshi maqsad **SMART**: aniq (Specific), o'lchanadigan (Measurable), erishiladigan (Achievable), dolzarb (Relevant), muddatli (Time-bound).
 > "Yaxshi taqdimot qilaman" emas — "15-dekabrgacha 8 slaydli taqdimot tayyorlayman".
-? SMART'dagi T nima? | Muddatli | Tez | Texnik
-? Loyihaning oxirgi bosqichi? | Taqdimot va baholash | Mavzu tanlash | Reja
+? SMART'dagi T nima? | Muddatli | Tez | Texnik | Tushunarli
+? Loyihaning oxirgi bosqichi? | Taqdimot va baholash | Muammoni aniqlash | Talablarni yig'ish va tahlil | Loyihani rejalash
 
 # 11
 **Nazorat ishi: apparat va dasturiy ta'minot.**
@@ -124,10 +124,10 @@ Yaxshi maqsad **SMART**: aniq (Specific), o'lchanadigan (Measurable), erishiladi
 | Tizimli DT | Windows, drayverlar, utilitlar |
 | Amaliy DT | Word, GIMP, Shotcut, brauzer |
 Yana: ma'lumot/axborot/bilim, kodlash va shifrlash, validatsiya va verifikatsiya.
-? Windows qaysi turga kiradi? | Tizimli DT | Amaliy DT | Apparat
-? GIMP qaysi turga kiradi? | Amaliy DT | Tizimli DT | Drayver
-? Mantiqiylikni tekshirish? | Validatsiya | Verifikatsiya | Shifrlash
-? Ochiq va yopiq kalitli shifrlash? | Asimmetrik | Simmetrik | Sezar
+? Windows qaysi turga kiradi? | Tizimli DT | Amaliy DT | Apparat | Utilit
+? GIMP qaysi turga kiradi? | Amaliy DT | Tizimli DT | Drayver | Apparat ta'minoti
+? Mantiqiylikni tekshirish? | Validatsiya | Verifikatsiya | Shifrlash | Kodlash
+? Ochiq va yopiq kalitli shifrlash? | Asimmetrik | Simmetrik | Sezar | Xeshlash
 
 # 12
 **Sensor (datchik)** — fizik kattalikni o'lchab, elektr signaliga aylantiruvchi qurilma. Kompyuter yoki mikrokontroller (Arduino) uni o'qiydi.
@@ -138,8 +138,8 @@ Yana: ma'lumot/axborot/bilim, kodlash va shifrlash, validatsiya va verifikatsiya
 - **Yorug'lik** — ko'cha chiroqlari, telefon ekrani yorqinligi.
 Sensor → ADC (analog-raqamli o'zgartirgich) → kompyuter → qaror → aktuator (motor, chiroq).
 > Smartfonda 10 dan ortiq sensor bor: akselerometr, giroskop, yorug'lik, yaqinlik...
-? Telefon ekrani yorqinligini qaysi sensor boshqaradi? | Yorug'lik | Namlik | Bosim
-? Analog signalni raqamliga aylantiruvchi? | ADC | RAM | Router
+? Telefon ekrani yorqinligini qaysi sensor boshqaradi? | Yorug'lik | Namlik | Bosim | Harakat
+? Analog signalni raqamliga aylantiruvchi? | ADC | RAM | Router | GPS
 
 # 13
 **Elektron xavfsizlik** — ma'lumotlar, qurilmalar va shaxsni raqamli tahdidlardan himoya qilish.
@@ -149,8 +149,8 @@ Uchta asosiy tamoyil (**CIA**):
 - **Foydalanish imkoniyati** (Availability) — kerak paytda ishlaydi.
 Himoya qoidalari: kuchli parol + 2FA, yangilanishlar, antivirus, zaxira nusxa, shubhali havolalarni bosmaslik.
 > Xavfsizlik — bir martalik ish emas, doimiy odat.
-? Ma'lumotni faqat ruxsat etilganlar ko'rishi? | Maxfiylik | Yaxlitlik | Foydalanish imkoniyati
-? Ma'lumot ruxsatsiz o'zgarmasligi? | Yaxlitlik | Maxfiylik | Tezlik
+? Ma'lumotni faqat ruxsat etilganlar ko'rishi? | Maxfiylik | Yaxlitlik | Foydalanish imkoniyati | Mavjudlik
+? Ma'lumot ruxsatsiz o'zgarmasligi? | Yaxlitlik | Maxfiylik | Tezlik | Mavjudlik
 
 # 14
 **Raqamli tahdidlar:**
@@ -165,9 +165,9 @@ Himoya qoidalari: kuchli parol + 2FA, yangilanishlar, antivirus, zaxira nusxa, s
 - **Ransomware** — fayllarni shifrlab, to'lov talab qiladi.
 Himoya: antivirus, yangilanish, 2FA, rasmiy manbalardan o'rnatish, **zaxira nusxa** (ransomware'ga qarshi eng yaxshi chora), SMS kodni hech kimga aytmaslik.
 > Bank hech qachon SMS kodingizni so'ramaydi.
-? Telefon orqali aldash? | Vishing | Worm | Adware
-? Fayllarni shifrlab to'lov talab qiladi? | Ransomware | Spyware | Pharming
-? O'zini o'zi tarmoqda ko'paytiradi? | Worm | Troyan | Phishing
+? Telefon orqali aldash? | Vishing | Worm | Adware | Phishing
+? Fayllarni shifrlab to'lov talab qiladi? | Ransomware | Spyware | Pharming | Keylogger
+? O'zini o'zi tarmoqda ko'paytiradi? | Worm | Troyan | Phishing | Adware
 
 # 15
 **Salomatlik va xavfsizlik:**
@@ -178,8 +178,8 @@ Salomatlik xavflari va choralari:
 - **Uyqu buzilishi** — uxlashdan 1 soat oldin ekransiz.
 Xavfsizlik xavflari: elektr toki (ho'l qo'l, buzilgan sim), yong'in (rozetkani ortiqcha yuklamaslik), simlarga qoqilish.
 > Har soatda 5–10 daqiqa harakat qiling.
-? 20-20-20 qoidasi nima uchun? | Ko'z charchamasligi uchun | Tez yozish uchun | Uxlash uchun
-? Rozetkani ortiqcha yuklash xavfi? | Yong'in | Ko'z charchashi | Spam
+? 20-20-20 qoidasi nima uchun? | Ko'z charchamasligi uchun | Bilak og'rimasligi uchun | Internet tezlashishi uchun | Monitor uzoq ishlashi uchun
+? Rozetkani ortiqcha yuklash xavfi? | Yong'in | Ko'z charchashi | Spam | Virus tushishi
 
 # 16
 **Raqamli tengsizlik (digital divide)** — odamlar o'rtasida raqamli texnologiyalarga ega bo'lish va ulardan foydalanish imkoniyatidagi farq.
@@ -192,16 +192,16 @@ Sabablari:
 Sanoati rivojlangan va rivojlanmagan hududlar, turli ijtimoiy-iqtisodiy guruhlar orasidagi farq aniq ko'rinadi.
 Yechimlar: arzon internet, jamoat Wi-Fi'si, maktablarda IT ta'limi, qurilma ulashish dasturlari.
 > Masofaviy ta'lim davrida internet yo'q o'quvchilar ortda qolgan — bu raqamli tengsizlik.
-? Raqamli tengsizlik nima? | Texnologiyaga ega bo'lishdagi farq | Ekran o'lchami | Kodlash
-? Qishloqda internet sustligi qaysi sabab? | Hududiy | Yosh | Ta'lim
+? Raqamli tengsizlik nima? | Texnologiyaga ega bo'lishdagi farq | Dasturlash tillari orasidagi farq | Kompyuterlar quvvatidagi farq | Internet va intranet orasidagi farq
+? Qishloqda internet sustligi qaysi sabab? | Hududiy | Yosh | Ta'lim | Jinsiy
 
 # 17
 **Nazorat ishi: sensorlar, xavfsizlik, raqamli tengsizlik.**
 Atamalar: sensor, CIA, phishing, vishing, ransomware, troyan, worm, 20-20-20, raqamli tengsizlik.
-? Harakatni sezuvchi qurilma? | Harakat sensori | Router | Drayver
-? Soxta saytga avtomatik yo'naltirish? | Pharming | Vishing | Adware
-? Ransomware'ga qarshi eng yaxshi chora? | Zaxira nusxa | Ko'proq reklama | Kattaroq ekran
-? Raqamli tengsizlikka qarshi yechim? | Arzon internet va IT ta'limi | Internetni o'chirish | Qurilmalarni qimmatlashtirish
+? Harakatni sezuvchi qurilma? | Harakat sensori | Harorat sensori | Tarmoq kommutatori | Qurilma drayveri
+? Soxta saytga avtomatik yo'naltirish? | Pharming | Vishing | Adware | Ransomware
+? Ransomware'ga qarshi eng yaxshi chora? | Zaxira nusxa | Ko'proq reklama | Kattaroq ekran | Yangi klaviatura
+? Raqamli tengsizlikka qarshi yechim? | Arzon internet va IT ta'limi | Qimmat internet va kam qurilma | Texnologiyalardan butunlay voz kechish | Faqat shaharda tarmoq qurish
 
 # 18
 **Samaradorlik** — texnologiya qancha foyda beradi va qancha resurs talab qiladi.
@@ -209,8 +209,8 @@ Atamalar: sensor, CIA, phishing, vishing, ransomware, troyan, worm, 20-20-20, ra
 - **Samarasi past**: eskirgan uskunalar, internet bo'lmagan joyda onlayn tizim, foydalanuvchi o'rganmagan murakkab dastur.
 Turli davlatlar tajribasi: Estoniya — deyarli barcha davlat xizmatlari onlayn; Janubiy Koreya — eng tez internetlardan biri; Afrika — mobil to'lovlar (M-Pesa) bank tizimini o'rnini bosdi.
 > Texnologiya samarasi uni qanday joriy etishga bog'liq.
-? Samarasi yuqori texnologiyaga misol? | Elektron davlat xizmatlari | Internet yo'q joyda onlayn tizim | Eskirgan kompyuter
-? Mobil to'lovlar qayerda bank o'rnini bosdi? | Afrikada (M-Pesa) | Antarktidada | Hech qayerda
+? Samarasi yuqori texnologiyaga misol? | Elektron davlat xizmatlari | Internetsiz joyda onlayn tizim | Tashlandiq kompyuterlar | Foydalanilmaydigan ilova
+? Mobil to'lovlar qayerda bank o'rnini bosdi? | Afrikada (M-Pesa) | Yaponiyada (Suica) | Antarktidada (Visa) | Kanadada (Interac)
 
 # 19
 **Tarmoqlar hajmi bo'yicha:**
@@ -222,16 +222,16 @@ Turli davlatlar tajribasi: Estoniya — deyarli barcha davlat xizmatlari onlayn;
 | Tezlik | Yuqori | Pastroq |
 | Egasi | Tashkilot | Provayderlar |
 > Internet — WAN'larning eng kattasi.
-? Bank filiallarini birlashtiruvchi tarmoq? | WAN | LAN | PAN
-? Simsiz lokal tarmoq? | WLAN | WAN | VPN
+? Bank filiallarini birlashtiruvchi tarmoq? | WAN | LAN | PAN | WLAN
+? Simsiz lokal tarmoq? | WLAN | WAN | VPN | PAN
 
 # 20
 **Tarmoq arxitekturasi:**
 - **Kliyent-server** — markaziy **server** xizmat ko'rsatadi (fayl, sayt, pochta), **kliyentlar** so'rov yuboradi. + Markaziy boshqaruv, xavfsizlik, zaxira; − server qimmat, u ishdan chiqsa hamma to'xtaydi.
 - **Peer-to-peer (P2P)** — barcha kompyuterlar teng, bir-biri bilan bevosita almashadi. + Arzon, oddiy; − boshqaruv va xavfsizlik zaif, katta tarmoq uchun noqulay.
 > Maktab tizimi — kliyent-server; ikki do'st kompyuteri o'rtasida fayl almashish — P2P.
-? Markaziy kompyuter xizmat ko'rsatadigan tarmoq? | Kliyent-server | P2P | Yulduz
-? P2P ning afzalligi? | Arzon va oddiy | Markaziy xavfsizlik | Server kuchli
+? Markaziy kompyuter xizmat ko'rsatadigan tarmoq? | Kliyent-server | P2P | Yulduz | Halqa
+? P2P ning afzalligi? | Arzon va oddiy | Kuchli markaziy server | Markaziy zaxira | Yuqori xavfsizlik
 
 # 21
 **VPN (Virtual Private Network)** — ommaviy tarmoq (Internet) ustida **shifrlangan "tunnel"** yaratadi.
@@ -241,8 +241,8 @@ Foydalanish holatlari:
 - Filiallarni xavfsiz bog'lash.
 VPN trafikni shifrlaydi va IP-manzilni yashiradi, lekin noma'lum bepul VPN'lar ma'lumotingizni yig'ishi mumkin.
 > VPN — Internet ichidagi shaxsiy yopiq yo'lak.
-? VPN nima yaratadi? | Shifrlangan tunnel | Yangi sayt | Printer
-? Qachon VPN foydali? | Jamoat Wi-Fi'da | Offline o'yinda | Rasm chizishda
+? VPN nima yaratadi? | Shifrlangan tunnel | Yangi veb-sayt | Tezkor kabel | Zaxira nusxa
+? Qachon VPN foydali? | Jamoat Wi-Fi'da | Offline o'yinda | Rasm chizishda | Matn yozishda
 
 # 22
 - **Internet** — global ommaviy tarmoq, hamma ulana oladi.
@@ -250,8 +250,8 @@ VPN trafikni shifrlaydi va IP-manzilni yashiradi, lekin noma'lum bepul VPN'lar m
 - **Ekstranet** — intranetning bir qismi tanlangan **tashqi hamkorlar**ga ochilgan (yetkazib beruvchilar, mijozlar).
 Internet xususiyatlari: markazlashmagan, IP manzillar va **TCP/IP** protokollari, DNS (nom → IP), WWW, email, bulut xizmatlari.
 > Maktab elektron jurnali — intranet; ota-onalarga ochilgan qismi — ekstranetga o'xshash.
-? Faqat xodimlar kiradigan ichki tarmoq? | Intranet | Internet | Ekstranet
-? Domen nomini IP ga aylantiruvchi tizim? | DNS | VPN | LAN
+? Faqat xodimlar kiradigan ichki tarmoq? | Intranet | Internet | Ekstranet | Mobil tarmoq
+? Domen nomini IP ga aylantiruvchi tizim? | DNS | VPN | LAN | HTTP
 
 # 23
 **Internetda muloqot usullari:** email, messenjerlar (Telegram), ijtimoiy tarmoqlar, forum va bloglar, video qo'ng'iroq.
@@ -261,8 +261,8 @@ Internet xususiyatlari: markazlashmagan, IP manzillar va **TCP/IP** protokollari
 - **4G (LTE)** — tez internet, HD video.
 - **5G** — juda tez va kam kechikish: aqlli shaharlar, avtonom avtomobillar, IoT.
 > Har yangi avlod — tezlik oshishi va kechikish kamayishi.
-? Kam kechikish va IoT qaysi avlodning xususiyati? | 5G | 2G | 3G
-? 2G nima uchun mo'ljallangan? | Qo'ng'iroq va SMS | HD video | Avtonom mashinalar
+? Kam kechikish va IoT qaysi avlodning xususiyati? | 5G | 2G | 3G | 4G
+? 2G nima uchun mo'ljallangan? | Qo'ng'iroq va SMS | Video va TV | HD video va o'yin | Avtonom mashinalar
 
 # 24
 **Videokonferensiya** — bir necha joydagi odamlarning video va ovoz orqali uchrashuvi (Zoom, Google Meet, Teams). **Veb-konferensiya** — brauzer orqali, ekran ulashish, chat, so'rovnomalar bilan.
@@ -271,16 +271,16 @@ Kerak: kamera, mikrofon, karnay/quloqchin, barqaror internet, dastur.
 + Yo'l va vaqt tejaladi, masofaviy ta'lim va ish, xalqaro hamkorlik, ekologiya (kam safar).
 − Jonli muloqot kamayadi, internetga bog'liqlik, "Zoom charchoqi", maxfiylik xavfi.
 > Videokonferensiyada: mikrofonni o'chirib turing, gapirganda yoqing.
-? Videokonferensiyaning ijobiy ta'siri? | Vaqt va yo'l tejaladi | Jonli muloqot ko'payadi | Internet kerak emas
-? Videokonferensiya dasturiga misol? | Google Meet | Excel | GIMP
+? Videokonferensiyaning ijobiy ta'siri? | Vaqt va yo'l tejaladi | Ekran charchog'i kamayadi | Jonli muloqot ko'payadi | Internet kerak bo'lmaydi
+? Videokonferensiya dasturiga misol? | Google Meet | Excel | GIMP | Audacity
 
 # 25
 **Nazorat ishi: tarmoqlar va Internet.**
 Atamalar: LAN, WAN, WLAN, kliyent-server, P2P, VPN, intranet, ekstranet, DNS, 4G/5G, videokonferensiya.
-? Hamma kompyuterlar teng bo'lgan tarmoq? | P2P | Kliyent-server | WAN
-? Tashqi hamkorlarga ochilgan tarmoq? | Ekstranet | Intranet | LAN
-? Jamoat Wi-Fi'da himoya? | VPN | Adware | Hub
-? Lokal tarmoq? | LAN | WAN | 5G
+? Hamma kompyuterlar teng bo'lgan tarmoq? | P2P | Kliyent-server | WAN | Intranet
+? Tashqi hamkorlarga ochilgan tarmoq? | Ekstranet | Intranet | LAN | VPN
+? Jamoat Wi-Fi'da himoya? | VPN | Adware | Hub | Drayver
+? Lokal tarmoq? | LAN | WAN | 5G | Internet
 
 # 26
 **Ekspert tizim** — muayyan sohadagi mutaxassis (ekspert) bilimini saqlab, savollar orqali muammoga yechim yoki tavsiya beruvchi kompyuter dasturi. Sun'iy intellektning bir turi.
@@ -291,8 +291,8 @@ Misollar:
 - **Moliya** — kredit berish qarori.
 - Shaxmat dasturlari.
 > Ekspert tizim mutaxassisni o'rnini bosmaydi — unga yordam beradi.
-? Ekspert tizim kimning bilimini saqlaydi? | Soha mutaxassisining | Tasodifiy odamning | Hech kimning
-? Ekspert tizimga misol? | Tibbiy tashxis tizimi | Paint | Kalkulyator
+? Ekspert tizim kimning bilimini saqlaydi? | Soha mutaxassisining | Dasturchi va dizaynerning | Barcha foydalanuvchilarning | Operatsion tizimning
+? Ekspert tizimga misol? | Tibbiy tashxis tizimi | Matn muharriri | Jadval muharriri | Video pleyer dasturi
 
 # 27
 Ekspert tizim tuzilishi:
@@ -301,8 +301,8 @@ Ekspert tizim tuzilishi:
 - **Foydalanuvchi interfeysi** — savol beradi va javobni ko'rsatadi.
 - **Tushuntirish moduli** — "Nega shunday xulosa?" savoliga javob beradi.
 > Bilimlar bazasi — "nimalarni biladi", yakunlovchi mexanizm — "qanday o'ylaydi".
-? AGAR-U HOLDA qoidalari qayerda saqlanadi? | Bilimlar bazasida | Interfeysda | Monitorda
-? Javoblarni qoidalarga solishtirib xulosa chiqaradi? | Yakunlovchi mexanizm | Printer | Bilimlar bazasi
+? AGAR-U HOLDA qoidalari qayerda saqlanadi? | Bilimlar bazasida | Interfeysda | Monitorda | Tushuntirish tizimida
+? Javoblarni qoidalarga solishtirib xulosa chiqaradi? | Yakunlovchi mexanizm | Tushuntirish tizimi | Bilimlar bazasi | Foydalanuvchi interfeysi
 
 # 28
 **Ekspert tizim interfeysi** talablari:
@@ -313,8 +313,8 @@ Ekspert tizim tuzilishi:
 5. **Orqaga qaytish** va javobni o'zgartirish.
 6. Xatolarga chidamlilik.
 > Yaxshi interfeys — foydalanuvchi o'ylamasdan ishlata oladigan interfeys.
-? Ekspert tizim xulosa sababini ko'rsatishi qaysi talab? | Tushuntirish | Rang | Tezlik
-? Qulay javob turi? | Ha/yo'q yoki ro'yxat | Uzun insho | Javobsiz
+? Ekspert tizim xulosa sababini ko'rsatishi qaysi talab? | Tushuntirish | Rang | Tezlik | Xavfsizlik
+? Qulay javob turi? | Ha/yo'q yoki ro'yxat | Uzun yozma insho | Formula yozib berish | Ovozli hikoya
 
 # 29
 **Ekspert tizimdan foydalanish** — namuna dialog (avtomobil):
@@ -324,8 +324,8 @@ Ekspert tizim tuzilishi:
 Afzalliklari: doim mavjud, charchamaydi, izchil javob beradi, bir nechta ekspert bilimini birlashtiradi.
 Kamchiliklari: sog'lom aql va hissiyot yo'q, bilim eskirishi mumkin, yaratish qimmat.
 > Har bir savol keyingi savolni tanlaydi — xuddi tarmoqlanuvchi algoritm.
-? Ekspert tizimning afzalligi? | Charchamaydi va izchil | Hissiyoti bor | Bepul yaratiladi
-? Ekspert tizimning kamchiligi? | Sog'lom aql yo'q | Doim mavjud | Tez ishlaydi
+? Ekspert tizimning afzalligi? | Charchamaydi va izchil | His-tuyg'usi va tajribasi bor | Yaratish bepul va tez | Har vaziyatga moslashadi
+? Ekspert tizimning kamchiligi? | Sog'lom aql yo'q | Kechayu kunduz ishlaydi | Xulosasi izchil | Doim bir xil javob
 
 # 30
 **Ma'lumotlarni qayta ishlash tizimi**: **Kiritish → Qayta ishlash → Chiqarish** (+ saqlash).
@@ -335,16 +335,16 @@ Qayta ishlash turlari:
 - **Onlayn** — darhol, foydalanuvchi bilan muloqotda: chipta bron qilish.
 - **Real vaqt** — keyingi darsda.
 > Oylik maoshni har daqiqada hisoblash shart emas — paketli qayta ishlash yetarli.
-? Oylik maosh hisoblash qanday qayta ishlash? | Paketli | Real vaqt | Hech qanday
-? Kassada chek chiqishi qaysi bosqich? | Chiqarish | Kiritish | Saqlash
+? Oylik maosh hisoblash qanday qayta ishlash? | Paketli | Real vaqt | Hech qanday | Interaktiv
+? Kassada chek chiqishi qaysi bosqich? | Chiqarish | Kiritish | Saqlash | Tekshirish
 
 # 31
 **Nazorat ishi: ekspert tizimlar va qayta ishlash.**
 Atamalar: ekspert tizim, bilimlar bazasi, qoida (AGAR-U HOLDA), yakunlovchi mexanizm, interfeys, kiritish-qayta ishlash-chiqarish, paketli va onlayn qayta ishlash.
-? Ekspert tizimning "o'ylovchi" qismi? | Yakunlovchi mexanizm | Interfeys | Monitor
-? Kommunal hisoblar qanday qayta ishlanadi? | Paketli | Real vaqt | Qo'lda
-? Chipta bron qilish? | Onlayn | Paketli | Ekspert
-? Qoida shakli? | AGAR ... U HOLDA ... | FOR ... NEXT | <p></p>
+? Ekspert tizimning "o'ylovchi" qismi? | Yakunlovchi mexanizm | Foydalanuvchi interfeysi | Bilimlar bazasi | Tushuntirish qismi
+? Kommunal hisoblar qanday qayta ishlanadi? | Paketli | Real vaqt | Qo'lda | Interaktiv
+? Chipta bron qilish? | Onlayn | Paketli | Ekspert | Avtonom
+? Qoida shakli? | AGAR ... U HOLDA ... | FOR ... TO ... NEXT | SELECT ... FROM ... | WHILE ... DO ...
 
 # 32
 **Real vaqt rejimida qayta ishlash** — ma'lumot kelishi bilan **darhol** (millisekundlarda) qayta ishlanadi va javob beriladi. Kechikish xavfli yoki qabul qilib bo'lmas holatlarda kerak.
@@ -356,8 +356,8 @@ Misollar:
 - Onlayn o'yinlar.
 Tizim: **sensor → protsessor → aktuator**, doimiy **qayta aloqa (feedback)** sikli.
 > Yostiqcha 0.03 soniyada ochilishi kerak — kechiksa, foydasi yo'q.
-? Real vaqt tizimiga misol? | ABS tormoz | Oylik maosh | Yillik hisobot
-? Real vaqt tizimida nima eng muhim? | Darhol javob | Chiroyli dizayn | Arzonlik
+? Real vaqt tizimiga misol? | ABS tormoz | Oylik maosh | Yillik hisobot | Bank hisoboti
+? Real vaqt tizimida nima eng muhim? | Darhol javob | Arzon narx | Chiroyli dizayn | Ko'p foydalanuvchi
 
 # 33
 **Excel'da jadval yaratish va boshqarish:**
@@ -366,8 +366,8 @@ Tizim: **sensor → protsessor → aktuator**, doimiy **qayta aloqa (feedback)**
 - **Kenglik/balandlik**: chegarani sudrash yoki ikki marta bosish (avto).
 - **Formatlash sifatida jadval** (Ctrl+T) — filtrlar va avtokengayish bilan "aqlli jadval".
 > Yashirilgan ustunlar o'chmaydi — formulalar ularni ishlataveradi.
-? Ustunni ko'rinmas qilish? | Скрыть | Удалить | Очистить
-? "Aqlli jadval" tezkor tugmasi? | Ctrl+T | Ctrl+P | Ctrl+B
+? Ustunni ko'rinmas qilish? | Скрыть | Удалить | Очистить | Объединить
+? "Aqlli jadval" tezkor tugmasi? | Ctrl+T | Ctrl+P | Ctrl+B | Ctrl+F
 
 # 34
 **Elektron jadval xavfsizligi** (**Рецензирование**):
@@ -375,8 +375,8 @@ Tizim: **sensor → protsessor → aktuator**, doimiy **qayta aloqa (feedback)**
 - **Защитить книгу** — varaqlarni qo'shish/o'chirishni taqiqlash.
 - **Fayl paroli**: **Файл → Сведения → Защитить книгу → Зашифровать паролем** — parolsiz ochilmaydi.
 > Parolni unutsangiz, faylni ochib bo'lmaydi — xavfsiz joyda saqlang.
-? Faylni parol bilan shifrlash qayerda? | Файл → Сведения | Вставка | Вид
-? Faqat formulalarni himoyalash uchun? | Защитить лист | Скрыть | Удалить
+? Faylni parol bilan shifrlash qayerda? | Файл → Сведения | Формулы → Имена | Вид → Окно | Данные → Фильтр
+? Faqat formulalarni himoyalash uchun? | Защитить лист | Скрыть строки | Удалить лист | Закрепить области
 
 # 35
 **Panellarni mahkamlash (Freeze Panes)** — katta jadvalni aylantirganda sarlavhalar ko'rinib turadi.
@@ -386,8 +386,8 @@ Tizim: **sensor → protsessor → aktuator**, doimiy **qayta aloqa (feedback)**
 - **Закрепить области** — tanlangan katakdan yuqori va chapdagi hamma narsa (B2 tanlansa — 1-satr va A ustun).
 **Разделить** — oynani 2–4 qismga bo'lib, jadvalning turli joylarini solishtirish.
 > 500 satrli jadvalda sarlavha ko'rinmasa — qaysi ustun nima ekanini unutasiz.
-? Birinchi satrni doim ko'rsatish? | Закрепить верхнюю строку | Скрыть | Удалить
-? B2 tanlab "Закрепить области" — nima mahkamlanadi? | 1-satr va A ustun | Faqat B2 | Hech narsa
+? Birinchi satrni doim ko'rsatish? | Закрепить верхнюю строку | Скрыть первую строку | Закрепить первый столбец | Удалить верхнюю строку
+? B2 tanlab "Закрепить области" — nima mahkamlanadi? | 1-satr va A ustun | Faqat B2 katagi | 2-satr va B ustun | A1 va B2 kataklar
 
 # 36
 **Formatlash** — son formatlari, hoshiya, ranglar, tekislash.
@@ -397,8 +397,8 @@ Tizim: **sensor → protsessor → aktuator**, doimiy **qayta aloqa (feedback)**
 - **Гистограммы, цветовые шкалы, наборы значков**.
 - **Создать правило → Использовать формулу**: =$C2<50 — butun satrni bo'yash.
 > Shartli formatlash — "ma'lumot o'zi gapiradigan" jadval.
-? 50 dan past ballarni ajratish? | Shartli formatlash | Freeze | Sort
-? Takroriy qiymatlarni topish qoidasi? | Повторяющиеся значения | Гистограммы | Скрыть
+? 50 dan past ballarni ajratish? | Shartli formatlash | Freeze | Sort | Data Validation
+? Takroriy qiymatlarni topish qoidasi? | Повторяющиеся значения | Правила отбора 10 первых | Цветовые шкалы | Наборы значков
 
 # 37
 **Formula** — "=" bilan boshlanadi. **Funksiya** — tayyor formula: =SUM(), =AVERAGE().
@@ -408,8 +408,8 @@ D2: **=C2*$F$1** → D3: **=C3*$F$1**.
 **Aralash**: $A1 (ustun qotgan), A$1 (satr qotgan).
 **F4** tugmasi — murojaat turini almashtiradi.
 > Bitta umumiy qiymat (kurs, foiz, narx) ga murojaat — doim $ bilan.
-? Nusxalanganda o'zgarmaydigan murojaat? | $A$1 | A1 | A$
-? Murojaat turini almashtirish tugmasi? | F4 | F2 | F7
+? Nusxalanganda o'zgarmaydigan murojaat? | $A$1 | A1 | A$ | $A1
+? Murojaat turini almashtirish tugmasi? | F4 | F2 | F7 | F9
 
 # 38
 **Nomlangan katak va diapazon** — manzil o'rniga mazmunli nom.
@@ -418,8 +418,8 @@ D2: **=C2*$F$1** → D3: **=C3*$F$1**.
 - **Формулы → Диспетчер имён** — nomlarni boshqarish.
 Formulada: **=SUM(Ballar)**, **=C2*Kurs**. Nomlangan katak doim **absolyut**.
 > =AVERAGE(Ballar) — =AVERAGE(B2:B20) dan ko'ra tushunarliroq.
-? Nomlangan katak qanday murojaat? | Absolyut | Nisbiy | Aralash
-? Nomlarni boshqarish oynasi? | Диспетчер имён | Сортировка | Фильтр
+? Nomlangan katak qanday murojaat? | Absolyut | Nisbiy | Aralash | Tashqi
+? Nomlarni boshqarish oynasi? | Диспетчер имён | Проверка данных | Диспетчер правил | Условный формат
 
 # 39
 **Yaxlitlash funksiyalari:**
@@ -428,17 +428,17 @@ Formulada: **=SUM(Ballar)**, **=C2*Kurs**. Nomlangan katak doim **absolyut**.
 - **=ROUNDDOWN(...)** — doim pastga: =ROUNDDOWN(3.99; 0) → 3.
 - **=INT(...)** — butun qismi. Manfiy raqamlar soni: =ROUND(1234; -2) → 1200.
 > Son formati faqat ko'rinishni yaxlitlaydi, ROUND esa qiymatning o'zini.
-? =ROUNDUP(2.1; 0) natijasi? | 3 | 2 | 2.1
-? =ROUND(5.678; 1) natijasi? | 5.7 | 5.6 | 6
+? =ROUNDUP(2.1; 0) natijasi? | 3 | 2 | 2.1 | 2.5
+? =ROUND(5.678; 1) natijasi? | 5.7 | 5.6 | 6 | 5.68
 
 # 40
 **Sana va vaqt**: **=TODAY()** — bugungi sana, **=NOW()** — sana va vaqt, **=YEAR()**, **=MONTH()**, **=DAY()**, **=DATEDIF(boshl; tugash; "Y")** — yillar farqi (yosh).
 **Shartli funksiya**: **=IF(shart; rost bo'lsa; yolg'on bo'lsa)** — =IF(B2>=60; "O'tdi"; "O'tmadi"). Ichma-ich IF bilan baholash: =IF(B2>=86;5;IF(B2>=71;4;IF(B2>=56;3;2))).
 **Qidirish**: **=VLOOKUP(qidiriladigan; jadval; ustun_raqami; FALSE)** — =VLOOKUP("Ali"; A2:D20; 3; FALSE) — Alining 3-ustundagi qiymati.
 > VLOOKUP faqat chapdagi ustundan qidiradi; FALSE — aniq moslik.
-? Bugungi sanani qaytaradi? | TODAY | NOW | YEAR
-? =IF(70>=60;"Ha";"Yo'q") natijasi? | Ha | Yo'q | 70
-? VLOOKUP'da aniq moslik uchun? | FALSE | TRUE | 0.5
+? Bugungi sanani qaytaradi? | TODAY | NOW | YEAR | DATE
+? =IF(70>=60;"Ha";"Yo'q") natijasi? | Ha | Yo'q | 70 | FALSE
+? VLOOKUP'da aniq moslik uchun? | FALSE | TRUE | 0.5 | 1
 
 # 41
 **INDEX va MATCH** — VLOOKUP'dan kuchliroq qidiruv:
@@ -447,8 +447,8 @@ Formulada: **=SUM(Ballar)**, **=C2*Kurs**. Nomlangan katak doim **absolyut**.
 Birga: **=INDEX(C2:C20; MATCH("Ali"; A2:A20; 0))**.
 Afzalligi: istalgan yo'nalishda (chapga ham) qidiradi, ustun qo'shilsa buzilmaydi.
 > MATCH — "qayerda?", INDEX — "u yerda nima bor?".
-? Qiymatning o'rnini qaytaruvchi funksiya? | MATCH | INDEX | SUM
-? INDEX+MATCH'ning VLOOKUP'dan afzalligi? | Chapga ham qidiradi | Sekinroq | Faqat sonlar bilan ishlaydi
+? Qiymatning o'rnini qaytaruvchi funksiya? | MATCH | INDEX | SUM | VLOOKUP
+? INDEX+MATCH'ning VLOOKUP'dan afzalligi? | Chapga ham qidiradi | Faqat o'ngga qidiradi | Faqat sonlar bilan ishlaydi | Diagramma chizadi
 
 # 42
 **Shartli statistik funksiyalar:**
@@ -458,8 +458,8 @@ Afzalligi: istalgan yo'nalishda (chapga ham) qidiradi, ustun qo'shilsa buzilmayd
 - Ko'p shartli: **COUNTIFS, SUMIFS, AVERAGEIFS**.
 Matnli shart qo'shtirnoqda: "7-A", "<50".
 > COUNTIF — "nechta?", SUMIF — "jami qancha?".
-? 86 va undan yuqori ballar sonini topish? | =COUNTIF(B2:B30;">=86") | =SUM(B2:B30) | =MAX(B2:B30)
-? Bir nechta shartli sanash? | COUNTIFS | COUNTIF | INDEX
+? 86 va undan yuqori ballar sonini topish? | =COUNTIF(B2:B30;">=86") | =COUNTIF(B2:B30;"<=86") | =SUMIF(B2:B30;">=86") | =COUNTIF(B2:B30;"86")
+? Bir nechta shartli sanash? | COUNTIFS | COUNTIF | INDEX | SUMIFS
 
 # 43
 **Nazorat ishi: Excel formulalari.**
@@ -471,10 +471,10 @@ Matnli shart qo'shtirnoqda: "7-A", "<50".
 | COUNTIF, SUMIF | Shartli hisob |
 | TODAY | Bugungi sana |
 Yana: $ absolyut murojaat, nomlangan kataklar, Freeze Panes, himoya.
-? =C2*$F$1 ni pastga nusxalasak 3-satrda? | =C3*$F$1 | =C3*$F$2 | =C2*$F$1
-? Shartga mos yig'indi? | SUMIF | COUNTIF | ROUND
-? Qidiruv funksiyasi? | VLOOKUP | TODAY | INT
-? =ROUNDDOWN(7.9;0) natijasi? | 7 | 8 | 7.9
+? =C2*$F$1 ni pastga nusxalasak 3-satrda? | =C3*$F$1 | =C3*$F$2 | =C2*$F$1 | =C3*F2
+? Shartga mos yig'indi? | SUMIF | COUNTIF | ROUND | COUNTIFS
+? Qidiruv funksiyasi? | VLOOKUP | TODAY | INT | ROUND
+? =ROUNDDOWN(7.9;0) natijasi? | 7 | 8 | 7.9 | 8.9
 
 # 44
 **Validatsiya qoidalari** — noto'g'ri ma'lumot kiritilishining oldini oladi.
@@ -487,8 +487,8 @@ Turlari:
 - **Mavjudlik** — maydon bo'sh qolmasin.
 Validatsiya ma'lumot **mantiqan to'g'ri** ekanini tekshiradi, lekin uning **haqiqiyligini** emas.
 > Kiritish bosqichida to'xtatilgan xato — eng arzon xato.
-? Sinf nomini tayyor variantlardan tanlash qaysi qoida? | Ro'yxat | Diapazon | Uzunlik
-? Validatsiya nimani tekshirmaydi? | Ma'lumotning haqiqiyligini | Diapazonni | Turni
+? Sinf nomini tayyor variantlardan tanlash qaysi qoida? | Ro'yxat | Diapazon | Uzunlik | Butun son
+? Validatsiya nimani tekshirmaydi? | Ma'lumotning haqiqiyligini | Qiymatning oralig'ini | Ma'lumotning turini | Matn uzunligini
 
 # 45
 **Excel'da validatsiya**: **Данные → Проверка данных**:
@@ -498,8 +498,8 @@ Validatsiya ma'lumot **mantiqan to'g'ri** ekanini tekshiradi, lekin uning **haqi
 Misol: B2:B30 ga **Целое число, между 1 и 100** — 150 yoki "abc" kiritib bo'lmaydi.
 **Обвести неверные данные** — allaqachon kiritilgan noto'g'ri qiymatlarni aylana bilan belgilaydi.
 > Ochiladigan ro'yxat — validatsiyaning eng qulay turi.
-? Validatsiya qayerda? | Данные → Проверка данных | Вставка → Таблица | Вид
-? Mavjud noto'g'ri qiymatlarni belgilash? | Обвести неверные данные | Сортировка | Скрыть
+? Validatsiya qayerda? | Данные → Проверка данных | Формулы → Диспетчер имён | Вставка → Таблица | Вид → Закрепить области
+? Mavjud noto'g'ri qiymatlarni belgilash? | Обвести неверные данные | Удалить дубликаты | Закрепить области | Показать формулы
 
 # 46
 **Kiritishni tekshirish xabarlari** (Проверка данных oynasi):
@@ -510,8 +510,8 @@ Misol: B2:B30 ga **Целое число, между 1 и 100** — 150 yoki "ab
   - **Сообщение (Info)** — faqat xabar beradi.
 Sinov: chegaraviy qiymatlar (1, 100), chegaradan tashqari (0, 101) va noto'g'ri tur ("abc") bilan tekshiring.
 > Yaxshi xato xabari nima noto'g'ri va qanday tuzatishni aytadi.
-? Noto'g'ri qiymatni butunlay taqiqlovchi xabar turi? | Stop | Warning | Info
-? Chegaraviy qiymatlarga misol (1–100)? | 1 va 100 | 50 | 1000
+? Noto'g'ri qiymatni butunlay taqiqlovchi xabar turi? | Stop | Warning | Info | Input
+? Chegaraviy qiymatlarga misol (1–100)? | 1 va 100 | 0 va 101 | 49 va 50 | 99 va 101
 
 # 47
 **Saralash** (**Данные → Сортировка**): A→Z, kichikdan kattaga; **ko'p darajali** — avval sinf, keyin familiya.
@@ -522,8 +522,8 @@ Sinov: chegaraviy qiymatlar (1, 100), chegaradan tashqari (0, 101) va noto'g'ri 
 - Bir nechta ustundagi filtrlar **VA** sharti bilan ishlaydi.
 **Расширенный фильтр** — murakkab shartlar alohida diapazonda.
 > Filtr yozuvlarni o'chirmaydi — yashiradi. Saralash esa tartibni o'zgartiradi.
-? Ma'lumotni o'chirmasdan yashiradi? | Filtr | Saralash | Delete
-? Avval sinf, keyin familiya bo'yicha tartiblash? | Ko'p darajali saralash | Filtr | Freeze
+? Ma'lumotni o'chirmasdan yashiradi? | Filtr | Saralash | Delete | Guruhlash
+? Avval sinf, keyin familiya bo'yicha tartiblash? | Ko'p darajali saralash | Kengaytirilgan filtr | Maxsus joylash | Bir ustunli saralash
 
 # 48
 **Jamlovchi jadval (Pivot Table)** — katta jadvalni bir necha bosishda guruhlab, yig'indi/o'rtacha/son hisoblaydi.
@@ -535,8 +535,8 @@ Sinov: chegaraviy qiymatlar (1, 100), chegaradan tashqari (0, 101) va noto'g'ri 
 **Сводная диаграмма** — pivot jadval asosida diagramma; jadval o'zgarsa, diagramma ham.
 Ma'lumot o'zgarsa: **Обновить**.
 > 1000 satrli sotuvlarni "har oy, har mahsulot bo'yicha jami" ga 30 soniyada aylantirish mumkin.
-? Ma'lumotni guruhlab hisoblovchi jadval? | Pivot Table | Freeze Panes | Validatsiya
-? Pivot'da hisob qaysi maydonga qo'yiladi? | Значения | Строки | Фильтры
+? Ma'lumotni guruhlab hisoblovchi jadval? | Pivot Table | Freeze Panes | Validatsiya | Goal Seek
+? Pivot'da hisob qaysi maydonga qo'yiladi? | Значения | Строки | Фильтры | Столбцы
 
 # 49
 **Import** — tashqi ma'lumotni Excel'ga olish; **eksport** — Excel'dan boshqa formatga chiqarish.
@@ -546,8 +546,8 @@ Formatlar:
 Import: **Данные → Из текстового/CSV-файла** → ajratuvchi va kodlashni (UTF-8) tanlash → **Загрузить**.
 Eksport: **Сохранить как → CSV (разделители — запятые)**.
 > O'zbekcha harflar buzilsa — kodlashni UTF-8 qilib tanlang.
-? Universal, vergul bilan ajratilgan format? | CSV | XLSX | PNG
-? CSV'da nima saqlanmaydi? | Formulalar va formatlar | Matn | Sonlar
+? Universal, vergul bilan ajratilgan format? | CSV | XLSX | PNG | DOCX
+? CSV'da nima saqlanmaydi? | Formulalar va formatlar | Matn va so'zlar | Sonlar va sanalar | Vergul va qatorlar
 
 # 50
 **Grafik va diagrammalar**: ustunli, chiziqli, doiraviy, nuqtali (scatter), aralash (kombinatsiyalangan). **Trend chizig'i** — o'zgarish tendensiyasi.
@@ -556,16 +556,16 @@ Eksport: **Сохранить как → CSV (разделители — зап�
 - **Диспетчер сценариев** — bir nechta stsenariy (optimistik, pessimistik).
 **Simulyator** — haqiqiy jarayonni xavfsiz va arzon sinash uchun model: uchuvchi trenajyori, ob-havo prognozi, yo'l harakati.
 > Model aniqligi kiritilgan farazlar aniqligiga bog'liq.
-? Kerakli natija uchun kirish qiymatini topish? | Goal Seek | VLOOKUP | Freeze
-? Uchuvchi trenajyori — bu? | Simulyator | Pivot | Validatsiya
+? Kerakli natija uchun kirish qiymatini topish? | Goal Seek | VLOOKUP | Freeze | Data Validation
+? Uchuvchi trenajyori — bu? | Simulyator | Pivot | Validatsiya | Ma'lumotlar bazasi
 
 # 51
 **Nazorat ishi: validatsiya, filtr, diagramma.**
 Takrorlang: validatsiya turlari va xabarlari, saralash va filtr farqi, pivot jadval, import/eksport (CSV), diagramma turlari, Goal Seek, simulyator.
-? Kiritish paytida maslahat chiqaruvchi? | Сообщение для ввода | Сообщение об ошибке | Filtr
-? Filtr va saralash farqi? | Filtr yashiradi, saralash tartiblaydi | Farqi yo'q | Ikkalasi o'chiradi
-? Sotuvlarni oylar bo'yicha guruhlash? | Pivot Table | ROUND | Freeze
-? 1 dan 100 gacha ruxsat — qaysi qoida? | Diapazon | Ro'yxat | Format
+? Kiritish paytida maslahat chiqaruvchi? | Сообщение для ввода | Проверка орфографии | Условное форматирование | Сообщение об ошибке
+? Filtr va saralash farqi? | Filtr yashiradi, saralash tartiblaydi | Filtr tartiblaydi, saralash yashiradi | Ikkalasi ham ma'lumotni o'chiradi | Filtr faqat matnda, saralash faqat sonda
+? Sotuvlarni oylar bo'yicha guruhlash? | Pivot Table | ROUND | Freeze | Data Validation
+? 1 dan 100 gacha ruxsat — qaysi qoida? | Diapazon | Ro'yxat | Format | Matn uzunligi
 
 # 52
 **Takrorlash: Excel loyihasi.**
@@ -578,8 +578,8 @@ Loyihangizni tekshirish ro'yxati:
 6. Diagrammaning sarlavhasi va o'q nomlari bormi?
 7. Xato qiymatlar (#DIV/0!, #N/A) bormi? **=IFERROR(formula; "")** bilan yashirish mumkin.
 > #N/A — VLOOKUP topmadi; #DIV/0! — nolga bo'lish.
-? #DIV/0! xatosi sababi? | Nolga bo'lish | Qiymat topilmadi | Matn juda uzun
-? Xato o'rniga bo'sh qiymat chiqarish? | IFERROR | IF | ROUND
+? #DIV/0! xatosi sababi? | Nolga bo'lish | Varaq topilmadi | Matn juda uzun | Ustun juda tor
+? Xato o'rniga bo'sh qiymat chiqarish? | IFERROR | IF | ROUND | COUNTIF
 
 # 53
 **Ma'lumotlar bazasini yaratish** (MS Access yoki boshqa MBBT):
@@ -590,8 +590,8 @@ Loyihangizni tekshirish ro'yxati:
 To'g'ri **hajm** joy tejaydi va xatoni kamaytiradi (ism uchun 50 belgi yetarli).
 **Uch tomonlama bog'lanish** — uchta jadval o'zaro bog'langan tuzilma: **O'quvchilar — Baholar — Fanlar** (Baholar jadvali o'quvchi va fanni bog'laydi).
 > MBBT — ma'lumotlar bazasini boshqarish tizimi (Access, MySQL, PostgreSQL).
-? ID uchun qulay tur? | Счётчик (avtoraqam) | Длинный текст | Логический
-? Ism uchun qaysi tur? | Короткий текст | Денежный | Дата
+? ID uchun qulay tur? | Счётчик (avtoraqam) | Длинный текст (Memo) | Логический (Да/Нет) | Денежный (Валюта)
+? Ism uchun qaysi tur? | Короткий текст | Денежный | Дата | Логический
 
 # 54
 **Bog'lanish turlari:**
@@ -600,8 +600,8 @@ To'g'ri **hajm** joy tejaydi va xatoni kamaytiradi (ism uchun 50 belgi yetarli).
 - **Ko'pga-ko'p (M:N)** — o'quvchi ko'p to'garakka qatnaydi, to'garakda ko'p o'quvchi. Uni **oraliq (bog'lovchi) jadval** orqali amalga oshiriladi: O'quvchi — **A'zolik** — To'garak.
 Access'da: **Работа с базами данных → Схема данных** → maydonni sudrab bog'lash.
 > Shu platformada ham o'quvchi va to'garaklar M:N — "members" jadvali orqali bog'langan!
-? Sinf va o'quvchilar bog'lanishi? | Birga-ko'p | Birga-bir | Ko'pga-ko'p
-? Ko'pga-ko'p bog'lanish qanday amalga oshiriladi? | Oraliq jadval orqali | Bitta jadvalda | Mumkin emas
+? Sinf va o'quvchilar bog'lanishi? | Birga-ko'p | Birga-bir | Ko'pga-ko'p | Bog'lanmagan
+? Ko'pga-ko'p bog'lanish qanday amalga oshiriladi? | Oraliq jadval orqali | Bitta umumiy jadvalda | Ikkita bir xil PK orqali | Umuman mumkin emas
 
 # 55
 - **Oddiy yozuvli (flat file) baza** — bitta jadval: barcha ma'lumot bir joyda. Oddiy, lekin **takrorlanish** ko'p: har bir o'quvchi qatorida sinf rahbari ismi qayta-qayta yoziladi; bitta joyda o'zgartirsangiz, boshqalarida eskisi qoladi (**nomuvofiqlik**).
@@ -611,8 +611,8 @@ Access'da: **Работа с базами данных → Схема данны
 | Takrorlanish | Ko'p | Kam |
 | Murakkablik | Oddiy | Murakkabroq |
 > Kichik ro'yxat — flat file yetarli; maktab tizimi — relyatsion kerak.
-? Takrorlanish kam bo'lgan baza? | Relyatsion | Flat file | CSV fayl
-? Flat file kamchiligi? | Ma'lumot takrorlanadi | Juda murakkab | Kalitlar ko'p
+? Takrorlanish kam bo'lgan baza? | Relyatsion | Flat file | CSV fayl | Matnli fayl
+? Flat file kamchiligi? | Ma'lumot takrorlanadi | Loyihalash juda qiyin | Kalitlar juda ko'p | Jadvallar ko'p
 
 # 56
 **Relyatsion bazani yaratish:**
@@ -622,8 +622,8 @@ Access'da: **Работа с базами данных → Схема данны
 4. **Bog'lash**: Схема данных → Sinflar.Sinf_ID ni O'quvchilar.Sinf_ID ga sudrash → **Обеспечение целостности данных** belgisi.
 5. Sinov: mavjud bo'lmagan sinf raqami bilan o'quvchi kiritib ko'ring — baza ruxsat bermasligi kerak.
 > Bog'lovchi maydonlar bir xil turda bo'lishi shart.
-? Bog'lovchi maydonlar qanday bo'lishi kerak? | Bir xil turda | Har xil turda | Bo'sh
-? Excel ma'lumotini bazaga olish? | Import | Eksport | Freeze
+? Bog'lovchi maydonlar qanday bo'lishi kerak? | Bir xil turda | Har xil turda | Bo'sh holda | Matn holida
+? Excel ma'lumotini bazaga olish? | Import | Eksport | Freeze | Report
 
 # 57
 **Kalitlar:**
@@ -632,8 +632,8 @@ Access'da: **Работа с базами данных → Схема данны
 - **Tashqi kalit (Foreign Key, FK)** — boshqa jadvalning birlamchi kalitiga ishora: O'quvchilar.Sinf_ID → Sinflar.Sinf_ID.
 - **Nomzod kalit** — PK bo'la oladigan maydon (masalan, pasport raqami).
 > PK — "men kimman", FK — "men kimga tegishliman".
-? Boshqa jadval PK siga ishora qiluvchi maydon? | Tashqi kalit | Birlamchi kalit | Murakkab kalit
-? Ikki maydon birgalikda noyob? | Murakkab kalit | Tashqi kalit | Indeks
+? Boshqa jadval PK siga ishora qiluvchi maydon? | Tashqi kalit | Birlamchi kalit | Murakkab kalit | Surrogat kalit
+? Ikki maydon birgalikda noyob? | Murakkab kalit | Tashqi kalit | Indeks | Tabiiy kalit
 
 # 58
 **Bog'lanishlar yaxlitligi (referential integrity)** — tashqi kalit faqat mavjud yozuvga ishora qiladi:
@@ -642,8 +642,8 @@ Access'da: **Работа с базами данных → Схема данны
 **Validatsiya** — ma'lumot qoidalarga mosmi (Access: **Правило проверки**, masalan Yosh Between 6 And 18; **Обязательное поле**).
 **Verifikatsiya** — kiritilgan ma'lumot asl manbaga mosmi (ikki marta kiritish, vizual tekshirish).
 > Yaxlitlik — "yetim" yozuvlar bo'lmasligi.
-? Mavjud bo'lmagan sinfga o'quvchi qo'shishni taqiqlaydi? | Bog'lanishlar yaxlitligi | Saralash | Hisobot
-? Ma'lumot manbaga mosligini tekshirish? | Verifikatsiya | Validatsiya | Normallashtirish
+? Mavjud bo'lmagan sinfga o'quvchi qo'shishni taqiqlaydi? | Bog'lanishlar yaxlitligi | Normallashtirish qoidasi | Ma'lumotlar lug'ati | Parametrli so'rov
+? Ma'lumot manbaga mosligini tekshirish? | Verifikatsiya | Validatsiya | Normallashtirish | Indekslash
 
 # 59
 **Query (so'rov)** — bazadan kerakli ma'lumotni olish.
@@ -657,8 +657,8 @@ SQL ko'rinishi:
 SELECT Sinf, AVG(Ball) FROM Baholar GROUP BY Sinf;
 ```
 > Query ma'lumotni o'zgartirmaydi — faqat ko'rsatadi.
-? Har sinf bo'yicha o'rtacha ball? | Jamlanma so'rov | Oddiy so'rov | Forma
-? "A" bilan boshlanuvchi ismlar sharti? | Like "A*" | = "A" | > "A"
+? Har sinf bo'yicha o'rtacha ball? | Jamlanma so'rov | Parametrli forma | O'chirish so'rovi | Oddiy tanlash so'rovi
+? "A" bilan boshlanuvchi ismlar sharti? | Like "A*" | = "A" | > "A" | Like "*A"
 
 # 60
 - **Statik parametr** — so'rovga qotirib yozilgan: Sinf = "8-A" (har doim 8-A).
@@ -667,16 +667,16 @@ SELECT Sinf, AVG(Ball) FROM Baholar GROUP BY Sinf;
 Yoki jadvalda **Вычисляемый** turdagi maydon.
 Hisoblangan qiymatni alohida saqlash shart emas — u har safar yangidan hisoblanadi.
 > Dinamik parametr — bitta so'rov, ko'p foydalanish.
-? Ishga tushirilganda so'raladigan parametr? | Dinamik | Statik | Kalit
-? Narx × Miqdor ustuni — bu? | Hisoblanadigan maydon | Tashqi kalit | Forma
+? Ishga tushirilganda so'raladigan parametr? | Dinamik | Statik | Kalit | Tashqi
+? Narx × Miqdor ustuni — bu? | Hisoblanadigan maydon | Jamlanma funksiya | Asosiy kalit maydoni | Parametrli maydon
 
 # 61
 **Nazorat ishi: kalitlar, bog'lanishlar, query.**
 Atamalar: PK, FK, murakkab kalit, 1:1, 1:N, M:N, yaxlitlik, flat file, relyatsion baza, jamlanma so'rov, parametr.
-? Har yozuvni noyob aniqlovchi kalit? | Birlamchi | Tashqi | Murakkab
-? O'quvchi va to'garak bog'lanishi? | Ko'pga-ko'p | Birga-bir | Birga-ko'p
-? Takrorlanishi ko'p baza? | Flat file | Relyatsion | Normallashgan
-? So'rov ishga tushganda sinfni so'raydi? | Dinamik parametr | Statik parametr | PK
+? Har yozuvni noyob aniqlovchi kalit? | Birlamchi | Tashqi | Murakkab | Oraliq
+? O'quvchi va to'garak bog'lanishi? | Ko'pga-ko'p | Birga-bir | Birga-ko'p | Bog'lanmagan
+? Takrorlanishi ko'p baza? | Flat file | Relyatsion | Normallashgan | Relyatsion (SQL)
+? So'rov ishga tushganda sinfni so'raydi? | Dinamik parametr | Statik parametr | PK | Tashqi kalit
 
 # 62
 **Saralash** — query yoki jadvalda: o'sish/kamayish, bir nechta maydon bo'yicha.
@@ -686,8 +686,8 @@ Atamalar: PK, FK, murakkab kalit, 1:1, 1:N, M:N, yaxlitlik, flat file, relyatsio
 - **Подчинённая форма** — bog'langan jadval: sinf formasida uning o'quvchilari ro'yxati.
 Foydalanuvchi jadvalni ko'rmaydi — faqat qulay formani.
 > Forma — xatolarni kamaytiradi va ma'lumot kiritishni tezlashtiradi.
-? Bog'langan yozuvlarni ko'rsatuvchi forma? | Подчинённая форма | Hisobot | Query
-? Formaning foydasi? | Kiritish qulay va xatosiz | Ma'lumotni o'chiradi | Rang beradi
+? Bog'langan yozuvlarni ko'rsatuvchi forma? | Подчинённая форма | Сводный отчёт | Перекрёстный запрос | Схема данных
+? Formaning foydasi? | Kiritish qulay va xatosiz | Bazani parol bilan yopadi | Jadvallarni o'zi bog'laydi | Hisobotni chop etadi
 
 # 63
 **Hisobot (Report)** — ma'lumotni chop etish yoki taqdim etish uchun chiroyli ko'rinishi.
@@ -696,8 +696,8 @@ Foydalanuvchi jadvalni ko'rmaydi — faqat qulay formani.
 - Sarlavha, sana, sahifa raqami.
 **Eksport**: **Внешние данные → Экспорт** → PDF, Excel, Word, CSV.
 > Forma — kiritish uchun, hisobot — chiqarish uchun.
-? Chop etish uchun tayyorlangan ko'rinish? | Hisobot | Forma | Jadval
-? Hisobotni PDF qilish? | Eksport | Import | Validatsiya
+? Chop etish uchun tayyorlangan ko'rinish? | Hisobot | Forma | Jadval | So'rov
+? Hisobotni PDF qilish? | Eksport | Import | Validatsiya | Indekslash
 
 # 64
 **Normallashtirish** — takrorlanish va anomaliyalarni yo'qotish uchun jadvallarni to'g'ri bo'lish.
@@ -705,8 +705,8 @@ Foydalanuvchi jadvalni ko'rmaydi — faqat qulay formani.
 - **2NF** — 1NF + barcha maydonlar **butun** birlamchi kalitga bog'liq (murakkab kalitning faqat bir qismiga emas).
 - **3NF** — 2NF + kalit bo'lmagan maydonlar bir-biriga bog'liq emas (**tranzitiv bog'liqlik yo'q**). O'quvchilar jadvalida "Sinf rahbari" — u sinfga bog'liq, demak Sinflar jadvaliga ko'chiriladi.
 > 3NF qoidasi: har maydon "kalitga, butun kalitga va faqat kalitga" bog'liq.
-? Har katakda bitta qiymat — qaysi forma? | 1NF | 2NF | 3NF
-? Tranzitiv bog'liqlikni yo'qotish? | 3NF | 1NF | Saralash
+? Har katakda bitta qiymat — qaysi forma? | 1NF | 2NF | 3NF | BCNF
+? Tranzitiv bog'liqlikni yo'qotish? | 3NF | 1NF | Saralash | Indeks
 
 # 65
 **Ma'lumotlar lug'ati (data dictionary)** — baza haqidagi "ma'lumot haqida ma'lumot" (metama'lumot):
@@ -716,8 +716,8 @@ Foydalanuvchi jadvalni ko'rmaydi — faqat qulay formani.
 | Sinf_ID | Число | — | FK | Mavjud sinf | Sinflar jadvaliga |
 **Fayllarni boshqarish**: nomlash qoidalari, papka tuzilmasi, versiyalar, zaxira, arxivlash, kirish huquqlari.
 > Lug'at — jamoada ishlaganda hammaga bir xil tushunish beradi.
-? Ma'lumot haqidagi ma'lumot? | Metama'lumot | Kalit | Forma
-? Ma'lumotlar lug'atida nima bo'ladi? | Maydon nomi, turi, izoh | Rasmlar | Musiqa
+? Ma'lumot haqidagi ma'lumot? | Metama'lumot | Kalit | Forma | Indeks
+? Ma'lumotlar lug'atida nima bo'ladi? | Maydon nomi, turi, izoh | O'quvchi ismi, bahosi | Baza paroli, logini | Hisobot rasmi, rangi
 
 # 66
 **Faylga kirish usullari:**
@@ -725,16 +725,16 @@ Foydalanuvchi jadvalni ko'rmaydi — faqat qulay formani.
 - **Bevosita (direct / random)** — kerakli yozuvga to'g'ridan-to'g'ri borish (manzil yoki indeks orqali): disk, MB. Tez qidiruv.
 **Boshqaruv axborot tizimi (MIS)** — rahbarlar uchun qaror qabul qilishda hisobot va tahlil beruvchi tizim: maktab direktori uchun davomat va o'zlashtirish hisobotlari, do'kon uchun sotuv va zaxira tahlili.
 > MIS — ma'lumotlarni "boshqaruv qarorlari"ga aylantiradi.
-? Kerakli yozuvga to'g'ridan-to'g'ri borish? | Bevosita kirish | Ketma-ket kirish | Arxivlash
-? Rahbarlarga qaror uchun hisobot beruvchi tizim? | MIS | DNS | VPN
+? Kerakli yozuvga to'g'ridan-to'g'ri borish? | Bevosita kirish | Ketma-ket kirish | Arxivlash | Tasodifiy kirish
+? Rahbarlarga qaror uchun hisobot beruvchi tizim? | MIS | DNS | VPN | SQL
 
 # 67
 **Nazorat ishi: ma'lumotlar bazasi.**
 Atamalar: MBBT, ma'lumot turi, PK, FK, 1:N, M:N, relyatsion, yaxlitlik, query, forma, hisobot, normallashtirish (1NF–3NF), ma'lumotlar lug'ati, MIS.
-? Kiritish uchun oyna? | Forma | Hisobot | Query
-? "Sinf rahbari"ni Sinflar jadvaliga ko'chirish — qaysi NF? | 3NF | 1NF | 2NF
-? Bazadagi bog'lovchi maydon? | Tashqi kalit | Hisobot | Lug'at
-? Rahbarlar uchun axborot tizimi? | MIS | P2P | CSV
+? Kiritish uchun oyna? | Forma | Hisobot | Query | Jadval
+? "Sinf rahbari"ni Sinflar jadvaliga ko'chirish — qaysi NF? | 3NF | 1NF | 2NF | Hech qaysi
+? Bazadagi bog'lovchi maydon? | Tashqi kalit | Hisobot | Lug'at | Diagramma
+? Rahbarlar uchun axborot tizimi? | MIS | P2P | CSV | DNS
 
 # 68
 **Yil yakuni!** 8-sinfda o'rgandik:
@@ -744,8 +744,8 @@ Atamalar: MBBT, ma'lumot turi, PK, FK, 1:N, M:N, relyatsion, yaxlitlik, query, f
 - Ekspert tizimlar va real vaqt tizimlari.
 - Excel: murojaatlar, IF, VLOOKUP, INDEX/MATCH, COUNTIF, validatsiya, pivot.
 - Relyatsion MB: kalitlar, bog'lanishlar, query, normallashtirish.
-? Asimmetrik shifrlashda nechta kalit? | Ikkita | Bitta | Uchta
-? Real vaqt tizimiga misol? | ABS tormoz | Oylik maosh | Arxiv
-? Absolyut murojaat belgisi? | $ | # | @
-? Ko'pga-ko'p bog'lanish uchun? | Oraliq jadval | Bitta jadval | CSV
-? Parol bilan aldov xati? | Phishing | Pivot | Freeze
+? Asimmetrik shifrlashda nechta kalit? | Ikkita | Bitta | Uchta | Kalitsiz
+? Real vaqt tizimiga misol? | ABS tormoz | Oylik maosh | Arxiv | Chop etish
+? Absolyut murojaat belgisi? | $ | # | @ | &
+? Ko'pga-ko'p bog'lanish uchun? | Oraliq jadval | Bitta jadval | CSV | Asosiy forma
+? Parol bilan aldov xati? | Phishing | Pivot | Freeze | Backup

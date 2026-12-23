@@ -15,25 +15,28 @@ KM.inf({
 [
 "\"Algoritm\" so'zi kimning nomidan olingan?",
 [
+"Beruniy",
 "Ibn Sino",
 "Ulug'bek",
 "Al-Xorazmiy"
 ],
-2
+3
 ],
 [
 "Algoritm albatta tugashi — qaysi xususiyat?",
 [
 "Tartiblilik",
+"Ommaviylik",
 "Aniqlik",
 "Cheklilik"
 ],
-2
+3
 ],
 [
 "Al-Xorazmiy qaysi asrda yashagan?",
 [
 "IX asrda",
+"XIV asrda",
 "I asrda",
 "XX asrda"
 ],
@@ -43,17 +46,19 @@ KM.inf({
 "Har bir qadam tushunarli bo'lishi — qaysi xususiyat?",
 [
 "Ommaviylik",
+"Diskretlik",
 "Cheklilik",
 "Aniqlik"
 ],
-2
+3
 ],
 [
 "Algoritm natija berishi — qaysi xususiyat?",
 [
 "Diskretlik",
 "Aniqlik",
-"Natijaviylik"
+"Natijaviylik",
+"Cheklilik"
 ],
 2
 ],
@@ -61,6 +66,7 @@ KM.inf({
 "Algoritmning alohida qadamlarga bo'linishi?",
 [
 "Diskretlik",
+"Aniqlik",
 "Ommaviylik",
 "Natijaviylik"
 ],
@@ -69,18 +75,20 @@ KM.inf({
 [
 "Bitta algoritm o'xshash masalalarga ham ishlashi?",
 [
+"Diskretlik",
 "Cheklilik",
 "Aniqlik",
 "Ommaviylik"
 ],
-2
+3
 ],
 [
 "Qaysi biri algoritm emas?",
 [
 "\"Yaxshi bo'l\" degan maslahat",
-"Ovqat retsepti",
-"Yo'l ko'rsatmasi"
+"O'yinchoqni yig'ish yo'riqnomasi",
+"Ovqat tayyorlash retsepti",
+"Qo'l yuvish tartibi (qadamlari)"
 ],
 0
 ],
@@ -88,8 +96,9 @@ KM.inf({
 "Algoritm qanday tilda yozilishi mumkin?",
 [
 "Oddiy til, blok-sxema yoki dastur tilida",
-"Faqat ingliz tilida",
-"Faqat rasmda"
+"Faqat og'zaki, yozmasdan",
+"Faqat dasturlash tilida, ingliz tilida",
+"Faqat blok-sxema ko'rinishida, chizib"
 ],
 0
 ],
@@ -98,6 +107,7 @@ KM.inf({
 [
 "Ijrochi",
 "Hech kim",
+"Kuzatuvchi",
 "Muallif xolos"
 ],
 0
@@ -116,35 +126,39 @@ KM.inf({
 "Masalani bosqichlarga ajratish nima deyiladi?",
 [
 "Saqlash",
+"Trassirovka",
 "Kodlash",
 "Dekompozitsiya"
 ],
-2
+3
 ],
 [
 "Bosqichlarga ajratishning foydasi?",
 [
 "Ish osonlashadi",
-"Ish qiyinlashadi",
-"Hech qanday"
+"Ish butunlay bekor bo'ladi",
+"Xatolar ko'payadi",
+"Masala uzunroq bo'ladi"
 ],
 0
 ],
 [
 "\"Xona yig'ishtirish\"ni qismlarga bo'ling. Qaysi biri qism?",
 [
-"Televizor ko'rish",
-"Uxlash",
+"Xonada televizor ko'rish",
+"Xonaning rasmini chizish",
+"Yangi o'yinchoq sotib olish",
 "O'yinchoqlarni joyiga qo'yish"
 ],
-2
+3
 ],
 [
 "Dekompozitsiyadan keyin nima qilamiz?",
 [
-"Masalani tashlaymiz",
-"Hammasini birdan qilamiz",
-"Har bir qismni hal qilamiz"
+"Qismlarni yana birlashtirib qo'yamiz",
+"Eng qiyin qismni tashlab ketamiz",
+"Har bir qismni hal qilamiz",
+"Yangi masala tanlaymiz"
 ],
 2
 ],
@@ -153,34 +167,38 @@ KM.inf({
 [
 "Ha, osonroq",
 "Yo'q, qiyinroq",
-"Farqi yo'q"
+"Farqi yo'q",
+"Ha, lekin foydasiz"
 ],
 0
 ],
 [
 "Jamoada ishlashda dekompozitsiya qanday yordam beradi?",
 [
-"Hech qanday",
-"Xalaqit beradi",
+"Hamma bir xil ish qiladi",
+"Ish haqida gaplashilmaydi",
+"Bitta odam hammasini qiladi",
 "Vazifalarni bo'lishish mumkin"
 ],
-2
+3
 ],
 [
 "Ilon o'yinini yaratish qismlari?",
 [
-"Faqat rang",
-"Faqat ovoz",
-"Ilon harakati, ovqat, hisob"
+"Kompyuter, monitor, sichqoncha",
+"Ilonning rangi va ismi",
+"Ilon harakati, ovqat, hisob",
+"O'yinchi yoshi, ismi, maktabi"
 ],
 2
 ],
 [
 "Dasturchilar katta dasturni qanday yozadi?",
 [
-"Bir qatorda",
-"Qismlarsiz",
-"Kichik qismlarga bo'lib"
+"Bir o'tirishda, boshidan oxirigacha",
+"Avval xatolarini yozib",
+"Kichik qismlarga bo'lib",
+"Tasodifiy tartibda"
 ],
 2
 ],
@@ -188,19 +206,21 @@ KM.inf({
 "\"Maktabga tayyorlanish\" qismlari?",
 [
 "Kiyinish, nonushta, sumka yig'ish",
-"Uxlash",
-"O'yin"
+"Dars qilish, yozish, o'qish",
+"Kinoga borish, muzqaymoq yeyish",
+"Uxlash, tush ko'rish"
 ],
 0
 ],
 [
 "Qismlarga ajratgandan keyin ularni nima qilamiz?",
 [
-"Unutamiz",
+"Boshqa masalaga beramiz",
+"Eng kattasini qoldiramiz",
 "Tartib bilan birlashtiramiz",
-"O'chiramiz"
+"Tartibsiz qo'shib yuboramiz"
 ],
-1
+2
 ]
 ]
 },
@@ -215,27 +235,30 @@ KM.inf({
 [
 "Ijrochi qadamlarni qanday bajaradi?",
 [
+"Oxiridan boshlab",
 "Tartib bilan",
 "Teskari",
 "Xohlagancha"
 ],
-0
+1
 ],
 [
 "Natija noto'g'ri chiqsa nimani bildiradi?",
 [
-"Kompyuter buzuq",
+"Natija kerak emas",
+"Ijrochi juda tez",
 "Algoritmda xato bor",
-"Hammasi to'g'ri"
+"Algoritm juda qisqa"
 ],
-1
+2
 ],
 [
 "Ijrochi buyruqni qanday bajaradi?",
 [
 "Aynan aytilgandek",
-"O'zicha o'zgartirib",
-"Bajarmaydi"
+"Eng osonidan boshlab",
+"O'zi tushunganicha",
+"Faqat yarmini"
 ],
 0
 ],
@@ -243,8 +266,9 @@ KM.inf({
 "Trassirovka nima?",
 [
 "Algoritmni qadam-baqadam tekshirish",
-"Rasm chizish",
-"O'yin"
+"Algoritmni blok-sxema qilib chizish",
+"Algoritmni dasturga aylantirish",
+"Algoritmni qismlarga bo'lish"
 ],
 0
 ],
@@ -252,6 +276,7 @@ KM.inf({
 "Robot 3 qadam oldinga, 1 qadam orqaga yursa, boshidan qancha uzoqda?",
 [
 "2 qadam",
+"1 qadam",
 "4 qadam",
 "3 qadam"
 ],
@@ -260,45 +285,50 @@ KM.inf({
 [
 "Algoritmni qachon ishonchli deymiz?",
 [
+"Uni kattalar yozgan bo'lsa",
 "Bir necha marta to'g'ri natija bersa",
-"Uzun bo'lsa",
-"Hech qachon"
+"Bir marta to'g'ri natija bersa",
+"Juda uzun va batafsil bo'lsa"
 ],
-0
+1
 ],
 [
 "Qadam tashlab ketilsa nima bo'ladi?",
 [
-"Hech narsa",
-"Tezlashadi",
+"Algoritm tezroq va yaxshiroq bo'ladi",
+"Natija aynan o'zgarmay chiqadi",
+"Ijrochi qadamni o'zi qo'shib qo'yadi",
 "Natija o'zgaradi yoki xato bo'ladi"
 ],
-2
+3
 ],
 [
 "Kompyuter algoritmni qanday bajaradi?",
 [
 "Juda tez va aniq",
-"Bajara olmaydi",
-"Sekin va xato bilan"
+"Sekin, lekin aniq",
+"O'zicha o'zgartirib",
+"Tez, lekin har xil"
 ],
 0
 ],
 [
 "5 dan boshlab har qadamda 2 qo'shilsa, 3 qadamdan keyin?",
 [
+"9",
 "10",
 "11",
 "8"
 ],
-1
+2
 ],
 [
 "Algoritm natijasini kim tekshiradi?",
 [
 "Muallif va sinovchi",
-"Hech kim",
-"Faqat kompyuter"
+"Faqat o'yinchi",
+"Hech kim tekshirmaydi",
+"Ijrochining o'zi"
 ],
 0
 ]
@@ -316,6 +346,7 @@ KM.inf({
 "Takrorlanuvchi algoritm boshqacha nima deyiladi?",
 [
 "Sikl",
+"Chiziqli",
 "Shart",
 "Kod"
 ],
@@ -326,6 +357,7 @@ KM.inf({
 [
 "5",
 "1",
+"6",
 "10"
 ],
 0
@@ -333,18 +365,20 @@ KM.inf({
 [
 "Kvadrat chizish uchun necha marta takrorlanadi?",
 [
+"2 marta",
 "10 marta",
 "4 marta",
 "3 marta"
 ],
-1
+2
 ],
 [
 "\"Doim takrorla\" bloki qachon to'xtaydi?",
 [
-"Hech qachon boshlanmaydi",
-"1 martadan keyin",
-"Dastur to'xtatilganda"
+"Harakat tugaganda",
+"4 marta bajarilganda",
+"Dastur to'xtatilganda",
+"O'zi charchaganda"
 ],
 2
 ],
@@ -352,8 +386,9 @@ KM.inf({
 "Sikl nima uchun kerak?",
 [
 "Bir xil buyruqni ko'p yozmaslik uchun",
-"Dasturni uzaytirish uchun",
-"Kerak emas"
+"Xatolarni yashirish uchun",
+"Dasturni uzunroq qilish uchun",
+"Buyruqni faqat bir marta bajarish uchun"
 ],
 0
 ],
@@ -362,7 +397,8 @@ KM.inf({
 [
 "3 marta",
 "4 marta",
-"6 marta"
+"6 marta",
+"2 marta"
 ],
 0
 ],
@@ -370,37 +406,41 @@ KM.inf({
 "\"3 marta takrorla: 2 qadam\" jami necha qadam?",
 [
 "5",
+"9",
 "6",
 "3"
 ],
-1
+2
 ],
 [
 "Hayotdan sikl misoli?",
 [
-"Bitta sakrash",
-"Bir marta tug'ilish",
+"Tug'ilgan kunda sham puflash",
+"Eshikni bir marta ochish",
+"Bir marta maktabga birinchi kelish",
 "Har kuni tish yuvish"
 ],
-2
+3
 ],
 [
 "Scratch'da sikl bloklari qaysi bo'limda?",
 [
 "Boshqaruv (Control)",
-"Ko'rinish",
-"Ovoz"
+"Ko'rinish (Looks)",
+"Harakat (Motion)",
+"Ovoz (Sound)"
 ],
 0
 ],
 [
 "Takrorlash sonini 10 dan 20 ga o'zgartirsak?",
 [
-"O'zgarmaydi",
-"Kamayadi",
+"Harakat 10 baravar ko'payadi",
+"Harakat umuman o'zgarmaydi",
+"Harakat 2 baravar kamayadi",
 "Harakat 2 baravar ko'payadi"
 ],
-2
+3
 ]
 ]
 },
@@ -417,6 +457,7 @@ KM.inf({
 [
 "Bag (bug)",
 "Sikl",
+"Kostyum",
 "Fayl"
 ],
 0
@@ -426,34 +467,38 @@ KM.inf({
 [
 "Qadamma-qadam tekshirib",
 "Hech qachon",
-"Taxmin qilib"
+"Taxmin qilib",
+"Oxiridan o'qib"
 ],
 0
 ],
 [
 "\"Bug\" so'zi asli nimani bildiradi?",
 [
-"Rang",
-"Tugma",
+"Olov (uchqun)",
+"Kalit (qulf)",
+"Kompyuter (mashina)",
 "Qo'ng'iz (hasharot)"
 ],
-2
+3
 ],
 [
 "Xatoni topgandan keyin nima qilamiz?",
 [
-"Dasturni o'chiramiz",
+"Hech narsani o'zgartirmaymiz",
+"Boshqa dastur yozamiz",
 "Tuzatib, qayta sinaymiz",
-"Yashiramiz"
+"Xatoni izohda yozib qo'yamiz"
 ],
-1
+2
 ],
 [
 "Robot devorga urilsa, xato qayerda bo'lishi mumkin?",
 [
 "Qadamlar soni yoki burilishda",
-"Robot rangida",
-"Monitor"
+"Robotning rangida yoki nomida",
+"Yashil bayroqning o'rnida",
+"Devorning balandligida"
 ],
 0
 ],
@@ -461,46 +506,51 @@ KM.inf({
 "Debugging qanday ataladi o'zbekchada?",
 [
 "Xatolarni tuzatish",
-"Chizish",
-"Dastur yozish"
+"Qismlarga ajratish",
+"Dasturni yozish",
+"Buyruqni takrorlash"
 ],
 0
 ],
 [
 "Xato topishning oson yo'li?",
 [
-"Kutib turish",
-"Taxmin qilish",
+"Faqat oxirgi qadamga qarash",
+"Yashil bayroqni ko'p bosish",
+"Hamma qadamni o'chirib yozish",
 "Qadam-baqadam bajarib ko'rish"
 ],
-2
+3
 ],
 [
 "Dasturchilar xato qiladimi?",
 [
-"Hech qachon",
+"Faqat yangi o'rganayotganlar xato qiladi",
+"Yo'q, ular hech qachon xato qilmaydi",
 "Ha, hamma xato qiladi va tuzatadi",
-"Faqat yangi boshlovchilar"
-],
-1
-],
-[
-"Algoritm tuzatilgandan keyin nima qilinadi?",
-[
-"Tashlanadi",
-"Darhol sotiladi",
-"Yana sinab ko'riladi"
+"Ha, lekin xatoni yashirib qo'yadi"
 ],
 2
 ],
 [
+"Algoritm tuzatilgandan keyin nima qilinadi?",
+[
+"Darhol o'chiriladi",
+"Qismlarga ajratiladi",
+"Yangi nom beriladi",
+"Yana sinab ko'riladi"
+],
+3
+],
+[
 "Do'stingiz kodida xato topdingiz. Nima qilasiz?",
 [
-"Masxara qilaman",
+"Hammaga aytib, kulaman",
+"Ko'rmaganga olaman",
 "Hurmat bilan ko'rsataman",
-"Indamayman"
+"O'zimga olib qo'yaman"
 ],
-1
+2
 ]
 ]
 },
@@ -517,7 +567,8 @@ KM.inf({
 [
 "Qalam bilan",
 "Bloklarni yig'ib",
-"Faqat ovoz bilan"
+"Faqat ovoz bilan",
+"Matn yozib"
 ],
 1
 ],
@@ -525,71 +576,79 @@ KM.inf({
 "Dasturni qaysi tugma ishga tushiradi?",
 [
 "Qizil doira",
+"Qizil belgi",
 "Enter",
 "Yashil bayroq"
 ],
-2
+3
 ],
 [
 "Scratch'da dasturni to'xtatish tugmasi?",
 [
 "Qizil to'xtash belgisi",
-"Enter",
-"Yashil bayroq"
+"Sariq yulduzcha",
+"Yashil bayroqcha",
+"Ko'k strelka"
 ],
 0
 ],
 [
 "Scratch'ni kim yaratgan?",
 [
-"Paint",
+"Apple kompaniyasi",
+"Google kompaniyasi",
 "MIT universiteti",
-"Microsoft Word"
+"Microsoft kompaniyasi"
 ],
-1
+2
 ],
 [
 "Bloklar qayerga sudraladi?",
 [
+"Kostyumlar bo'limiga",
 "Skript maydoniga",
-"Kalkulyatorga",
-"Sahnaga"
+"Spraytlar ro'yxatiga",
+"Sahna ustiga"
 ],
-0
+1
 ],
 [
 "Natija qayerda ko'rinadi?",
 [
+"Skript maydonida",
 "Bloklar ro'yxatida",
 "Sahnada",
 "Ko'rinmaydi"
 ],
-1
+2
 ],
 [
 "Scratch'da bloklar nimaga o'xshaydi?",
 [
 "Konstruktor bo'laklariga",
-"Fayllarga",
-"Tugmalarga"
+"Kitob sahifalariga",
+"Rangli qalamlarga",
+"Klaviatura tugmalariga"
 ],
 0
 ],
 [
 "\"Harakat\" bloklari qaysi rangda?",
 [
+"Sariq",
 "Ko'k",
 "Qora",
 "Qizil"
 ],
-0
+1
 ],
 [
 "Scratch'ni qayerda ishlatish mumkin?",
 [
 "scratch.mit.edu saytida yoki dasturda",
-"Faqat telefonda",
-"Faqat qog'ozda"
+"Paint yoki kalkulyator dasturida",
+"Faqat Word dasturining ichida",
+"Faqat maktab kompyuterida, internetsiz"
 ],
 0
 ],
@@ -597,10 +656,11 @@ KM.inf({
 "Scratch loyihasini saqlash mumkinmi?",
 [
 "Yo'q",
+"Faqat bir marta",
 "Ha",
 "Faqat rasm qilib"
 ],
-1
+2
 ]
 ]
 },
@@ -615,17 +675,19 @@ KM.inf({
 [
 "Scratch'dagi qahramon nima deyiladi?",
 [
+"Skript",
 "Sprayt",
 "Blok",
 "Fon"
 ],
-0
+1
 ],
 [
 "Spraytlar harakatlanadigan fon nima deyiladi?",
 [
 "Sahna",
 "Skript",
+"Kostyum",
 "Palitra"
 ],
 0
@@ -635,7 +697,8 @@ KM.inf({
 [
 "Sahna",
 "Skript",
-"Kostyum"
+"Kostyum",
+"Sprayt"
 ],
 2
 ],
@@ -643,8 +706,9 @@ KM.inf({
 "Kostyumlarni almashtirish nima beradi?",
 [
 "Animatsiya (harakat)",
-"Ovoz",
-"Hech narsa"
+"Dastur saqlanadi",
+"Sprayt nomi o'zgaradi",
+"Yangi fon qo'shiladi"
 ],
 0
 ],
@@ -652,6 +716,7 @@ KM.inf({
 "Sahna markazining koordinatasi?",
 [
 "(0; 0)",
+"(0; 100)",
 "(10; 5)",
 "(100; 100)"
 ],
@@ -661,17 +726,19 @@ KM.inf({
 "x koordinata nimani bildiradi?",
 [
 "Chap-o'ng holatni",
-"Past-yuqorini",
-"Rangni"
+"Yuqori-past holatni",
+"Sprayt kattaligini",
+"Burilish burchagini"
 ],
 0
 ],
 [
 "Yangi sprite qayerdan qo'shiladi?",
 [
-"Sahna nomi",
+"Kostyum tanlash tugmasi",
 "Sprite tanlash tugmasi",
-"Bayroq"
+"Fon tanlash tugmasi",
+"Yashil bayroq tugmasi"
 ],
 1
 ],
@@ -680,7 +747,8 @@ KM.inf({
 [
 "Doim yuqoriga",
 "U qaragan tomonga",
-"Hech qayerga"
+"Doim chapga",
+"Sahna markaziga"
 ],
 1
 ],
@@ -689,18 +757,20 @@ KM.inf({
 [
 "\"yashir\"",
 "\"ko'rin\"",
-"\"yur\""
+"\"yur\"",
+"\"gapir\""
 ],
 0
 ],
 [
 "Sahna fonini o'zgartirish mumkinmi?",
 [
+"Faqat bir marta",
 "Ha",
 "Yo'q",
 "Faqat qora"
 ],
-0
+1
 ]
 ]
 },
@@ -715,18 +785,20 @@ KM.inf({
 [
 "Sikl nima?",
 [
+"Shart",
 "Xato",
 "Takrorlash",
 "Sahna"
 ],
-1
+2
 ],
 [
 "Debugging nima?",
 [
-"Fayl saqlash",
-"Rasm chizish",
-"Xatoni topib tuzatish"
+"Dasturni saqlash",
+"Dasturga nom berish",
+"Xatoni topib tuzatish",
+"Bloklarni bo'yash"
 ],
 2
 ],
@@ -735,6 +807,7 @@ KM.inf({
 [
 "Sprayt",
 "Server",
+"Skript",
 "Fayl"
 ],
 0
@@ -743,35 +816,39 @@ KM.inf({
 "Algoritmning albatta tugashi?",
 [
 "Aniqlik",
+"Diskretlik",
 "Cheklilik",
 "Ommaviylik"
 ],
-1
+2
 ],
 [
 "5 dan boshlab har qadamda 2 qo'shilsa, 3 qadamdan keyin?",
 [
+"9",
 "10",
 "11",
 "8"
 ],
-1
+2
 ],
 [
 "Kvadrat chizish uchun necha marta takrorlanadi?",
 [
+"2 marta",
 "10 marta",
 "4 marta",
 "3 marta"
 ],
-1
+2
 ],
 [
 "Kostyumlarni almashtirish nima beradi?",
 [
 "Animatsiya (harakat)",
-"Ovoz",
-"Hech narsa"
+"Dastur saqlanadi",
+"Sprayt nomi o'zgaradi",
+"Yangi fon qo'shiladi"
 ],
 0
 ],
@@ -780,7 +857,8 @@ KM.inf({
 [
 "3 marta",
 "4 marta",
-"6 marta"
+"6 marta",
+"2 marta"
 ],
 0
 ],
@@ -788,19 +866,21 @@ KM.inf({
 "Har bir qadam tushunarli bo'lishi — qaysi xususiyat?",
 [
 "Ommaviylik",
+"Diskretlik",
 "Cheklilik",
 "Aniqlik"
 ],
-2
+3
 ],
 [
 "Hayotdan sikl misoli?",
 [
-"Bitta sakrash",
-"Bir marta tug'ilish",
+"Tug'ilgan kunda sham puflash",
+"Eshikni bir marta ochish",
+"Bir marta maktabga birinchi kelish",
 "Har kuni tish yuvish"
 ],
-2
+3
 ]
 ]
 },
@@ -817,7 +897,8 @@ KM.inf({
 [
 "Harakat",
 "Ko'rinish",
-"Tovush"
+"Tovush",
+"Hodisalar"
 ],
 1
 ],
@@ -826,34 +907,38 @@ KM.inf({
 [
 "Takrorlash",
 "O'chirish",
-"Kutmoq"
+"Kutmoq",
+"Yashirish"
 ],
 2
 ],
 [
 "Qahramonni gapirtiruvchi blok qaysi bo'limda?",
 [
-"Harakat",
-"Ovoz",
+"Harakat (Motion)",
+"Ovoz (Sound)",
+"Hodisalar (Events)",
 "Ko'rinish (Looks)"
 ],
-2
+3
 ],
 [
 "Ikki qahramon navbat bilan gapirishi uchun nima kerak?",
 [
+"\"buril\" bloki",
 "\"doim\" bloki",
 "\"kut\" bloki",
 "\"yashir\" bloki"
 ],
-1
+2
 ],
 [
 "Multfilmda fonni almashtirish nima beradi?",
 [
 "Sahna (joy) o'zgaradi",
-"Hech narsa",
-"Ovoz o'chadi"
+"Dastur to'xtaydi",
+"Qahramon tezlashadi",
+"Qahramon nomi o'zgaradi"
 ],
 0
 ],
@@ -861,8 +946,9 @@ KM.inf({
 "Qahramon ovoz chiqarishi uchun qaysi bo'lim?",
 [
 "Ovoz (Sound)",
-"Harakat",
-"Operatorlar"
+"Harakat (Motion)",
+"Boshqaruv (Control)",
+"Ko'rinish (Looks)"
 ],
 0
 ],
@@ -870,8 +956,9 @@ KM.inf({
 "Multfilmni qanday boshlaymiz?",
 [
 "Qizil belgi bilan",
-"Enter",
-"Yashil bayroq bilan"
+"Fonni bosib",
+"Yashil bayroq bilan",
+"Kostyum tanlab"
 ],
 2
 ],
@@ -879,28 +966,31 @@ KM.inf({
 "\"Yashil bayroq bosilganda\" bloki qayerda?",
 [
 "Hodisalar (Events)",
-"Ko'rinish",
-"Ovoz"
+"Ko'rinish (Looks)",
+"Boshqaruv (Control)",
+"Harakat (Motion)"
 ],
 0
 ],
 [
 "Multfilm syujeti nima?",
 [
-"Rang",
-"Fon",
+"Qahramonlar rangi",
+"Bloklar soni",
+"Fonlar to'plami",
 "Voqealar ketma-ketligi"
 ],
-2
+3
 ],
 [
 "Loyihani boshqalarga qanday ko'rsatish mumkin?",
 [
-"O'chirib",
+"Skriptni o'chirib tashlab",
+"Qizil to'xtash belgisi orqali",
 "Ulashish (Share) yoki taqdimotda",
-"Hech qanday"
+"Kostyum (Costumes) bo'limida"
 ],
-1
+2
 ]
 ]
 },
@@ -915,9 +1005,10 @@ KM.inf({
 [
 "So'rovnoma nima?",
 [
-"Rasm chizish",
+"Javoblarni jadvalda saralash",
 "Savol berib ma'lumot yig'ish",
-"O'yin"
+"Rasmlarni to'plab bo'yash",
+"Kitobdan ko'chirib yozish"
 ],
 1
 ],
@@ -925,35 +1016,39 @@ KM.inf({
 "Ma'lumotni jadvalda saqlash uchun qaysi dastur qulay?",
 [
 "Kalkulyator",
+"Scratch",
 "Paint",
 "Excel"
 ],
-2
+3
 ],
 [
 "Kuzatish misoli?",
 [
-"Uxlash",
+"Kitobdan hikoya o'qish",
 "Har kuni haroratni yozib borish",
-"Kitob o'qish"
+"Do'stidan sevimli rangini so'rash",
+"Jadvalni chiroyli bo'yash"
 ],
 1
 ],
 [
 "Intervyu nima?",
 [
-"Rasm",
-"Jadval",
+"Jadval va diagramma",
+"Yozma test",
+"Rasmli e'lon",
 "Savol-javob suhbati"
 ],
-2
+3
 ],
 [
 "Bo'yni o'lchash qanday yig'ish usuli?",
 [
 "Intervyu",
 "So'rovnoma",
-"O'lchash"
+"O'lchash",
+"Kitobdan olish"
 ],
 2
 ],
@@ -962,7 +1057,8 @@ KM.inf({
 [
 "Jadvalga",
 "Havoga",
-"Hech qayerga"
+"Hech qayerga",
+"Sarlavhaga"
 ],
 0
 ],
@@ -970,37 +1066,41 @@ KM.inf({
 "Google Forms nima uchun?",
 [
 "Onlayn so'rovnoma uchun",
-"Rasm chizish uchun",
-"O'yin uchun"
+"Onlayn rasm chizish uchun",
+"Kod yozish uchun",
+"Video qo'ng'iroq uchun"
 ],
 0
 ],
 [
 "Sinfda nechta o'quvchi ko'k rangni yoqtirishini qanday bilamiz?",
 [
-"Bilib bo'lmaydi",
+"Kitobdan qidiramiz",
 "So'rab sanaymiz",
-"Taxmin qilamiz"
+"O'zimiz taxmin qilamiz",
+"Bo'yini o'lchaymiz"
 ],
 1
 ],
 [
 "Yig'ilgan ma'lumotni qanday ko'rsatsa tushunarli?",
 [
-"Yashirib",
+"Aralash sonlar bilan",
 "Diagramma bilan",
-"Hech qanday"
+"Tartibsiz ro'yxat bilan",
+"Uzun matn bilan"
 ],
 1
 ],
 [
 "Ma'lumot yig'ishda nima muhim?",
 [
-"O'ylab topish",
-"Tezlik xolos",
+"Chiroyli shrift",
+"Ko'p rasm qo'shish",
+"Tezlik va shoshilish",
 "Aniqlik va halollik"
 ],
-2
+3
 ]
 ]
 },
@@ -1016,8 +1116,9 @@ KM.inf({
 "Telefon kontaktlari — bu?",
 [
 "Ma'lumotlar bazasi",
-"Rasm",
-"O'yin"
+"Operatsion tizim",
+"Qidiruv tizimi",
+"Elektron pochta"
 ],
 0
 ],
@@ -1025,8 +1126,9 @@ KM.inf({
 "Ma'lumotlar bazasining foydasi?",
 [
 "Kerakli ma'lumot tez topiladi",
-"Hech qanday",
-"Ma'lumot yo'qoladi"
+"Ma'lumot hammaga ochiq bo'ladi",
+"Ma'lumot kiritish kerak bo'lmaydi",
+"Ma'lumot o'zi to'g'rilanadi"
 ],
 0
 ],
@@ -1034,8 +1136,9 @@ KM.inf({
 "Maktab jurnali nima?",
 [
 "Ma'lumotlar bazasi",
-"O'yin",
-"Rasm"
+"Operatsion tizim",
+"Rasmli taqdimot",
+"Matnli hikoya"
 ],
 0
 ],
@@ -1044,15 +1147,17 @@ KM.inf({
 [
 "Fayl",
 "Maydon",
+"Jadval",
 "Yozuv"
 ],
-2
+3
 ],
 [
 "\"Ism\", \"Yosh\" — bular nima?",
 [
 "Kodlar",
 "Maydonlar",
+"Formulalar",
 "Yozuvlar"
 ],
 1
@@ -1060,47 +1165,52 @@ KM.inf({
 [
 "Ma'lumotlar bazasidan qanday foydalanamiz?",
 [
-"Foydalanmaymiz",
+"Faqat o'qiymiz va yopamiz",
 "Izlaymiz, saralaymiz, tahlil qilamiz",
-"Faqat chizamiz"
+"Bo'yaymiz, chizamiz, kesamiz",
+"Chop etamiz va tashlaymiz"
 ],
 1
 ],
 [
 "Onlayn do'konda mahsulotlar qayerda saqlanadi?",
 [
+"Savatda (korzinka)",
 "Ma'lumotlar bazasida",
 "Hech qayerda",
 "Qog'ozda"
 ],
-0
+1
 ],
 [
 "Kutubxona bazasidan nima topiladi?",
 [
+"Dars jadvali",
 "Ovqat",
 "O'yinchoq",
 "Kerakli kitob"
 ],
-2
+3
 ],
 [
 "Bazadagi ma'lumot noto'g'ri bo'lsa nima bo'ladi?",
 [
 "Xato natijalar chiqadi",
-"Hech narsa",
-"Yaxshiroq"
+"Baza o'zi tuzatib oladi",
+"Hech narsa o'zgarmaydi",
+"Natija tezroq chiqadi"
 ],
 0
 ],
 [
 "Shaxsiy ma'lumotlar bazasini kim ko'rishi mumkin?",
 [
-"Internetdagi hamma",
-"Hamma",
+"Kompyuteri borlar",
+"Istagan sinfdoshimiz",
+"Internetdagi hamma odam",
 "Faqat ruxsat berilganlar"
 ],
-2
+3
 ]
 ]
 },
@@ -1116,35 +1226,39 @@ KM.inf({
 "Excel'da ustunlar nima bilan belgilanadi?",
 [
 "Raqamlar bilan",
+"Belgilar bilan",
 "Ranglar bilan",
 "Harflar bilan"
 ],
-2
+3
 ],
 [
 "B3 katak qayerda?",
 [
 "B ustun, 3-satr",
-"3-ustun, B satr",
-"Hech qayerda"
+"A ustun, 3-satr",
+"B ustun, 2-satr",
+"C ustun, 3-satr"
 ],
 0
 ],
 [
 "Excel'da formula nimadan boshlanadi?",
 [
-"Harf",
+"% belgisi",
+"# belgisi",
 "+ belgisi",
 "= belgisi"
 ],
-2
+3
 ],
 [
 "C2 katak qaysi ustunda?",
 [
 "A ustunida",
 "C ustunida",
-"2-ustunda"
+"2-ustunda",
+"B ustunida"
 ],
 1
 ],
@@ -1153,16 +1267,18 @@ KM.inf({
 [
 "Ranglar bilan",
 "Raqamlar bilan",
-"Harflar bilan"
+"Harflar bilan",
+"Belgilar bilan"
 ],
 1
 ],
 [
 "`=A1+A2` nima qiladi?",
 [
-"Ayiradi",
-"O'chiradi",
-"A1 va A2 ni qo'shadi"
+"A1 dan A2 ni ayiradi",
+"A1 va A2 ni ko'paytiradi",
+"A1 va A2 ni qo'shadi",
+"A1 va A2 ni solishtiradi"
 ],
 2
 ],
@@ -1170,6 +1286,7 @@ KM.inf({
 "Jadval sarlavhasi odatda qaysi qatorda?",
 [
 "1-qatorda",
+"2-qatorda",
 "Oxirgi qatorda",
 "Hech qayerda"
 ],
@@ -1178,18 +1295,20 @@ KM.inf({
 [
 "Excel qanday dastur?",
 [
+"Taqdimot dasturi",
 "Elektron jadval",
 "Matn muharriri",
 "Brauzer"
 ],
-0
+1
 ],
 [
 "Faol katak qanday belgilanadi?",
 [
 "Rang yo'qoladi",
 "Ramka bilan",
-"Ko'rinmaydi"
+"Ko'rinmaydi",
+"Qizil rang bilan"
 ],
 1
 ],
@@ -1197,10 +1316,11 @@ KM.inf({
 "Excel faylining kengaytmasi?",
 [
 ".png",
+".pptx",
 ".xlsx",
 ".docx"
 ],
-1
+2
 ]
 ]
 },
@@ -1215,35 +1335,39 @@ KM.inf({
 [
 "\"Toshkent\" qanday ma'lumot turi?",
 [
+"Mantiqiy",
 "Son",
 "Matn",
 "Sana"
 ],
-1
+2
 ],
 [
 "Excel sonlarni katakning qaysi chetiga joylaydi?",
 [
 "Pastki",
 "Chap",
+"Yuqori",
 "O'ng"
 ],
-2
+3
 ],
 [
 "\"01.09.2026\" qanday tur?",
 [
 "Rasm",
+"Mantiqiy",
 "Matn",
 "Sana"
 ],
-2
+3
 ],
 [
 "\"Ha\" yoki \"Yo'q\" qanday tur?",
 [
 "Mantiqiy",
 "Sana",
+"Matn",
 "Son"
 ],
 0
@@ -1252,25 +1376,28 @@ KM.inf({
 "Excel matnni katakning qaysi tomoniga joylaydi?",
 [
 "Markazga",
+"Yuqoriga",
 "O'ngga",
 "Chapga"
 ],
-2
+3
 ],
 [
 "Qaysi turdagi ma'lumotni qo'shsa bo'ladi?",
 [
+"Mantiqiy",
 "Matn",
 "Rasm",
 "Son"
 ],
-2
+3
 ],
 [
 "\"15:30\" qanday tur?",
 [
 "Matn",
 "Vaqt",
+"Mantiqiy",
 "Son"
 ],
 1
@@ -1278,27 +1405,30 @@ KM.inf({
 [
 "Telefon raqami odatda qanday saqlanadi?",
 [
-"Mantiqiy",
+"Kasr son sifatida",
+"Mantiqiy qiymat",
 "Matn sifatida",
 "Sana sifatida"
 ],
-1
+2
 ],
 [
 "3,5 qanday son?",
 [
+"Sana",
 "Matn",
 "Kasr son",
 "Butun son"
 ],
-1
+2
 ],
 [
 "Nega tur muhim?",
 [
-"Chiroyli bo'lishi uchun",
+"Fayl kichikroq bo'lishi uchun",
 "Kompyuter to'g'ri hisoblashi uchun",
-"Muhim emas"
+"Jadval rangli bo'lishi uchun",
+"Sarlavha qalin bo'lishi uchun"
 ],
 1
 ]
@@ -1315,72 +1445,80 @@ KM.inf({
 [
 "Saralash nima?",
 [
+"Yashirish",
 "Tartiblash",
 "O'chirish",
 "Bo'yash"
 ],
-0
+1
 ],
 [
 "Excel'da saralash qaysi bo'limda?",
 [
-"Fayl",
+"View (Вид)",
+"Insert (Вставка)",
 "Data (Данные)",
-"Ko'rinish"
+"Home (Главная)"
 ],
-1
+2
 ],
 [
 "Filtr nima qiladi?",
 [
 "Kerakli qatorlarni ko'rsatadi",
-"Rang beradi",
-"Hammasini o'chiradi"
+"Katak rangini o'zgartiradi",
+"Sonlarni qo'shib beradi",
+"Hamma qatorlarni o'chiradi"
 ],
 0
 ],
 [
 "Sonlarni kichikdan kattaga tartiblash?",
 [
+"Filtr bilan yashirish",
 "O'sish bo'yicha saralash",
-"Filtr",
-"Kamayish bo'yicha"
-],
-0
-],
-[
-"Diagramma nima uchun?",
-[
-"O'chirish uchun",
-"Ma'lumotni ko'rgazmali ko'rsatish uchun",
-"Yashirish uchun"
+"Alifbo bo'yicha saralash",
+"Kamayish bo'yicha saralash"
 ],
 1
 ],
 [
+"Diagramma nima uchun?",
+[
+"Ortiqcha qatorlarni o'chirish uchun",
+"Ma'lumotni kataklarga kiritish uchun",
+"Ma'lumotni ko'rgazmali ko'rsatish uchun",
+"Ma'lumotni parol bilan yopish uchun"
+],
+2
+],
+[
 "Doiraviy diagramma nimani ko'rsatadi?",
 [
-"Ovozni",
-"Vaqtni",
-"Qismlarning ulushini"
+"Haroratning o'zgarishini",
+"Faqat eng katta sonni",
+"Qismlarning ulushini",
+"Alifbo tartibini"
 ],
 2
 ],
 [
 "Excel'da diagramma qayerdan qo'shiladi?",
 [
-"Fayl",
+"Fayl (File) bo'limidan",
+"Tekshirish (Review) bo'limidan",
 "Qo'yish (Insert) bo'limidan",
-"Ko'rinish"
+"Ko'rinish (View) bo'limidan"
 ],
-1
+2
 ],
 [
 "Eng yuqori ballni tez topish usuli?",
 [
-"Qo'lda izlash",
+"O'sish bo'yicha saralash",
 "Kamayish bo'yicha saralash",
-"Taxmin"
+"Alifbo bo'yicha saralash",
+"Diagrammani o'chirish"
 ],
 1
 ],
@@ -1388,19 +1526,21 @@ KM.inf({
 "Ism bo'yicha alifbo tartibi?",
 [
 "A dan Z ga saralash",
-"Formula",
-"Filtr"
+"Kattadan kichikka",
+"Kichikdan kattaga",
+"Z dan A ga saralash"
 ],
 0
 ],
 [
 "Ustunli diagramma qachon qulay?",
 [
-"Rasm chizishda",
+"Parol qo'yishda",
+"Imloni tekshirishda",
 "Miqdorlarni solishtirishda",
-"Matn yozishda"
+"Matnni tarjima qilishda"
 ],
-1
+2
 ]
 ]
 },
@@ -1415,18 +1555,20 @@ KM.inf({
 [
 "Katak nomi nimadan iborat?",
 [
-"Faqat raqam",
-"Rang",
+"Faqat satr raqami",
+"Fayl nomi va sanasi",
+"Faqat ustun harfi",
 "Ustun harfi va satr raqami"
 ],
-2
+3
 ],
 [
 "25 qanday ma'lumot turi?",
 [
 "Sana",
 "Son",
-"Matn"
+"Matn",
+"Mantiqiy"
 ],
 1
 ],
@@ -1434,15 +1576,17 @@ KM.inf({
 "Kontaktlar ro'yxati — bu?",
 [
 "Taqdimot",
+"Formula",
 "Rasm",
 "Ma'lumotlar bazasi"
 ],
-2
+3
 ],
 [
 "Saralash nima?",
 [
 "Tartiblash",
+"Filtrlash",
 "O'chirish",
 "Nusxa olish"
 ],
@@ -1452,8 +1596,9 @@ KM.inf({
 "Multfilmda fonni almashtirish nima beradi?",
 [
 "Sahna (joy) o'zgaradi",
-"Hech narsa",
-"Ovoz o'chadi"
+"Dastur to'xtaydi",
+"Qahramon tezlashadi",
+"Qahramon nomi o'zgaradi"
 ],
 0
 ],
@@ -1461,8 +1606,9 @@ KM.inf({
 "x koordinata nimani bildiradi?",
 [
 "Chap-o'ng holatni",
-"Past-yuqorini",
-"Rangni"
+"Yuqori-past holatni",
+"Sprayt kattaligini",
+"Burilish burchagini"
 ],
 0
 ],
@@ -1470,37 +1616,41 @@ KM.inf({
 "Har bir qadam tushunarli bo'lishi — qaysi xususiyat?",
 [
 "Ommaviylik",
+"Diskretlik",
 "Cheklilik",
 "Aniqlik"
 ],
-2
+3
 ],
 [
 "Telefon raqami odatda qanday saqlanadi?",
 [
-"Mantiqiy",
+"Kasr son sifatida",
+"Mantiqiy qiymat",
 "Matn sifatida",
 "Sana sifatida"
 ],
-1
+2
 ],
 [
 "Bazadagi bitta o'quvchi haqidagi qator nima?",
 [
 "Fayl",
 "Maydon",
+"Jadval",
 "Yozuv"
 ],
-2
+3
 ],
 [
 "Multfilm syujeti nima?",
 [
-"Rang",
-"Fon",
+"Qahramonlar rangi",
+"Bloklar soni",
+"Fonlar to'plami",
 "Voqealar ketma-ketligi"
 ],
-2
+3
 ]
 ]
 },
@@ -1517,34 +1667,38 @@ KM.inf({
 [
 "Oxirgi",
 "O'rtadagi",
+"Ikkinchi",
 "Birinchi"
 ],
-2
+3
 ],
 [
 "Bazaga nimani kiritmaslik kerak?",
 [
 "Manzil va telefon",
 "Sevimli fan",
-"Ism"
+"To'garak nomi",
+"Ism va yosh"
 ],
 0
 ],
 [
 "Loyihada qaysi ma'lumot kiritilmaydi?",
 [
-"To'garak nomi",
+"Yoqtirgan kitobi",
+"Qiziqqan to'garagi",
 "Uy manzili va telefon",
-"Sevimli fan"
+"Sevimli fan va rang"
 ],
-1
+2
 ],
 [
 "Bazani to'ldirgandan keyin nima qilamiz?",
 [
 "Tahlil: saralash, filtr, diagramma",
-"O'chiramiz",
-"Chop etmaymiz"
+"Jadvalni o'chirib, qayta yozamiz",
+"Hamma sonlarni matnga aylantiramiz",
+"Sarlavhalarni olib tashlaymiz"
 ],
 0
 ],
@@ -1552,26 +1706,29 @@ KM.inf({
 "\"Qaysi fan eng sevimli?\" — qanday diagramma mos?",
 [
 "Ustunli yoki doiraviy",
-"Diagramma kerak emas",
-"Faqat matn"
+"Diagramma chizib bo'lmaydi",
+"Faqat chiziqsiz jadval",
+"Rasmli taqdimot"
 ],
 0
 ],
 [
 "Har bir o'quvchi uchun nechta qator?",
 [
+"Ikkita",
 "Uchta",
 "Har bir harf uchun bitta",
 "Bitta"
 ],
-2
+3
 ],
 [
 "Bazadagi ma'lumotni kim to'ldiradi?",
 [
 "Sinf o'quvchilari (rozilik bilan)",
-"Begonalar",
-"Hech kim"
+"Internetdagi begonalar",
+"Boshqa maktab o'quvchilari (taxminan)",
+"Faqat maktab direktori"
 ],
 0
 ],
@@ -1579,26 +1736,29 @@ KM.inf({
 "Loyiha natijasini qanday ko'rsatamiz?",
 [
 "Jadval va diagramma bilan",
-"Yashirib",
-"Faqat og'zaki"
+"Parol va kod bilan",
+"Bitta rasm bilan",
+"Faqat uzun matn bilan"
 ],
 0
 ],
 [
 "Sarlavha qatorini ajratib ko'rsatish usuli?",
 [
-"Yashirish",
+"Filtr qo'yish",
+"Boshqa varaqqa ko'chirish",
 "Qalin shrift va rang",
-"O'chirish"
+"Kichik shrift va oq rang"
 ],
-1
+2
 ],
 [
 "Jamoada bazani qayerda birga to'ldirish mumkin?",
 [
-"Faqat qog'ozda",
-"Hech qayerda",
-"Onlayn jadvalda (Google Sheets)"
+"Paint dasturida (rasm qilib)",
+"Kalkulyatorda (hisoblab)",
+"Onlayn jadvalda (Google Sheets)",
+"O'chiq kompyuterda (oflayn)"
 ],
 2
 ]
@@ -1615,35 +1775,39 @@ KM.inf({
 [
 "Windows qanday dastur?",
 [
+"Matnli",
 "O'yin",
 "Tizimli",
 "Amaliy"
 ],
-1
+2
 ],
 [
 "Word qanday dastur?",
 [
 "Tizimli",
 "Amaliy",
-"Antivirus"
+"Antivirus",
+"Drayver"
 ],
 1
 ],
 [
 "Drayver nima?",
 [
+"Kompyuterning tashqi qismi",
 "Qurilmani boshqaruvchi tizim dasturi",
-"Rasm",
-"O'yin"
+"Internetga kiradigan dastur",
+"Matn yozadigan amaliy dastur"
 ],
-0
+1
 ],
 [
 "Excel qanday dastur?",
 [
 "Amaliy",
 "Operatsion tizim",
+"Drayver",
 "Tizimli"
 ],
 0
@@ -1652,8 +1816,9 @@ KM.inf({
 "Antivirus qaysi guruhga kiradi?",
 [
 "Tizimli (xizmat) dastur",
-"Amaliy matn",
-"O'yin"
+"O'yin (ko'ngilochar) dastur",
+"Grafik (rasm) dastur",
+"Amaliy (matn) dastur"
 ],
 0
 ],
@@ -1661,6 +1826,7 @@ KM.inf({
 "Operatsion tizimga misol?",
 [
 "Windows",
+"Word",
 "Paint",
 "Chrome"
 ],
@@ -1669,34 +1835,38 @@ KM.inf({
 [
 "PowerPoint nima uchun?",
 [
-"Rasm tahriri uchun",
-"Hisob uchun",
+"Jadval hisoblash uchun",
+"Sayt ochish uchun",
+"Rasm chizish uchun",
 "Taqdimot uchun"
 ],
-2
+3
 ],
 [
 "Brauzer qanday dastur?",
 [
 "Tizimli",
+"Operatsion tizim",
 "Drayver",
 "Amaliy"
 ],
-2
+3
 ],
 [
 "Kompyuter yoqilganda birinchi qaysi dastur yuklanadi?",
 [
+"Brauzer",
 "Word",
 "Operatsion tizim",
 "O'yin"
 ],
-1
+2
 ],
 [
 "Linux nima?",
 [
 "Operatsion tizim",
+"Matn muharriri",
 "Printer",
 "O'yin"
 ],
@@ -1715,90 +1885,100 @@ KM.inf({
 [
 "O'chirilgan fayllar qayerga tushadi?",
 [
+"Ish stoliga",
 "Savatga",
 "Soatga",
 "Pusk'ka"
 ],
-0
+1
 ],
 [
 "Ekran pastidagi chiziq nima deyiladi?",
 [
+"Sarlavha satri",
 "Sahna",
 "Vazifalar paneli",
 "Katak"
 ],
-1
+2
 ],
 [
 "Oynani yig'ish (kichraytirish) tugmasi?",
 [
 "□",
+"?",
 "X",
 "_"
 ],
-2
+3
 ],
 [
 "Oynani butun ekranga yoyish tugmasi?",
 [
+"?",
 "□",
 "X",
 "_"
 ],
-0
+1
 ],
 [
 "Savatdan faylni qaytarish mumkinmi?",
 [
-"Yo'q",
+"Yo'q, butunlay o'chgan",
 "Ha, tiklash mumkin",
-"Faqat rasm"
+"Yo'q, faqat papkani",
+"Ha, faqat bir soat ichida"
 ],
 1
 ],
 [
 "Yorliq nima?",
 [
-"Fayl ichidagi matn",
-"Klaviatura",
-"Dasturni tez ochish belgisi"
+"Dasturning o'zi (nusxasi)",
+"O'chirilgan fayllar joyi",
+"Dasturni tez ochish belgisi",
+"Ekranning fon rasmi"
 ],
 2
 ],
 [
 "Hozirgi vaqt qayerda ko'rinadi?",
 [
-"Savatda",
-"Pusk ichida",
+"Savat ichidagi ro'yxatda",
+"Oynaning sarlavha satrida",
+"Ish stolining yuqori chap burchagida",
 "Vazifalar panelining o'ng burchagida"
 ],
-2
+3
 ],
 [
 "Ochiq dasturlar qayerda ko'rinadi?",
 [
+"Fon rasmida",
 "Ko'rinmaydi",
 "Vazifalar panelida",
 "Savatda"
 ],
-1
+2
 ],
 [
 "Fon rasmini o'zgartirish mumkinmi?",
 [
 "Ha, sozlamalarda",
-"Yo'q",
-"Faqat qora"
+"Yo'q, u doimiy",
+"Ha, faqat klaviaturada",
+"Yo'q, taqiqlangan"
 ],
 0
 ],
 [
 "Sarlavha satrida nima yoziladi?",
 [
-"Soat",
-"Ob-havo",
-"Dastur yoki fayl nomi"
+"Kompyuter narxi",
+"Hozirgi vaqt va sana",
+"Dastur yoki fayl nomi",
+"Internet tezligi"
 ],
 2
 ]
@@ -1815,17 +1995,19 @@ KM.inf({
 [
 "Fayllarni ko'rish dasturi?",
 [
-"Paint",
-"Kalkulyator",
+"Браузер (Chrome)",
+"Калькулятор (Calculator)",
+"Корзина (Recycle Bin)",
 "Проводник (File Explorer)"
 ],
-2
+3
 ],
 [
 "\"rasm.png\" da \".png\" nima?",
 [
 "Disk",
 "Kengaytma",
+"Yorliq",
 "Papka"
 ],
 1
@@ -1835,25 +2017,28 @@ KM.inf({
 [
 "Rasm",
 "Matn",
-"Musiqa"
+"Musiqa",
+"Video"
 ],
 2
 ],
 [
 "`.pptx` qaysi dastur fayli?",
 [
+"Paint",
 "Word",
 "PowerPoint",
 "Excel"
 ],
-1
+2
 ],
 [
 "Yangi papka yaratish uchun?",
 [
-"Ctrl+Z",
+"Pusk → O'chirish → Tasdiqlash",
 "O'ng tugma → Yaratish → Papka",
-"Enter"
+"Savat → Ochish → Tiklash",
+"O'ng tugma → O'chirish → Papka"
 ],
 1
 ],
@@ -1862,6 +2047,7 @@ KM.inf({
 [
 "Esc",
 "F2",
+"F12",
 "F5"
 ],
 1
@@ -1871,7 +2057,8 @@ KM.inf({
 [
 "Video",
 "Jadval",
-"Musiqa"
+"Musiqa",
+"Matn"
 ],
 0
 ],
@@ -1880,6 +2067,7 @@ KM.inf({
 [
 "Faqat bitta",
 "Ha",
+"Faqat Savatda",
 "Yo'q"
 ],
 1
@@ -1887,20 +2075,22 @@ KM.inf({
 [
 "Faylni nusxalash tugmalari?",
 [
+"Ctrl+X",
 "Ctrl+P",
 "Ctrl+C",
 "Ctrl+S"
 ],
-1
+2
 ],
 [
 "Nusxani joylash tugmalari?",
 [
+"Ctrl+C",
 "Ctrl+A",
 "Ctrl+V",
 "Ctrl+X"
 ],
-1
+2
 ]
 ]
 },
@@ -1916,25 +2106,28 @@ KM.inf({
 "Oxirgi amalni bekor qilish?",
 [
 "Ctrl + P",
+"Ctrl + A",
 "Ctrl + Z",
 "Ctrl + S"
 ],
-1
+2
 ],
 [
 "Qizil to'lqinli chiziq nimani bildiradi?",
 [
-"Sarlavha",
+"So'z juda muhimligi",
+"So'z nusxalangani",
 "Imlo xatosi bo'lishi mumkin",
-"Rasm"
+"Matn saqlanmagani"
 ],
-1
+2
 ],
 [
 "Hammasini belgilash tugmalari?",
 [
 "Ctrl+N",
 "Ctrl+A",
+"Ctrl+S",
 "Ctrl+B"
 ],
 1
@@ -1943,34 +2136,38 @@ KM.inf({
 "Matnni qirqib olish?",
 [
 "Ctrl+V",
+"Ctrl+Z",
 "Ctrl+X",
 "Ctrl+C"
 ],
-1
+2
 ],
 [
 "Qirqish va nusxalash farqi?",
 [
-"Nusxalashda o'chadi",
+"Qirqish faqat rasm uchun",
 "Qirqishda asl joydan o'chadi",
-"Farqi yo'q"
+"Ikkalasi ham bir xil ishlaydi",
+"Nusxalashda asl joydan o'chadi"
 ],
 1
 ],
 [
 "Bitta so'zni tez belgilash?",
 [
+"So'z oldida Delete bosish",
 "So'z ustida ikki marta bosish",
-"Shift",
-"Uch marta Enter"
+"So'z ustida Enter bosish",
+"So'z ustida bir marta bosish"
 ],
-0
+1
 ],
 [
 "Kursorni matn boshiga olib borish tugmasi?",
 [
 "Delete",
 "Home",
+"Insert",
 "End"
 ],
 1
@@ -1980,7 +2177,8 @@ KM.inf({
 [
 "Delete",
 "Backspace",
-"Enter"
+"Enter",
+"Home"
 ],
 0
 ],
@@ -1989,7 +2187,8 @@ KM.inf({
 [
 "Ctrl+S",
 "Ctrl+F",
-"Ctrl+Z"
+"Ctrl+Z",
+"Ctrl+A"
 ],
 1
 ],
@@ -1998,6 +2197,7 @@ KM.inf({
 [
 "Shift",
 "Ctrl+Enter",
+"Ctrl+S",
 "Esc"
 ],
 1
@@ -2016,17 +2216,19 @@ KM.inf({
 "Sarlavhani markazga qo'yish — bu?",
 [
 "Saqlash",
+"Nusxalash",
 "Tekislash",
 "Imlo"
 ],
-1
+2
 ],
 [
 "Kursiv qaysi tugma?",
 [
 "B",
 "U",
-"I"
+"I",
+"S"
 ],
 2
 ],
@@ -2034,8 +2236,9 @@ KM.inf({
 "Eni bo'yicha tekislash nima qiladi?",
 [
 "Matnni ikki chetga tekislaydi",
-"Markazga",
-"Faqat chapga"
+"Harflarni kattalashtiradi",
+"Matnni o'rtaga yig'adi",
+"Matnni faqat o'ngga suradi"
 ],
 0
 ],
@@ -2043,8 +2246,9 @@ KM.inf({
 "Shrift o'lchami nima bilan o'lchanadi?",
 [
 "Punktlarda (pt)",
-"Kilogrammda",
-"Metrda"
+"Grammda (g)",
+"Santimetrda (sm)",
+"Foizda (%)"
 ],
 0
 ],
@@ -2053,7 +2257,8 @@ KM.inf({
 [
 "12–14 pt",
 "2 pt",
-"72 pt"
+"72 pt",
+"30–36 pt"
 ],
 0
 ],
@@ -2062,6 +2267,7 @@ KM.inf({
 [
 "Ctrl+B",
 "Ctrl+U",
+"Ctrl+S",
 "Ctrl+I"
 ],
 0
@@ -2071,7 +2277,8 @@ KM.inf({
 [
 "Nuqtali ro'yxat",
 "Raqamli ro'yxat",
-"Jadval"
+"Jadval",
+"Harfli ro'yxat"
 ],
 0
 ],
@@ -2079,26 +2286,29 @@ KM.inf({
 "Formatlashdan oldin nima qilinadi?",
 [
 "Matn belgilanadi",
-"Saqlanmaydi",
-"Hujjat yopiladi"
+"Matn o'chiriladi",
+"Yangi fayl ochiladi",
+"Hujjat chop etiladi"
 ],
 0
 ],
 [
 "Matn rangini o'zgartirish tugmasi qanday ko'rinishda?",
 [
-"Disk",
+"Ikkita varaq rasmi",
+"Ochiq qaychi rasmi",
 "\"A\" harfi ostida rangli chiziq",
-"Qaychi"
+"Ko'k disk rasmi (disketa)"
 ],
-1
+2
 ],
 [
 "Format nusxalash (\"cho'tka\") nima qiladi?",
 [
 "Bir matn formatini boshqasiga o'tkazadi",
-"O'chiradi",
-"Rasm chizadi"
+"Matn orqasiga rasm chizib beradi",
+"Xato yozilgan so'zlarni tuzatadi",
+"Matnning o'zini boshqa joyga ko'chiradi"
 ],
 0
 ]
@@ -2117,7 +2327,8 @@ KM.inf({
 [
 "Slaydlardan",
 "Spraytlardan",
-"Kataklardan"
+"Kataklardan",
+"Fayllardan"
 ],
 0
 ],
@@ -2126,6 +2337,7 @@ KM.inf({
 [
 "F1",
 "F5",
+"F12",
 "Esc"
 ],
 1
@@ -2134,6 +2346,7 @@ KM.inf({
 "Yangi slayd qo'shish tugmalari?",
 [
 "Ctrl+M",
+"Ctrl+P",
 "Ctrl+S",
 "Ctrl+N"
 ],
@@ -2142,65 +2355,72 @@ KM.inf({
 [
 "Taqdimotni joriy slayddan boshlash?",
 [
+"Ctrl+M",
 "Shift+F5",
 "Esc",
 "F1"
 ],
-0
+1
 ],
 [
 "Tayyor dizayn mavzulari qaysi bo'limda?",
 [
 "Dizayn (Design)",
-"Fayl",
-"Ko'rinish"
+"Ko'rinish (View)",
+"Qo'yish (Insert)",
+"O'tishlar (Transitions)"
 ],
 0
 ],
 [
 "Slayd maketi nima?",
 [
-"Animatsiya",
+"Slaydlar orasidagi effekt",
+"Slaydga yozilgan matn",
 "Slayddagi joylar tartibi",
-"Ovoz"
+"Slaydning tartib raqami"
 ],
-1
+2
 ],
 [
 "Slaydlar qayerda ko'rinadi?",
 [
-"Pastda emas",
+"Pastdagi vazifalar panelida",
 "Chap tomondagi ro'yxatda",
-"Ko'rinmaydi"
+"Yuqoridagi menyu ichida",
+"Savat ichidagi ro'yxatda"
 ],
 1
 ],
 [
 "Slaydni o'chirish uchun?",
 [
+"Ctrl+M bosish",
 "Tanlab, Delete bosish",
-"Enter",
-"Ctrl+B"
+"Tanlab, F5 bosish",
+"Tanlab, Enter bosish"
 ],
-0
+1
 ],
 [
 "Taqdimot faylini saqlash?",
 [
 "Ctrl+P",
 "Ctrl+S",
-"F5"
+"F5",
+"Ctrl+M"
 ],
 1
 ],
 [
 "Yaxshi slayd qoidasi?",
 [
-"Rangsiz",
+"Rasmsiz, to'liq yozuv",
+"Har so'zga alohida rang",
 "Kam matn, katta harf, rasm",
-"Ko'p mayda matn"
+"Ko'p matn, mayda harf"
 ],
-1
+2
 ]
 ]
 },
@@ -2215,61 +2435,68 @@ KM.inf({
 [
 "Animatsiya qaysi bo'limda?",
 [
-"Fayl",
+"Insert (Вставка)",
+"Transitions (Переходы)",
 "Animations (Анимация)",
-"Ko'rinish"
+"Design (Дизайн)"
 ],
-1
+2
 ],
 [
 "Rasm qayerdan qo'shiladi?",
 [
 "Insert → Pictures",
-"Fayl → Chiqish",
-"Animations"
+"View → Slides",
+"File → Save As",
+"Design → Themes"
 ],
 0
 ],
 [
 "Animatsiyani qaysi obyektga qo'shish mumkin?",
 [
-"Faqat slayd raqamiga",
+"Faqat slayd foniga",
 "Matn, rasm, shaklga",
-"Hech biriga"
+"Faqat fayl nomiga",
+"Faqat sarlavhaga"
 ],
 1
 ],
 [
 "Ko'p animatsiya nima qiladi?",
 [
-"Hech narsa",
+"Matnni qisqartiradi",
 "Diqqatni chalg'itadi",
-"Yaxshilaydi doim"
+"Faylni kichraytiradi",
+"Slaydni tezlashtiradi"
 ],
 1
 ],
 [
 "Animatsiya qachon boshlanishini sozlash mumkinmi?",
 [
+"Ha (faqat bir marta)",
 "Ha (bosganda, avtomatik)",
-"Faqat bir xil",
-"Yo'q"
+"Yo'q, doim birdaniga",
+"Yo'q, doim avtomatik"
 ],
-0
+1
 ],
 [
 "Rasm o'lchamini qanday o'zgartiramiz?",
 [
-"O'zgartirib bo'lmaydi",
+"F5 tugmasini bosib",
+"Matn o'lchamini o'zgartirib",
 "Burchakdagi nuqtalarni sudrab",
-"Klaviatura bilan"
+"O'rtasidan ushlab surib"
 ],
-1
+2
 ],
 [
 "\"Paydo bo'lish\" nima?",
 [
 "Animatsiya effekti",
+"Slayd maketi",
 "Shrift",
 "O'tish effekti"
 ],
@@ -2278,18 +2505,20 @@ KM.inf({
 [
 "Animatsiyani ko'rib chiqish tugmasi?",
 [
-"Chop etish",
+"Yangi slayd (New Slide)",
+"Saqlash (Save)",
 "Ko'rib chiqish (Preview)",
-"Saqlash"
+"Hammasiga qo'llash (Apply to All)"
 ],
-1
+2
 ],
 [
 "Rasm o'rniga yana nima qo'shsa bo'ladi?",
 [
 "Video, ovoz, diagramma",
-"Faqat matn",
-"Hech narsa"
+"Papka, disk, fayl",
+"Faqat boshqa rasm",
+"Drayver, yorliq, savat"
 ],
 0
 ],
@@ -2298,7 +2527,8 @@ KM.inf({
 [
 "Faqat birinchisini",
 "Ha",
-"Yo'q"
+"Yo'q",
+"Faqat oxirgisini"
 ],
 1
 ]
@@ -2315,81 +2545,90 @@ KM.inf({
 [
 "Slaydlar orasidagi effekt?",
 [
-"Shrift",
-"Animatsiya",
+"Maket (Layout)",
+"Mavzu (Theme)",
+"Animatsiya (Animation)",
 "O'tish (Transition)"
 ],
-2
+3
 ],
 [
 "Hamma slaydlarga qo'llash tugmasi?",
 [
 "Save",
+"New Slide",
 "Apply to All",
 "Delete"
 ],
-1
+2
 ],
 [
 "O'tish effekti qaysi bo'limda?",
 [
 "O'tishlar (Transitions)",
-"Animatsiya",
-"Dizayn"
+"Animatsiya (Animations)",
+"Ko'rinish (View)",
+"Dizayn (Design)"
 ],
 0
 ],
 [
 "Slayd 5 soniyadan keyin o'zi almashishi uchun?",
 [
-"Mumkin emas",
+"Animatsiya butunlay o'chiriladi",
 "Avtomatik o'tish vaqti qo'yiladi",
-"Ctrl+S"
+"Har slaydda Enter bosiladi",
+"Slaydga soat rasmi qo'yiladi"
 ],
 1
 ],
 [
 "Animatsiya va o'tish farqi?",
 [
-"O'tish — matnga",
-"Farqi yo'q",
+"Ikkalasi ham faqat matnga qo'yiladi",
+"Animatsiya — slaydga, o'tish — obyektga",
+"Animatsiya — ovozga, o'tish — rangga",
 "Animatsiya — obyektga, o'tish — slaydga"
 ],
-2
+3
 ],
 [
 "Barcha slaydlarga bir xil o'tish?",
 [
-"Mumkin emas",
-"Har birini o'chirish",
-"\"Hammasiga qo'llash\""
+"\"Ko'rib chiqish\"",
+"\"Yangi slayd\"",
+"\"Hammasiga qo'llash\"",
+"\"Chop etish\""
 ],
 2
 ],
 [
 "O'tish tezligini o'zgartirsa bo'ladimi?",
 [
-"Yo'q",
+"Yo'q, tezlik doim bir xil",
+"Yo'q, faqat o'chiriladi",
 "Ha, davomiylik bilan",
-"Faqat sekin"
+"Ha, shrift bilan"
 ],
-1
+2
 ],
 [
 "O'tishga ovoz qo'shsa bo'ladimi?",
 [
 "Ha",
 "Faqat musiqa fayli bilan",
-"Yo'q"
+"Yo'q",
+"Faqat birinchi slaydda"
 ],
 0
 ],
 [
 "O'tishni olib tashlash uchun?",
 [
-"Slayd o'chiriladi",
-"Mumkin emas",
-"\"Yo'q\" (None) tanlanadi"
+"\"Saqlash\" (Save) bosiladi",
+"\"Dizayn\" (Design) tanlanadi",
+"\"Yo'q\" (None) tanlanadi",
+"Shrift o'zgartiriladi"
 ],
 2
 ],
@@ -2397,8 +2636,9 @@ KM.inf({
 "Qaysi o'tish rasmiy taqdimotga mos?",
 [
 "Sokin, oddiy (so'nish)",
-"Juda ko'p aylanish",
-"Har slaydda boshqacha"
+"Har slaydda boshqacha",
+"Tez aylanib, sakraydigan",
+"Ovozli, portlaydigan"
 ],
 0
 ]
@@ -2415,17 +2655,19 @@ KM.inf({
 [
 "Excel qanday dastur?",
 [
+"Drayver",
 "Amaliy",
 "Tizimli",
 "Operatsion tizim"
 ],
-0
+1
 ],
 [
 "Slayddagi obyektni harakatlantirish?",
 [
 "Animatsiya",
 "O'tish",
+"Formatlash",
 "Saralash"
 ],
 0
@@ -2435,24 +2677,27 @@ KM.inf({
 [
 "Pusk",
 "Savat",
-".docx"
+".docx",
+"F5"
 ],
 2
 ],
 [
 "Matnni formatlashdan oldin nima qilinadi?",
 [
-"Fayl o'chiriladi",
-"Kompyuter o'chiriladi",
+"Yangi slayd qo'shiladi",
+"Hujjat yopiladi",
+"Matn qirqiladi",
 "Matn belgilanadi"
 ],
-2
+3
 ],
 [
 "Papka ichida yana papka bo'lishi mumkinmi?",
 [
 "Faqat bitta",
 "Ha",
+"Faqat Savatda",
 "Yo'q"
 ],
 1
@@ -2460,45 +2705,50 @@ KM.inf({
 [
 "Slayd maketi nima?",
 [
-"Animatsiya",
+"Slaydlar orasidagi effekt",
+"Slaydga yozilgan matn",
 "Slayddagi joylar tartibi",
-"Ovoz"
+"Slaydning tartib raqami"
 ],
-1
+2
 ],
 [
 "Drayver nima?",
 [
+"Kompyuterning tashqi qismi",
 "Qurilmani boshqaruvchi tizim dasturi",
-"Rasm",
-"O'yin"
+"Internetga kiradigan dastur",
+"Matn yozadigan amaliy dastur"
 ],
-0
+1
 ],
 [
 "Ochiq dasturlar qayerda ko'rinadi?",
 [
+"Fon rasmida",
 "Ko'rinmaydi",
 "Vazifalar panelida",
 "Savatda"
 ],
-1
+2
 ],
 [
 "`.mp3` qanday fayl?",
 [
 "Rasm",
 "Matn",
-"Musiqa"
+"Musiqa",
+"Video"
 ],
 2
 ],
 [
 "O'tishni olib tashlash uchun?",
 [
-"Slayd o'chiriladi",
-"Mumkin emas",
-"\"Yo'q\" (None) tanlanadi"
+"\"Saqlash\" (Save) bosiladi",
+"\"Dizayn\" (Design) tanlanadi",
+"\"Yo'q\" (None) tanlanadi",
+"Shrift o'zgartiriladi"
 ],
 2
 ]
@@ -2515,27 +2765,30 @@ KM.inf({
 [
 "Multimedia nima?",
 [
-"Faqat raqam",
+"Faqat tovush yozilgan fayl",
+"Kompyuterning tashqi qurilmalari",
 "Matn, rasm, tovush va video birga",
-"Faqat matn"
-],
-1
-],
-[
-"Taqdimot oxirida nima bo'ladi?",
-[
-"Sarlavha",
-"Hech narsa",
-"Xulosa"
+"Faqat matn va jadvallar to'plami"
 ],
 2
 ],
 [
+"Taqdimot oxirida nima bo'ladi?",
+[
+"Reja",
+"Sarlavha",
+"Hech narsa",
+"Xulosa"
+],
+3
+],
+[
 "Video slaydga qanday qo'shiladi?",
 [
-"Fayl → Chop etish",
+"Dizayn → Mavzu",
 "Qo'yish → Video",
-"Mumkin emas"
+"O'tishlar → Hammasiga",
+"Ko'rinish → Slaydlar"
 ],
 1
 ],
@@ -2543,25 +2796,28 @@ KM.inf({
 "Multimediaga nima kiradi?",
 [
 "Matn, rasm, ovoz, video",
-"Faqat matn",
-"Faqat qog'oz"
+"Klaviatura, monitor, sichqoncha",
+"Faqat matn va jadval",
+"Papka, yorliq, savat"
 ],
 0
 ],
 [
 "Taqdimot oxirida manbalar nima uchun?",
 [
-"Kerak emas",
+"Tomoshabinlar sonini bilish",
+"Slaydlarni chiroyliroq qilish",
 "Ma'lumot qayerdan olinganini ko'rsatish",
-"Bezak"
+"Taqdimotni uzunroq qilib ko'rsatish"
 ],
-1
+2
 ],
 [
 "Taqdimotda ovoz balandligi qanday bo'lishi kerak?",
 [
 "Eshitilmaydigan",
 "Mo'tadil",
+"Har slaydda har xil",
 "Juda baland"
 ],
 1
@@ -2569,38 +2825,42 @@ KM.inf({
 [
 "Himoyada nima muhim?",
 [
-"Jim turish",
+"Juda tez va past ovozda gapirish",
 "Aniq va ishonch bilan gapirish",
-"Slaydni o'qib berish xolos"
+"Orqaga o'girilib turish",
+"Slayddagi matnni so'zma-so'z o'qish"
 ],
 1
 ],
 [
 "Taqdimot uchun maqbul vaqt?",
 [
-"1 soat",
+"Tinglovchilar charchaguncha gapirish",
+"Juda tez (10–15 soniya)",
 "Belgilangan vaqtda (masalan 3–5 daqiqa)",
-"10 soniya"
+"Imkon qadar uzoq (kamida 1 soat)"
 ],
-1
+2
 ],
 [
 "Jamoaviy loyihada kim gapiradi?",
 [
-"Hech kim",
+"O'qituvchining o'zi",
+"Faqat guruh sardori",
 "Har bir a'zo o'z qismini",
-"Faqat bittasi"
+"Eng yaxshi o'qiydigan a'zo"
 ],
-1
+2
 ],
 [
 "Begona videoni ishlatganda nima qilamiz?",
 [
-"Yashiramiz",
+"Nomini o'zgartiramiz",
+"O'zimizniki deb aytamiz",
 "Manbasini ko'rsatamiz",
-"O'zimizniki deymiz"
+"Muallif ismini o'chiramiz"
 ],
-1
+2
 ]
 ]
 },
@@ -2615,27 +2875,30 @@ KM.inf({
 [
 "WWW nima?",
 [
-"Kompyuter",
+"Kompyuterdagi fayl va papkalar",
 "Saytlar va web-sahifalar tizimi",
-"Printer"
+"Matn yozish dasturi",
+"Simsiz tarmoq qurilmasi"
 ],
 1
 ],
 [
 "Havola nima qiladi?",
 [
-"O'chiradi",
-"Rasm chizadi",
+"Sahifani yopib qo'yadi",
+"Sahifani chop etadi",
+"Sahifani saqlab qo'yadi",
 "Boshqa sahifaga o'tkazadi"
 ],
-2
+3
 ],
 [
 "URL nima?",
 [
 "Sayt manzili",
 "Parol",
-"Fayl nomi"
+"Fayl nomi",
+"Brauzer nomi"
 ],
 0
 ],
@@ -2643,44 +2906,49 @@ KM.inf({
 "Saytni ochish uchun qaysi dastur?",
 [
 "Excel",
+"Antivirus",
 "Paint",
 "Brauzer"
 ],
-2
+3
 ],
 [
 "WWW ni kim yaratgan?",
 [
 "Al-Xorazmiy",
 "Bill Geyts",
+"Stiv Jobs",
 "Tim Berners-Li"
 ],
-2
+3
 ],
 [
 "\"https\" dagi \"s\" nimani bildiradi?",
 [
-"Sport",
-"Sekin",
+"Sinov (vaqtincha) ulanish",
+"Simsiz (Wi-Fi) ulanish",
+"Sekin (eskirgan) ulanish",
 "Xavfsiz (himoyalangan) ulanish"
 ],
-2
+3
 ],
 [
 "Havola odatda qanday ko'rinadi?",
 [
-"Qora qalin",
+"Kulrang, mayda matn",
+"Qizil, ustiga chizilgan matn",
 "Ko'k, tagiga chizilgan matn",
-"Ko'rinmaydi"
+"Qora, qalin yozilgan matn"
 ],
-1
+2
 ],
 [
 "Oldingi sahifaga qaytish tugmasi?",
 [
 "Orqaga (←)",
-"Ctrl+P",
-"F5"
+"Yangilash (↻)",
+"Oldinga (→)",
+"Yopish (×)"
 ],
 0
 ],
@@ -2689,18 +2957,20 @@ KM.inf({
 [
 "F5",
 "F1",
-"Esc"
+"Esc",
+"F12"
 ],
 0
 ],
 [
 ".uz domeni qaysi davlatniki?",
 [
+"Ozarbayjon",
 "O'zbekiston",
 "Ukraina",
 "AQSh"
 ],
-0
+1
 ]
 ]
 },
@@ -2717,88 +2987,98 @@ KM.inf({
 [
 "Kalit so'zlar",
 "Butun kitob",
-"Hech narsa"
+"Hech narsa",
+"Sayt paroli"
 ],
 0
 ],
 [
 "Ma'lumot to'g'riligini qanday tekshiramiz?",
 [
-"Tekshirmaymiz",
-"Birinchi saytga ishonamiz",
+"Izohlar soniga qaraymiz",
+"Eng chiroyli saytni tanlaymiz",
+"Birinchi chiqqan saytga ishonamiz",
 "Bir necha manbada solishtiramiz"
 ],
-2
+3
 ],
 [
 "Aniq iborani izlash uchun nima qo'llanadi?",
 [
 "Qo'shtirnoq \" \"",
-"Yulduzcha",
-"Qavs"
+"Panjara # #",
+"Undov ! !",
+"Qavs ( )"
 ],
 0
 ],
 [
 "Ishonchli manba qaysi?",
 [
-"Taxminiy forum",
+"Reklama e'loni",
+"Anonim forum izohi",
 "Rasmiy ta'lim sayti",
-"Noma'lum reklama"
+"Noma'lum shaxsiy sahifa"
 ],
-1
+2
 ],
 [
 "Ma'lumotni tekshirish usuli?",
 [
-"Birinchisiga ishonish",
+"Eng uzun matnga ishonish",
+"Sayt rangiga qarash",
 "Bir necha manbani solishtirish",
-"Hech qachon tekshirmaslik"
+"Birinchi natijani ko'chirish"
 ],
-1
+2
 ],
 [
 "Rasm izlash uchun qaysi bo'lim?",
 [
-"Xaritalar",
-"Yangiliklar",
-"Rasmlar (Images)"
+"Xaritalar (Maps)",
+"Yangiliklar (News)",
+"Rasmlar (Images)",
+"Videolar (Videos)"
 ],
 2
 ],
 [
 ".gov.uz qanday sayt?",
 [
+"Do'kon sayti",
 "O'yin sayti",
 "Davlat sayti",
 "Reklama"
 ],
-1
+2
 ],
 [
 "Topilgan matnni o'zimizniki qilib berish mumkinmi?",
 [
-"Ha",
-"Faqat bir qismini",
+"Ha, muallifi yozilmagan bo'lsa",
+"Ha, internetda hamma narsa bepul",
+"Ha, agar shriftini o'zgartirsak",
 "Yo'q, bu ko'chirmachilik"
 ],
-2
+3
 ],
 [
 "Ensiklopediya nima?",
 [
-"O'yin",
-"Messenjer",
+"Rasm chizish dasturi yoki sayti",
+"Xabar almashish dasturi yoki guruhi",
+"Video joylanadigan ijtimoiy tarmoq",
 "Bilimlar to'plami kitobi yoki sayti"
 ],
-2
+3
 ],
 [
 "Qidiruv natijasidagi birinchi havola doim eng to'g'rimi?",
 [
 "Yo'q, reklama ham bo'lishi mumkin",
-"Ha",
-"Faqat kechqurun"
+"Ha, birinchisi doim eng ishonchlisi",
+"Ha, uni davlat tekshirgan bo'ladi",
+"Yo'q, birinchisi doim noto'g'ri"
 ],
 0
 ]
@@ -2817,7 +3097,8 @@ KM.inf({
 [
 "Netiket",
 "Brauzer",
-"Server"
+"Server",
+"Fishing"
 ],
 0
 ],
@@ -2826,6 +3107,7 @@ KM.inf({
 [
 "Baqirishni",
 "Xursandlikni",
+"Pichirlashni",
 "Hech narsani"
 ],
 0
@@ -2835,25 +3117,28 @@ KM.inf({
 [
 "#",
 "@",
-"%"
+"%",
+"&"
 ],
 1
 ],
 [
 "Spam nima?",
 [
-"Dars",
+"O'zimiz yozgan xatlar",
+"O'qituvchi yuborgan vazifa",
 "Keraksiz ommaviy xabarlar",
-"Do'stona xat"
+"Do'stlar yuborgan tabriklar"
 ],
-1
+2
 ],
 [
 "Video qo'ng'iroq dasturiga misol?",
 [
-"Excel",
-"Paint",
-"Zoom yoki Telegram"
+"Excel yoki Word",
+"Paint yoki Scratch",
+"Zoom yoki Telegram",
+"Antivirus yoki Windows"
 ],
 2
 ],
@@ -2861,17 +3146,19 @@ KM.inf({
 "Xatga javob berishda odob?",
 [
 "Salomlashish va minnatdorchilik",
-"Javobsiz qoldirish",
-"Qo'pol yozish"
+"Faqat bitta smaylik yuborish",
+"Hammasini KATTA harfda yozish",
+"Bir oydan keyin javob yozish"
 ],
 0
 ],
 [
 "Guruh chatida tunda xabar yozish odobmi?",
 [
-"Ha",
+"Ha, tunda internet tezroq bo'ladi",
 "Yo'q, odamlarni bezovta qiladi",
-"Farqi yo'q"
+"Ha, guruh hammaniki",
+"Ha, agar xabar uzun bo'lsa"
 ],
 1
 ],
@@ -2879,8 +3166,9 @@ KM.inf({
 "Smayliklar nima uchun?",
 [
 "Hissiyotni ko'rsatish uchun",
-"Parol uchun",
-"Kod uchun"
+"Xatni shifrlash uchun",
+"Imloni tekshirish uchun",
+"Xatni tezroq yuborish uchun"
 ],
 0
 ],
@@ -2888,19 +3176,21 @@ KM.inf({
 "Xat mavzusi (Subject) qanday bo'lsin?",
 [
 "Qisqa va aniq",
-"Juda uzun",
-"Bo'sh"
+"Bo'sh qoldirilgan",
+"Uzun va batafsil",
+"Faqat smaylikdan"
 ],
 0
 ],
 [
 "Notanish odamdan kelgan ilovani ochamizmi?",
 [
-"Darhol do'stlarga yuboramiz",
-"Ha",
+"Ha, ismi yozilgan bo'lsa",
+"Yo'q, uni do'stlarga yuboramiz",
+"Ha, tez ochib ko'ramiz",
 "Yo'q, kattalarga ko'rsatamiz"
 ],
-2
+3
 ]
 ]
 },
@@ -2917,6 +3207,7 @@ KM.inf({
 [
 "Aldov",
 "Dars",
+"Rasmiy e'lon",
 "Haqiqat"
 ],
 0
@@ -2926,81 +3217,90 @@ KM.inf({
 [
 "Darhol ochamiz",
 "Ochmaymiz",
-"Hammaga yuboramiz"
+"Do'stga yuboramiz",
+"Nomini o'zgartiramiz"
 ],
 1
 ],
 [
 "Fishing nima?",
 [
-"Rasm",
+"Internetda ma'lumot izlash",
+"Kuchli parol o'ylab topish",
 "Soxta sayt orqali ma'lumot o'g'irlash",
-"Baliq ovi o'yini"
+"Kompyuterni viruslardan tozalash"
 ],
-1
+2
 ],
 [
 "Soxta saytni qanday sezish mumkin?",
 [
-"Hech qanday",
+"Saytda rasmlar ko'p",
 "Manzil g'alati, xatolar bor",
-"Rangi chiroyli"
+"Sayt juda tez ochiladi",
+"Manzil https bilan boshlanadi"
 ],
 1
 ],
 [
 "Bank kartangiz raqamini so'rashsa?",
 [
-"Beraman",
-"Yarmini aytaman",
+"Beraman, lekin parolini aytmayman",
+"Sovg'a va'da qilsa beraman",
+"Faqat oxirgi 4 ta raqamini aytaman",
 "Bermayman, ota-onamga aytaman"
 ],
-2
+3
 ],
 [
 "Virusdan himoya dasturi?",
 [
 "Kalkulyator",
 "Paint",
+"Brauzer",
 "Antivirus"
 ],
-2
+3
 ],
 [
 "Dasturlar yangilanishi nima uchun kerak?",
 [
+"Internet bepul bo'lib qoladi",
 "Xavfsizlik teshiklari yopiladi",
-"Kerak emas",
-"Faqat rang uchun"
-],
-0
-],
-[
-"Jamoat Wi-Fi'da nimadan ehtiyot bo'lamiz?",
-[
-"Sayt o'qishdan",
-"Parol va to'lov kiritishdan",
-"Hech narsadan"
+"Kompyuter ekrani kattalashadi",
+"Eski fayllar o'chib ketadi"
 ],
 1
 ],
 [
+"Jamoat Wi-Fi'da nimadan ehtiyot bo'lamiz?",
+[
+"Ob-havo va yangilik o'qishdan",
+"Musiqa eshitishdan",
+"Parol va to'lov kiritishdan",
+"Telefonni zaryadlashdan"
+],
+2
+],
+[
 "Kimdir \"Hisobingiz bloklanadi, kodni yuboring\" desa?",
 [
-"Kodni yuboraman",
-"Do'stlarga aytaman",
-"Bu aldov, kodni bermayman"
+"Tezroq yuboraman, bloklanmasin",
+"Kodning yarmini yuboraman",
+"Bu aldov, kodni bermayman",
+"Avval ismini so'rab, keyin beraman"
 ],
 2
 ],
 [
 "Xavfsiz sayt manzili qanday boshlanadi?",
 [
-"hech qanday",
-"ftp://",
+"file://",
+"mail://",
+"www://",
 "https://"
 ],
-2
+3
 ]
 ]
 },
@@ -3016,26 +3316,29 @@ KM.inf({
 "SI qanday o'rganadi?",
 [
 "Ko'p misollardan",
-"O'zidan o'zi",
-"Hech qachon"
+"Bitta misoldan",
+"Kitob hidlab",
+"O'zicha, misolsiz"
 ],
 0
 ],
 [
 "SI ga misol?",
 [
+"Tugmali kalkulyator",
 "Yuzni taniydigan telefon",
-"Qalam",
-"Qog'oz daftar"
+"Qo'l fonari va batareya",
+"Oddiy devor soati"
 ],
-0
+1
 ],
 [
 "SI nimadan o'rganadi?",
 [
 "Ko'p misollar (ma'lumotlar)dan",
-"Hech narsadan",
-"Faqat ovqatdan"
+"Klaviatura tugmalaridan",
+"Bitta to'g'ri javobdan",
+"Kompyuter rangidan"
 ],
 0
 ],
@@ -3044,16 +3347,18 @@ KM.inf({
 [
 "Faqat qog'ozda",
 "Yo'q",
+"Faqat internetsiz",
 "Ha"
 ],
-2
+3
 ],
 [
 "Chat-bot nima?",
 [
 "Matn orqali suhbatlashuvchi dastur",
-"Printer",
-"Robot-changyutgich"
+"Uyni tozalovchi robot",
+"Rasmlarni saqlovchi papka",
+"Viruslarni o'chiruvchi dastur"
 ],
 0
 ],
@@ -3061,35 +3366,39 @@ KM.inf({
 "Telefon yuzingizni tanishi nima?",
 [
 "SI orqali yuzni aniqlash",
-"Tasodif",
-"Sehr"
+"Ekranni yoritish",
+"Parolni yozib kirish",
+"Kamera orqali rasmga olish"
 ],
 0
 ],
 [
 "SI odamga o'xshab his qiladimi?",
 [
-"Faqat kechasi",
+"Ha, u tirik",
+"Yo'q, u hayvon",
 "Yo'q, u dastur",
-"Ha"
+"Ha, u ham xafa bo'ladi"
 ],
-1
+2
 ],
 [
 "SI qayerda yordam beradi?",
 [
-"Hech qayerda",
+"Faqat matn terishda",
+"Faqat rasm chizishda",
 "Tibbiyot, transport, ta'lim",
-"Faqat o'yinda"
+"Faqat kompyuter o'yinlarida"
 ],
-1
+2
 ],
 [
 "\"Intellekt\" so'zi nimani bildiradi?",
 [
 "Aql, fikrlash qobiliyati",
-"Rang",
-"Kuch"
+"Xotira qurilmasi",
+"Tezlik, harakat",
+"Kompyuter dasturi"
 ],
 0
 ],
@@ -3097,8 +3406,9 @@ KM.inf({
 "SI ni kim yaratadi?",
 [
 "Dasturchilar va olimlar",
-"O'zi paydo bo'ladi",
-"Hayvonlar"
+"Foydalanuvchilar va o'yinchilar",
+"Do'kon sotuvchilari",
+"Kompyuterning o'zi"
 ],
 0
 ]
@@ -3115,54 +3425,60 @@ KM.inf({
 [
 "SI javobiga darhol ishonish kerakmi?",
 [
-"Faqat kechqurun",
+"Ha, javobi uzun bo'lsa",
 "Yo'q, tekshirish kerak",
-"Ha, har doim"
+"Yo'q, u doim yolg'on aytadi",
+"Ha, u hech qachon xato qilmaydi"
 ],
 1
 ],
 [
 "SI ga nima yozmaslik kerak?",
 [
-"Mavzu nomi",
+"Kitob nomi",
+"Qiziqqan savollar",
 "Shaxsiy ma'lumotlar",
-"Savol"
+"Dars mavzusi"
 ],
-1
+2
 ],
 [
 "SI yordamida yozgan ishni o'zimniki deyish to'g'rimi?",
 [
-"Ha",
+"Ha, agar hech kim so'ramasa",
+"Ha, chunki savolni men yozganman",
 "Yo'q, SI ishlatganimni aytaman",
-"Hech kim bilmaydi"
+"Ha, bir-ikki so'zini o'zgartirsam"
 ],
-1
+2
 ],
 [
 "SI javobini qanday tekshiramiz?",
 [
-"Do'stdan so'rab xolos",
-"Tekshirmaymiz",
+"Javobning uzunligiga qarab",
+"Boshqa savol berib ko'rish bilan",
+"SI ning o'zidan \"to'g'rimi?\" deb so'rab",
 "Darslik va ishonchli manbalar bilan"
 ],
-2
+3
 ],
 [
 "SI ga parolni yozish mumkinmi?",
 [
+"Do'stimnikini mumkin",
 "Ha",
 "Faqat qisqa parolni",
 "Yo'q"
 ],
-2
+3
 ],
 [
 "SI qanday ishda foydali?",
 [
-"Aldashda",
+"Nazorat ishini yashirin yechishda",
 "Tushunmagan mavzuni tushuntirib berishda",
-"Testni yechib berishda"
+"Do'stlarning parolini topishda",
+"Uy vazifasini o'rnimizga bajarishda"
 ],
 1
 ],
@@ -3171,6 +3487,7 @@ KM.inf({
 [
 "Yo'q, hech qachon",
 "Ha",
+"Faqat kechasi",
 "Faqat matematikada"
 ],
 1
@@ -3178,18 +3495,20 @@ KM.inf({
 [
 "Uy vazifasini SI butunlay bajarsa nima bo'ladi?",
 [
-"Hech narsa",
+"Bahomiz doim yaxshilanadi",
 "Biz o'rganmaymiz",
-"Biz aqlli bo'lamiz"
+"Biz ko'proq o'rganamiz",
+"Bilimimiz mustahkamlanadi"
 ],
 1
 ],
 [
 "SI yaratgan rasmni qanday belgilash halol?",
 [
-"Hech narsa demasdan",
+"\"O'zim chizganman\" deb",
 "\"SI yordamida yaratilgan\" deb",
-"O'z ismimiz bilan"
+"Do'stimiz ismi bilan",
+"Hech narsa yozmasdan"
 ],
 1
 ],
@@ -3197,8 +3516,9 @@ KM.inf({
 "SI dan foydalanish yoshiga e'tibor beramizmi?",
 [
 "Ha, qoidalarga amal qilamiz",
-"Faqat kattalar uchun emas",
-"Yo'q"
+"Ha, faqat maktabda",
+"Yo'q, qoidalar muhim emas",
+"Yo'q, yoshni kattaroq yozamiz"
 ],
 0
 ]
@@ -3215,18 +3535,20 @@ KM.inf({
 [
 "Sayt nima?",
 [
-"Fayl",
-"Printer",
+"Matn muharriri",
+"Qidiruv so'zi",
+"Kompyuterdagi papka",
 "Bog'langan web-sahifalar"
 ],
-2
+3
 ],
 [
 "Fishing nima?",
 [
 "Aldov xabarlar",
-"O'yin",
-"Dastur"
+"Himoya dasturi",
+"Qidiruv usuli",
+"Odob qoidalari"
 ],
 0
 ],
@@ -3234,26 +3556,29 @@ KM.inf({
 "SI javobini nima qilamiz?",
 [
 "Ko'chiramiz",
+"Yodlaymiz",
 "Tekshiramiz",
 "O'chiramiz"
 ],
-1
+2
 ],
 [
 "Netiket nima?",
 [
+"Qidiruv tizimi",
 "Internetdagi odob",
-"Parol",
-"Brauzer"
+"Internetdagi virus",
+"Sayt manzili"
 ],
-0
+1
 ],
 [
 "URL nima?",
 [
 "Sayt manzili",
 "Parol",
-"Fayl nomi"
+"Fayl nomi",
+"Brauzer nomi"
 ],
 0
 ],
@@ -3262,43 +3587,48 @@ KM.inf({
 [
 "F5",
 "F1",
-"Esc"
+"Esc",
+"F12"
 ],
 0
 ],
 [
 "Spam nima?",
 [
-"Dars",
+"O'zimiz yozgan xatlar",
+"O'qituvchi yuborgan vazifa",
 "Keraksiz ommaviy xabarlar",
-"Do'stona xat"
+"Do'stlar yuborgan tabriklar"
 ],
-1
+2
 ],
 [
 ".uz domeni qaysi davlatniki?",
 [
+"Ozarbayjon",
 "O'zbekiston",
 "Ukraina",
 "AQSh"
 ],
-0
+1
 ],
 [
 "Virusdan himoya dasturi?",
 [
 "Kalkulyator",
 "Paint",
+"Brauzer",
 "Antivirus"
 ],
-2
+3
 ],
 [
 "`.mp3` qanday fayl?",
 [
 "Rasm",
 "Matn",
-"Musiqa"
+"Musiqa",
+"Video"
 ],
 2
 ]
@@ -3315,92 +3645,102 @@ KM.inf({
 [
 "Scratch'da qahramon?",
 [
+"Fayl",
 "Katak",
 "Slayd",
 "Sprayt"
 ],
-2
+3
 ],
 [
 "Slaydlar orasidagi effekt?",
 [
 "Sikl",
 "Saralash",
-"O'tish"
+"O'tish",
+"Filtr"
 ],
 2
 ],
 [
 "Katak nomi?",
 [
-"Fayl nomi",
-"Faqat rang",
+"Ustun rangi + harfi",
+"Satr raqami + fayl nomi",
+"Faqat satr raqami",
 "Ustun harfi + satr raqami"
 ],
-2
+3
 ],
 [
 "Algoritmdagi xatoni tuzatish?",
 [
+"Formatlash",
 "Debugging",
 "Saralash",
 "Kodlash"
 ],
-0
+1
 ],
 [
 ".gov.uz qanday sayt?",
 [
+"Do'kon sayti",
 "O'yin sayti",
 "Davlat sayti",
 "Reklama"
 ],
-1
+2
 ],
 [
 "Ensiklopediya nima?",
 [
-"O'yin",
-"Messenjer",
+"Rasm chizish dasturi yoki sayti",
+"Xabar almashish dasturi yoki guruhi",
+"Video joylanadigan ijtimoiy tarmoq",
 "Bilimlar to'plami kitobi yoki sayti"
 ],
-2
+3
 ],
 [
 "Aniq iborani izlash uchun nima qo'llanadi?",
 [
 "Qo'shtirnoq \" \"",
-"Yulduzcha",
-"Qavs"
+"Panjara # #",
+"Undov ! !",
+"Qavs ( )"
 ],
 0
 ],
 [
 "Ma'lumotni tekshirish usuli?",
 [
-"Birinchisiga ishonish",
+"Eng uzun matnga ishonish",
+"Sayt rangiga qarash",
 "Bir necha manbani solishtirish",
-"Hech qachon tekshirmaslik"
+"Birinchi natijani ko'chirish"
 ],
-1
+2
 ],
 [
 "Kimdir \"Hisobingiz bloklanadi, kodni yuboring\" desa?",
 [
-"Kodni yuboraman",
-"Do'stlarga aytaman",
-"Bu aldov, kodni bermayman"
+"Tezroq yuboraman, bloklanmasin",
+"Kodning yarmini yuboraman",
+"Bu aldov, kodni bermayman",
+"Avval ismini so'rab, keyin beraman"
 ],
 2
 ],
 [
 "SI ga parolni yozish mumkinmi?",
 [
+"Do'stimnikini mumkin",
 "Ha",
 "Faqat qisqa parolni",
 "Yo'q"
 ],
-2
+3
 ]
 ]
 }

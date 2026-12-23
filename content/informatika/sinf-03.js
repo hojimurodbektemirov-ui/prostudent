@@ -17,7 +17,8 @@ KM.inf({
 [
 "Axborot",
 "Ovqat",
-"Issiqlik"
+"Issiqlik",
+"Tovush"
 ],
 0
 ],
@@ -25,71 +26,79 @@ KM.inf({
 "Qaysi biri axborot manbasi?",
 [
 "Tosh",
+"Quruq shox",
 "Bo'sh stakan",
 "Darslik"
 ],
-2
+3
 ],
 [
 "Soat bizga qanday axborot beradi?",
 [
 "Narx haqida",
 "Ob-havo haqida",
+"Yo'l haqida",
 "Vaqt haqida"
 ],
-2
+3
 ],
 [
 "Do'kondagi narx yorlig'i nima?",
 [
+"Kiyim",
 "O'yinchoq",
 "Shirinlik",
 "Axborot"
 ],
-2
+3
 ],
 [
 "Asalarilar axborotni qanday uzatadi?",
 [
 "Xat bilan",
 "\"Raqs\" bilan",
-"Telefon bilan"
+"Telefon bilan",
+"Yozuv bilan"
 ],
 1
 ],
 [
 "Kalendar nimani ko'rsatadi?",
 [
-"Narxni",
-"Haroratni",
+"Narx va chegirmani",
+"Yo'l va bekatlarni",
+"Harorat va shamolni",
 "Sana va kunlarni"
 ],
-2
+3
 ],
 [
 "Kitob qanday axborot manbasi?",
 [
+"Ovozli",
 "Ta'mli",
 "Matnli",
 "Hidli"
 ],
-1
+2
 ],
 [
 "Ko'chadagi \"Maktab\" belgisi haydovchiga nima deydi?",
 [
-"To'xtama",
-"Tezlashtir",
+"Bu yerda to'xtash mumkin",
+"Tezlikni oshir, yo'l bo'sh",
+"Yo'l shu yerda tugaydi",
 "Ehtiyot bo'l, bolalar bor"
 ],
-2
+3
 ],
 [
 "Axborotni qaysi a'zolar bilan qabul qilamiz?",
 [
-"Faqat oyoq bilan",
-"Faqat qo'l bilan",
-"Sezgi a'zolari bilan"
+"Faqat qo'l va oyoq bilan",
+"Faqat ko'z va quloq bilan",
+"Sezgi a'zolari bilan",
+"Faqat xotira bilan"
 ],
 2
 ],
@@ -97,8 +106,9 @@ KM.inf({
 "Ob-havo xabari qayerdan olinadi?",
 [
 "Televizor, radio, internet",
-"Faqat daftardan",
-"Hech qayerdan"
+"Darslik, daftar, kundalik",
+"Kalkulyator, chizg'ich",
+"Muzlatgich, dazmol"
 ],
 0
 ]
@@ -116,6 +126,7 @@ KM.inf({
 "\"Sinfda 25 o'quvchi bor\" — bu nima?",
 [
 "Axborot",
+"Buyruq",
 "Hech narsa",
 "Faqat ma'lumot"
 ],
@@ -124,36 +135,40 @@ KM.inf({
 [
 "Ma'lumot qachon axborotga aylanadi?",
 [
-"Hech qachon",
+"Kompyuterda saqlanganda",
 "Unga ma'no berilganda",
-"O'chirilganda"
+"Boshqa joyga ko'chirilganda",
+"Qog'ozga yozilganda"
 ],
 1
 ],
 [
 "\"Qizil\" so'zi alohida nima?",
 [
+"Xulosa",
 "Ma'lumot",
 "Axborot",
 "Kod"
 ],
-0
+1
 ],
 [
 "\"Svetofor qizil — to'xta\" bu nima?",
 [
 "Faqat ma'lumot",
 "Axborot",
-"Raqam"
+"Raqam",
+"Alohida so'z"
 ],
 1
 ],
 [
 "Ma'lumotni axborotga nima aylantiradi?",
 [
-"O'lcham",
+"O'lcham (kattalik)",
 "Ma'no (tushunish)",
-"Rang"
+"Rang (bo'yash)",
+"Tezlik (uzatish)"
 ],
 1
 ],
@@ -162,6 +177,7 @@ KM.inf({
 [
 "Axborot",
 "Ma'lumot",
+"Xulosa",
 "Rasm"
 ],
 1
@@ -171,7 +187,8 @@ KM.inf({
 [
 "Faqat ma'lumot",
 "Kod",
-"Axborot"
+"Axborot",
+"Shunchaki son"
 ],
 2
 ],
@@ -180,7 +197,8 @@ KM.inf({
 [
 "Suv bilan",
 "Ovqat bilan",
-"Ma'lumotlar bilan"
+"Ma'lumotlar bilan",
+"Qog'ozlar bilan"
 ],
 2
 ],
@@ -189,6 +207,7 @@ KM.inf({
 [
 "Ma'lumotlar",
 "Rasm",
+"Xulosalar",
 "O'yin"
 ],
 0
@@ -196,9 +215,10 @@ KM.inf({
 [
 "Qaysi biri axborot?",
 [
-"\"Bayram\"",
+"\"12, 15, 18\"",
 "\"Ertaga dars yo'q, bayram\"",
-"\"Ertaga\""
+"\"Yomg'ir, qor, shamol\"",
+"\"Dushanba, seshanba\""
 ],
 1
 ]
@@ -217,7 +237,8 @@ KM.inf({
 [
 "Papkaga",
 "Sichqonchaga",
-"Monitorga"
+"Monitorga",
+"Kursorga"
 ],
 0
 ],
@@ -226,34 +247,38 @@ KM.inf({
 [
 "Ctrl + P",
 "Alt + F4",
+"Ctrl + C",
 "Ctrl + S"
 ],
-2
+3
 ],
 [
 "Fayl nima?",
 [
 "Saqlangan ma'lumot",
 "Qurilma",
-"Tugma"
+"Tugma",
+"Kompyuter qismi"
 ],
 0
 ],
 [
 "Papka nima uchun kerak?",
 [
+"Rasmlarni bo'yash uchun",
 "Fayllarni tartibli joylash uchun",
-"Hisoblash uchun",
-"O'yin uchun"
+"Kompyuterni tezlashtirish uchun",
+"Fayllarni o'chirib tashlash uchun"
 ],
-0
+1
 ],
 [
 "Ctrl+S nima qiladi?",
 [
 "Chop etadi",
 "Saqlaydi",
-"O'chiradi"
+"O'chiradi",
+"Nusxa oladi"
 ],
 1
 ],
@@ -262,7 +287,8 @@ KM.inf({
 [
 "Rasm",
 "Musiqa",
-"Word hujjati"
+"Word hujjati",
+"Musiqa fayli"
 ],
 2
 ],
@@ -271,6 +297,7 @@ KM.inf({
 [
 "Rasm",
 "Matn",
+"Musiqa",
 "Video"
 ],
 0
@@ -279,26 +306,29 @@ KM.inf({
 "Saqlanmagan ish chiroq o'chsa nima bo'ladi?",
 [
 "Saqlanadi",
+"O'zi chop etiladi",
 "Yo'qolishi mumkin",
 "Kitobga yoziladi"
 ],
-1
+2
 ],
 [
 "Ma'lumotni qayerda saqlash mumkin?",
 [
-"Faqat devorda",
+"Faqat kompyuterning ekranida",
+"Monitor, karnay, sichqoncha",
 "Kompyuter, fleshka, bulut",
-"Hech qayerda"
+"Klaviatura, mikrofon, sim"
 ],
-1
+2
 ],
 [
 "Ctrl+Z nima qiladi?",
 [
 "Oxirgi amalni bekor qiladi",
-"Saqlaydi",
-"Yopadi"
+"Oxirgi faylni saqlaydi",
+"Hujjatni chop etadi",
+"Tanlangan matnni ko'chiradi"
 ],
 0
 ]
@@ -317,34 +347,38 @@ KM.inf({
 [
 "olma, uzum, anor",
 "uzum, olma, anor",
-"anor, olma, uzum"
+"anor, olma, uzum",
+"anor, uzum, olma"
 ],
 2
 ],
 [
 "Qaysi biri qayta ishlash?",
 [
-"Uxlash",
+"Xatni jo'natish",
+"Daftarni yopish",
 "Sonlarni tartiblash",
-"Daftarni yopish"
+"Kitobni javonga qo'yish"
 ],
-1
+2
 ],
 [
 "5, 2, 9 sonlarini o'sish tartibida yozing.",
 [
+"2, 9, 5",
 "2, 5, 9",
 "5, 9, 2",
 "9, 5, 2"
 ],
-0
+1
 ],
 [
 "Guruhlash misoli?",
 [
 "Mevalar va sabzavotlarni ajratish",
-"Bitta olma yeyish",
-"Uxlash"
+"Mevalarni bitta-bitta sanab chiqish",
+"Mevalarni savatga solib qo'yish",
+"Eng katta mevani tanlash"
 ],
 0
 ],
@@ -353,6 +387,7 @@ KM.inf({
 [
 "Saqlash",
 "Qayta ishlash",
+"Yig'ish",
 "Uzatish"
 ],
 1
@@ -362,34 +397,38 @@ KM.inf({
 [
 "Saralash",
 "Tahrirlash",
-"Uzatish"
+"Uzatish",
+"Kodlash"
 ],
 1
 ],
 [
 "\"ari, bola, anor\" alifbo tartibida?",
 [
+"anor, bola, ari",
 "ari, anor, bola",
 "anor, ari, bola",
 "bola, ari, anor"
 ],
-1
+2
 ],
 [
 "Kalkulyator qanday qayta ishlaydi?",
 [
 "Saqlaydi",
 "Uzatadi",
+"Chizadi",
 "Hisoblaydi"
 ],
-2
+3
 ],
 [
 "Rasmni kichraytirish — bu nima?",
 [
 "Uzatish",
 "Yig'ish",
-"Qayta ishlash"
+"Qayta ishlash",
+"Saqlash"
 ],
 2
 ],
@@ -397,8 +436,9 @@ KM.inf({
 "Qayta ishlashdan keyin nima hosil bo'ladi?",
 [
 "Yangi axborot",
-"Hech narsa",
-"Eski axborot o'chadi"
+"Yangi qurilma",
+"Yangi dastur",
+"Eski axborot nusxasi"
 ],
 0
 ]
@@ -415,17 +455,19 @@ KM.inf({
 [
 "Internetda izlash uchun nima kerak?",
 [
+"Skaner",
 "Printer",
 "Karnay",
 "Brauzer"
 ],
-2
+3
 ],
 [
 "Qanday so'z bilan izlash yaxshi?",
 [
 "Qisqa va aniq",
-"Hech narsa yozmasdan",
+"Bitta harf",
+"Tasodifiy so'z",
 "Juda uzun gap"
 ],
 0
@@ -434,17 +476,19 @@ KM.inf({
 "Qidiruv tizimiga misol?",
 [
 "Word",
+"Excel",
 "Google",
 "Paint"
 ],
-1
+2
 ],
 [
 "Kalit so'z nima?",
 [
-"Kalit rasmi",
-"Parol",
-"Izlash uchun asosiy so'z"
+"Matndagi eng uzun so'z",
+"Saytga kirish paroli",
+"Izlash uchun asosiy so'z",
+"Sayt egasining ismi"
 ],
 2
 ],
@@ -452,17 +496,19 @@ KM.inf({
 "Qaysi qidiruv aniqroq?",
 [
 "\"Zebra qayerda yashaydi\"",
-"\"hayvon\"",
-"\"narsa\""
+"\"zebra\"",
+"\"hayvonlar haqida hamma narsa\"",
+"\"yo'l-yo'l hayvon\""
 ],
 0
 ],
 [
 "Internetdagi hamma ma'lumot to'g'rimi?",
 [
-"Faqat rasmlar",
-"Ha, doim",
-"Yo'q, tekshirish kerak"
+"Yo'q, hammasi yolg'on",
+"Ha, hammasi to'g'ri",
+"Yo'q, tekshirish kerak",
+"Ha, rasmi bo'lsa"
 ],
 2
 ],
@@ -471,7 +517,8 @@ KM.inf({
 [
 "Enter",
 "Backspace",
-"Shift"
+"Shift",
+"Caps Lock"
 ],
 0
 ],
@@ -479,8 +526,9 @@ KM.inf({
 "Kutubxonada axborot qanday izlanadi?",
 [
 "Katalog va kitob javonlari orqali",
-"Internetsiz izlab bo'lmaydi",
-"Faqat so'rab"
+"Kitob muqovasining rangi orqali",
+"Faqat Google qidiruvi orqali",
+"Kitobning og'irligi orqali"
 ],
 0
 ],
@@ -488,8 +536,9 @@ KM.inf({
 "Topilgan rasmni boshqa joyda ishlatsa bo'ladimi?",
 [
 "Muallif ruxsati bilan",
-"Har doim",
-"Hech qachon ko'rish ham mumkin emas"
+"Nomini o'zgartirib",
+"Ha, har doim mumkin",
+"Faqat kichraytirib"
 ],
 0
 ],
@@ -497,8 +546,9 @@ KM.inf({
 "Kattalardan qachon yordam so'raymiz?",
 [
 "Noqulay narsa chiqsa",
-"Faqat o'yinda",
-"Hech qachon"
+"Hech qachon so'ramaymiz",
+"Rasm chiroyli bo'lsa",
+"Sayt tez ochilsa"
 ],
 0
 ]
@@ -517,7 +567,8 @@ KM.inf({
 [
 "B",
 "I",
-"U"
+"U",
+"S"
 ],
 0
 ],
@@ -525,8 +576,9 @@ KM.inf({
 "Sarlavha qanday bo'lishi kerak?",
 [
 "Ajralib turadigan",
-"Juda kichik",
-"Ko'rinmaydigan"
+"Matn bilan bir xil",
+"Fon rangida",
+"Matndan kichikroq"
 ],
 0
 ],
@@ -534,52 +586,58 @@ KM.inf({
 "Sarlavha odatda qayerda joylashadi?",
 [
 "Pastda",
+"Oxirgi qatorda",
 "Burchakda",
 "Markazda"
 ],
-2
+3
 ],
 [
 "Shrift o'lchamini nima o'zgartiradi?",
 [
-"Rangini",
+"Matn tilini",
+"Harflar rangini",
 "Harflar kattaligini",
-"Tilini"
+"Harflar orasini"
 ],
-1
+2
 ],
 [
 "Matnni markazga tekislash qachon kerak?",
 [
-"Har bir so'z uchun",
+"Ro'yxat uchun",
+"Sana va imzo uchun",
 "Sarlavha uchun",
-"Hech qachon"
+"Uzun matn uchun"
 ],
-1
+2
 ],
 [
 "Qiya harf tugmasi?",
 [
 "B",
 "I",
-"U"
+"U",
+"Q"
 ],
 1
 ],
 [
 "Word qanday dastur?",
 [
+"Brauzer",
 "O'yin",
 "Matn muharriri",
 "Rasm muharriri"
 ],
-1
+2
 ],
 [
 "Yangi xatboshi qaysi tugma bilan boshlanadi?",
 [
 "Space",
 "Enter",
+"Backspace",
 "Shift"
 ],
 1
@@ -588,16 +646,18 @@ KM.inf({
 "Matn rangini o'zgartirish mumkinmi?",
 [
 "Faqat qora",
+"Faqat sarlavhada",
 "Ha",
 "Yo'q"
 ],
-1
+2
 ],
 [
 "Matnni tagiga chizish tugmasi?",
 [
 "B",
 "U",
+"T",
 "I"
 ],
 1
@@ -617,7 +677,8 @@ KM.inf({
 [
 "Bo'yoq chelak",
 "Qalam",
-"O'chirg'ich"
+"O'chirg'ich",
+"Cho'tka"
 ],
 0
 ],
@@ -626,7 +687,8 @@ KM.inf({
 [
 "Paint",
 "Kalkulyator",
-"Word"
+"Word",
+"Brauzer"
 ],
 0
 ],
@@ -635,6 +697,7 @@ KM.inf({
 [
 "Chelak",
 "O'chirg'ich",
+"Matn (A)",
 "Qalam"
 ],
 1
@@ -642,9 +705,10 @@ KM.inf({
 [
 "Doira chizish uchun nima tanlanadi?",
 [
-"Chelak",
-"Matn",
-"Shakllar (oval)"
+"Matn (harf)",
+"Qalam (chiziq)",
+"Shakllar (oval)",
+"Lupa (kattalashtirish)"
 ],
 2
 ],
@@ -652,6 +716,7 @@ KM.inf({
 "Rang qayerdan tanlanadi?",
 [
 "Palitradan",
+"Chelakdan",
 "Menyu yo'q",
 "Klaviaturadan"
 ],
@@ -662,6 +727,7 @@ KM.inf({
 [
 "A (Matn)",
 "O'chirg'ich",
+"Palitra",
 "Cho'tka"
 ],
 0
@@ -670,25 +736,28 @@ KM.inf({
 "Chelak bilan bo'yaganda hamma joy bo'yalsa, sabab?",
 [
 "Shakl yopiq emas",
-"Kompyuter buzuq",
-"Rang yomon"
+"Chelak kichik",
+"Rasm saqlanmagan",
+"Rang juda och"
 ],
 0
 ],
 [
 "Diagramma nima?",
 [
-"Matn",
-"Ovoz",
+"Sonlarni qo'shib hisoblash",
+"Rasmlarni ro'yxat qilish",
+"Matnni tartib bilan yozish",
 "Sonlarni rasmli ko'rsatish"
 ],
-2
+3
 ],
 [
 "Rasmni saqlash tugmalari?",
 [
 "Ctrl+C",
 "Ctrl+S",
+"Ctrl+Z",
 "Ctrl+P"
 ],
 1
@@ -696,9 +765,10 @@ KM.inf({
 [
 "Grafik axborotga misol?",
 [
-"Hid",
-"Qo'shiq",
-"Rasm, xarita, diagramma"
+"Xat, hikoya, she'r",
+"Qo'shiq, kuy, ertak",
+"Rasm, xarita, diagramma",
+"Hid, ta'm, harorat"
 ],
 2
 ]
@@ -717,7 +787,8 @@ KM.inf({
 [
 "Papka",
 "Axborot",
-"Fayl"
+"Fayl",
+"Kod"
 ],
 1
 ],
@@ -726,6 +797,7 @@ KM.inf({
 [
 "Paint",
 "Qidiruv tizimi",
+"Matn muharriri",
 "Kalkulyator"
 ],
 1
@@ -735,7 +807,8 @@ KM.inf({
 [
 "Klaviaturada",
 "Monitorda",
-"Papkada"
+"Papkada",
+"Kursorda"
 ],
 2
 ],
@@ -744,25 +817,28 @@ KM.inf({
 [
 "Bo'yoq chelak",
 "Qalam",
-"Shakl"
+"Shakl",
+"O'chirg'ich"
 ],
 0
 ],
 [
 "Shrift o'lchamini nima o'zgartiradi?",
 [
-"Rangini",
+"Matn tilini",
+"Harflar rangini",
 "Harflar kattaligini",
-"Tilini"
+"Harflar orasini"
 ],
-1
+2
 ],
 [
 "Axborotni qaysi a'zolar bilan qabul qilamiz?",
 [
-"Faqat oyoq bilan",
-"Faqat qo'l bilan",
-"Sezgi a'zolari bilan"
+"Faqat qo'l va oyoq bilan",
+"Faqat ko'z va quloq bilan",
+"Sezgi a'zolari bilan",
+"Faqat xotira bilan"
 ],
 2
 ],
@@ -771,6 +847,7 @@ KM.inf({
 [
 "Ctrl+C",
 "Ctrl+S",
+"Ctrl+Z",
 "Ctrl+P"
 ],
 1
@@ -779,8 +856,9 @@ KM.inf({
 "Qaysi qidiruv aniqroq?",
 [
 "\"Zebra qayerda yashaydi\"",
-"\"hayvon\"",
-"\"narsa\""
+"\"zebra\"",
+"\"hayvonlar haqida hamma narsa\"",
+"\"yo'l-yo'l hayvon\""
 ],
 0
 ],
@@ -789,7 +867,8 @@ KM.inf({
 [
 "Rasm",
 "Musiqa",
-"Word hujjati"
+"Word hujjati",
+"Musiqa fayli"
 ],
 2
 ],
@@ -797,8 +876,9 @@ KM.inf({
 "Kattalardan qachon yordam so'raymiz?",
 [
 "Noqulay narsa chiqsa",
-"Faqat o'yinda",
-"Hech qachon"
+"Hech qachon so'ramaymiz",
+"Rasm chiroyli bo'lsa",
+"Sayt tez ochilsa"
 ],
 0
 ]
@@ -815,18 +895,20 @@ KM.inf({
 [
 "Word'da rasm qayerdan qo'shiladi?",
 [
-"Saqlash",
+"Home → Bold",
+"View (Вид)",
 "Insert (Вставка)",
 "Fayl → Chiqish"
 ],
-1
+2
 ],
 [
 "Loyihada nima muhim?",
 [
-"Hech narsa",
+"Sahifalar soni",
 "O'z fikringiz",
-"Faqat rang"
+"Tez tugatish",
+"Rang va bezak"
 ],
 1
 ],
@@ -835,6 +917,7 @@ KM.inf({
 [
 "Mavzu tanlash",
 "Chop etish",
+"Ma'lumot yig'ish",
 "Himoya"
 ],
 0
@@ -844,61 +927,68 @@ KM.inf({
 [
 "Saqlash",
 "O'chirish",
+"Reja tuzish",
 "Himoya"
 ],
-2
+3
 ],
 [
 "Word'da rasm qo'shish menyusi?",
 [
 "Qo'yish (Insert)",
-"Fayl",
-"Ko'rinish"
+"Ko'rinish (View)",
+"Fayl (File)",
+"Tekshirish (Review)"
 ],
 0
 ],
 [
 "Loyihada ma'lumot qayerdan yig'iladi?",
 [
-"Hech qayerdan",
+"Faqat rasmlardan",
 "Kitob, internet, suhbat",
-"Faqat tushdan"
+"O'zimiz o'ylab topamiz",
+"Faqat bitta do'stdan"
 ],
 1
 ],
 [
 "Jamoada ishlashda nima muhim?",
 [
-"Hammasini bitta odam qiladi",
-"Janjal",
+"Eng tez tugatgan odam bo'lish",
+"Hammasini bitta odamga topshirish",
+"Har kim o'zicha, kelishmasdan ishlashi",
 "Vazifani bo'lishish va yordamlashish"
 ],
-2
+3
 ],
 [
 "To'garak haqida ma'lumotda nima bo'ladi?",
 [
 "Nomi, vaqti, nima o'rgatiladi",
-"Faqat rasm",
-"Hech narsa"
+"Boshqa maktabning manzili",
+"Faqat o'quvchilar ro'yxati",
+"Faqat xonaning rasmi"
 ],
 0
 ],
 [
 "Loyiha oxirida nima qilinadi?",
 [
+"Fayl o'chiriladi",
 "Natija ko'rsatiladi",
-"Yashiriladi",
-"Tashlab yuboriladi"
+"Ma'lumot yig'iladi",
+"Yangi mavzu tanlanadi"
 ],
-0
+1
 ],
 [
 "Hujjatni chop etish tugmalari?",
 [
 "Ctrl+S",
 "Ctrl+P",
-"Ctrl+Z"
+"Ctrl+Z",
+"Ctrl+C"
 ],
 1
 ]
@@ -917,6 +1007,7 @@ KM.inf({
 [
 "Wi-Fi",
 "Klaviatura",
+"USB",
 "Printer"
 ],
 0
@@ -926,6 +1017,7 @@ KM.inf({
 [
 "Internet",
 "Sinf tarmog'i",
+"Maktab tarmog'i",
 "Uy tarmog'i"
 ],
 0
@@ -933,54 +1025,60 @@ KM.inf({
 [
 "Maktab sinfidagi kompyuterlar tarmog'i?",
 [
+"Global tarmoq",
 "Internet",
 "Lokal tarmoq",
 "Tarmoq emas"
 ],
-1
+2
 ],
 [
 "Tarmoq nima uchun kerak?",
 [
-"Kerak emas",
-"Kompyuterni og'irlashtirish uchun",
+"Ekranni kattalashtirish uchun",
+"Rasm chizish uchun",
+"Kompyuterni tezroq yoqish uchun",
 "Ma'lumot almashish uchun"
 ],
-2
+3
 ],
 [
 "Kompyuterlar tarmoqqa nima orqali ulanadi?",
 [
-"Hech narsa bilan",
+"Monitor yoki karnay",
 "Kabel yoki Wi-Fi",
-"Ip bilan"
+"Printer yoki skaner",
+"Klaviatura yoki sichqoncha"
 ],
 1
 ],
 [
 "Router (marshrutizator) nima qiladi?",
 [
-"Rasm chizadi",
-"Chop etadi",
+"Fayllarni qog'ozga chiqaradi",
+"Rasmlarni saqlab turadi",
+"Kompyuterga tok beradi",
 "Qurilmalarni tarmoqqa ulaydi"
 ],
-2
+3
 ],
 [
 "Internet nima?",
 [
+"Telefonga o'rnatilgan o'yin",
 "Butun dunyo kompyuterlari tarmog'i",
-"Bitta kompyuter",
-"O'yin"
+"Bitta sinfdagi kompyuterlar tarmog'i",
+"Eng kuchli va katta kompyuter"
 ],
-0
+1
 ],
 [
 "Tarmoq orqali printer ishlatsa bo'ladimi?",
 [
-"Faqat bittasi",
+"Ha, lekin faqat kechasi",
 "Ha, bir nechta kompyuter bitta printerdan",
-"Yo'q"
+"Yo'q, printer tarmoqqa ulanmaydi",
+"Yo'q, har biriga alohida printer kerak"
 ],
 1
 ],
@@ -988,19 +1086,21 @@ KM.inf({
 "Wi-Fi paroli nima uchun?",
 [
 "Begonalar ulanmasligi uchun",
-"Kerak emas",
-"Chiroyli bo'lishi uchun"
+"Router qizib ketmasligi uchun",
+"Tarmoq nomini bilish uchun",
+"Internet tezroq ishlashi uchun"
 ],
 0
 ],
 [
 "Telefon internetga qanday ulanadi?",
 [
-"Ulanmaydi",
-"Faqat kabel",
+"Zaryadlovchi orqali",
+"Kamera yoki mikrofon",
+"Faqat kabel yoki sim",
 "Wi-Fi yoki mobil aloqa"
 ],
-2
+3
 ]
 ]
 },
@@ -1015,17 +1115,19 @@ KM.inf({
 [
 "A=1, B=2, D=3 bo'lsa, \"DA\" qanday kodlanadi?",
 [
+"4 1",
 "1 3",
 "3 1",
 "2 2"
 ],
-1
+2
 ],
 [
 "Do'kondagi mahsulotda qanday kod bor?",
 [
 "Shtrix-kod",
 "Morze",
+"Sezar kodi",
 "Hech qanday"
 ],
 0
@@ -1033,18 +1135,20 @@ KM.inf({
 [
 "Shtrix-kod nima bilan o'qiladi?",
 [
+"Karnay bilan",
 "Skaner bilan",
 "Quloq bilan",
 "Qo'l bilan"
 ],
-0
+1
 ],
 [
 "Ikkilik kodda qaysi raqamlar bor?",
 [
 "1 va 2",
 "0 va 1",
-"0 dan 9 gacha"
+"0 dan 9 gacha",
+"1 dan 10 gacha"
 ],
 1
 ],
@@ -1053,6 +1157,7 @@ KM.inf({
 [
 "1 2 3 4",
 "2 4 3 1",
+"2 4 1 3",
 "4 3 2 1"
 ],
 1
@@ -1061,44 +1166,49 @@ KM.inf({
 "Telefon raqami qanday kod?",
 [
 "Rangli",
+"Rasmli",
 "Raqamli",
 "Ovozli"
 ],
-1
+2
 ],
 [
 "Piktogramma nima?",
 [
+"Qisqa matn",
 "Raqam",
 "Ovoz",
 "Rasmli belgi"
 ],
-2
+3
 ],
 [
 "Kodlashdan maqsad?",
 [
 "Axborotni qulay saqlash va uzatish",
-"Uni yo'q qilish",
-"Bezash"
+"Axborotni butunlay o'chirib yuborish",
+"Kompyuterni tezroq yoqish",
+"Axborotni chiroyli qilib bezash"
 ],
 0
 ],
 [
 "Morze kodida \"SOS\" nimani bildiradi?",
 [
-"Salom",
+"Salom berish",
+"Xayrlashish",
 "Yordam so'rash",
-"Xayr"
+"Tabriklash"
 ],
-1
+2
 ],
 [
 "Kompyuter rasmni qanday saqlaydi?",
 [
 "Sonlar (0 va 1) ko'rinishida",
-"Qog'ozda",
-"Saqlamaydi"
+"Harflar (A va B) ko'rinishida",
+"Tovushlar ko'rinishida",
+"Qog'ozdagi rasm ko'rinishida"
 ],
 0
 ]
@@ -1115,45 +1225,50 @@ KM.inf({
 [
 "Shifrlash nima uchun kerak?",
 [
-"O'chirish uchun",
-"Matnni bo'yash uchun",
+"Matnni qisqartirish uchun",
+"Xabar tez yetib borishi uchun",
+"Matn chiroyli ko'rinishi uchun",
 "Begonalar o'qimasligi uchun"
 ],
-2
+3
 ],
 [
 "Shifrni ochish uchun nima kerak?",
 [
 "Rasm",
 "Rang",
+"Skaner",
 "Kalit"
 ],
-2
+3
 ],
 [
 "Shifr kalitsiz oson ochiladimi?",
 [
+"Har doim",
 "Yo'q",
 "Kalit kerak emas",
 "Ha"
 ],
-0
+1
 ],
 [
 "Sezar shifrida 1 qadam bilan \"a\" nima bo'ladi?",
 [
 "c",
 "z",
+"a",
 "b"
 ],
-2
+3
 ],
 [
 "Shifrlash qayerda ishlatiladi?",
 [
-"Faqat o'yinda",
-"Hech qayerda",
-"Parollar va bank kartalarida"
+"Paint'da chizilgan rasmlarda",
+"Kitob va gazetalarda",
+"Parollar va bank kartalarida",
+"Yo'l belgilarida"
 ],
 2
 ],
@@ -1162,45 +1277,50 @@ KM.inf({
 [
 "Saqlash",
 "Kodlash",
-"Deshifrlash"
+"Deshifrlash",
+"Formatlash"
 ],
 2
 ],
 [
 "Kodlash va shifrlash farqi?",
 [
-"Kodlash maxfiy",
-"Farqi yo'q",
+"Ikkalasi bir xil narsa",
+"Shifrlash — rasm uchun",
+"Kodlash — maxfiylik uchun",
 "Shifrlash — maxfiylik uchun"
 ],
-2
+3
 ],
 [
 "Messenjerlarda xabarlar nima bilan himoyalanadi?",
 [
 "Ovoz bilan",
+"Rasm bilan",
 "Rang bilan",
 "Shifrlash bilan"
 ],
-2
+3
 ],
 [
 "Kalitni kimga berish kerak?",
 [
-"Internetga",
+"Hech kimga",
+"Hamma do'stlarga",
 "Faqat xabar oluvchiga",
-"Hammaga"
+"Xabarni ko'rganlarga"
 ],
-1
+2
 ],
 [
 "Sezar shifri qaysi davrda o'ylab topilgan?",
 [
+"Yaponiyada",
 "Kelajakda",
 "Bugun",
 "Qadimgi Rimda"
 ],
-2
+3
 ]
 ]
 },
@@ -1215,9 +1335,10 @@ KM.inf({
 [
 "Xabar tarmoqda qanday ko'rinishda yuboriladi?",
 [
-"Ovoz",
+"Rangli bo'yoqlar",
 "0 va 1 raqamlari",
-"Qog'oz"
+"Kichik qog'oz varaqlar",
+"A va B harflari"
 ],
 1
 ],
@@ -1225,25 +1346,28 @@ KM.inf({
 "Xabarni oluvchi kim?",
 [
 "Jo'natuvchi",
+"Kanal",
 "Tarmoq",
 "Qabul qiluvchi"
 ],
-2
+3
 ],
 [
 "Xabar tarmoqda qanday bo'laklarga bo'linadi?",
 [
+"Kitoblarga",
 "Paketlarga",
 "Varaqlarga",
 "Qutilarga"
 ],
-0
+1
 ],
 [
 "Kompyuterning tarmoqdagi manzili?",
 [
 "IP-manzil",
 "Telefon raqami",
+"Parol",
 "Uy raqami"
 ],
 0
@@ -1252,55 +1376,61 @@ KM.inf({
 "Elektron xat yuborish uchun nima kerak?",
 [
 "Elektron pochta manzili",
-"Marka",
-"Konvert"
+"Uy manzili va marka",
+"Skaner dasturi",
+"Printer va qog'oz"
 ],
 0
 ],
 [
 "Fayl yuborish usuli?",
 [
-"Hech qanday",
+"Paint yoki kalkulyator",
+"Karnay yoki quloqchin",
 "Messenjer yoki pochta",
-"Faqat fleshka"
-],
-1
-],
-[
-"Video qo'ng'iroq uchun nima kerak?",
-[
-"Kamera, mikrofon va internet",
-"Faqat printer",
-"Faqat klaviatura"
-],
-0
-],
-[
-"Internet sekin bo'lsa nima bo'ladi?",
-[
-"Xabar yo'qoladi doim",
-"Kompyuter o'chadi",
-"Xabar kech yetadi"
+"Skaner yoki printer"
 ],
 2
 ],
 [
+"Video qo'ng'iroq uchun nima kerak?",
+[
+"Fleshka, disk va kabel",
+"Kamera, mikrofon va internet",
+"Printer, skaner va qog'oz",
+"Faqat klaviatura va sichqoncha"
+],
+1
+],
+[
+"Internet sekin bo'lsa nima bo'ladi?",
+[
+"Xabar boshqaga ketadi",
+"Kompyuter buziladi",
+"Xabar o'chib ketadi",
+"Xabar kech yetadi"
+],
+3
+],
+[
 "Xabar yuboruvchi kim?",
 [
+"Tarmoq",
 "Manba",
 "Kanal",
 "Qabul qiluvchi"
 ],
-0
+1
 ],
 [
 "Xabar qabul qiluvchiga yetganda paketlar nima bo'ladi?",
 [
+"Shifrlanadi",
 "O'chadi",
 "Qayta yig'iladi",
 "Ko'payadi"
 ],
-1
+2
 ]
 ]
 },
@@ -1315,45 +1445,50 @@ KM.inf({
 [
 "Notanish odam manzilingizni so'rasa?",
 [
+"Manzilni xabar qilib yozasiz",
 "Bermaysiz va kattalarga aytasiz",
-"Rasm yuborasiz",
-"Darhol yozasiz"
+"Uning manzilini ham so'raysiz",
+"Faqat ko'cha nomini aytasiz"
 ],
-0
+1
 ],
 [
 "Notanish havolani nima qilamiz?",
 [
 "Hammaga yuboramiz",
+"Saqlab qo'yamiz",
 "Bosmaymiz",
 "Darhol bosamiz"
 ],
-1
+2
 ],
 [
 "Internetda notanish odam uchrashishni taklif qilsa?",
 [
 "Rad etaman va kattalarga aytaman",
-"Boraman",
-"Yashiraman"
+"Hech kimga aytmay rad etaman",
+"Do'stim bilan birga boraman",
+"Kunduzi bo'lsa boraman"
 ],
 0
 ],
 [
 "Shaxsiy ma'lumotga nima kiradi?",
 [
-"Sevimli multfilm",
-"Ob-havo",
+"Sevimli multfilm va rang",
+"Ob-havo, fasl, bayram",
+"Kitob nomi va muallifi",
 "Manzil, telefon, parol"
 ],
-2
+3
 ],
 [
 "\"Siz yutdingiz! Bosing\" degan xabar?",
 [
-"Do'stlarga yuboring",
-"Bosing",
-"Ehtimol aldov, bosmang"
+"Avval do'stlarga yuboring",
+"Haqiqiy yutuq, tez bosing",
+"Ehtimol aldov, bosmang",
+"Telefon raqamini yozing"
 ],
 2
 ],
@@ -1361,35 +1496,39 @@ KM.inf({
 "Profil rasmiga nima qo'yish xavfsizroq?",
 [
 "Avatar yoki rasm chizilgan surat",
-"Uy manzili",
-"Maktab hujjati"
+"Uy manzili yozilgan surat",
+"Maktab hujjatining surati",
+"O'zingizning uy oldidagi surat"
 ],
 0
 ],
 [
 "Yomon xabar kelsa nima qilamiz?",
 [
+"Javob yozib, bahslashamiz",
 "Kattalarga ko'rsatamiz",
 "Hammaga yuboramiz",
 "Javob qaytaramiz"
 ],
-0
+1
 ],
 [
 "Begona fayl yuklab olish xavflimi?",
 [
-"Yo'q",
-"Faqat rasmlar",
+"Yo'q, kichik fayl bo'lsa",
+"Yo'q, hamma fayl xavfsiz",
+"Ha, ekran sinib qoladi",
 "Ha, virus bo'lishi mumkin"
 ],
-2
+3
 ],
 [
 "Akkaunt parolini nechta saytda bir xil qilish yaxshi?",
 [
 "Har biriga alohida",
-"Parolsiz",
-"Hammasida bir xil"
+"Do'stniki bilan bir xil",
+"Hammasiga bir xil",
+"Ikkitasiga bitta"
 ],
 0
 ],
@@ -1397,6 +1536,7 @@ KM.inf({
 "Onlayn o'yinda kimdir parol so'rasa?",
 [
 "Bermayman",
+"Almashaman",
 "Beraman",
 "Yarmini aytaman"
 ],
@@ -1417,6 +1557,7 @@ KM.inf({
 [
 "Simsiz",
 "Simli",
+"Kabelli",
 "Qog'oz"
 ],
 0
@@ -1424,17 +1565,19 @@ KM.inf({
 [
 "Shifrni ochish uchun nima kerak?",
 [
+"Kabel",
 "Printer",
 "Kalit",
 "Rasm"
 ],
-1
+2
 ],
 [
 "Parolni kimga aytamiz?",
 [
 "Hech kimga",
 "Notanishga",
+"Sinfdoshga",
 "Do'stga"
 ],
 0
@@ -1444,33 +1587,37 @@ KM.inf({
 [
 "O'yin",
 "Rasm",
+"Maxfiy parol",
 "Mahsulot kodi"
 ],
-2
+3
 ],
 [
 "Kompyuter rasmni qanday saqlaydi?",
 [
 "Sonlar (0 va 1) ko'rinishida",
-"Qog'ozda",
-"Saqlamaydi"
+"Harflar (A va B) ko'rinishida",
+"Tovushlar ko'rinishida",
+"Qog'ozdagi rasm ko'rinishida"
 ],
 0
 ],
 [
 "Xabar qabul qiluvchiga yetganda paketlar nima bo'ladi?",
 [
+"Shifrlanadi",
 "O'chadi",
 "Qayta yig'iladi",
 "Ko'payadi"
 ],
-1
+2
 ],
 [
 "Loyihaning birinchi bosqichi?",
 [
 "Mavzu tanlash",
 "Chop etish",
+"Ma'lumot yig'ish",
 "Himoya"
 ],
 0
@@ -1480,7 +1627,8 @@ KM.inf({
 [
 "1 va 2",
 "0 va 1",
-"0 dan 9 gacha"
+"0 dan 9 gacha",
+"1 dan 10 gacha"
 ],
 1
 ],
@@ -1489,6 +1637,7 @@ KM.inf({
 [
 "1 2 3 4",
 "2 4 3 1",
+"2 4 1 3",
 "4 3 2 1"
 ],
 1
@@ -1498,6 +1647,7 @@ KM.inf({
 [
 "Chelak",
 "O'chirg'ich",
+"Matn (A)",
 "Qalam"
 ],
 1
@@ -1515,90 +1665,100 @@ KM.inf({
 [
 "Ro'yxat qilish uchun qaysi tugma?",
 [
-"Saqlash",
-"Chop etish",
+"Center (По центру)",
+"Bold (Жирный)",
+"Table (Таблица)",
 "Bullets (Маркеры)"
 ],
-2
+3
 ],
 [
 "Plakat qanday bo'lishi kerak?",
 [
+"Rasmsiz va mayda",
 "Qisqa va aniq",
-"Rangsiz va kichik",
-"Juda uzun"
+"Kichik va rangsiz",
+"Uzun va batafsil"
 ],
-0
+1
 ],
 [
 "Plakatdagi yozuv qanday bo'lishi kerak?",
 [
+"Uzun va qiya",
 "Uzun va mayda",
-"Ko'rinmas",
+"Qisqa va mayda",
 "Qisqa va katta"
 ],
-2
+3
 ],
 [
 "Word'da raqamli ro'yxat qilish tugmasi?",
 [
-"Chop etish",
+"Qalin harf (Bold)",
 "Numeratsiya (1, 2, 3)",
-"Qalin"
+"Tagiga chizish (U)",
+"Markazga tekislash (Center)"
 ],
 1
 ],
 [
 "Plakat sarlavhasi qanday?",
 [
-"Kichik",
-"Pastda",
+"Kichik va oddiy matn bilan bir xil",
+"Fon bilan bir xil rangda",
+"Uzun va mayda harflar bilan",
 "Katta va ko'zga tashlanadigan"
 ],
-2
+3
 ],
 [
 "Plakatda nechta qoida yozgan yaxshi?",
 [
 "3–5 ta",
 "50 ta",
-"Bittayam emas"
+"Bittayam emas",
+"20 ta"
 ],
 0
 ],
 [
 "Xavfsizlik plakatiga qanday rasm mos?",
 [
-"Futbol to'pi",
-"Tort",
+"Quyosh va bulut",
+"Koptok va darvoza",
+"Yulduz va oy belgisi",
 "Qulf, qalqon belgisi"
 ],
-2
+3
 ],
 [
 "Rangli fonga qanday yozuv o'qiladi?",
 [
-"Ko'rinmas rangda",
-"Fon rangida",
+"Fon bilan bir xil rangda",
+"Unga o'xshash rangda",
+"Juda och, mayda rangda",
 "Unga zid (kontrast) rangda"
 ],
-2
+3
 ],
 [
 "Loyiha natijasini kimga ko'rsatamiz?",
 [
+"Faqat eng yaqin do'stga",
 "Sinfdoshlar va o'qituvchiga",
-"Faqat o'zimizga",
-"Hech kimga"
+"Internetdagi notanishlarga",
+"Faqat o'zimizga"
 ],
-0
+1
 ],
 [
 "Plakat qanday axborot?",
 [
 "Matn va grafik",
-"Faqat ovoz",
-"Faqat hid"
+"Musiqa va harakat",
+"Ovoz va video",
+"Hid va ta'm"
 ],
 0
 ]
@@ -1617,7 +1777,8 @@ KM.inf({
 [
 "Kalkulyator",
 "Telegram",
-"Paint"
+"Paint",
+"Word"
 ],
 1
 ],
@@ -1626,7 +1787,8 @@ KM.inf({
 [
 "Notanish odamlar",
 "Foydali darslar",
-"Qarindoshlar bilan aloqa"
+"Yaqinlar bilan suhbat",
+"Yangiliklarni o'qish"
 ],
 0
 ],
@@ -1635,25 +1797,28 @@ KM.inf({
 [
 "Yosh chegarasi yo'q",
 "3 yoshdan",
-"13 yoshdan"
+"13 yoshdan",
+"7 yoshdan"
 ],
 2
 ],
 [
 "Ijtimoiy tarmoqqa joylangan rasm qayerga ketadi?",
 [
+"Kechqurun o'chib ketadi",
 "Ko'p odamlar ko'rishi mumkin",
-"O'chib ketadi",
-"Hech kim ko'rmaydi"
+"Faqat o'zim ko'raman",
+"Faqat bitta do'st ko'radi"
 ],
-0
+1
 ],
 [
 "Ijtimoiy tarmoqda vaqtni qanday o'tkazamiz?",
 [
 "Chegaralangan vaqt, foydali narsalar",
-"Tunda",
-"Kun bo'yi"
+"Dars paytida, yashirincha",
+"Uyqudan oldin, yarim tungacha o'tirib",
+"Xohlagancha, chegarasiz"
 ],
 0
 ],
@@ -1661,44 +1826,49 @@ KM.inf({
 "Notanish odam \"do'st\" bo'lishni so'rasa?",
 [
 "Kattalardan maslahat so'rayman",
-"Uyiga boraman",
-"Darhol qabul"
+"Manzilimni so'rasa aytaman",
+"Darhol do'stlikka qabul qilaman",
+"Rasmimni yuborib tanishaman"
 ],
 0
 ],
 [
 "YouTube nima?",
 [
-"Matn muharriri",
+"Matn yozish dasturi",
 "Video ijtimoiy tarmog'i",
-"Kalkulyator"
+"Kompyuter virusi",
+"Rasm chizish dasturi"
 ],
 1
 ],
 [
 "Ijtimoiy tarmoqda boshqalarga qanday munosabatda bo'lamiz?",
 [
+"E'tiborsiz, qo'pol",
 "Masxara bilan",
 "Hurmat bilan",
 "Haqorat bilan"
 ],
-1
+2
 ],
 [
 "Ijtimoiy tarmoqning foydasi?",
 [
+"Bepul kompyuter olish",
 "Aloqa, bilim, yangiliklar",
-"Faqat zarar",
-"Hech qanday"
+"Vaqt, uyqu, charchash",
+"Reklama va aldov"
 ],
-0
+1
 ],
 [
 "Ijtimoiy tarmoqdagi ko'p vaqt nimaga zarar?",
 [
 "Ko'z, uyqu va darslarga",
-"Faqat telefonga",
-"Hech narsaga"
+"Xotira va fleshkaga",
+"Internet tezligiga",
+"Faqat klaviaturaga"
 ],
 0
 ]
@@ -1715,9 +1885,10 @@ KM.inf({
 [
 "Raqamli izga misol?",
 [
-"Daftardagi rasm",
+"Daftarga chizgan rasm",
 "Internetga qo'ygan rasm",
-"Uydagi gul"
+"Kitobga qo'ygan xatcho'p",
+"Devorga ilgan surat"
 ],
 1
 ],
@@ -1725,16 +1896,18 @@ KM.inf({
 "Raqamli iz qancha saqlanadi?",
 [
 "1 daqiqa",
+"1 soat",
 "Uzoq vaqt",
 "Darhol yo'qoladi"
 ],
-1
+2
 ],
 [
 "Raqamli izni o'chirish osonmi?",
 [
 "O'zi o'chadi",
 "Yo'q, qiyin",
+"Ha, bir tugma bilan",
 "Ha, juda oson"
 ],
 1
@@ -1743,8 +1916,9 @@ KM.inf({
 "Qaysi biri raqamli iz?",
 [
 "Internetga joylangan rasm",
-"Daftarga chizilgan rasm",
-"Qumdagi iz"
+"Kitobga yozilgan ism",
+"Qorda qolgan oyoq izi",
+"Doskaga yozilgan misol"
 ],
 0
 ],
@@ -1753,43 +1927,48 @@ KM.inf({
 [
 "O'ylab ko'ramiz",
 "Hammaga yuboramiz",
-"Tez joylaymiz"
+"Tez joylaymiz",
+"Chop etamiz"
 ],
 0
 ],
 [
 "Yaxshi raqamli iz misoli?",
 [
-"Yomon izoh",
-"Haqoratli rasm",
+"Birovni masxara qilgan rasmingiz",
+"Yomon izohlaringiz",
+"Yolg'on xabar tarqatish",
 "Ijodiy ishingiz, yutuqlaringiz"
 ],
-2
+3
 ],
 [
 "Layk bosish ham iz qoldiradimi?",
 [
 "Yo'q",
 "Faqat kechqurun",
+"Faqat rasmda",
+"Ha"
+],
+3
+],
+[
+"Boshqaning rasmini ruxsatsiz joylash mumkinmi?",
+[
+"Chiroyli bo'lsa ha",
+"Do'st bo'lsa ha",
+"Yo'q",
 "Ha"
 ],
 2
 ],
 [
-"Boshqaning rasmini ruxsatsiz joylash mumkinmi?",
-[
-"Do'st bo'lsa ha",
-"Yo'q",
-"Ha"
-],
-1
-],
-[
 "Kelajakda raqamli izni kim ko'rishi mumkin?",
 [
-"Hech kim",
-"Faqat siz",
-"Maktab, ish beruvchi, boshqalar"
+"Faqat siz va do'stingiz",
+"Hech kim, u o'chib ketadi",
+"Maktab, ish beruvchi, boshqalar",
+"Faqat uydagi odamlar"
 ],
 2
 ],
@@ -1798,9 +1977,10 @@ KM.inf({
 [
 "Faqat telefonda",
 "Yo'q",
+"Faqat maktabda",
 "Ha"
 ],
-2
+3
 ]
 ]
 },
@@ -1817,6 +1997,7 @@ KM.inf({
 [
 "123456",
 "Qalam_2026!",
+"Aziza2017",
 "aziza"
 ],
 1
@@ -1826,6 +2007,7 @@ KM.inf({
 [
 "1",
 "8",
+"4",
 "2"
 ],
 1
@@ -1834,8 +2016,9 @@ KM.inf({
 "Kuchli parolda nima bo'ladi?",
 [
 "Harf, raqam va belgi",
-"Faqat 1111",
-"Faqat ism"
+"Tug'ilgan sana",
+"Faqat ism va familiya",
+"Faqat bir xil raqam"
 ],
 0
 ],
@@ -1843,8 +2026,9 @@ KM.inf({
 "Ikki bosqichli himoya nima?",
 [
 "Parol + qo'shimcha kod",
-"Parolsiz kirish",
-"Ikkita parolni bir xil qilish"
+"Parolni do'st bilan bo'lish",
+"Parolni ikki marta yozish",
+"Ikkita bir xil parol"
 ],
 0
 ],
@@ -1852,26 +2036,29 @@ KM.inf({
 "Parolni qachon almashtiramiz?",
 [
 "Hech qachon",
-"Har daqiqada",
+"Har safar kirganda",
+"Kompyuter eskirsa",
 "Kimdir bilib qolsa"
 ],
-2
+3
 ],
 [
 "Kompyuterni o'chirmay ketsak nima bo'lishi mumkin?",
 [
-"Hech narsa",
+"Kompyuter virusni o'chiradi",
 "Boshqa birov hisobga kiradi",
-"Kompyuter dam oladi"
+"Parolimiz kuchayib qoladi",
+"Internet tezroq ishlaydi"
 ],
 1
 ],
 [
 "Virus nima?",
 [
-"Foydali o'yin",
+"Himoya dasturi",
 "Zararli dastur",
-"Qurilma"
+"Eskirgan fayl",
+"Buzilgan qurilma"
 ],
 1
 ],
@@ -1879,28 +2066,31 @@ KM.inf({
 "Dasturni qayerdan yuklagan xavfsiz?",
 [
 "Rasmiy do'kon yoki saytdan",
-"Reklamadan",
-"Notanish havoladan"
+"Birinchi chiqqan saytdan",
+"Ekranda chiqqan reklamadan",
+"Do'st yuborgan havoladan"
 ],
 0
 ],
 [
 "Parolni eslab qolish usuli?",
 [
-"Hammaga aytish",
-"Partaga yozish",
+"O'z ismini parol qilib qo'yish",
+"Do'stiga aytib qo'yish",
+"Partaga yoki daftar ustiga yozish",
 "Esda qoladigan iborani o'zgartirish"
 ],
-2
+3
 ],
 [
 "\"Qush7!Daryo\" nechta belgidan iborat?",
 [
+"9 ta",
 "3 ta",
 "11 ta",
 "5 ta"
 ],
-1
+2
 ]
 ]
 },
@@ -1916,8 +2106,9 @@ KM.inf({
 "Kiberbulling nima?",
 [
 "Internetda haqorat qilish",
-"Kompyuter o'yini",
-"Dars"
+"Internetda o'yin o'ynash",
+"Internetda dars o'tish",
+"Internetda rasm izlash"
 ],
 0
 ],
@@ -1925,8 +2116,9 @@ KM.inf({
 "Kiberbullingga uchrasangiz kimga aytasiz?",
 [
 "Ota-ona yoki o'qituvchiga",
-"Hech kimga",
-"Bezoriga"
+"Hech kimga aytmayman",
+"Internetdagi notanishga",
+"Haqorat qilganning o'ziga"
 ],
 0
 ],
@@ -1934,6 +2126,7 @@ KM.inf({
 "Kiberbullingga javob qaytarish kerakmi?",
 [
 "Yo'q",
+"Ha, lekin kechroq",
 "Ha, hammaga",
 "Ha, qattiqroq"
 ],
@@ -1943,17 +2136,19 @@ KM.inf({
 "Dalil uchun nima qilish mumkin?",
 [
 "Skrinshot olish",
-"Telefonni sindirish",
-"Hammasini o'chirish"
+"Telefonni o'chirish",
+"Xabarlarni o'chirish",
+"Javob yozish"
 ],
 0
 ],
 [
 "Haqoratlovchini nima qilamiz?",
 [
-"Do'st qilamiz",
-"Javob yozamiz",
-"Bloklaymiz va kattalarga aytamiz"
+"Unga ham shunday javob yozamiz",
+"O'zimizni ayblab, jim yuramiz",
+"Bloklaymiz va kattalarga aytamiz",
+"Undan parolini so'raymiz"
 ],
 2
 ],
@@ -1961,8 +2156,9 @@ KM.inf({
 "Do'stingizni kimdir masxara qilyapti. Siz?",
 [
 "Qo'llab-quvvatlayman, kattalarga aytaman",
-"Men ham kulaman",
-"E'tibor bermayman"
+"Men ham qo'shilib kulaman, hazil deb",
+"Masxara qilganni o'zim ham haqorat qilaman",
+"Ko'rmaganga olaman, menga aloqasi yo'q"
 ],
 0
 ],
@@ -1970,35 +2166,39 @@ KM.inf({
 "Kimdir haqida yolg'on tarqatish — bu?",
 [
 "Hazil",
+"Raqamli iz",
 "Kiberbulling",
 "Yangilik"
 ],
-1
+2
 ],
 [
 "Kiberbulling qayerda bo'lishi mumkin?",
 [
-"Faqat maktabda",
-"Hech qayerda",
-"Chat, o'yin, ijtimoiy tarmoqlarda"
+"Faqat maktab hovlisida yuz ma-yuz",
+"Faqat qog'oz xatlarda",
+"Chat, o'yin, ijtimoiy tarmoqlarda",
+"Faqat telefon o'chiq bo'lsa"
 ],
 2
 ],
 [
 "Kiberbulling odamga qanday ta'sir qiladi?",
 [
-"Ta'sir qilmaydi",
+"Hech qanday ta'sir qilmaydi",
+"Aqlli va kuchli qiladi",
 "Xafa qiladi, qo'rqitadi",
-"Quvontiradi"
+"Kuldiradi, quvontiradi"
 ],
-1
+2
 ],
 [
 "Yaxshi onlayn odob nima?",
 [
 "Hurmat va mehribonlik",
-"Masxara",
-"So'kinish"
+"Tez va ko'p yozish",
+"Hazil va masxara",
+"Hammaga layk bosish"
 ],
 0
 ]
@@ -2015,54 +2215,60 @@ KM.inf({
 [
 "QR-kodni nima bilan o'qiymiz?",
 [
-"Qalam",
-"Quloq",
+"Kompyuter karnayi",
+"Printer tugmasi",
+"Telefon mikrofoni",
 "Telefon kamerasi"
 ],
-2
+3
 ],
 [
 "QR-kod ichida nima bo'lishi mumkin?",
 [
 "Pul",
+"Virusni o'chirish",
 "Ovqat",
 "Sayt manzili"
 ],
-2
+3
 ],
 [
 "QR-kod qanday shaklda?",
 [
+"Oval",
 "Doira",
 "Uchburchak",
 "Kvadrat"
 ],
-2
+3
 ],
 [
 "QR-kod qayerda ishlatiladi?",
 [
-"Faqat kitobda",
+"Klaviatura va sichqonchada",
+"Faqat maktab daftarlarida",
 "Menyu, chipta, to'lov, reklama",
-"Hech qayerda"
+"Yo'l belgisi, svetofor"
 ],
-1
+2
 ],
 [
 "Notanish QR-kodni skanerlash xavfsizmi?",
 [
-"Har doim xavfsiz",
+"Ha, har doim xavfsiz",
+"Ha, rangi qora bo'lsa",
 "Ehtiyot bo'lish kerak",
-"Hech qachon ishlamaydi"
+"Yo'q, u faqat rasm"
 ],
-1
+2
 ],
 [
 "Shtrix-kod va QR-kod farqi?",
 [
 "QR-kodga ko'proq ma'lumot sig'adi",
-"Farqi yo'q",
-"Shtrix-kod kattaroq"
+"Shtrix-kodni faqat telefon o'qiydi",
+"Shtrix-kodga ko'proq ma'lumot sig'adi",
+"QR-kod faqat chiziqlardan iborat"
 ],
 0
 ],
@@ -2071,6 +2277,7 @@ KM.inf({
 [
 "Antarktidada",
 "Yaponiyada",
+"Hindistonda",
 "Misrda"
 ],
 1
@@ -2080,6 +2287,7 @@ KM.inf({
 [
 "Kalkulyator",
 "Kamera",
+"Mikrofon",
 "Radio"
 ],
 1
@@ -2087,20 +2295,22 @@ KM.inf({
 [
 "Sertifikatdagi QR-kod nima uchun?",
 [
-"Bezak uchun",
+"Qog'oz yirtilmasligi uchun",
+"Chiroyli ko'rinishi uchun",
 "Haqiqiyligini tekshirish uchun",
-"O'yin uchun"
+"Egasining bahosini oshirish uchun"
 ],
-1
+2
 ],
 [
 "QR-kod ichiga parol yozsa bo'ladimi?",
 [
+"Ha, lekin 1 ta harf",
 "Ha, masalan Wi-Fi paroli",
-"Yo'q",
-"Faqat rasm"
+"Yo'q, faqat sayt manzili",
+"Yo'q, faqat rasm va rang"
 ],
-0
+1
 ]
 ]
 },
@@ -2115,92 +2325,102 @@ KM.inf({
 [
 "Virtual muzeyni qanday ko'ramiz?",
 [
-"Faqat borib",
-"Ko'rib bo'lmaydi",
+"Muzeyga borib",
+"Kitobdan o'qib",
+"Radio orqali",
 "Internet orqali"
 ],
-2
+3
 ],
 [
 "Virtual muzeyning foydasi?",
 [
-"Navbat kutish",
-"Pul to'lash",
+"Navbatda turish",
+"Chipta sotib olish",
+"Buyumni ushlab ko'rish",
 "Uydan turib ko'rish"
 ],
-2
+3
 ],
 [
 "Virtual muzeyga borish uchun nima kerak?",
 [
-"Chipta",
+"Mashina va yo'l",
+"Printer va qog'oz",
 "Internet va qurilma",
-"Samolyot"
+"Chipta va navbat"
 ],
-1
+2
 ],
 [
 "Virtual muzeyning foydasi?",
 [
-"Faqat pul",
-"Hech qanday",
+"Muzeydan buyum sotib olish",
+"Faqat chiptasi qimmat bo'lishi",
+"Eksponatlarni qo'lda ushlab ko'rish",
 "Uzoqdagi muzeyni uydan ko'rish"
 ],
-2
+3
 ],
 [
 "Luvr muzeyi qayerda?",
 [
 "Londonda",
 "Toshkentda",
+"Rimda",
 "Parijda"
 ],
-2
+3
 ],
 [
 "Virtual sayohatda eksponatni yaqinlashtirsa bo'ladimi?",
 [
-"Faqat qo'l bilan",
-"Yo'q",
-"Ha, kattalashtirib"
+"Yo'q, taqiqlangan",
+"Yo'q, uzoqdan ko'rinadi",
+"Ha, kattalashtirib",
+"Ha, uni ushlab ko'rib"
 ],
 2
 ],
 [
 "Virtual muzey qanday axborot beradi?",
 [
-"Faqat hid",
-"Faqat ta'm",
+"Issiqlik va sovuqlik",
+"Faqat hid va ta'm",
+"Faqat raqamlar va narxlar",
 "Rasm, matn, ba'zan ovoz"
 ],
-2
+3
 ],
 [
 "Haqiqiy muzeyning afzalligi?",
 [
+"Tunda ham ko'rish",
 "Narsalarni jonli ko'rish",
-"Hech qanday",
-"Uydan chiqmaslik"
+"Uydan chiqmay ko'rish",
+"Bepul va navbatsiz"
 ],
-0
+1
 ],
 [
 "Registon qaysi shaharda?",
 [
+"Toshkentda",
 "Xivada",
 "Samarqandda",
 "Buxoroda"
 ],
-1
+2
 ],
 [
 "3D-tur nima?",
 [
-"Kitob",
+"Muzey haqida matn o'qish",
+"Joyning bitta rasmini ko'rish",
 "Joyni har tomondan aylanib ko'rish",
-"Ovozli xabar"
+"Muzeyning ovozli tarixini eshitish"
 ],
-1
+2
 ]
 ]
 },
@@ -2215,72 +2435,80 @@ KM.inf({
 [
 "Kameradagi kulgili niqob — bu?",
 [
+"Shifrlash",
 "Qo'shimcha reallik",
-"Kod",
-"Printer"
+"Raqamli iz",
+"Virtual reallik"
 ],
-0
+1
 ],
 [
 "AR nima?",
 [
 "Haqiqiy dunyoga virtual narsa qo'shish",
-"Faqat ovoz",
-"Faqat rasm"
+"Haqiqiy narsani chizib olish",
+"Kamerasiz rasm ko'rish",
+"Butunlay virtual dunyoga kirish"
 ],
 0
 ],
 [
 "AR qanday qurilmada ishlaydi?",
 [
-"Faqat radioda",
+"Oddiy radio yoki karnayda",
+"Faqat qog'oz kitobda",
 "Telefon yoki planshet kamerasida",
-"Kalkulyatorda"
+"Faqat printer yoki skanerda"
 ],
-1
+2
 ],
 [
 "AR da haqiqiy dunyo ko'rinadimi?",
 [
-"Faqat qora ekran",
-"Yo'q",
+"Yo'q, kamera o'chiq bo'ladi",
+"Ha, lekin hech narsa qo'shilmaydi",
+"Yo'q, faqat virtual dunyo",
 "Ha, ustiga tasvir qo'shiladi"
 ],
-2
+3
 ],
 [
 "Do'konda mebelni xonaga \"qo'yib ko'rish\" — bu?",
 [
+"QR-kod",
 "Kodlash",
 "VR",
 "AR"
 ],
-2
+3
 ],
 [
 "AR ning foydasi?",
 [
 "O'qish va xarid qilishni qulay qiladi",
-"Ko'rishni yomonlashtiradi",
-"Foydasi yo'q"
+"Internetni tezlashtirib beradi",
+"Kompyuterni virusdan himoya qiladi",
+"Parollarni eslab qoladi"
 ],
 0
 ],
 [
 "AR da tasvir nimaga qo'shiladi?",
 [
-"Bo'sh qog'ozga",
-"Tushga",
+"To'liq virtual, yangi dunyoga",
+"Qog'ozga chop etilgan rasmga",
+"Klaviaturada yozilgan matnga",
 "Kamera ko'rayotgan haqiqiy dunyoga"
 ],
-2
+3
 ],
 [
 "AR so'zi qaysi tildan?",
 [
-"Fransuz",
+"Arab (Al-Ruya)",
 "Ingliz (Augmented Reality)",
-"O'zbek"
+"Fransuz (Art Royal)",
+"Yapon (Aoyama Robot)"
 ],
 1
 ],
@@ -2288,17 +2516,19 @@ KM.inf({
 "Darslikdagi rasmni telefon bilan \"jonlantirish\" — bu?",
 [
 "Shifrlash",
+"VR",
 "Printer",
 "AR"
 ],
-2
+3
 ],
 [
 "AR o'ynab yurganda nimaga e'tibor beramiz?",
 [
-"Hech narsaga",
+"Telefon rangiga",
 "Atrofdagi xavfga",
-"Faqat ekranga"
+"Faqat ekranga",
+"O'yindagi ballga"
 ],
 1
 ]
@@ -2315,36 +2545,40 @@ KM.inf({
 [
 "VR uchun nima kerak?",
 [
-"Printer",
+"Printer va qog'oz",
+"Kuchli fonar",
 "Maxsus ko'zoynak",
-"Klaviatura"
+"Oddiy quloqchin"
+],
+2
+],
+[
+"VR qayerda foydali?",
+[
+"Xat yuborishda",
+"Uchuvchilarni o'qitishda",
+"Matn yozishda",
+"Telefon zaryadlashda"
+],
+1
+],
+[
+"VR'da haqiqiy dunyo ko'rinadimi?",
+[
+"Yo'q, qora ekran",
+"Yo'q, faqat virtual dunyo",
+"Ha, kamera orqali",
+"Ha, to'liq ko'rinadi"
 ],
 1
 ],
 [
 "VR qayerda foydali?",
 [
-"Uchuvchilarni o'qitishda",
-"Ovqat pishirishda",
-"Uxlashda"
-],
-0
-],
-[
-"VR'da haqiqiy dunyo ko'rinadimi?",
-[
-"Yo'q, faqat virtual dunyo",
-"Yarmi",
-"Ha"
-],
-0
-],
-[
-"VR qayerda foydali?",
-[
-"Hech qayerda",
+"Uxlash, ovqatlanish, yugurish",
 "Ta'lim, tibbiyot, uchuvchilar mashqi",
-"Faqat uyquda"
+"Xat yuborish, parol qo'yish",
+"Matn yozish, chop etish, saqlash"
 ],
 1
 ],
@@ -2352,6 +2586,7 @@ KM.inf({
 "VR'dan qancha vaqt foydalanish tavsiya qilinadi?",
 [
 "Qisqa vaqt",
+"3–4 soat",
 "Tun bo'yi",
 "Kun bo'yi"
 ],
@@ -2360,36 +2595,40 @@ KM.inf({
 [
 "VR'da nega bo'sh xona kerak?",
 [
-"Chiroyli bo'lishi uchun",
-"Kerak emas",
-"Narsalarga urilib ketmaslik uchun"
+"Ko'zoynak tez zaryadlanishi uchun",
+"Ovoz yaxshi eshitilishi uchun",
+"Narsalarga urilib ketmaslik uchun",
+"Internet tez ishlashi uchun"
 ],
 2
 ],
 [
 "AR va VR farqi?",
 [
-"Farqi yo'q",
+"AR — butunlay virtual, VR — haqiqiyga qo'shadi",
 "AR — haqiqiyga qo'shadi, VR — butunlay virtual",
-"VR telefonsiz kamerada"
+"AR — ovoz uchun, VR — matn uchun",
+"Ikkalasi ham faqat kamera bilan ishlaydi"
 ],
 1
 ],
 [
 "VR'da boshi aylansa nima qilamiz?",
 [
-"Davom etamiz",
-"Tezlashtiramiz",
+"Tezroq harakat qilamiz, o'tib ketadi",
+"Ovozini balandlatamiz",
+"O'yinni oxirigacha tugatamiz",
 "Ko'zoynakni yechamiz, dam olamiz"
 ],
-2
+3
 ],
 [
 "VR ko'zoynagi nima ko'rsatadi?",
 [
-"Soat",
+"Oddiy yassi rasmni",
 "Uch o'lchamli virtual dunyo",
-"Gazeta"
+"Atrofdagi haqiqiy xonani",
+"Kitob sahifalarini"
 ],
 1
 ],
@@ -2397,8 +2636,9 @@ KM.inf({
 "Uchuvchilar VR'da nima qiladi?",
 [
 "Samolyot boshqarishni mashq qiladi",
-"O'ynaydi xolos",
-"Uxlaydi"
+"Haqiqiy samolyotda uchadi",
+"Samolyotni ta'mirlab, bo'yaydi",
+"Yo'lovchilarga chipta sotadi"
 ],
 0
 ]
@@ -2415,27 +2655,30 @@ KM.inf({
 [
 "Kuchli parol qaysi?",
 [
-"ali",
+"alisher",
+"kitobkitob",
 "Kitob_2026!",
-"1111"
+"11111111"
 ],
-1
+2
 ],
 [
 "AR va VR farqi?",
 [
-"Ikkalasi printer",
+"Ikkalasi ham butunlay virtual",
 "AR dunyoga qo'shadi, VR yangi dunyo yaratadi",
-"Farqi yo'q"
+"AR kompyuterda, VR kitobda",
+"AR yangi dunyo yaratadi, VR dunyoga qo'shadi"
 ],
 1
 ],
 [
 "Raqamli iz nima?",
 [
-"Oyoq izi",
+"Kompyuter ekranidagi chang",
 "Internetdagi izlarimiz",
-"Rasm"
+"Telefondagi barmoq izi",
+"Daftardagi yozuvlarimiz"
 ],
 1
 ],
@@ -2443,44 +2686,49 @@ KM.inf({
 "Kiberbullingda nima qilamiz?",
 [
 "Kattalarga aytamiz",
-"Javob qaytaramiz",
-"Jim yuramiz"
+"O'zimiz ham haqorat qilamiz",
+"Hammaga tarqatamiz",
+"Hech kimga aytmaymiz"
 ],
 0
 ],
 [
 "Notanish QR-kodni skanerlash xavfsizmi?",
 [
-"Har doim xavfsiz",
+"Ha, har doim xavfsiz",
+"Ha, rangi qora bo'lsa",
 "Ehtiyot bo'lish kerak",
-"Hech qachon ishlamaydi"
+"Yo'q, u faqat rasm"
 ],
-1
+2
 ],
 [
 "QR-kod ichiga parol yozsa bo'ladimi?",
 [
+"Ha, lekin 1 ta harf",
 "Ha, masalan Wi-Fi paroli",
-"Yo'q",
-"Faqat rasm"
+"Yo'q, faqat sayt manzili",
+"Yo'q, faqat rasm va rang"
 ],
-0
+1
 ],
 [
 "Do'konda mebelni xonaga \"qo'yib ko'rish\" — bu?",
 [
+"QR-kod",
 "Kodlash",
 "VR",
 "AR"
 ],
-2
+3
 ],
 [
 "Kiberbullingga uchrasangiz kimga aytasiz?",
 [
 "Ota-ona yoki o'qituvchiga",
-"Hech kimga",
-"Bezoriga"
+"Hech kimga aytmayman",
+"Internetdagi notanishga",
+"Haqorat qilganning o'ziga"
 ],
 0
 ],
@@ -2488,17 +2736,19 @@ KM.inf({
 "Do'stingizni kimdir masxara qilyapti. Siz?",
 [
 "Qo'llab-quvvatlayman, kattalarga aytaman",
-"Men ham kulaman",
-"E'tibor bermayman"
+"Men ham qo'shilib kulaman, hazil deb",
+"Masxara qilganni o'zim ham haqorat qilaman",
+"Ko'rmaganga olaman, menga aloqasi yo'q"
 ],
 0
 ],
 [
 "YouTube nima?",
 [
-"Matn muharriri",
+"Matn yozish dasturi",
 "Video ijtimoiy tarmog'i",
-"Kalkulyator"
+"Kompyuter virusi",
+"Rasm chizish dasturi"
 ],
 1
 ]
@@ -2516,53 +2766,59 @@ KM.inf({
 "Taqdimot qaysi dasturda tayyorlanadi?",
 [
 "Kalkulyator",
+"Brauzer",
 "PowerPoint",
 "Paint"
 ],
-1
+2
 ],
 [
 "Birinchi slaydda nima bo'ladi?",
 [
-"Hech narsa",
-"Xulosa",
+"Manbalar ro'yxati",
+"Xulosa va rahmat",
+"Faqat uzun matn",
 "Mavzu nomi va ism"
 ],
-2
+3
 ],
 [
 "Taqdimot nimalardan iborat?",
 [
 "Jadval xolos",
 "Qo'shiqlardan",
-"Slaydlardan"
+"Slaydlardan",
+"Papkalardan"
 ],
 2
 ],
 [
 "Oxirgi slaydda nima bo'ladi?",
 [
-"Hech narsa",
-"Sarlavha",
-"Xulosa yoki \"Rahmat\""
+"Birinchi savol",
+"Mavzu nomi va reja",
+"Xulosa yoki \"Rahmat\"",
+"Muallif manzili"
 ],
 2
 ],
 [
 "Slaydda qancha matn bo'lgani yaxshi?",
 [
-"Umuman matnsiz har doim",
-"Juda ko'p",
+"Bir sahifa to'la",
+"Umuman matnsiz",
+"Uzun va batafsil",
 "Kam va qisqa"
 ],
-2
+3
 ],
 [
 "Yangi slayd qo'shish qayerda?",
 [
-"Chop etish",
+"\"Saqlash\" tugmasi",
 "\"Yangi slayd\" tugmasi",
-"Saqlash"
+"\"Chop etish\" tugmasi",
+"\"Dizayn\" bo'limi"
 ],
 1
 ],
@@ -2571,7 +2827,8 @@ KM.inf({
 [
 "F5",
 "F1",
-"Esc"
+"Esc",
+"F12"
 ],
 0
 ],
@@ -2579,28 +2836,31 @@ KM.inf({
 "Taqdimotdan chiqish tugmasi?",
 [
 "Space",
+"Tab",
 "Enter",
 "Esc"
 ],
-2
+3
 ],
 [
 "Slaydga rasm qo'shish menyusi?",
 [
 "Qo'yish (Insert)",
-"Fayl",
-"Dizayn"
+"Ko'rinish (View)",
+"Dizayn (Design)",
+"Animatsiya (Animations)"
 ],
 0
 ],
 [
 "Taqdimot qachon kerak?",
 [
+"Fayllarni saqlashda",
 "Loyihani himoya qilishda",
-"Hech qachon",
-"Faqat o'yinda"
+"Sonlarni hisoblashda",
+"Rasm bo'yashda"
 ],
-0
+1
 ]
 ]
 },
@@ -2615,17 +2875,19 @@ KM.inf({
 [
 "Saytlarni saqlaydigan katta kompyuter?",
 [
+"Smartfon",
 "Server",
 "Kalkulyator",
 "Planshet"
 ],
-0
+1
 ],
 [
 "Word'da jadval qayerdan qo'shiladi?",
 [
-"Ko'rinish",
+"Home → Bold",
 "Insert → Table",
+"Insert → Picture",
 "Fayl → Chiqish"
 ],
 1
@@ -2635,70 +2897,78 @@ KM.inf({
 [
 "Superkompyuter",
 "Planshet",
-"Kalkulyator"
+"Kalkulyator",
+"Smartfon"
 ],
 0
 ],
 [
 "Jadval nimalardan iborat?",
 [
-"Slaydlardan",
-"Faqat rasmlardan",
+"Slayd va fonlardan",
+"Rasm va shakllardan",
+"Papka va fayllardan",
 "Qator va ustunlardan"
 ],
-2
+3
 ],
 [
 "Noutbukning afzalligi?",
 [
 "Ko'chma, batareyada ishlaydi",
-"Juda katta",
-"Ekransiz"
+"Ekrani va tugmasi yo'q",
+"Juda kuchli va katta, og'ir",
+"Doim tokka ulangan"
 ],
 0
 ],
 [
 "Smartfon nimaga ega?",
 [
-"Faqat tugmalar",
-"Faqat radio",
+"Tizim bloki va monitor",
+"Katta ekran, sichqoncha, printer",
+"Faqat tugma va kichik radio",
 "Sensorli ekran, kamera, internet"
 ],
-2
+3
 ],
 [
 "Server nima qiladi?",
 [
-"O'yin o'ynaydi",
-"Uxlaydi",
-"Saytlar va ma'lumotlarni saqlaydi, uzatadi"
+"Rasmlarni chizadi, bo'yaydi va qog'ozga chiqaradi",
+"Ovozni kuchaytirib beradi",
+"Saytlar va ma'lumotlarni saqlaydi, uzatadi",
+"Hujjatlarni chop etadi"
 ],
 2
 ],
 [
 "Jadval katakchasi nima?",
 [
-"Fayl",
+"Ikki jadval orasidagi joy",
+"Jadvalning eng yuqori qatori",
 "Qator va ustun kesishgan joy",
-"Slayd"
+"Jadvalning nomi va raqami"
 ],
-1
+2
 ],
 [
 "Eng ko'p tarqalgan shaxsiy kompyuter turi?",
 [
+"Noutbuk",
 "Superkompyuter",
 "Server",
 "Smartfon"
 ],
-2
+3
 ],
 [
 "Planshet qanday boshqariladi?",
 [
 "Barmoq bilan sensorli ekranda",
-"Ovoz bilan xolos",
-"Faqat sichqoncha bilan"
+"Oyoq pedali bilan",
+"Pult bilan uzoqdan turib",
+"Sichqoncha bilan stol ustida"
 ],
 0
 ]
@@ -2715,15 +2985,7 @@ KM.inf({
 [
 "Mikrofon qanday qurilma?",
 [
-"Kiritish",
-"Chiqarish",
-"Hech qaysi"
-],
-0
-],
-[
-"Printer qanday qurilma?",
-[
+"Saqlash",
 "Kiritish",
 "Chiqarish",
 "Hech qaysi"
@@ -2731,10 +2993,21 @@ KM.inf({
 1
 ],
 [
+"Printer qanday qurilma?",
+[
+"Kiritish",
+"Saqlash",
+"Chiqarish",
+"Hech qaysi"
+],
+2
+],
+[
 "Skaner qanday qurilma?",
 [
 "Chiqarish",
 "Kiritish",
+"Uzatish",
 "Saqlash"
 ],
 1
@@ -2744,6 +3017,7 @@ KM.inf({
 [
 "Chiqarish",
 "Kiritish",
+"Uzatish",
 "Saqlash"
 ],
 0
@@ -2753,6 +3027,7 @@ KM.inf({
 [
 "Kiritish",
 "Kabel",
+"Saqlash",
 "Chiqarish"
 ],
 0
@@ -2761,46 +3036,51 @@ KM.inf({
 "Proyektor qanday qurilma?",
 [
 "Saqlash",
+"Kabel",
 "Chiqarish",
 "Kiritish"
 ],
-1
+2
 ],
 [
 "Qog'ozdagi rasmni kompyuterga kiritish uchun nima kerak?",
 [
 "Monitor",
+"Printer",
 "Karnay",
 "Skaner"
 ],
-2
+3
 ],
 [
 "Sensorli ekran qanday qurilma?",
 [
-"Faqat kiritish",
+"Faqat chiqarish qurilmasi",
+"Faqat saqlash qurilmasi",
 "Ham kiritish, ham chiqarish",
-"Faqat chiqarish"
+"Na kiritish, na chiqarish"
 ],
-1
+2
 ],
 [
 "Ovozni yozib olish uchun nima kerak?",
 [
+"Karnay",
 "Printer",
 "Mikrofon",
 "Monitor"
 ],
-1
+2
 ],
 [
 "Quloqchin qanday qurilma?",
 [
+"Uzatish",
 "Kiritish",
 "Chiqarish",
 "Saqlash"
 ],
-1
+2
 ]
 ]
 },
@@ -2816,6 +3096,7 @@ KM.inf({
 "Kompyuterni boshqaradigan dastur?",
 [
 "Operatsion tizim",
+"Matn muharriri",
 "Kalkulyator",
 "Paint"
 ],
@@ -2826,7 +3107,8 @@ KM.inf({
 [
 "Paint",
 "Word",
-"Brauzer"
+"Brauzer",
+"PowerPoint"
 ],
 2
 ],
@@ -2834,8 +3116,9 @@ KM.inf({
 "Telefon operatsion tizimi?",
 [
 "Android yoki iOS",
-"Paint",
-"Word"
+"Google yoki Yandex",
+"Chrome yoki Opera",
+"Paint yoki Word"
 ],
 0
 ],
@@ -2844,63 +3127,70 @@ KM.inf({
 [
 "Chrome",
 "Excel",
-"Kalkulyator"
+"Kalkulyator",
+"Windows"
 ],
 0
 ],
 [
 "Word qanday dastur?",
 [
-"Brauzer",
+"Internet (brauzer) dasturi",
+"Himoya (virus) dasturi",
 "Amaliy (matn) dastur",
-"Operatsion tizim"
+"Tizim (boshqaruv) dasturi"
 ],
-1
+2
 ],
 [
 "Operatsion tizimsiz kompyuter ishlaydimi?",
 [
 "Yo'q, ishlay olmaydi",
-"Tezroq ishlaydi",
-"Ha"
+"Ha, faqat tezroq",
+"Ha, lekin ovozsiz",
+"Ha, bemalol ishlaydi"
 ],
 0
 ],
 [
 "Dastur nima?",
 [
-"Qurilma",
-"Kabel",
+"Kompyuterning ichki qismlari to'plami",
+"Kompyuterga ulanadigan simlar",
+"Ekranda ko'ringan rasmlar",
 "Kompyuter bajaradigan buyruqlar to'plami"
 ],
-2
+3
 ],
 [
 "Dasturni kim yozadi?",
 [
+"Foydalanuvchi",
 "Monitor",
 "Printer",
 "Dasturchi"
 ],
-2
+3
 ],
 [
 "Antivirus qanday dastur?",
 [
 "Brauzer",
 "O'yin",
+"Matn dasturi",
 "Himoya dasturi"
 ],
-2
+3
 ],
 [
 "Yangi dastur o'rnatishni kim bilan qilamiz?",
 [
-"O'zimiz istagancha",
-"Notanish sayt orqali",
+"Reklamadagi havola bilan",
+"Do'stimizning maslahati bilan",
+"O'zimiz, hech kimga aytmay",
 "Kattalar ruxsati bilan"
 ],
-2
+3
 ]
 ]
 },
@@ -2916,44 +3206,49 @@ KM.inf({
 "Qadamni sanaydigan qurilma?",
 [
 "Oddiy qalam",
+"Devor soati",
 "Kitob",
 "Aqlli soat"
 ],
-2
+3
 ],
 [
 "Aqlli qurilma ichida nima bor?",
 [
-"Suv",
+"Faqat batareya va chiroq",
 "Kichik kompyuter va sezgichlar",
-"Hech narsa"
+"Katta monitor va klaviatura",
+"Printer va qog'oz"
 ],
 1
 ],
 [
 "Aqlli soat nima qila oladi?",
 [
-"Uy quradi",
+"Faqat vaqtni ko'rsatadi, xolos",
+"Rasmni chop etadi, skanerlaydi",
 "Qadam, yurak urishi, vaqtni ko'rsatadi",
-"Ovqat pishiradi"
+"Uyni tozalaydi, kir yuvadi, ovqat pishiradi"
 ],
-1
+2
 ],
 [
 "Sensor nima?",
 [
+"Tok beruvchi batareya",
 "Atrofni sezuvchi qism",
-"Klaviatura tugmasi",
-"Kabel"
+"Dastur yozuvchi odam",
+"Ekranni yorituvchi chiroq"
 ],
-0
+1
 ],
 [
 "Harakatni sezib yonadigan chiroq — bu?",
 [
 "Oddiy sham",
 "Aqlli chiroq",
-"Printer"
+"Printer",
+"Oddiy fonar"
 ],
 1
 ],
@@ -2961,6 +3256,7 @@ KM.inf({
 "Aqlli dinamikka qanday buyruq beriladi?",
 [
 "Ovoz bilan",
+"Sichqoncha bilan",
 "Qalam bilan",
 "Qog'oz bilan"
 ],
@@ -2970,35 +3266,39 @@ KM.inf({
 "\"Aqlli uy\" nima?",
 [
 "Qurilmalari internet orqali boshqariladigan uy",
-"Kitobli uy",
-"Katta uy"
+"Ichida juda ko'p kitob va kompyuteri bor katta uy",
+"Robotlar yasaydigan zavod binosi",
+"Hamma eshiklari qulflangan uy"
 ],
 0
 ],
 [
 "Harorat sensori nimani o'lchaydi?",
 [
-"Rangni",
+"Yurilgan qadamlarni",
+"Yorug'lik va qorong'ilikni",
 "Issiqlik va sovuqlikni",
-"Ovozni"
+"Ovozning balandligini"
 ],
-1
+2
 ],
 [
 "Avtomatik ochiladigan eshik nima bilan ishlaydi?",
 [
 "Harakat sensori bilan",
-"Qo'l bilan",
-"Kalit bilan xolos"
+"Odam qo'li bilan itarib",
+"Harorat sensori bilan",
+"Oddiy kalit va qulf bilan"
 ],
 0
 ],
 [
 "Aqlli qurilmalarda ham parol kerakmi?",
 [
-"Yo'q",
+"Yo'q, ular o'zi himoyalangan",
 "Ha, xavfsizlik uchun",
-"Faqat soatda"
+"Yo'q, ular internetsiz",
+"Ha, tezroq ishlashi uchun"
 ],
 1
 ]
@@ -3017,7 +3317,8 @@ KM.inf({
 [
 "Dastur",
 "Rang",
-"Shamol"
+"Shamol",
+"Batareya"
 ],
 0
 ],
@@ -3025,8 +3326,9 @@ KM.inf({
 "Robot nimani sezgichlar bilan qiladi?",
 [
 "Ko'radi va eshitadi",
-"Uxlaydi",
-"Ovqatlanadi"
+"Tokni saqlab turadi",
+"Gapiradi va kuladi",
+"Buyruqlarni yozadi"
 ],
 0
 ],
@@ -3034,17 +3336,19 @@ KM.inf({
 "Marsni o'rganayotgan robot nima deyiladi?",
 [
 "Rover (marsoxod)",
-"Printer",
-"Changyutgich"
+"Yo'ldosh (sputnik)",
+"Robot-changyutgich",
+"Dron (uchuvchi robot)"
 ],
 0
 ],
 [
 "Robot qanday ishlaydi?",
 [
-"O'z-o'zidan sehrli",
-"Hech qanday",
-"Dastur bo'yicha"
+"O'z xohishi bo'yicha",
+"Ob-havoga qarab",
+"Dastur bo'yicha",
+"Hech qanday buyruqsiz"
 ],
 2
 ],
@@ -3052,8 +3356,9 @@ KM.inf({
 "Zavodda robotlar nima qiladi?",
 [
 "Mashina yig'adi, payvandlaydi",
-"Uxlaydi",
-"Dars beradi"
+"Ishchilarga maosh beradi",
+"Mashina haydab, yo'lovchi tashiydi",
+"Yangi mashinani o'ylab topadi"
 ],
 0
 ],
@@ -3061,44 +3366,49 @@ KM.inf({
 "Robot to'siqni qanday sezadi?",
 [
 "Sensor orqali",
-"Ko'zi bilan",
-"Quloqlari bilan"
+"Dasturchi aytib turadi",
+"Batareya orqali",
+"Hidlab biladi"
 ],
 0
 ],
 [
 "Robotni kim dasturlaydi?",
 [
-"Hech kim",
-"Robotning o'zi",
+"Robotning o'zi, mustaqil",
+"Zavod ishchisi (yuk tashuvchi)",
+"Do'kon sotuvchisi",
 "Dasturchi (muhandis)"
 ],
-2
+3
 ],
 [
 "Robot-changyutgich to'siqqa urilsa nima qiladi?",
 [
-"To'xtab qoladi abadiy",
+"O'chib, boshqa yoqilmaydi",
 "Burilib boshqa yo'ldan ketadi",
-"Portlaydi"
+"Dasturchini chaqiradi",
+"To'siqni surib, yo'lidan ketaveradi"
 ],
 1
 ],
 [
 "Robotlar qanday ishlarda yordam beradi?",
 [
-"Hech qanday",
+"Faqat uy vazifasida",
 "Og'ir va xavfli ishlarda",
-"Faqat o'yinda"
+"Faqat ertak aytishda",
+"Kulgili va oson ishlarda"
 ],
 1
 ],
 [
 "\"Robot\" so'zi qaysi tildan kelgan?",
 [
-"O'zbek",
-"Arab",
-"Chex tilidan (\"ish\" ma'nosida)"
+"Ingliz tilidan (\"mashina\" ma'nosida)",
+"Yapon tilidan (\"temir\" ma'nosida)",
+"Chex tilidan (\"ish\" ma'nosida)",
+"Lotin tilidan (\"odam\" ma'nosida)"
 ],
 2
 ]
@@ -3117,6 +3427,7 @@ KM.inf({
 [
 "Faqat daftar",
 "Internet",
+"Printer",
 "Faqat qalam"
 ],
 1
@@ -3124,81 +3435,90 @@ KM.inf({
 [
 "Onlayn ta'limning foydasi?",
 [
-"Hech qanday",
-"Internet kerak",
+"Kitob kerak emas",
+"Ko'z tez charchaydi",
+"Internet va qurilma kerak",
 "Darsni qayta ko'rish mumkin"
 ],
-2
+3
 ],
 [
 "Onlayn ta'lim uchun nima kerak?",
 [
+"Fleshka va disk",
 "Qurilma va internet",
-"Faqat qalam",
-"Faqat qog'oz"
+"Printer va qog'oz",
+"Doska va bo'r"
 ],
-0
+1
 ],
 [
 "Onlayn darsda kamera va mikrofon nima uchun?",
 [
-"Kerak emas",
+"Darsni chop etish uchun",
 "O'qituvchi bilan muloqot uchun",
-"Bezak uchun"
+"Batareyani tejash uchun",
+"Internet tezroq ishlashi uchun"
 ],
 1
 ],
 [
 "Onlayn ta'limning afzalligi?",
 [
-"Faqat o'yin",
+"Internetsiz o'qish",
+"O'qituvchisiz o'yin",
 "Istalgan joydan o'qish",
-"Hech qanday"
-],
-1
-],
-[
-"Onlayn testni kim yechishi kerak?",
-[
-"Ota-onasi",
-"O'quvchining o'zi",
-"Do'sti"
-],
-1
-],
-[
-"Elektron kitobni nima bilan o'qiymiz?",
-[
-"Radio",
-"Faqat qog'oz",
-"Kompyuter, planshet, telefon"
+"Ko'p ekranga qarash"
 ],
 2
 ],
 [
+"Onlayn testni kim yechishi kerak?",
+[
+"Sinfdoshlar birga",
+"Ota-onasi",
+"O'quvchining o'zi",
+"Do'sti"
+],
+2
+],
+[
+"Elektron kitobni nima bilan o'qiymiz?",
+[
+"Mikrofon, kamera, sichqoncha",
+"Kalkulyator, soat, radio",
+"Printer, skaner, karnay",
+"Kompyuter, planshet, telefon"
+],
+3
+],
+[
 "Onlayn darsda o'zini qanday tutish kerak?",
 [
-"Boshqa ish qilib",
+"Boshqa oynada o'yin o'ynab",
 "Diqqat bilan, odob bilan",
-"Uxlab"
+"Musiqa eshitib, yozishib",
+"Kamerani o'chirib, yotib"
 ],
 1
 ],
 [
 "Video darsni to'xtatib takrorlash mumkinmi?",
 [
+"Ustoz ruxsati bilan",
 "Faqat bir marta",
 "Ha",
 "Yo'q"
 ],
-1
+2
 ],
 [
 "Uzoq vaqt ekran oldida o'tirganda nima qilamiz?",
 [
-"Ko'zni yummaymiz",
+"Yorug'likni o'chiramiz",
 "Tanaffus qilamiz",
-"Davom etamiz"
+"Boshqa o'yin ochamiz",
+"Ekranga yaqinroq boramiz"
 ],
 1
 ]
@@ -3216,6 +3536,7 @@ KM.inf({
 "Kamera qanday qurilma?",
 [
 "Kiritish",
+"Tarmoq",
 "Dastur",
 "Chiqarish"
 ],
@@ -3226,6 +3547,7 @@ KM.inf({
 [
 "Printer",
 "Operatsion tizim",
+"Ijtimoiy tarmoq",
 "Rasm"
 ],
 1
@@ -3234,8 +3556,9 @@ KM.inf({
 "Robot changyutgich — bu?",
 [
 "Aqlli texnologiya",
-"O'yinchoq mashina",
-"Kitob"
+"Oddiy asbob",
+"Ijtimoiy tarmoq",
+"Dasturlash tili"
 ],
 0
 ],
@@ -3243,6 +3566,7 @@ KM.inf({
 "Monitor qanday qurilma?",
 [
 "Chiqarish",
+"Saqlash",
 "Kiritish",
 "Dastur"
 ],
@@ -3252,17 +3576,19 @@ KM.inf({
 "Taqdimotdan chiqish tugmasi?",
 [
 "Space",
+"Tab",
 "Enter",
 "Esc"
 ],
-2
+3
 ],
 [
 "Robotga nima ishlash yo'lini ko'rsatadi?",
 [
 "Dastur",
 "Rang",
-"Shamol"
+"Shamol",
+"Batareya"
 ],
 0
 ],
@@ -3270,8 +3596,9 @@ KM.inf({
 "Telefon operatsion tizimi?",
 [
 "Android yoki iOS",
-"Paint",
-"Word"
+"Google yoki Yandex",
+"Chrome yoki Opera",
+"Paint yoki Word"
 ],
 0
 ],
@@ -3279,28 +3606,31 @@ KM.inf({
 "Kiberbullingda nima qilamiz?",
 [
 "Kattalarga aytamiz",
-"Javob qaytaramiz",
-"Jim yuramiz"
+"O'zimiz ham haqorat qilamiz",
+"Hammaga tarqatamiz",
+"Hech kimga aytmaymiz"
 ],
 0
 ],
 [
 "Yangi slayd qo'shish qayerda?",
 [
-"Chop etish",
+"\"Saqlash\" tugmasi",
 "\"Yangi slayd\" tugmasi",
-"Saqlash"
+"\"Chop etish\" tugmasi",
+"\"Dizayn\" bo'limi"
 ],
 1
 ],
 [
 "Onlayn ta'limning afzalligi?",
 [
-"Faqat o'yin",
+"Internetsiz o'qish",
+"O'qituvchisiz o'yin",
 "Istalgan joydan o'qish",
-"Hech qanday"
+"Ko'p ekranga qarash"
 ],
-1
+2
 ]
 ]
 },
@@ -3317,7 +3647,8 @@ KM.inf({
 [
 "Telefon kamerasi",
 "Printer",
-"Klaviatura"
+"Karnay",
+"Klaviatura tugmasi"
 ],
 0
 ],
@@ -3325,6 +3656,7 @@ KM.inf({
 "Qaysi biri kiritish qurilmasi?",
 [
 "Skaner",
+"Printer",
 "Monitor",
 "Karnay"
 ],
@@ -3333,26 +3665,29 @@ KM.inf({
 [
 "Shifrlash nima uchun kerak?",
 [
-"Bo'yash uchun",
-"O'chirish uchun",
-"Axborotni yashirish uchun"
+"Axborotni ko'paytirish uchun",
+"Axborotni chop etish uchun",
+"Axborotni yashirish uchun",
+"Axborotni bezash uchun"
 ],
 2
 ],
 [
 "Kuchli parolda nima bo'ladi?",
 [
-"Faqat 1111",
-"Faqat ism",
+"Faqat bir xil raqam",
+"Faqat kichik harflar",
+"Ism va tug'ilgan yil",
 "Harf, raqam va belgilar"
 ],
-2
+3
 ],
 [
 "Skaner qanday qurilma?",
 [
 "Chiqarish",
 "Kiritish",
+"Uzatish",
 "Saqlash"
 ],
 1
@@ -3360,47 +3695,52 @@ KM.inf({
 [
 "Slaydda qancha matn bo'lgani yaxshi?",
 [
-"Umuman matnsiz har doim",
-"Juda ko'p",
+"Bir sahifa to'la",
+"Umuman matnsiz",
+"Uzun va batafsil",
 "Kam va qisqa"
 ],
-2
+3
 ],
 [
 "Elektron kitobni nima bilan o'qiymiz?",
 [
-"Radio",
-"Faqat qog'oz",
+"Mikrofon, kamera, sichqoncha",
+"Kalkulyator, soat, radio",
+"Printer, skaner, karnay",
 "Kompyuter, planshet, telefon"
 ],
-2
+3
 ],
 [
 "Harorat sensori nimani o'lchaydi?",
 [
-"Rangni",
+"Yurilgan qadamlarni",
+"Yorug'lik va qorong'ilikni",
 "Issiqlik va sovuqlikni",
-"Ovozni"
+"Ovozning balandligini"
 ],
-1
+2
 ],
 [
 "Printer qanday qurilma?",
 [
 "Kiritish",
+"Saqlash",
 "Chiqarish",
 "Hech qaysi"
 ],
-1
+2
 ],
 [
 "Birinchi slaydda nima bo'ladi?",
 [
-"Hech narsa",
-"Xulosa",
+"Manbalar ro'yxati",
+"Xulosa va rahmat",
+"Faqat uzun matn",
 "Mavzu nomi va ism"
 ],
-2
+3
 ]
 ]
 }

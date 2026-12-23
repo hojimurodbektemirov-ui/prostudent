@@ -1,323 +1,323 @@
 # 35
 **Asosiy tushunchalar:** **dastur** — kompyuter bajaradigan buyruqlar ketma-ketligi; **dasturlash tili** (Scratch, Python, JavaScript); **sintaksis** — tilning yozish qoidalari; **hodisa** — dasturni ishga tushiruvchi narsa (bosish, tugma); **xato (bug)**.
 **Bilasizmi?** Birinchi dasturchi ayol — Ada Lavleys (XIX asr) hisoblanadi.
-? Birinchi dasturchi deb kim hisoblanadi? | Ada Lavleys | Albert Eynshteyn | Isaak Nyuton
-? Sintaksis nima? | Tilning yozish qoidalari | Dastur natijasi | Kompyuter qismi
-? Hodisaga misol? | Tugma bosilishi | O'zgaruvchi | Rang
-? Vizual (blokli) dasturlash tili? | Scratch | Python | C++
-? Matnli dasturlash tili? | Python | Scratch | Paint
-? Dastur nima? | Kompyuter tilida yozilgan algoritm | Monitor | Fayl turi
-? Kompilyator/interpretator nima qiladi? | Dasturni kompyuter tushunadigan ko'rinishga o'tkazadi | Rasm chizadi | Internet ulaydi
-? Dasturlashning asosiy tuzilmalari? | Ketma-ketlik, shart, sikl | Rang, shrift, o'lcham | Fayl, papka
+? Birinchi dasturchi deb kim hisoblanadi? | Ada Lavleys | Albert Eynshteyn | Isaak Nyuton | Bill Geyts
+? Sintaksis nima? | Tilning yozish qoidalari | Dasturni ishga tushirish usuli | Dasturda chiqqan natija | Dastur yozadigan muharrir
+? Hodisaga misol? | Tugma bosilishi | Son qiymati | Sprayt nomi | Fon rasmi
+? Vizual (blokli) dasturlash tili? | Scratch | Python | C++ | JavaScript
+? Matnli dasturlash tili? | Python | Scratch | Paint | Blockly
+? Dastur nima? | Kompyuter tilida yozilgan algoritm | Kompyuter ichidagi elektron qurilma | Fayllar saqlanadigan papka nomi | Kompyuter yordamida chizilgan rasm
+? Kompilyator/interpretator nima qiladi? | Dasturni kompyuter tushunadigan ko'rinishga o'tkazadi | Dasturdagi barcha mantiqiy xatolarni o'zi topib tuzatib beradi | Dasturni internetga avtomatik joylaydi | Dastur uchun chiroyli oyna va tugmalar chizadi
+? Dasturlashning asosiy tuzilmalari? | Ketma-ketlik, shart, sikl | Rang, shrift, o'lcham, fon | Kiritish, saqlash, chop etish | Fayl, papka, disk, bulut
 
 # 36
 **Hodisa bloklari:** "Bayroq bosilganda", "... tugmasi bosilganda", "Sprayt bosilganda", "Fon ... ga almashganda", "Xabar olganda".
 **Xabarlar (broadcast)** — spritlar bir-biriga signal yuboradi: "Xabar yubor: O'yin boshlandi".
-? Spritlar bir-biriga signal yuborishi? | Xabar (broadcast) | O'zgaruvchi | Kostyum
-? Xabar olganda ishlaydigan blok qaysi bo'limda? | Hodisalar | Harakat | Ovoz
-? "Probel tugmasi bosilganda" qanday blok? | Hodisa | Harakat | Operator
-? Qahramonni o'ng strelka bilan yurgizish? | "o'ng strelka bosilganda → x ni 10 ga o'zgartir" | "bayroq → yashir" | "kut"
-? Bir hodisaga bir nechta skript bo'lishi mumkinmi? | Ha, ular parallel ishlaydi | Yo'q | Faqat ikkita
-? "Xabar yubor va kut" nima qiladi? | Qabul qiluvchilar tugaguncha kutadi | Darhol davom etadi | O'chiradi
-? Sahnada ham hodisa bloklari bormi? | Ha | Yo'q | Faqat bayroq
-? Sichqoncha sprytga tegganini tekshirish? | "sichqoncha ko'rsatkichiga tegyaptimi?" | "bayroq" | "kostyum"
+? Spritlar bir-biriga signal yuborishi? | Xabar (broadcast) | Sikl (forever) | O'zgaruvchi (variable) | Kostyum (costume)
+? Xabar olganda ishlaydigan blok qaysi bo'limda? | Hodisalar | Harakat | Ovoz | Sensorlar
+? "Probel tugmasi bosilganda" qanday blok? | Hodisa | Harakat | Operator | Sensor
+? Qahramonni o'ng strelka bilan yurgizish? | "o'ng strelka bosilganda → x ni 10 ga o'zgartir" | "bayroq bosilganda → y ni 10 ga o'zgartir va yashir" | "o'ng strelka bosilganda → y ni −10 ga o'zgartir" | "chap strelka bosilganda → x ni 10 ga o'zgartir"
+? Bir hodisaga bir nechta skript bo'lishi mumkinmi? | Ha, ular parallel ishlaydi | Yo'q, faqat bittasi ishlaydi | Ha, lekin faqat ikkitasi | Yo'q, dastur xato beradi
+? "Xabar yubor va kut" nima qiladi? | Qabul qiluvchilar tugaguncha kutadi | Xabar yubormasdan 1 soniya kutadi | Xabarni yuborib, darhol davom etadi | Barcha skriptlarni to'xtatib qo'yadi
+? Sahnada ham hodisa bloklari bormi? | Ha | Yo'q | Faqat bayroq | Faqat "xabar" bloki
+? Sichqoncha sprytga tegganini tekshirish? | "sichqoncha ko'rsatkichiga tegyaptimi?" | "sichqoncha bosilganda x ni o'zgartirsinmi?" | "sichqoncha ko'rsatkichi tomonga qara" | "chetga tegyaptimi?"
 
 # 37
 **O'zgaruvchi:** "Barcha spritlar uchun" (global) yoki "Faqat shu sprayt uchun" (lokal). **Ro'yxat (list)** — bir nechta qiymatlar to'plami (ismlar, natijalar).
 **Bloklar:** "... ni ... ga tenglashtir", "... ni ... ga o'zgartir", "o'zgaruvchini ko'rsat/yashir".
-? Bir nechta qiymatni saqlash uchun? | Ro'yxat (list) | Bitta o'zgaruvchi | Kostyum
-? Faqat bitta spraytga tegishli o'zgaruvchi? | Lokal ("Faqat shu sprayt uchun") | Global | Ro'yxat
-? Ball=10, "Ballni −3 ga o'zgartir" → ? | 7 | 13 | −3
-? O'zgaruvchini sahnada yashirish? | "o'zgaruvchini yashir" | O'chirish | Imkoni yo'q
-? Ro'yxatga element qo'shish bloki? | "... ni ro'yxatga qo'sh" | "tenglashtir" | "yashir"
-? O'zgaruvchi qiymati qayerda ko'rinadi? | Sahnadagi hisoblagichda | Kostyumda | Ko'rinmaydi
-? Taymer qiymatini o'zgaruvchiga yozish? | "Vaqtni taymer ga tenglashtir" | Imkoni yo'q | Kostyum
-? O'zgaruvchi nomini o'zgartirish? | O'ng tugma → Nomini o'zgartirish | Imkoni yo'q | Qayta yaratish xolos
+? Bir nechta qiymatni saqlash uchun? | Ro'yxat (list) | Sprayt (sprite) | Shart (if) | Kostyum (costume)
+? Faqat bitta spraytga tegishli o'zgaruvchi? | Lokal ("Faqat shu sprayt uchun") | Global ("Barcha spraytlar uchun") | Ro'yxat ("Yangi ro'yxat yaratish") | Bulutli ("Serverda saqlash")
+? Ball=10, "Ballni −3 ga o'zgartir" → ? | 7 | 13 | −3 | 30
+? O'zgaruvchini sahnada yashirish? | "o'zgaruvchini yashir" | "o'zgaruvchini ko'rsat" | "o'zgaruvchini 0 ga tenglashtir" | "spraytni yashir"
+? Ro'yxatga element qo'shish bloki? | "... ni ro'yxatga qo'sh" | "... ni ro'yxatdan o'chir" | "... ning ro'yxatdagi tartibi" | "ro'yxat uzunligi"
+? O'zgaruvchi qiymati qayerda ko'rinadi? | Sahnadagi hisoblagichda | Kostyum muharririda | Bloklar palitrasi nomida | Fon rasmining ichida
+? Taymer qiymatini o'zgaruvchiga yozish? | "Vaqtni taymer ga tenglashtir" | "Vaqtni 1 ga o'zgartir" | "Taymerni nolga tushir" | "Taymer soniya kut"
+? O'zgaruvchi nomini o'zgartirish? | O'ng tugma → Nomini o'zgartirish | Ikki marta bosish → Qiymatini 0 qilish | O'ng tugma → O'zgaruvchini o'chirish | Uni faqat qaytadan yaratish mumkin
 
 # 38
 **"Bos-ball" o'yini:** sprayt bosilganda — Ball +1, tasodifiy joyga ko'chish ("tasodifiy joyga bor"); 30 soniya taymer; vaqt tugaganda "O'yin tugadi! Ball: ..." deyish.
-? Spraytni tasodifiy joyga ko'chirish bloki? | "tasodifiy joyga bor" | "x:0 y:0 ga bor" | "yashir"
-? Taymerni boshidan boshlash? | "taymerni nolga tushir" | "kut" | "to'xtat"
-? "taymer > 30" bo'lganda nima qilinadi? | O'yin tugaydi | Ball oshadi | Hech narsa
-? Ballni matn bilan birlashtirib aytish? | "birlashtir (Ball: ) (Ball)" | "qo'sh" | Imkoni yo'q
-? O'yin qiyinlashishi uchun sprayt? | Kichrayadi yoki tezroq ko'chadi | Kattalashadi | To'xtaydi
-? O'yin boshida ball? | 0 ga tenglashtiriladi | O'zgarmaydi | 100
-? Rekordni saqlash uchun? | Alohida "Rekord" o'zgaruvchisi | Imkoni yo'q | Ball xolos
-? Bosilganda ovoz chiqarish? | "... ovozini chal" | "kostyum" | "yur"
+? Spraytni tasodifiy joyga ko'chirish bloki? | "tasodifiy joyga bor" | "x:0 y:0 ga bor" | "keyingi kostyumga o't" | "chetga tegsa qaytar"
+? Taymerni boshidan boshlash? | "taymerni nolga tushir" | "taymerni ko'rsat" | "taymerni yashir" | "30 soniya kut"
+? "taymer > 30" bo'lganda nima qilinadi? | O'yin tugaydi | Ball ikki baravar oshadi | Taymer yashiriladi | Fon almashadi
+? Ballni matn bilan birlashtirib aytish? | "birlashtir (Ball: ) (Ball)" | "(Ball: ) + (Ball)" | "(Ball) ni 1 ga o'zgartir" | "(Ball: ) = (Ball)"
+? O'yin qiyinlashishi uchun sprayt? | Kichrayadi yoki tezroq ko'chadi | Kattalashadi yoki sekinlashadi | To'xtab, joyida turadi | Rangi yorqinroq bo'ladi
+? O'yin boshida ball? | 0 ga tenglashtiriladi | 1 ga o'zgartiriladi | 100 ga tenglashtiriladi | Oldingi o'yindan qoladi
+? Rekordni saqlash uchun? | Alohida "Rekord" o'zgaruvchisi | Yangi "Rekord" kostyumi | "Ball"ning o'zi yetarli | Yangi "Rekord" foni
+? Bosilganda ovoz chiqarish? | "... ovozini chal" | "... kostyumiga o't" | "... soniya kut" | "... qadam yur"
 
 # 39
 **To'qnashuv (collision)** — ikki obyektning tegishi: "... ga tegyaptimi?", "... rangga tegyaptimi?". Tekshiruv **"doim"** ichida bo'lishi kerak.
 **Ssenariy:** mashina to'siqqa tegsa — hayot −1, mashina boshlang'ich joyga qaytadi.
-? To'qnashuvni bir marta tekshirsak nima bo'ladi? | Keyingi tegishlar sezilmaydi | Hammasi seziladi | Xato
-? Rangga tegishni tekshirish qachon qulay? | Labirint devorlarida | Ball hisoblashda | Hech qachon
-? To'siqqa tegganda hayotni kamaytirish? | "Hayotni −1 ga o'zgartir" | "Hayotni 1 ga tenglashtir" | "yashir"
-? Bir tegishda hayot bir necha marta kamaysa, sabab? | Tegish davomida shart ko'p marta bajarildi | Kompyuter buzuq | Normal
-? Yuqoridagi muammoni hal qilish? | Tegishdan keyin qisqa "kut" yoki joydan qaytarish | Hayotni oshirish | O'chirish
-? Ikki sprayt orasidagi masofani o'lchash bloki? | "... gacha masofa" | "x pozitsiya" | "o'lcham"
-? Sahna chetiga tegish? | "chetga tegyaptimi?" | "rangga" | "sichqonchaga"
-? To'qnashuv o'yinlarda nima uchun? | Ball, hayot, to'siqlar uchun | Bezak | Kerak emas
+? To'qnashuvni bir marta tekshirsak nima bo'ladi? | Keyingi tegishlar sezilmaydi | Har bir tegish ikki marta sanaladi | Dastur shu zahoti to'xtaydi | Sprayt boshqa joyga ko'chadi
+? Rangga tegishni tekshirish qachon qulay? | Labirint devorlarida | Ballni sanashda | Musiqa ijro etishda | Matn yozishda
+? To'siqqa tegganda hayotni kamaytirish? | "Hayotni −1 ga o'zgartir" | "Hayotni 1 ga o'zgartir" | "Hayotni 0 ga tenglashtir" | "Hayotni yashir"
+? Bir tegishda hayot bir necha marta kamaysa, sabab? | Tegish davomida shart ko'p marta bajarildi | Hayot o'zgaruvchisi lokal qilib yaratilgani | Sprayt kostyumi juda ko'p bo'lgani sababli | Tegish umuman tekshirilmagani
+? Yuqoridagi muammoni hal qilish? | Tegishdan keyin qisqa "kut" yoki joydan qaytarish | Hayotlar sonini boshida ikki baravar oshirib qo'yish | "doim" siklini butunlay olib tashlash | Spraytning rangini almashtirish
+? Ikki sprayt orasidagi masofani o'lchash bloki? | "... gacha masofa" | "... tomonga qara" | "x pozitsiya" va "y pozitsiya" | "tasodifiy son ... dan ... gacha"
+? Sahna chetiga tegish? | "chetga tegyaptimi?" | "rangga tegyaptimi?" | "sichqonchaga tegyaptimi?" | "tugma bosildimi?"
+? To'qnashuv o'yinlarda nima uchun? | Ball, hayot, to'siqlar uchun | Fon, ovoz, ranglarni almashtirish uchun | Loyihani saqlash va ulashish uchun | Sprayt nomini o'zgartirish uchun
 
 # 40
 **Validatsiya** — kiritilgan ma'lumot to'g'riligini tekshirish. Scratch: "so'ra va kut" → "javob". Masalan, yosh 1–120 oralig'ida bo'lmasa — "Noto'g'ri, qayta kiriting" va qayta so'rash ("javob to'g'ri bo'lguncha takrorla").
-? "javob" bloki qaysi bo'limda? | Sensorlar | Operatorlar | Harakat
-? Noto'g'ri kiritishda qayta so'rash uchun? | "... bo'lguncha takrorla" | "doim" | "1 marta"
-? Yosh uchun to'g'ri shart? | javob > 0 va javob < 121 | javob = 0 | javob > 1000
-? Bo'y 50–250 sm oralig'ida emasligini tekshirish? | javob < 50 yoki javob > 250 | javob = 100 | javob > 0
-? Validatsiyaning foydasi? | Xato ma'lumot dasturni buzmaydi | Sekinlashtiradi | Kerak emas
-? Javob son ekanini tekshirish (oddiy usul)? | javob * 1 = javob | Imkoni yo'q | javob uzunligi
-? Real hayotda validatsiya misoli? | Telefon raqami formatini tekshirish | Rasm ko'rish | Musiqa
-? "so'ra va kut" nima qiladi? | Savol beradi va javobni kutadi | Ovoz chaladi | Yashiradi
+? "javob" bloki qaysi bo'limda? | Sensorlar | Operatorlar | Harakat | Hodisalar
+? Noto'g'ri kiritishda qayta so'rash uchun? | "... bo'lguncha takrorla" | "10 marta takrorla" ichida so'rash | "agar ... bo'lsa" siz so'rash | "doim takrorla" va ovoz chalish
+? Yosh uchun to'g'ri shart? | javob > 0 va javob < 121 | javob > 121 va javob < 0 | javob > 0 yoki javob > 121 | javob = 0 va javob = 121
+? Bo'y 50–250 sm oralig'ida emasligini tekshirish? | javob < 50 yoki javob > 250 | javob > 50 va javob < 250 | javob = 50 yoki javob = 250 | javob > 50 yoki javob < 250
+? Validatsiyaning foydasi? | Xato ma'lumot dasturni buzmaydi | Dastur hajmi ikki baravar kamayadi | Foydalanuvchi hech narsa yozmaydi | Dastur grafikasi yaxshilanadi
+? Javob son ekanini tekshirish (oddiy usul)? | javob * 1 = javob | javob = javob | javob > javob | javob + 1 = javob
+? Real hayotda validatsiya misoli? | Telefon raqami formatini tekshirish | Telefon ekrani yorqinligini oshirish | Musiqa ro'yxatini aralashtirish | Rasmga filtr qo'llash
+? "so'ra va kut" nima qiladi? | Savol beradi va javobni kutadi | Savol berib, kutmasdan davom etadi | Javobni 10 soniyada o'chiradi | Spraytni yashirib, kutib turadi
 
 # 41
 **Kostyumlar:** "kostyumni ... ga almashtir", "keyingi kostyum"; **effektlar** — rang, arvoh (shaffoflik), piksel; **vaqt** — "kut", taymer, "... soniya ... de".
 **FPS:** kostyum almashish tezligi animatsiya silliqligini belgilaydi.
-? Spraytni asta yo'qotish (shaffof)? | "arvoh effektini 10 ga o'zgartir" sikl ichida | "yashir" | "kut"
-? Effektlarni tozalash? | "grafik effektlarni tozala" | "yashir" | Imkoni yo'q
-? Kostyumlar orasida 0,5 soniya kutsak? | Sekin animatsiya | Tez | Animatsiya yo'q
-? Kostyum raqami bloki? | "kostyum raqami" | "javob" | "taymer"
-? Rang effekti nima qiladi? | Spraytning rangini o'zgartiradi | O'lchamini | Joyini
-? Qahramon gapirib, keyin harakatlanishi? | "2 soniya ... de" dan keyin harakat | Bir vaqtda | Imkoni yo'q
-? O'z kostyumingizni chizish? | Kostyum muharririda | Imkoni yo'q | Faqat yuklab
-? Silliq animatsiya uchun kostyum soni? | Ko'proq kadr | 1 ta | 0
+? Spraytni asta yo'qotish (shaffof)? | "arvoh effektini 10 ga o'zgartir" sikl ichida | "yashir" bloki "agar ... bo'lsa" sharti ichida | "rang effektini 25 ga o'zgartir" sikl ichida | "o'lchamni 10 ga o'zgartir" sikl ichida
+? Effektlarni tozalash? | "grafik effektlarni tozala" | "hammasini to'xtat" | "keyingi kostyumga o't" | "arvoh effektini 100 qil"
+? Kostyumlar orasida 0,5 soniya kutsak? | Sekin animatsiya | Tez | Animatsiya yo'q | Juda tez animatsiya
+? Kostyum raqami bloki? | "kostyum raqami" | "taymer qiymati" | "sahna fon raqami" | "o'lcham (%)"
+? Rang effekti nima qiladi? | Spraytning rangini o'zgartiradi | Spraytning o'lchamini oshiradi | Spraytni boshqa joyga suradi | Sahna fonini almashtiradi
+? Qahramon gapirib, keyin harakatlanishi? | "2 soniya ... de" dan keyin harakat | Harakat blokidan oldin "yashir" blokini qo'yish | Ikkita hodisaga alohida "kut" qo'yish | "doim" ichida faqat "yur" qo'yish
+? O'z kostyumingizni chizish? | Kostyum muharririda | Ovoz muharririda | Sahna sozlamalarida | Kod bo'limida
+? Silliq animatsiya uchun kostyum soni? | Ko'proq kadr | 1 ta | 0 | Kamroq kadr
 
 # 42
 **Sinov rejasi:** qanday harakat → kutilgan natija → haqiqiy natija → to'g'ri/xato. **Debaglash:** xatoni takrorlash, sababini izlash (bloklarni bittalab tekshirish, qiymatlarni "de" bilan ko'rsatish), tuzatish, qayta sinash.
-? Sinov rejasida kutilgan natija nima uchun? | Haqiqiy natija bilan solishtirish | Bezak | Kerak emas
-? Xatoni topish uchun birinchi qadam? | Xatoni qayta takrorlab ko'rish | Dasturni o'chirish | Kutish
-? O'zgaruvchi qiymatini kuzatish? | Sahnada ko'rsatish yoki "de" bloki | Imkoni yo'q | Kostyum
-? Tuzatgandan keyin? | Boshqa joylar buzilmaganini ham tekshirish | Tugatish | Yashirish
-? Sinovni kim o'tkazgan yaxshi? | Dastur muallifi va boshqa odam | Hech kim | Faqat kompyuter
-? Chegaraviy holat sinovi? | Eng kichik/katta qiymatlar bilan | Oddiy qiymat bilan xolos | Sinovsiz
-? "Kodni boshqaga tushuntirish" usuli nima deyiladi? | Rezina o'rdak usuli | Trassirovka | Kompilyatsiya
-? Xatolar ro'yxati nima uchun? | Hammasini tuzatishni nazorat qilish | Kerak emas | Jazo uchun
+? Sinov rejasida kutilgan natija nima uchun? | Haqiqiy natija bilan solishtirish | Dastur hajmini hisoblash | Sinovchining bahosini qo'yish | Kodni avtomatik yozish
+? Xatoni topish uchun birinchi qadam? | Xatoni qayta takrorlab ko'rish | Tasodifiy joyni o'zgartirib ko'rish | Dasturni boshqa nom bilan saqlash | Yangi sprayt qo'shib ko'rish
+? O'zgaruvchi qiymatini kuzatish? | Sahnada ko'rsatish yoki "de" bloki | Spraytni yashirish yoki "kut" bloki | Fonni almashtirish yoki ovoz bloki | Loyihani saqlash yoki nusxalash
+? Tuzatgandan keyin? | Boshqa joylar buzilmaganini ham tekshirish | Sinovlar ro'yxatini darhol o'chirib tashlash | Hech narsani qayta ishga tushirmaslik | Dasturni sinamasdan topshirish
+? Sinovni kim o'tkazgan yaxshi? | Dastur muallifi va boshqa odam | Faqat dastur muallifining o'zi | Faqat dasturni ko'rmagan odam | Faqat kompyuterning o'zi
+? Chegaraviy holat sinovi? | Eng kichik/katta qiymatlar bilan | Faqat o'rtacha qiymatlar bilan | Faqat to'g'ri qiymatlar bilan | Tasodifiy ranglar bilan
+? "Kodni boshqaga tushuntirish" usuli nima deyiladi? | Rezina o'rdak usuli | Qora quti usuli | Bo'lib tashla usuli | Sinov va xato usuli
+? Xatolar ro'yxati nima uchun? | Hammasini tuzatishni nazorat qilish | Xato qilgan odamni topib, jazolash | Kod satrlari sonini ko'paytirish | Dastur narxini hisoblash
 
 # 44
 **HTML hujjat tuzilishi:** `<!DOCTYPE html>`, `<html lang="uz">`, `<head>` (`<meta charset="UTF-8">`, `<title>`), `<body>`.
 **Muharrirlar:** Bloknot, VS Code, onlayn: CodePen, ZIS ProStudent Kod maydoni.
-? O'zbek harflari to'g'ri chiqishi uchun? | `<meta charset="UTF-8">` | `<title>` | `<br>`
-? `lang="uz"` nima beradi? | Sahifa tilini bildiradi | Rang | O'lcham
-? HTML yozish uchun mashhur muharrir? | VS Code | Paint | Excel
-? `<!DOCTYPE html>` nima? | Hujjat HTML5 ekanini bildiradi | Sarlavha | Rasm
-? HTML faylni saqlashda kengaytma? | .html | .txt | .doc
-? `<head>` ichida nima bo'ladi? | Xizmat ma'lumotlari (title, meta, style) | Asosiy matn | Rasmlar
-? Brauzerda sahifa kodini ko'rish? | Ctrl+U | Ctrl+P | Ctrl+B
-? Teglarni ichma-ich yozish to'g'risi? | <p><b>matn</b></p> | <p><b>matn</p></b> | <b><p>matn</b></p>
+? O'zbek harflari to'g'ri chiqishi uchun? | `<meta charset="UTF-8">` | `<html lang="uz">` | `<link rel="uz">` | `<meta name="author">`
+? `lang="uz"` nima beradi? | Sahifa tilini bildiradi | Sahifani tarjima qiladi | Matn shriftini tanlaydi | Sahifa rangini beradi
+? HTML yozish uchun mashhur muharrir? | VS Code | Paint | Excel | PowerPoint
+? `<!DOCTYPE html>` nima? | Hujjat HTML5 ekanini bildiradi | Hujjat Word'da yozilganini bildiradi | Sahifaning ko'rinadigan sarlavhasi | Rasm va videolarni ulaydi
+? HTML faylni saqlashda kengaytma? | .html | .txt | .doc | .css
+? `<head>` ichida nima bo'ladi? | Xizmat ma'lumotlari (title, meta, style) | Sahifaning asosiy matni (p, h1, ul, table) | Sahifa pastidagi aloqa ma'lumoti | Faqat rasmlar va videolar (img)
+? Brauzerda sahifa kodini ko'rish? | Ctrl+U | Ctrl+P | Ctrl+B | Ctrl+S
+? Teglarni ichma-ich yozish to'g'risi? | <p><b>matn</b></p> | <p><b>matn</p></b> | <b><p>matn</b></p> | <p><b>matn<p><b>
 
 # 45
 **Matn teglari:** `<h1>`–`<h6>`, `<p>`, `<br>`, `<strong>`/`<b>` (qalin), `<em>`/`<i>` (qiya), `<ul>`/`<ol>` + `<li>` (ro'yxatlar), `<hr>` (gorizontal chiziq).
-? Raqamli ro'yxat tegi? | <ol> | <ul> | <li>
-? Ro'yxat bandi tegi? | <li> | <ol> | <p>
-? Gorizontal chiziq tegi? | <hr> | <br> | <line>
-? Qiya (urg'uli) matn? | <em> | <strong> | <h2>
-? Belgili (nuqtali) ro'yxat? | <ul> | <ol> | <dl>
-? `<h6>` qanday sarlavha? | Eng kichik | Eng katta | O'rta
-? Bir nechta bo'sh joy HTML'da qanday ko'rinadi? | Bitta bo'sh joy | Hammasi | Yo'qoladi
-? Sahifada bitta asosiy sarlavha qaysi tegda bo'lishi tavsiya etiladi? | <h1> | <h3> | <p>
+? Raqamli ro'yxat tegi? | <ol> | <ul> | <li> | <dl>
+? Ro'yxat bandi tegi? | <li> | <ol> | <p> | <ul>
+? Gorizontal chiziq tegi? | <hr> | <br> | <line> | <row>
+? Qiya (urg'uli) matn? | <em> | <strong> | <h2> | <b>
+? Belgili (nuqtali) ro'yxat? | <ul> | <ol> | <dl> | <li>
+? `<h6>` qanday sarlavha? | Eng kichik | Eng katta | O'rta | Eng qalin
+? Bir nechta bo'sh joy HTML'da qanday ko'rinadi? | Bitta bo'sh joy | Hammasi | Yo'qoladi | Yangi qator
+? Sahifada bitta asosiy sarlavha qaysi tegda bo'lishi tavsiya etiladi? | <h1> | <h3> | <p> | <h6>
 
 # 46
 **Havola:** `<a href="https://ziyonet.uz">Ziyonet</a>`. **Yangi oynada:** `target="_blank"`. **Ichki havola:** `<a href="#bob2">2-bob</a>` + `<h2 id="bob2">`. **Email:** `href="mailto:..."`.
-? Sahifa ichidagi bo'limga havola? | href="#id" | href="id" | target="#"
-? Email havolasi? | href="mailto:ali@mail.uz" | href="email:" | href="@"
-? Havola matni qayerda yoziladi? | <a> va </a> orasida | href ichida | Hech qayerda
-? Boshqa faylga havola (bir papkada)? | href="sahifa2.html" | href="#sahifa2" | Imkoni yo'q
-? Rasmni havola qilish mumkinmi? | Ha, <a> ichiga <img> qo'yib | Yo'q | Faqat matn
-? Telefon qo'ng'irog'i havolasi? | href="tel:+998..." | href="phone:" | Imkoni yo'q
-? Havola odatda qanday ko'rinadi? | Ko'k va tagiga chizilgan | Qizil qalin | Ko'rinmaydi
-? Yaxshi havola matni? | "Dars jadvalini ko'rish" | "bu yerga bosing" | "havola"
+? Sahifa ichidagi bo'limga havola? | href="#id" | href="id" | target="#" | src="#id"
+? Email havolasi? | href="mailto:ali@mail.uz" | href="email:ali@mail.uz" | src="mailto:ali@mail.uz" | href="@ali.mail.uz"
+? Havola matni qayerda yoziladi? | <a> va </a> orasida | href atributi ichida | <head> va </head> orasida | src atributi ichida
+? Boshqa faylga havola (bir papkada)? | href="sahifa2.html" | src="sahifa2.html" | href="#sahifa2.html" | href="mailto:sahifa2"
+? Rasmni havola qilish mumkinmi? | Ha, <a> ichiga <img> qo'yib | Ha, <img> ichiga <a> qo'yib | Yo'q, faqat matn mumkin | Ha, src ga manzil yozib
+? Telefon qo'ng'irog'i havolasi? | href="tel:+998..." | href="phone:" | Imkoni yo'q | src="tel:+998..."
+? Havola odatda qanday ko'rinadi? | Ko'k va tagiga chizilgan | Qora va oddiy yozuvda | Qizil va qalin yozuvda | Yashil va katta harfda
+? Yaxshi havola matni? | "Dars jadvalini ko'rish" | "bu yerga bosing (shu yerga)" | "https://sayt.uz/p?id=72" | "havola"
 
 # 47
 **Rasm:** `<img src="maktab.jpg" alt="Maktab binosi" width="400">`. **src** — manzil, **alt** — tavsif (rasm chiqmasa yoki ekran o'quvchi uchun), **width/height** — o'lcham.
-? `<img>` tegi yopuvchi tegga muhtojmi? | Yo'q | Ha | Ba'zan
-? Rasm kengligini 300 pikselga berish? | width="300" | size="300" | big="300"
-? Rasm boshqa papkada (rasmlar/) bo'lsa? | src="rasmlar/maktab.jpg" | src="maktab" | src="#rasmlar"
-? Internetdagi rasmni qo'yish? | src ga to'liq URL | Imkoni yo'q | alt ga URL
-? Rasm chiqmasa nima ko'rinadi? | alt matni | Hech narsa doim | Xato kodi
-? Rasm nomida bo'sh joy bo'lsa nima qilish yaxshi? | Bo'sh joysiz nomlash (maktab_bino.jpg) | Farqi yo'q | Katta harf
-? Faqat width berilsa, height? | Proporsional moslashadi | 0 bo'ladi | O'zgarmaydi
-? Veb uchun qulay rasm formatlari? | JPG, PNG, WebP, SVG | DOCX | MP3
+? `<img>` tegi yopuvchi tegga muhtojmi? | Yo'q | Ha | Ba'zan | Faqat JPG uchun
+? Rasm kengligini 300 pikselga berish? | width="300" | size="300" | big="300" | height="300"
+? Rasm boshqa papkada (rasmlar/) bo'lsa? | src="rasmlar/maktab.jpg" | src="maktab.jpg/rasmlar" | href="rasmlar/maktab.jpg" | alt="rasmlar/maktab.jpg"
+? Internetdagi rasmni qo'yish? | src ga to'liq URL | Imkoni yo'q | alt ga URL | title ga to'liq URL
+? Rasm chiqmasa nima ko'rinadi? | alt matni | Hech narsa doim | Xato kodi | Rasm nusxasi
+? Rasm nomida bo'sh joy bo'lsa nima qilish yaxshi? | Bo'sh joysiz nomlash (maktab_bino.jpg) | Bo'sh joyni ko'paytirish (maktab   bino.jpg) | Nomni katta harfda yozish (MAKTAB BINO) | Kengaytmasini olib tashlash (maktab bino)
+? Faqat width berilsa, height? | Proporsional moslashadi | Kenglikka teng bo'ladi | Doim 0 ga teng bo'ladi | Rasm asl bo'yida qoladi
+? Veb uchun qulay rasm formatlari? | JPG, PNG, WebP, SVG | DOCX, XLSX, PPTX, PDF | MP3, WAV, OGG, MIDI | ZIP, RAR, 7Z, ISO
 
 # 48
 **CSS bilan dizayn:** `style="color: red; background-color: #f0f0f0; font-size: 20px;"` yoki `<style>` ichida: `h1 { color: navy; }`.
 **Rang yozish:** nom (red), HEX (#ff0000), RGB (rgb(255,0,0)).
-? Matn rangi xususiyati? | color | background | font
-? #FFFFFF qaysi rang? | Oq | Qora | Qizil
-? Shrift o'lchami xususiyati? | font-size | text-size | size
-? CSS qoidasi `p { color: blue; }` nima qiladi? | Barcha paragraflarni ko'k qiladi | Bitta paragrafni | Hech narsa
-? Matnni markazlash? | text-align: center | align: middle | center: yes
-? `<style>` tegi qayerda yoziladi? | <head> ichida | <body> oxirida faqat | Fayl tashqarisida
-? rgb(0, 128, 0) qaysi rang? | Yashil | Qizil | Ko'k
-? CSS qisqartmasi? | Cascading Style Sheets | Computer Style System | Color Style Site
+? Matn rangi xususiyati? | color | background | font | text-align
+? #FFFFFF qaysi rang? | Oq | Qora | Qizil | Shaffof
+? Shrift o'lchami xususiyati? | font-size | text-size | size | font-weight
+? CSS qoidasi `p { color: blue; }` nima qiladi? | Barcha paragraflarni ko'k qiladi | Birinchi paragrafni ko'k qiladi | Paragraflar fonini ko'k qiladi | Barcha havolalarni ko'k qiladi
+? Matnni markazlash? | text-align: center | text-align: justify | font-align: center | vertical: middle
+? `<style>` tegi qayerda yoziladi? | <head> ichida | <body> oxirida faqat | Fayl tashqarisida | <title> ichida
+? rgb(0, 128, 0) qaysi rang? | Yashil | Qizil | Ko'k | Sariq
+? CSS qisqartmasi? | Cascading Style Sheets | Computer Style System | Creative Site Styles | Color and Shape Sheets
 
 # 50
 **Saytni internetga joylash (hosting):** fayllar serverga yuklanadi. **Bepul hosting:** GitHub Pages, Netlify. Bosh sahifa — `index.html`. Domen — `ism.github.io` yoki o'z domeningiz.
 **Bilasizmi?** ZIS ProStudent ham GitHub Pages'da joylashgan!
-? GitHub Pages'da sayt manzili qanday? | foydalanuvchi.github.io | foydalanuvchi.uz | github.com xolos
-? Bosh sahifa fayli nomi? | index.html | main.docx | bosh.txt
-? Hosting nima? | Saytni serverda saqlash xizmati | Brauzer | Domen
-? Domen va hosting farqi? | Domen — manzil, hosting — joy | Farqi yo'q | Domen — fayl
-? Saytni yangilash uchun? | O'zgargan fayllarni qayta yuklash | Saytni o'chirish | Imkoni yo'q
-? Saytni joylashdan oldin nima tekshiriladi? | Havolalar, rasmlar, imlo | Hech narsa | Faqat rang
-? .uz domenini qayerdan olish mumkin? | Rasmiy registratorlardan | Paint'dan | Bepul har doim
-? Sayt hamma qurilmada yaxshi ko'rinishi? | Moslashuvchan (responsive) dizayn | Faqat kompyuter | Imkoni yo'q
+? GitHub Pages'da sayt manzili qanday? | foydalanuvchi.github.io | github.foydalanuvchi.com | foydalanuvchi.github.uz | pages.foydalanuvchi.org
+? Bosh sahifa fayli nomi? | index.html | main.docx | bosh.txt | title.html
+? Hosting nima? | Saytni serverda saqlash xizmati | Saytni ko'rsatuvchi dastur | Saytning noyob manzili | Sayt dizaynini chizish
+? Domen va hosting farqi? | Domen — manzil, hosting — joy | Domen — joy, hosting — manzil | Domen — dastur, hosting — fayl | Ikkalasi bitta narsa, farqi yo'q
+? Saytni yangilash uchun? | O'zgargan fayllarni qayta yuklash | Domenni boshqasiga almashtirish | Brauzer tarixini tozalash | Yangi hosting sotib olish
+? Saytni joylashdan oldin nima tekshiriladi? | Havolalar, rasmlar, imlo | Fayllar hajmi, sanasi | Brauzer versiyasi, tili | Kompyuter nomi, paroli
+? .uz domenini qayerdan olish mumkin? | Rasmiy registratorlardan | Brauzer sozlamalaridan | Istalgan hosting papkasidan | Ijtimoiy tarmoq guruhidan
+? Sayt hamma qurilmada yaxshi ko'rinishi? | Moslashuvchan (responsive) dizayn | Katta o'lchamli (1920 px) dizayn | Faqat rasmlardan iborat dizayn | Har qurilmaga alohida domen
 
 # 51
 **Tarmoq turlari:** **PAN** (shaxsiy, Bluetooth), **LAN** (lokal — sinf, bino), **MAN** (shahar), **WAN** (global — Internet). Simli (kabel) va simsiz (Wi-Fi).
 **Tarmoq afzalligi:** fayl va printerni bo'lishish, aloqa, internetga umumiy chiqish.
-? Shahar miqyosidagi tarmoq? | MAN | LAN | PAN
-? Telefon va quloqchin Bluetooth orqali — qanday tarmoq? | PAN | WAN | MAN
-? Internet qanday tarmoq? | WAN (global) | LAN | PAN
-? Tarmoqning afzalligi? | Resurslarni bo'lishish | Kompyuter og'irlashadi | Hech qanday
-? Simli tarmoq afzalligi? | Barqaror va tez | Simsiz | Qimmatroq xolos
-? Wi-Fi qanday tarmoq? | Simsiz LAN | Simli WAN | PAN xolos
-? Server nima? | Boshqa kompyuterlarga xizmat ko'rsatuvchi kompyuter | Kabel | Printer
-? Mijoz (client) nima? | Serverdan xizmat oluvchi kompyuter | Router | Kabel
+? Shahar miqyosidagi tarmoq? | MAN | LAN | PAN | WAN
+? Telefon va quloqchin Bluetooth orqali — qanday tarmoq? | PAN | WAN | MAN | LAN
+? Internet qanday tarmoq? | WAN (global) | LAN | PAN | MAN
+? Tarmoqning afzalligi? | Resurslarni bo'lishish | Kompyuter hajmini oshirish | Antivirusdan voz kechish | Tokni tejab ishlatish
+? Simli tarmoq afzalligi? | Barqaror va tez | Kabelsiz va ko'chma | Arzon va chiroyli | Sekin, lekin uzoq
+? Wi-Fi qanday tarmoq? | Simsiz LAN | Simli WAN | PAN xolos | Optik MAN
+? Server nima? | Boshqa kompyuterlarga xizmat ko'rsatuvchi kompyuter | Faqat internetga ulanib, sahifa ochuvchi kompyuter | Kompyuterlarni bir-biriga ulovchi kabel | Tarmoqni viruslardan himoyalovchi dastur
+? Mijoz (client) nima? | Serverdan xizmat oluvchi kompyuter | Serverga xizmat ko'rsatuvchi kompyuter | Tarmoq kabellarini ulovchi qurilma | Tarmoqni boshqaruvchi administrator
 
 # 52
 **Tarmoq komponentlari:** tarmoq kartasi (NIC, **MAC-manzil** bilan), kabellar (o'ralgan juftlik, optik tola), switch, router, modem, kirish nuqtasi (access point).
 **IP-manzil** — tarmoqdagi qurilma manzili (192.168.1.10); **MAC** — qurilmaning zavod manzili.
-? Optik tola kabelda ma'lumot nima orqali uzatiladi? | Yorug'lik | Tovush | Suv
-? IP-manzil misoli? | 192.168.1.10 | www.uz | AA-BB
-? Wi-Fi signalini tarqatuvchi qurilma? | Kirish nuqtasi (access point) | Printer | Skaner
-? MAC-manzil kimniki? | Tarmoq kartasining zavod manzili | Saytniki | Foydalanuvchiniki
-? Modem nima qiladi? | Provayder signalini kompyuter tushunadiganga aylantiradi | Rasm chizadi | Chop etadi
-? Eng tez tarmoq kabeli? | Optik tola | Telefon simi | Elektr simi
-? Tarmoq kabeli ulagichi? | RJ-45 | USB-C xolos | HDMI
-? Provayder nima? | Internet xizmatini ko'rsatuvchi kompaniya | Brauzer | Antivirus
+? Optik tola kabelda ma'lumot nima orqali uzatiladi? | Yorug'lik | Tovush | Suv | Magnit maydon
+? IP-manzil misoli? | 192.168.1.10 | www.uz | AA-BB | 00:1A:2B:3C
+? Wi-Fi signalini tarqatuvchi qurilma? | Kirish nuqtasi (access point) | Tarmoq kartasi (network card) | Quvvat bloki (power supply) | Kommutator (switch)
+? MAC-manzil kimniki? | Tarmoq kartasining zavod manzili | Saytning internetdagi manzili | Provayderning ofis manzili | Foydalanuvchi email manzili
+? Modem nima qiladi? | Provayder signalini kompyuter tushunadiganga aylantiradi | Provayder nomini saytlar manziliga aylantirib beradi | Lokal kompyuterlarni bir-biriga simsiz ulaydi | Tarmoqdagi viruslarni topib, o'chirib tashlaydi
+? Eng tez tarmoq kabeli? | Optik tola | Telefon simi | Elektr simi | Koaksial kabel
+? Tarmoq kabeli ulagichi? | RJ-45 | USB-C xolos | HDMI | RJ-11
+? Provayder nima? | Internet xizmatini ko'rsatuvchi kompaniya | Internet sahifalarini ko'rsatuvchi dastur | Tarmoqni himoya qiluvchi dastur | Kompyuterlarni ulaydigan qurilma
 
 # 53
 **Hub** — ma'lumotni barcha portlarga yuboradi (eskirgan). **Switch** — faqat kerakli qurilmaga (MAC bo'yicha). **Router** — tarmoqlar orasida yo'l tanlaydi (IP bo'yicha). **Modem** — provayder bilan ulanish.
 **Kabel:** o'ralgan juftlik (UTP), RJ-45 jek, maxsus qisqich bilan siqiladi.
-? Switch ma'lumotni qayerga yuboradi? | Faqat kerakli qurilmaga | Hammaga | Hech qayerga
-? Hub ning kamchiligi? | Hammaga yuborib tarmoqni yuklaydi | Juda aqlli | Simsiz
-? Uy routeri odatda nima qiladi? | Wi-Fi tarqatadi va internetga ulaydi | Faqat chop etadi | Rasm saqlaydi
-? Router qaysi manzil bilan ishlaydi? | IP | MAC xolos | Uy manzili
-? Switch qaysi manzil bilan ishlaydi? | MAC | IP xolos | Email
-? UTP kabel ichida nechta sim bor (odatda)? | 8 ta (4 juft) | 2 ta | 1 ta
-? Kabel uchiga jekni siqish asbobi? | Krimper (qisqich) | Qaychi | Bolg'a
-? Kompyuter sinfidagi 20 ta kompyuterni ulash uchun? | Switch | Modem xolos | Skaner
+? Switch ma'lumotni qayerga yuboradi? | Faqat kerakli qurilmaga | Barcha qurilmalarga | Faqat internetga | Eng yaqin qurilmaga
+? Hub ning kamchiligi? | Hammaga yuborib tarmoqni yuklaydi | Faqat bitta qurilmaga yuboradi | Ma'lumotni shifrlab yuboradi | Faqat simsiz ishlay oladi
+? Uy routeri odatda nima qiladi? | Wi-Fi tarqatadi va internetga ulaydi | Kompyuterlarni sovitadi va tok beradi | Fayllarni saqlaydi va chop etadi | Saytlarni yaratadi va joylashtiradi
+? Router qaysi manzil bilan ishlaydi? | IP | MAC xolos | Uy manzili | Email
+? Switch qaysi manzil bilan ishlaydi? | MAC | IP xolos | Email | URL
+? UTP kabel ichida nechta sim bor (odatda)? | 8 ta (4 juft) | 2 ta (1 juft) | 4 ta (2 juft) | 16 ta (8 juft)
+? Kabel uchiga jekni siqish asbobi? | Krimper (qisqich) | Otvyortka (burama) | Tester (o'lchagich) | Payvandlagich (isitgich)
+? Kompyuter sinfidagi 20 ta kompyuterni ulash uchun? | Switch | Modem xolos | Skaner | Bitta HDMI kabel
 
 # 54
 **Topologiyalar:** **yulduz** (hamma markaziy switchga — eng keng tarqalgan), **shina** (bitta umumiy kabel), **halqa**, **to'r (mesh)**.
 **Loyihalash:** ehtiyojlar (nechta qurilma, qayerda) → topologiya → uskunalar ro'yxati → sxema → xarajat.
-? Yulduz topologiyada bitta kabel uzilsa? | Faqat shu kompyuter uziladi | Butun tarmoq | Hech narsa
-? Shina topologiyada asosiy kabel uzilsa? | Butun tarmoq ishlamaydi | Faqat bitta | Hech narsa
-? To'r (mesh) afzalligi? | Ishonchli, ko'p yo'l bor | Arzon | Oddiy
-? Loyihalashda birinchi qadam? | Ehtiyojlarni aniqlash | Kabel sotib olish | Ulash
-? Tarmoq sxemasida nima ko'rsatiladi? | Qurilmalar va ulanishlar | Faqat ranglar | Parollar
-? Yulduz topologiyaning markazida? | Switch | Printer | Monitor
-? Halqa topologiyada ma'lumot qanday yuradi? | Doira bo'ylab birma-bir | Tasodifiy | Faqat markazdan
-? Uskunalar ro'yxatiga nima kiradi? | Switch, router, kabel, jeklar | Daftar | Qalam
+? Yulduz topologiyada bitta kabel uzilsa? | Faqat shu kompyuter uziladi | Butun tarmoq ishlamay qoladi | Faqat server uziladi xolos | Qo'shni ikki kompyuter uziladi
+? Shina topologiyada asosiy kabel uzilsa? | Butun tarmoq ishlamaydi | Faqat bitta kompyuter uziladi | Tarmoq biroz sekinlashadi | Hech qanday o'zgarish bo'lmaydi
+? To'r (mesh) afzalligi? | Ishonchli, ko'p yo'l bor | Arzon, kabel kam ketadi | Oddiy, o'rnatish oson | Markaziy switch yetarli
+? Loyihalashda birinchi qadam? | Ehtiyojlarni aniqlash | Kabellarni sotib olish | Routerni sozlash | Kompyuterlarni ulash
+? Tarmoq sxemasida nima ko'rsatiladi? | Qurilmalar va ulanishlar | Parollar va loginlar | Xodimlar va ish vaqti | Narxlar va chegirmalar
+? Yulduz topologiyaning markazida? | Switch | Printer | Monitor | Modem
+? Halqa topologiyada ma'lumot qanday yuradi? | Doira bo'ylab birma-bir | Hammaga bir vaqtda | Faqat markaz orqali | Tasodifiy yo'l bilan
+? Uskunalar ro'yxatiga nima kiradi? | Switch, router, kabel, jeklar | Daftar, qalam, doska, stol | Brauzer, antivirus, Word, Excel | Login, parol, email, domen
 
 # 55
 **Tarmoq boshqaruvi (administrator):** foydalanuvchi hisoblari va huquqlari, IP-manzillarni taqsimlash (DHCP), monitoring (tezlik, nosozlik), yangilanishlar, zaxira, hujjatlashtirish.
-? IP-manzillarni avtomatik taqsimlovchi xizmat? | DHCP | DNS | HTML
-? Tarmoq administratori vazifasi? | Tarmoqni sozlash, himoyalash va kuzatish | Rasm chizish | Dars berish
-? Kompyuter tarmoqqa ulanganini tekshirish buyrug'i? | ping | print | open
-? Foydalanuvchi huquqlarini cheklash nima uchun? | Xavfsizlik va tartib | Tezlik | Kerak emas
-? Tarmoq sxemasini hujjatlashtirish foydasi? | Nosozlikda tez tuzatish | Kerak emas | Bezak
-? Monitoring nima? | Tarmoq holatini doimiy kuzatish | Ekran o'lchami | Rasm
-? Parollar siyosati misoli? | 90 kunda almashtirish, kamida 12 belgi | Parolsiz | 1234
-? Nosozlik bo'lsa birinchi tekshiriladi? | Kabel va ulanishlar | Monitor rangi | Sichqoncha
+? IP-manzillarni avtomatik taqsimlovchi xizmat? | DHCP | DNS | HTML | FTP
+? Tarmoq administratori vazifasi? | Tarmoqni sozlash, himoyalash va kuzatish | Saytlar uchun dizayn va rasm chizish | Dasturlarni sotish va reklama qilish | Kompyuter o'yinlarini sinab ko'rish
+? Kompyuter tarmoqqa ulanganini tekshirish buyrug'i? | ping | print | open | type
+? Foydalanuvchi huquqlarini cheklash nima uchun? | Xavfsizlik va tartib | Internetni tezlashtirish | Ekran rangini sozlash | Elektr energiyasini tejash
+? Tarmoq sxemasini hujjatlashtirish foydasi? | Nosozlikda tez tuzatish | Internet narxini pasaytirish | Kabel sarfini kamaytirish | Kompyuterlarni tezlashtirish
+? Monitoring nima? | Tarmoq holatini doimiy kuzatish | Tarmoq kabellarini almashtirish | Monitor yorqinligini sozlash | Tarmoqqa yangi nom berish
+? Parollar siyosati misoli? | 90 kunda almashtirish, kamida 12 belgi | Hammaga bitta umumiy parol: maktab123 | Hech qachon almashtirmaslik, 4 ta raqam | Parolni monitorga yozib yopishtirish
+? Nosozlik bo'lsa birinchi tekshiriladi? | Kabel va ulanishlar | Monitor rangi va shrifti | Klaviatura tili va ovoz | Ish stoli fon rasmi
 
 # 56
 **Xavfsizlik vositalari:** **firewall** (tarmoqlararo ekran), antivirus, **WPA2/WPA3** shifrlash, kuchli Wi-Fi paroli, mehmon tarmog'i, yangilanishlar, VPN.
 **Tahdidlar:** viruslar, fishing, parolni topish (brute force), ochiq tarmoqdagi tinglash.
-? Firewall nima qiladi? | Ruxsatsiz ulanishlarni bloklaydi | Rasm chizadi | Tezlikni oshiradi
-? Zamonaviy Wi-Fi shifrlash? | WPA3 (yoki WPA2) | WEP | Shifrsiz
-? Brute force hujumi? | Parolni ko'p variant bilan sinab topish | Fishing xati | Virus
-? Router standart paroli (admin/admin) ni nima qilish kerak? | Darhol almashtirish | Qoldirish | Hammaga aytish
-? Mehmon Wi-Fi tarmog'ining foydasi? | Asosiy tarmoqni ajratib himoyalaydi | Tezroq | Kerak emas
-? Zararli dasturga misol? | Troyan | Brauzer | Word
-? Dasturiy yangilanishlar nima uchun muhim? | Xavfsizlik teshiklarini yopadi | Rang uchun | Kerak emas
-? Ransomware nima? | Fayllarni shifrlab, pul talab qiluvchi virus | Antivirus | Router
+? Firewall nima qiladi? | Ruxsatsiz ulanishlarni bloklaydi | Fayllarni siqib, arxivlaydi | Internet tezligini oshiradi | O'chirilgan fayllarni tiklaydi
+? Zamonaviy Wi-Fi shifrlash? | WPA3 (yoki WPA2) | WEP (yoki ochiq) | HTTP (yoki FTP) | LAN (yoki WAN)
+? Brute force hujumi? | Parolni ko'p variant bilan sinab topish | Soxta sayt orqali parol so'rash | Virusli faylni emailga biriktirish | Serverga juda ko'p so'rov yuborish
+? Router standart paroli (admin/admin) ni nima qilish kerak? | Darhol almashtirish | O'zgarishsiz qoldirish | Stikerda yozib qo'yish | Hammaga aytib qo'yish
+? Mehmon Wi-Fi tarmog'ining foydasi? | Asosiy tarmoqni ajratib himoyalaydi | Mehmonlar tarmoqni boshqara oladi | Internet narxi arzonlashadi | Parol umuman kerak bo'lmaydi
+? Zararli dasturga misol? | Troyan | Brauzer | Word | Firewall
+? Dasturiy yangilanishlar nima uchun muhim? | Xavfsizlik teshiklarini yopadi | Ekran ranglarini yaxshilaydi | Kompyuter narxini oshiradi | Barcha fayllarni o'chiradi
+? Ransomware nima? | Fayllarni shifrlab, pul talab qiluvchi virus | Kompyuterni tezlashtirib, joy bo'shatuvchi dastur | Fayllarni bulutga nusxalovchi zaxira xizmati | Klaviaturadagi yozuvni ko'chiruvchi josus dastur
 
 # 57
 **Maktab tarmog'i loyihasi:** kompyuter sinfi (20 PC — switch), o'qituvchilar xonasi, Wi-Fi kirish nuqtalari, server (fayllar), router (internet), firewall, mehmon Wi-Fi, kabel trassasi.
-? Kompyuter sinfi kompyuterlari nimaga ulanadi? | Switchga | To'g'ridan modemga | Printerga
-? O'quvchilar va xodimlar tarmog'ini ajratish? | Alohida segmentlar (VLAN) yoki SSID | Imkoni yo'q | Bitta parol
-? Maktab serverida nima saqlanadi? | Umumiy fayllar va zaxiralar | O'yinlar | Hech narsa
-? Wi-Fi kirish nuqtalari soni nimaga bog'liq? | Bino maydoni va xonalar soniga | Rangga | Hech narsaga
-? Loyiha xarajatlariga nima kiradi? | Uskunalar, kabel, o'rnatish | Faqat kompyuter | Hech narsa
-? Maktabda zararli saytlarni bloklash? | Kontent filtri | Monitorni o'chirish | Imkoni yo'q
-? Tarmoq sxemasini qaysi dasturda chizish mumkin? | draw.io yoki Cisco Packet Tracer | Kalkulyator | Audacity
-? Server xonasida nima muhim? | Sovitish, xavfsizlik, uzluksiz tok | Musiqa | Deraza
+? Kompyuter sinfi kompyuterlari nimaga ulanadi? | Switchga | To'g'ridan modemga | Printerga | Proyektorga
+? O'quvchilar va xodimlar tarmog'ini ajratish? | Alohida segmentlar (VLAN) yoki SSID | Bitta umumiy parol va bitta SSID | Hamma kompyuterni bitta hubga ulash | Har kimga alohida provayder
+? Maktab serverida nima saqlanadi? | Umumiy fayllar va zaxiralar | Shaxsiy parollar va PIN-kodlar | Faqat operatsion tizim nusxasi | O'quvchilarning o'yinlari
+? Wi-Fi kirish nuqtalari soni nimaga bog'liq? | Bino maydoni va xonalar soniga | Kompyuterlar rusumi va rangiga | Provayder nomi va manziliga | O'quvchilar yoshi va sinfiga
+? Loyiha xarajatlariga nima kiradi? | Uskunalar, kabel, o'rnatish | Faqat kompyuterlar narxi | O'quvchilarning kitoblari | Dars jadvali va sinflar
+? Maktabda zararli saytlarni bloklash? | Kontent filtri | Tezlikni oshirish | Monitorni o'chirish | Yangi domen olish
+? Tarmoq sxemasini qaysi dasturda chizish mumkin? | draw.io yoki Cisco Packet Tracer | Audacity yoki DaVinci Resolve | Notepad yoki Kalkulyator | Windows Media Player yoki VLC
+? Server xonasida nima muhim? | Sovitish, xavfsizlik, uzluksiz tok | Chiroyli dizayn, deraza, gullar | Musiqa, televizor, konditsioner | Keng stol, yumshoq stul, doska
 
 # 59
 **Animatsiya** — tez almashadigan kadrlar (rasm) harakat illyuziyasini beradi. **FPS** — soniyadagi kadrlar soni: kino 24, video 30/60. **Kalit kadr** — asosiy holat; **oraliq kadrlar** — ular orasidagi holatlar.
 **Video formatlar:** MP4 (eng keng tarqalgan), MOV, AVI, WebM.
-? Kino odatda necha FPS? | 24 | 1 | 1000
-? Asosiy holatni bildiruvchi kadr? | Kalit kadr | Oraliq kadr | Fon
-? Eng keng tarqalgan video format? | MP4 | DOCX | PNG
-? FPS oshsa animatsiya? | Silliqroq | Uzilib-uzilib | O'zgarmaydi
-? Ko'z harakat illyuziyasini nimadan sezadi? | Kadrlar tez almashinuvidan | Rangdan | Ovozdan
-? Stop-motion animatsiya nima? | Obyektlarni suratga olib, kadrma-kadr harakat | 3D modellash | Ovozli kitob
-? 2 soniyalik animatsiya 12 FPS da nechta kadr? | 24 | 12 | 6
-? Video ruxsati (1920×1080) nima deyiladi? | Full HD | 4K | SD
+? Kino odatda necha FPS? | 24 | 1 | 1000 | 240
+? Asosiy holatni bildiruvchi kadr? | Kalit kadr | Oraliq kadr | Fon | Bo'sh kadr
+? Eng keng tarqalgan video format? | MP4 | DOCX | PNG | XLSX
+? FPS oshsa animatsiya? | Silliqroq | Uzilib-uzilib | O'zgarmaydi | Orqaga yuradi
+? Ko'z harakat illyuziyasini nimadan sezadi? | Kadrlar tez almashinuvidan | Ranglar yorqinligidan | Ovozlar balandligidan | Bitta katta rasmdan
+? Stop-motion animatsiya nima? | Obyektlarni suratga olib, kadrma-kadr harakat | Kompyuterda 3D model yasab, uni aylantirish | Tayyor videoni teskari tartibda ijro etish | Rasmga ovoz qo'shib, kitob qilib chiqarish
+? 2 soniyalik animatsiya 12 FPS da nechta kadr? | 24 | 12 | 6 | 48
+? Video ruxsati (1920×1080) nima deyiladi? | Full HD | 4K | SD | HD
 
 # 60
 **Pencil2D:** kadrlar vaqt chizig'i, qatlamlar (fon va qahramon alohida), **"piyoz po'sti" (onion skin)** — oldingi kadrni xira ko'rsatadi. Eksport: GIF yoki video.
-? Fon va qahramonni alohida chizish uchun? | Qatlamlar | Bitta kadr | Imkoni yo'q
-? Oldingi kadrni xira ko'rish vositasi? | Onion skin | Lupa | Chelak
-? Kadr qo'shish qayerda? | Vaqt chizig'ida | Fayl menyusida xolos | Imkoni yo'q
-? Animatsiyani video qilib saqlash? | Eksport → Film (MP4) | Ctrl+S xolos | Imkoni yo'q
-? Pencil2D qanday dastur? | Bepul 2D animatsiya dasturi | Matn muharriri | Brauzer
-? Animatsiya tezligini o'zgartirish? | FPS sozlamasi | Rang | Qatlam
-? Bir kadrni nusxalab keyingisini biroz o'zgartirish nima beradi? | Silliq harakat | Hech narsa | Xato
-? Pencil2D'da qatlam turlari? | Bitmap, vektor, kamera, ovoz | Faqat matn | Jadval
+? Fon va qahramonni alohida chizish uchun? | Qatlamlar | Bitta kadr | Imkoni yo'q | Eksport oynasi
+? Oldingi kadrni xira ko'rish vositasi? | Onion skin | Lupa | Chelak | Pipetka
+? Kadr qo'shish qayerda? | Vaqt chizig'ida | Ranglar palitrasida | Eksport oynasida | Yordam menyusida
+? Animatsiyani video qilib saqlash? | Eksport → Film (MP4) | Eksport → Rasm (PNG) | Import → Ovoz (WAV) | Saqlash → Loyiha (PCLX)
+? Pencil2D qanday dastur? | Bepul 2D animatsiya dasturi | Pullik 3D modellash dasturi | Bepul audio muharrir | Onlayn video platforma
+? Animatsiya tezligini o'zgartirish? | FPS sozlamasi | Rang | Qatlam | Sahna o'lchami
+? Bir kadrni nusxalab keyingisini biroz o'zgartirish nima beradi? | Silliq harakat | Hech narsa | Xato | Fon o'zgarishi
+? Pencil2D'da qatlam turlari? | Bitmap, vektor, kamera, ovoz | Matn, jadval, diagramma, formula | Sarlavha, abzas, ro'yxat, havola | Kirish, chiqish, urg'u, o'tish
 
 # 62
 **Video tayyorlash bosqichlari:** g'oya → **ssenariy** (nima aytiladi) → **storyboard** (kadrlar rejasi) → material (rasm, video, musiqa) → montaj → eksport.
 **Onlayn vositalar:** Adobe Express (Spark), Canva Video, CapCut.
-? Kadrlar rejasini rasmda ko'rsatish? | Storyboard | Ssenariy | Montaj
-? Videoda aytiladigan matn? | Ssenariy | Storyboard | Eksport
-? Video bo'laklarini birlashtirish va kesish? | Montaj | Ssenariy | Eksport
-? Shablonli onlayn video vositasi? | Canva yoki Adobe Express | Excel | Bloknot
-? Videoga subtitr nima uchun? | Ovozsiz ko'ruvchilar va tushunish uchun | Bezak | Kerak emas
-? Qisqa ta'limiy video davomiyligi? | 1–3 daqiqa | 3 soat | 5 soniya
-? Begona musiqani ishlatish? | Litsenziyasiz (royalty-free) yoki ruxsat bilan | Har qanday | Hech qachon
-? Video oxirida nima bo'ladi? | Xulosa yoki chaqiriq | Hech narsa | Yangi mavzu
+? Kadrlar rejasini rasmda ko'rsatish? | Storyboard | Ssenariy | Montaj | Saundtrek
+? Videoda aytiladigan matn? | Ssenariy | Storyboard | Eksport | Kodek
+? Video bo'laklarini birlashtirish va kesish? | Montaj | Ssenariy | Eksport | Subtitr
+? Shablonli onlayn video vositasi? | Canva yoki Adobe Express | Audacity yoki GIMP | Excel yoki Access | Bloknot yoki WordPad
+? Videoga subtitr nima uchun? | Ovozsiz ko'ruvchilar va tushunish uchun | Video hajmini kamaytirish va tez yuklash uchun | Video ranglarini yorqinroq qilish uchun | Mualliflik huquqini olish uchun
+? Qisqa ta'limiy video davomiyligi? | 1–3 daqiqa | 3 soat | 5 soniya | 40–60 daqiqa
+? Begona musiqani ishlatish? | Litsenziyasiz (royalty-free) yoki ruxsat bilan | Internetda topilgan har qanday qo'shiqni | Faqat mashhur qo'shiqchilarnikini | Muallif nomini yozsak, ruxsat shart emas
+? Video oxirida nima bo'ladi? | Xulosa yoki chaqiriq | Yangi katta mavzu | Ssenariy va reja | Kirish va salomlashuv
 
 # 63
 **Saundtrek** — fon musiqasi; **narration** — diktor ovozi (sharh). Sharh aniq eshitilishi uchun musiqa **past** bo'ladi. Ovoz yozish: tinch xona, mikrofon yaqin, avval matnni mashq qilish.
-? Diktor sharhi inglizcha? | Narration | Soundtrack | Effect
-? Sharh va musiqa birga bo'lsa? | Musiqa pastroq | Musiqa balandroq | Bir xil baland
-? Ovoz yozishda shovqinni kamaytirish? | Tinch xona, mikrofon yaqinroq | Ochiq ko'chada | Baland musiqa bilan
-? Ovoz effektlari (SFX) misoli? | Eshik g'ichirlashi, qarsak | Diktor matni | Subtitr
-? Bepul musiqa manbai? | YouTube Audio Library | Har qanday qo'shiq | Radio yozuvi
-? Ovozni videoga moslashtirish nima deyiladi? | Sinxronlash | Kesish | Eksport
-? Sharh yozishdan oldin? | Matnni tayyorlab, mashq qilish | Hech narsa | Baqirish
-? Musiqa juda baland bo'lsa? | Asosiy ma'lumot eshitilmaydi | Yaxshi | Farqi yo'q
+? Diktor sharhi inglizcha? | Narration | Soundtrack | Effect | Subtitle
+? Sharh va musiqa birga bo'lsa? | Musiqa pastroq | Musiqa balandroq | Ikkalasi bir xil | Sharh o'chiriladi
+? Ovoz yozishda shovqinni kamaytirish? | Tinch xona, mikrofon yaqinroq | Katta zal, mikrofon uzoqroq | Ochiq deraza, ko'cha yonida | Baland musiqa, ko'p odam
+? Ovoz effektlari (SFX) misoli? | Eshik g'ichirlashi, qarsak | Diktor sharhi, dialog | Fon qo'shig'i, madhiya | Subtitr, sarlavha, titr
+? Bepul musiqa manbai? | YouTube Audio Library | Televizor va radio yozuvlari | Do'stimizning pleyeri | Mashhur qo'shiqlar to'plami
+? Ovozni videoga moslashtirish nima deyiladi? | Sinxronlash | Kesish | Eksport | Kompilyatsiya
+? Sharh yozishdan oldin? | Matnni tayyorlab, mashq qilish | Darhol yozib, keyin matn tuzish | Musiqani eng baland qo'yish | Videoni avval eksport qilish
+? Musiqa juda baland bo'lsa? | Asosiy ma'lumot eshitilmaydi | Video tezroq yuklanadi | Sharh aniqroq eshitiladi | Video sifati oshib ketadi
 
 # 64
 **Auditoriya talablari:** yosh, qiziqish, til, qurilma (telefon — vertikal 9:16, YouTube — gorizontal 16:9), davomiylik, maxsus ehtiyojlar (subtitr, kontrast).
-? Telefon uchun video nisbati? | 9:16 (vertikal) | 16:9 | 4:3
-? YouTube uchun standart nisbat? | 16:9 | 9:16 | 1:1
-? Kichik bolalar uchun video? | Qisqa, rangli, sodda | Uzun, murakkab | Matnli xolos
-? Eshitish qobiliyati past ko'ruvchilar uchun? | Subtitrlar | Balandroq musiqa | Hech narsa
-? Ota-onalar uchun maktab videosi? | Aniq ma'lumot, xotirjam uslub | Juda tez montaj | Mem-lar
-? Auditoriyani bilmasak nima bo'ladi? | Video maqsadga yetmaydi | Yaxshi bo'ladi | Farqi yo'q
-? Instagram post uchun kvadrat nisbat? | 1:1 | 21:9 | 9:16 xolos
-? Video tili qanday tanlanadi? | Auditoriya tiliga qarab | Tasodifan | Doim ingliz
+? Telefon uchun video nisbati? | 9:16 (vertikal) | 16:9 (gorizontal) | 4:3 (eski TV) | 21:9 (kino)
+? YouTube uchun standart nisbat? | 16:9 | 9:16 | 1:1 | 4:5
+? Kichik bolalar uchun video? | Qisqa, rangli, sodda | Uzun, rasmiy, matnli | Tez, murakkab, ilmiy | Rangsiz, sekin, uzun
+? Eshitish qobiliyati past ko'ruvchilar uchun? | Subtitrlar | Balandroq musiqa | Tezroq montaj | Yorqinroq ranglar
+? Ota-onalar uchun maktab videosi? | Aniq ma'lumot, xotirjam uslub | Hazil rasmlar, tez montaj | Ko'p effekt, baland musiqa | Texnik atama, uzun formula
+? Auditoriyani bilmasak nima bo'ladi? | Video maqsadga yetmaydi | Video hajmi kattalashadi | Video hammaga yoqadi | Eksport qilib bo'lmaydi
+? Instagram post uchun kvadrat nisbat? | 1:1 | 21:9 | 9:16 xolos | 16:9
+? Video tili qanday tanlanadi? | Auditoriya tiliga qarab | Muallif xohlagan tilda | Doim faqat ingliz tilida | Musiqa tiliga qarab
 
 # 65
 **Reklama modeli AIDA:** **Attention** (diqqat), **Interest** (qiziqish), **Desire** (istak), **Action** (harakat — "Hoziroq yoziling!").
 **Halol reklama:** yolg'on va'da bermaslik, faktlar, ijobiy uslub.
-? AIDA'dagi oxirgi bosqich? | Action (harakat) | Attention | Interest
-? Diqqatni tortish usuli? | Qiziqarli boshlanish, savol, yorqin tasvir | Uzun matn | Jimlik
-? Halol reklama qanday? | Haqiqiy faktlar bilan | Yolg'on va'dalar bilan | Boshqalarni yomonlab
-? Slogan nima? | Qisqa esda qoladigan shior | Narx | Logotip rangi
-? Maktab IT to'garagi reklamasida chaqiriq? | "Bugunoq ro'yxatdan o'ting!" | "IT" | "Xona"
-? Maqsadli auditoriya nima? | Reklama mo'ljallangan odamlar | Hamma | Hech kim
-? "Desire" bosqichida nima ko'rsatiladi? | Foyda va natijalar | Faqat logotip | Hech narsa
-? Reklama samaradorligini qanday bilamiz? | Natijalar (yozilganlar soni) orqali | Rangiga qarab | Bilib bo'lmaydi
+? AIDA'dagi oxirgi bosqich? | Action (harakat) | Attention (diqqat) | Interest (qiziqish) | Desire (istak)
+? Diqqatni tortish usuli? | Qiziqarli boshlanish, savol, yorqin tasvir | Uzun matn, mayda shrift, xira rang | Aloqa ma'lumoti, manzil, telefon | Sokin fon, sharhsiz bo'sh kadr
+? Halol reklama qanday? | Haqiqiy faktlar bilan | Bo'rttirilgan va'dalar bilan | Boshqalarni yomonlab | Shartlarni yashirib
+? Slogan nima? | Qisqa esda qoladigan shior | Mahsulot narxi yozilgan yorliq | Kompaniya logotipining rangi | Reklama ko'rsatiladigan vaqt
+? Maktab IT to'garagi reklamasida chaqiriq? | "Bugunoq ro'yxatdan o'ting!" | "IT to'garak bor, xolos" | "Xona raqami: 12-xona, 2-qavat" | "Kompyuterlar soni: 15 ta"
+? Maqsadli auditoriya nima? | Reklama mo'ljallangan odamlar | Reklamani yaratgan jamoa a'zolari | Reklamada suratga tushganlar | Internetdagi barcha odamlar
+? "Desire" bosqichida nima ko'rsatiladi? | Foyda va natijalar | Aloqa va manzil | Logotip va shrift | Kamchilik va narx
+? Reklama samaradorligini qanday bilamiz? | Natijalar (yozilganlar soni) orqali | Reklama rangi va shrifti orqali | Reklama videosining uzunligi orqali | Reklamaga ketgan pul orqali
 
 # 66
 **Audacity** — bepul ovoz muharriri. Ovoz yozish (qizil tugma), kesish, nusxalash, **Fade in/out** (asta kuchayish/pasayish), **shovqinni kamaytirish**, balandlik (Amplify), eksport: MP3, WAV.
-? Ovozning asta kuchayib boshlanishi? | Fade in | Fade out | Amplify
-? Audacity'da yozishni boshlash tugmasi? | Qizil doira | Yashil uchburchak | Qora kvadrat
-? Fon shovqinini olib tashlash effekti? | Noise Reduction | Echo | Fade
-? Ovoz balandligini oshirish? | Amplify (kuchaytirish) | Trim | Split
-? Siqilmagan sifatli audio format? | WAV | MP3 | ZIP
-? Keraksiz qismni o'chirish? | Belgilab Delete | Fade | Eksport
-? Audacity qanday dastur? | Bepul ochiq kodli audio muharrir | Video muharrir | Brauzer
-? Ikki audio trekni birlashtirish (musiqa + ovoz)? | Ikkalasini alohida treklarga qo'yib eksport | Imkoni yo'q | Faqat bittasi
+? Ovozning asta kuchayib boshlanishi? | Fade in | Fade out | Amplify | Normalize
+? Audacity'da yozishni boshlash tugmasi? | Qizil doira | Yashil uchburchak | Qora kvadrat | Ikki chiziq (pauza)
+? Fon shovqinini olib tashlash effekti? | Noise Reduction | Echo | Fade | Amplify
+? Ovoz balandligini oshirish? | Amplify (kuchaytirish) | Trim (qirqish) | Split (bo'lish) | Fade out (so'nish)
+? Siqilmagan sifatli audio format? | WAV | MP3 | ZIP | AAC
+? Keraksiz qismni o'chirish? | Belgilab Delete | Belgilab Ctrl+D | Belgilab Fade In | Butun faylni eksport
+? Audacity qanday dastur? | Bepul ochiq kodli audio muharrir | Pullik professional video muharrir | Onlayn musiqa tinglash xizmati | Bepul rastr rasm muharriri
+? Ikki audio trekni birlashtirish (musiqa + ovoz)? | Ikkalasini alohida treklarga qo'yib eksport | Birini o'chirib, ikkinchisini baland qilish | Ikkalasini bitta fayl nomi bilan saqlash | Birini rasmga aylantirib, ustiga qo'yish
