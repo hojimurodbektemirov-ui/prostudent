@@ -5,9 +5,9 @@ Kompyuter tizimining "yuragi" — uchta asosiy qism:
 - **Doimiy xotira (HDD/SSD)** — fayllar va dasturlar uzoq saqlanadi, o'chirilganda ham yo'qolmaydi. **SSD** HDD dan ancha tez.
 Xotira hajmi: bayt → kilobayt (KB) → megabayt (MB) → gigabayt (GB) → terabayt (TB). Har biri oldingisidan **1024** marta katta.
 > CPU — o'ylaydi, RAM — "ish stoli", SSD — "shkaf".
-? Kompyuter o'chganda qaysi xotira tozalanadi? | RAM | SSD | HDD
-? Protsessor tezligi nimada o'lchanadi? | GHz | GB | sm
-? 1 GB necha MB? | 1024 | 100 | 10
+? Kompyuter o'chganda qaysi xotira tozalanadi? | RAM | SSD | HDD | ROM
+? Protsessor tezligi nimada o'lchanadi? | GHz | GB | sm | MB
+? 1 GB necha MB? | 1024 | 100 | 10 | 1000
 
 # 2
 **Fayl** — nom bilan saqlangan ma'lumot. **Kengaytma** — nuqtadan keyingi qism, fayl turini va qaysi dastur ochishini bildiradi.
@@ -17,8 +17,8 @@ Xotira hajmi: bayt → kilobayt (KB) → megabayt (MB) → gigabayt (GB) → ter
 - **.html** web-sahifa, **.py** Python
 Tartibli ishlash: mavzu bo'yicha papkalar, aniq nomlar ("6-sinf/Word/IT_yangiliklar.docx"), keraksizini o'chirish.
 > Kengaytmani ko'rish: Проводник → Вид → "Расширения имен файлов".
-? .xlsx qaysi dastur fayli? | Excel | Word | Paint
-? Qaysi kengaytmali fayl dastur bo'lib, xavfli bo'lishi mumkin? | .exe | .txt | .png
+? .xlsx qaysi dastur fayli? | Excel | Word | Paint | PowerPoint
+? Qaysi kengaytmali fayl dastur bo'lib, xavfli bo'lishi mumkin? | .exe | .txt | .png | .jpg
 
 # 3
 Word'da matn bilan ishlashning asosiy ko'nikmalari:
@@ -28,8 +28,8 @@ Word'da matn bilan ishlashning asosiy ko'nikmalari:
 - **Saqlash** — Ctrl+S, mazmunli nom bilan.
 Abzas oxirida **Enter**, qator oxirida emas — Word o'zi keyingi qatorga o'tkazadi.
 > ¶ tugmasi (Ctrl+Shift+8) yashirin belgilarni — probel va Enter'larni ko'rsatadi.
-? Bekor qilingan amalni qaytarish? | Ctrl + Y | Ctrl + Z | Ctrl + P
-? Enter qachon bosiladi? | Abzas oxirida | Har qator oxirida | Hech qachon
+? Bekor qilingan amalni qaytarish? | Ctrl + Y | Ctrl + Z | Ctrl + P | Ctrl + S
+? Enter qachon bosiladi? | Abzas oxirida | Har qator oxirida | Har so'zdan keyin | Har gapdan keyin
 
 # 4
 **Shrift** parametrlari: turi, o'lchami (pt), rangi, qalin/kursiv/tagiga chizilgan.
@@ -39,8 +39,8 @@ Abzas oxirida **Enter**, qator oxirida emas — Word o'zi keyingi qatorga o'tkaz
 - **Abzas chekinishi (отступ)** — birinchi qator ichkariga.
 - **Abzaslar orasidagi masofa** — oldin/keyin.
 > Rasmiy hujjat: Times New Roman 14, interval 1.5, kenglik bo'yicha.
-? Qator oralig'i qayerda? | Абзац (Paragraph) | Вставка | Рецензирование
-? Ikki chetni tekislash? | Kenglik bo'yicha | Markaz | Chap
+? Qator oralig'i qayerda? | Абзац (Paragraph) | Шрифт (Font) | Стили (Styles) | Таблица (Table)
+? Ikki chetni tekislash? | Kenglik bo'yicha | Markaz bo'yicha | Chap chet bo'yicha | O'ng chet bo'yicha
 
 # 5
 Uzun hujjatda **tuzilma** muhim: sarlavha, kichik sarlavha, asosiy matn.
@@ -51,8 +51,8 @@ Foydasi:
 - **Avtomatik mundarija** (Ссылки → Оглавление) faqat uslublar bilan ishlaydi.
 - **Навигация** panelida hujjat tuzilmasi ko'rinadi.
 > Sarlavhani qo'lda kattalashtirmang — uslub bering.
-? Avtomatik mundarija nima bilan ishlaydi? | Uslublar (Заголовок) | Rasm | Jadval
-? Uslubning foydasi? | Barcha sarlavhalar birdan o'zgaradi | Fayl kichrayadi | Rang yo'qoladi
+? Avtomatik mundarija nima bilan ishlaydi? | Uslublar (Заголовок) | Rasm izohlari (Подпись) | Jadvallar (Таблица) | Shrift rangi (Цвет)
+? Uslubning foydasi? | Barcha sarlavhalar birdan o'zgaradi | Hujjat hajmi ancha kichrayadi | Imlo xatolari o'zi tuzaladi | Rasmlar tartibli joylashadi
 
 # 6
 **Amaliy ish: "IT yangiliklari" hujjati.**
@@ -64,8 +64,8 @@ Tuzilma:
 5. Oxirida manba yoki muallif.
 Tekshiring: imlo (F7), bir sahifaga sig'ishi.
 > Yangilik: Kim? Nima? Qachon? Qayerda? — savollarga javob beradi.
-? Yangilik sarlavhasi uchun qaysi uslub? | Заголовок 2 | Обычный | Цитата
-? Imlo tekshiruvi tugmasi? | F7 | F5 | F2
+? Yangilik sarlavhasi uchun qaysi uslub? | Заголовок 2 | Обычный | Цитата | Основной текст
+? Imlo tekshiruvi tugmasi? | F7 | F5 | F2 | F12
 
 # 7
 Hujjatga **rasm** qo'shish: **Вставка → Рисунки**. Matn bilan joylashuv (**Обтекание текстом / Wrap Text**):
@@ -75,8 +75,8 @@ Hujjatga **rasm** qo'shish: **Вставка → Рисунки**. Matn bilan jo
 - **За текстом / Behind** — rasm matn ortida (fon).
 **Hoshiya**: rasm chegarasi (Формат рисунка → Граница рисунка) yoki sahifa chegarasi (Дизайн → Границы страниц).
 > Rasmni burchagidan kichraytiring — proporsiya saqlanadi.
-? Matn rasm atrofidan oqishi? | Квадрат (Square) | В тексте | За текстом
-? Sahifa hoshiyasi qayerda? | Дизайн → Границы страниц | Файл → Печать | Вставка → Таблица
+? Matn rasm atrofidan oqishi? | Квадрат (Square) | В тексте (Inline) | За текстом (Behind) | Перед текстом (Front)
+? Sahifa hoshiyasi qayerda? | Дизайн → Границы страниц | Вставка → Колонтитул → Верхний | Макет → Ориентация → Книжная | Файл → Печать → Поля
 
 # 8
 **Shakllar (Фигуры)** — strelka, banner, yulduz, kallout (gap pufagi).
@@ -86,8 +86,8 @@ Hujjatga **rasm** qo'shish: **Вставка → Рисунки**. Matn bilan jo
 - Shaklga matn: o'ng tugma → **Добавить текст**.
 - Bir nechta shaklni **guruhlash**: Ctrl bilan belgilash → o'ng tugma → **Группировать**.
 > Dizayn qoidasi: kam — lekin sifatli bezak.
-? Shakllarni birlashtirib bitta obyekt qilish? | Guruhlash | O'chirish | Saqlash
-? Shaklga soya qayerdan? | Эффекты | Контур | Шрифт
+? Shakllarni birlashtirib bitta obyekt qilish? | Guruhlash | O'chirish | Saqlash | Tekislash
+? Shaklga soya qayerdan? | Эффекты | Заливка | Контур | Поворот
 
 # 9
 **Amaliy ish: "IT klub" posteri.**
@@ -99,8 +99,8 @@ Poster tarkibi:
 5. Fon va shakllar bilan bezak.
 Sahifa yo'nalishi poster uchun **Portrait** yoki **Landscape** — dizaynga qarab.
 > Poster: 3 soniyada asosiy gap tushunilishi kerak.
-? Posterda chaqiriq nima? | Harakatga undovchi gap | Faqat rasm | Sana
-? Postering birinchi navbatda ko'rinadigan qismi? | Sarlavha | Kichik matn | Chegara
+? Posterda chaqiriq nima? | Harakatga undovchi gap | Tadbir manzili va vaqti | Klubning to'liq nomi | Rasm ostidagi izoh
+? Postering birinchi navbatda ko'rinadigan qismi? | Sarlavha | Aloqa raqami | Mayda izoh | Rang hoshiyasi
 
 # 10
 **Auditoriya** — hujjat kim uchun. Bir xil xabar turli o'quvchiga turlicha bezaladi:
@@ -109,8 +109,8 @@ Sahifa yo'nalishi poster uchun **Portrait** yoki **Landscape** — dizaynga qara
 **Kontrast** — matn va fon farqi: oq fonda qora matn — yaxshi; sariq fonda oq matn — yomon.
 Shrift: o'qishga qulay (Arial, Calibri), 2 tadan ko'p emas.
 > Avval "kim o'qiydi?" deb so'rang.
-? Ota-onalar uchun hujjat qanday? | Aniq faktlar va rasmiy uslub | Juda ko'p rang | Faqat rasm
-? Qaysi kontrast yaxshi? | Oq fonda qora matn | Sariq fonda oq matn | Qora fonda qora matn
+? Ota-onalar uchun hujjat qanday? | Aniq faktlar va rasmiy uslub | Hazil gaplar va emojilar | Ko'p rang va bezakli shrift | Faqat rasm va stikerlar
+? Qaysi kontrast yaxshi? | Oq fonda qora matn | Och sariq fonda oq matn | To'q ko'k fonda qora matn | Och kulrang fonda oq matn
 
 # 11
 **Amaliy ish: bir xabar — 2 auditoriya.**
@@ -119,8 +119,8 @@ Xabar: "Shanba kuni maktabda IT festival".
 2. **Ota-onalar uchun** varaq: sana, vaqt, manzil, dastur, aloqa telefoni; sokin ranglar.
 Ikkalasini solishtiring: nima o'zgardi, nima o'zgarmadi?
 > Mazmun bir — shakl auditoriyaga mos.
-? Ota-onalar varag'ida albatta nima bo'ladi? | Sana, vaqt, joy | Ko'p emoji | Faqat rasm
-? O'quvchilar varag'ida qanday sarlavha? | Qiziqarli | Rasmiy | Sarlavhasiz
+? Ota-onalar varag'ida albatta nima bo'ladi? | Sana, vaqt, joy | Hazil, emoji, stiker | O'yin, sovrin, rang | Shrift, fon, hoshiya
+? O'quvchilar varag'ida qanday sarlavha? | Qiziqarli | Quruq | Juda uzun | Ilmiy
 
 # 12
 **Loyiha** — aniq maqsad va natijaga ega ish. Reja tuzish:
@@ -130,8 +130,8 @@ Ikkalasini solishtiring: nima o'zgardi, nima o'zgarmadi?
 - **Natija** — qanday mahsulot? ("5 sahifali raqamli portfolio")
 **Raqamli portfolio** — ishlaringiz, sertifikatlaringiz va yutuqlaringiz to'plami.
 > Yaxshi reja — loyihaning yarmi.
-? Loyihaning "Nima uchun?" savoli? | Maqsad | Natija | Muddat
-? Raqamli portfolio nima? | Yutuq va ishlar to'plami | O'yin | Dastur
+? Loyihaning "Nima uchun?" savoli? | Maqsad | Natija | Muddat | Resurs
+? Raqamli portfolio nima? | Yutuq va ishlar to'plami | Kompyuter dasturlari ro'yxati | Parollar saqlanadigan joy | Darslar jadvali va baholar
 
 # 13
 **Loyiha ishi: "Mening raqamli portfoliom" — 1-bosqich.**
@@ -142,8 +142,8 @@ Tarkib:
 4. "Yutuqlarim" — sertifikat va diplomlar.
 Papka tuzilmasi: **Portfolio / rasmlar / hujjatlar / final**.
 > Portfolio doim yangilanib boradi.
-? Portfolio titulida nima bo'ladi? | Ism, sinf, rasm | Faqat sana | Hech narsa
-? Portfolio qachon tugaydi? | Doim yangilanib boradi | Bir kunda | Hech qachon boshlanmaydi
+? Portfolio titulida nima bo'ladi? | Ism, sinf, rasm | Parol, login, sana | Baholar va jarimalar | Faqat maktab manzili
+? Portfolio qachon tugaydi? | Doim yangilanib boradi | Chorak oxirida tugaydi | 5 ta ish yig'ilganda | Birinchi chop etilganda
 
 # 14
 Rasm formatlari:
@@ -153,8 +153,8 @@ Rasm formatlari:
 - **GIF** — oddiy animatsiya.
 **Rastr** rasm piksellardan iborat (JPG, PNG) — kattalashtirsa "kvadratchalar" ko'rinadi.
 > Logotip — SVG, foto — JPG, skrinshot — PNG.
-? Kattalashtirsa ham buzilmaydigan format? | SVG | JPG | PNG
-? Rastr rasm nimadan iborat? | Piksellardan | Formulalardan | Harflardan
+? Kattalashtirsa ham buzilmaydigan format? | SVG | JPG | PNG | BMP
+? Rastr rasm nimadan iborat? | Piksellardan | Formulalardan | Harflardan | Vektorlardan
 
 # 15
 - **Rotate (aylantirish)** — 90° o'ngga/chapga, 180°.
@@ -163,8 +163,8 @@ Rasm formatlari:
 Paint'da: **Повернуть**, **Обрезать**. Word'da rasm ustida: **Формат рисунка → Обрезка** va **Повернуть**.
 Telefon galereyasida ham shu amallar bor.
 > Flip yozuvni teskari qiladi — matnli rasmda ehtiyot bo'ling.
-? Rasmni oyna aksidek teskari qilish? | Flip | Crop | Rotate
-? Keraksiz chetlarni olib tashlash? | Crop | Flip | Rotate
+? Rasmni oyna aksidek teskari qilish? | Flip | Crop | Rotate | Resize
+? Keraksiz chetlarni olib tashlash? | Crop | Flip | Rotate | Resize
 
 # 16
 **Rasm o'lchami** pikselda ifodalanadi: masalan **1920×1080** — kenglik × balandlik.
@@ -174,8 +174,8 @@ O'zgartirish usullari:
 - **Proporsiyani saqlash** belgisini qo'ying, aks holda rasm cho'ziladi.
 Kichik rasm — kichik fayl hajmi: internetga yuklash va email uchun qulay. Kichraytirilgan rasmni qayta kattalashtirsangiz, sifat yo'qoladi.
 > Asl rasmni saqlab qo'ying, nusxasini kichraytiring.
-? 1920×1080 rasmni 50% kichraytirsak? | 960×540 | 3840×2160 | 1920×540
-? Rasm cho'zilmasligi uchun nima qilinadi? | Proporsiya saqlanadi | Rang o'zgartiriladi | Fayl o'chiriladi
+? 1920×1080 rasmni 50% kichraytirsak? | 960×540 | 3840×2160 | 1920×540 | 480×270
+? Rasm cho'zilmasligi uchun nima qilinadi? | Proporsiya saqlanadi | Fayl nomi o'zgartiriladi | Yorqinligi oshiriladi | Faqat eni o'zgartiriladi
 
 # 17
 **Amaliy ish: "Bir rasm — to'rt dizayn".**
@@ -186,8 +186,8 @@ Bitta rasmdan 4 ta variant:
 4. Matn qo'shilgan — poster ko'rinishi.
 Har birini alohida nom bilan saqlang: rasm_v1.png, rasm_v2.png...
 > Bitta manba — ko'p mahsulot.
-? Variantlarni qanday nomlaymiz? | rasm_v1, rasm_v2... | 1, 2, 3 | Nomsiz
-? Asl rasmni nima qilamiz? | Saqlab qo'yamiz | O'chiramiz | Kesamiz
+? Variantlarni qanday nomlaymiz? | rasm_v1, rasm_v2... | rasm, rasm, rasm | yangi, yangi yangi | asd, qwe, zxc
+? Asl rasmni nima qilamiz? | Saqlab qo'yamiz | O'chirib tashlaymiz | Ustiga yozamiz | Chetini kesamiz
 
 # 18
 **Versiya nazorati** — fayl o'zgarishlarini tartibli saqlash.
@@ -197,8 +197,8 @@ Nomlash: **hisobot_v1.docx → hisobot_v2.docx → hisobot_final.docx**.
 - **backup** — zaxira nusxa (boshqa joyda: fleshka, bulut).
 Nima uchun? Xato qilsangiz, eski versiyaga qaytasiz. Dasturchilar buning uchun **Git** tizimidan foydalanadi.
 > "final_final_2_oxirgi.docx" — yomon nom!
-? Yakuniy versiya nomi? | final | v1 | test
-? Backup nima? | Zaxira nusxa | Rasm | O'yin
+? Yakuniy versiya nomi? | final | v1 | test | draft
+? Backup nima? | Zaxira nusxa | Tarmoq kabeli | Video format | Siqilgan rasm
 
 # 19
 **Loyiha papkasi tuzilmasi:**
@@ -215,8 +215,8 @@ Qoidalar:
 - Nomlarda sana: 2026-11-25_hisobot.docx — sana bo'yicha tartiblanadi.
 - Haftada bir marta **backup** papkasini fleshka yoki bulutga (Google Drive) nusxalash.
 > 3-2-1 qoidasi: 3 nusxa, 2 xil joyda, 1 tasi uydan tashqarida.
-? Sana bilan nomlashning foydasi? | Fayllar tartiblanadi | Rang qo'shiladi | Hajm kichrayadi
-? Backup qayerda saqlanishi yaxshi? | Boshqa joyda (fleshka, bulut) | Faqat shu papkada | Hech qayerda
+? Sana bilan nomlashning foydasi? | Fayllar tartiblanadi | Fayl hajmi kichrayadi | Fayl tez ochiladi | Fayl turi o'zgaradi
+? Backup qayerda saqlanishi yaxshi? | Boshqa joyda (fleshka, bulut) | Shu papkaning ichida | Savatda (Корзина) | Faqat ish stolida
 
 # 20
 **Nazorat ishi: hujjat, tasvir va fayl boshqaruvi.** Takrorlang:
@@ -225,11 +225,11 @@ Qoidalar:
 - Auditoriya va kontrast.
 - JPG/PNG/SVG, crop/rotate/flip, o'lcham.
 - Versiyalar va backup.
-? Vektor format? | SVG | JPG | PNG
-? Uslub "Заголовок 1" nima uchun? | Sarlavha | Oddiy matn | Rasm
-? Kompyuter o'chganda tozalanadigan xotira? | RAM | SSD | Fleshka
-? Zaxira nusxa? | Backup | Final | v1
-? Matn rasm atrofidan oqishi? | Square | Behind | В тексте
+? Vektor format? | SVG | JPG | PNG | BMP
+? Uslub "Заголовок 1" nima uchun? | Sarlavha | Oddiy matn | Rasm | Sahifa raqami
+? Kompyuter o'chganda tozalanadigan xotira? | RAM | SSD | Fleshka | HDD
+? Zaxira nusxa? | Backup | Final | v1 | Test
+? Matn rasm atrofidan oqishi? | Square | Behind | В тексте | Inline
 
 # 21
 **Elektron jadval** (Excel, Google Sheets) — kataklardan iborat jadval, hisob-kitob avtomatik.
@@ -239,8 +239,8 @@ Qoidalar:
 - **Diapazon** — kataklar to'plami: **B2:D6** (3 ustun × 5 satr = 15 katak).
 - **Faol katak** — hozir tanlangan, qalin ramkali.
 > Excel varag'ida 1 milliondan ortiq satr bor!
-? B2:D6 da nechta katak? | 15 | 10 | 4
-? Faol katak qanday ajralib turadi? | Qalin ramka | Qizil rang | Ko'rinmaydi
+? B2:D6 da nechta katak? | 15 | 10 | 4 | 12
+? Faol katak qanday ajralib turadi? | Qalin ramka | Qizil matn | Qiya yozuv | Kulrang fon
 
 # 22
 Excel'da ma'lumot turlari:
@@ -251,8 +251,8 @@ Excel'da ma'lumot turlari:
 Format: **Главная → Число** (Общий, Числовой, Дата, Процентный).
 Agar son chapga tekislansa — Excel uni matn deb tushungan (masalan, probel bor).
 > Sonni matn qilib kiritsangiz, formulalar ishlamaydi.
-? Excel sonni qaysi chetga tekislaydi? | O'ng | Chap | Markaz
-? Son chapga tekislansa? | Excel uni matn deb tushungan | Hammasi to'g'ri | Fayl buzilgan
+? Excel sonni qaysi chetga tekislaydi? | O'ng | Chap | Markaz | Ikki chet
+? Son chapga tekislansa? | Excel uni matn deb tushungan | Excel uni foiz deb tushungan | Excel uni sana deb tushungan | Son juda katta bo'lib ketgan
 
 # 23
 **Amaliy ish: "Sinf ro'yxati".**
@@ -264,8 +264,8 @@ Agar son chapga tekislansa — Excel uni matn deb tushungan (masalan, probel bor
 5. **Все границы** — chegara.
 6. **Форматировать как таблицу** — tayyor jadval uslubi.
 > Avtoto'ldirish: Dushanba, Seshanba... yoki 1, 2, 3... ketma-ketliklarni o'zi davom ettiradi.
-? 1, 2, 3... ni tez to'ldirish? | Avtoto'ldirish (sudrash) | Qo'lda yozish | Ctrl + Z
-? Jadvalga chegara qayerdan? | Все границы | Шрифт | Число
+? 1, 2, 3... ni tez to'ldirish? | Avtoto'ldirish (sudrash) | Saralash (A→Z) | Filtr (tanlash) | Almashtirish (Ctrl+H)
+? Jadvalga chegara qayerdan? | Все границы | Заливка | Все данные | Объединить
 
 # 24
 **Formula** — "=" bilan boshlanadi. Arifmetik amallar: **+ − * /** va daraja **^**.
@@ -274,8 +274,8 @@ Qavslar avval hisoblanadi (matematikadagi kabi).
 Afzalligi: B2 dagi son o'zgarsa, natija **avtomatik yangilanadi**.
 Funksiyalar: **=SUM(B2:B11)** yig'indi, **=AVERAGE(...)** o'rtacha.
 > Formula qatori (fx) katakdagi formulani ko'rsatadi, katakda esa natija.
-? Ko'paytirish belgisi Excel'da? | * | x | ·
-? =(4+6)/2 natijasi? | 5 | 7 | 10
+? Ko'paytirish belgisi Excel'da? | * | x | · | :
+? =(4+6)/2 natijasi? | 5 | 7 | 10 | 8
 
 # 25
 **Nisbiy manzil** — formulani nusxalaganda manzil o'zgaradi.
@@ -283,8 +283,8 @@ D2 da **=B2*C2** bor. Pastga nusxalasak: D3 da **=B3*C3**, D4 da **=B4*C4**... �
 Nusxalash: katakning pastki o'ng burchagidagi **to'ldirish markeri**ni sudrash yoki ikki marta bosish.
 (Ma'lumot uchun: **$B$2** — mutlaq manzil, nusxalanganda o'zgarmaydi.)
 > Bitta formula — yuzlab qator hisob.
-? D2 dagi =B2*C2 ni D5 ga nusxalasak? | =B5*C5 | =B2*C2 | =B3*C3
-? Nusxalanganda o'zgarmaydigan manzil? | $B$2 | B2 | B$
+? D2 dagi =B2*C2 ni D5 ga nusxalasak? | =B5*C5 | =B2*C2 | =B3*C3 | =B5*C2
+? Nusxalanganda o'zgarmaydigan manzil? | $B$2 | B2 | B$ | $B2
 
 # 26
 **Amaliy ish: narx × miqdor.**
@@ -295,8 +295,8 @@ Nusxalash: katakning pastki o'ng burchagidagi **to'ldirish markeri**ni sudrash y
 4. Narx ustuniga **pul formati**.
 5. Bitta narxni o'zgartiring — summa o'zi yangilanishini kuzating.
 > Do'kondagi kassa dasturi ham xuddi shunday hisoblaydi.
-? Summa formulasi? | =B2*C2 | =B2+C2 | B2C2
-? Umumiy summa? | =SUM(D2:D7) | =D2 | SUM
+? Summa formulasi? | =B2*C2 | =B2+C2 | B2C2 | =B2/C2
+? Umumiy summa? | =SUM(D2:D7) | =MAX(D2:D7) | =D2*D7 | =COUNT(D2:D7)
 
 # 27
 **Grafik (diagramma) turlari:**
@@ -306,8 +306,8 @@ Nusxalash: katakning pastki o'ng burchagidagi **to'ldirish markeri**ni sudrash y
 Qo'shish: ma'lumotni belgilash → **Вставка → Диаграммы**.
 Elementlar: **sarlavha**, **o'qlar nomi**, **legenda** (qaysi rang nimani bildiradi), **ma'lumot yorliqlari**.
 > Noto'g'ri grafik turi xulosani chalkashtiradi.
-? Haroratning oylar bo'yicha o'zgarishi uchun? | Chiziqli | Doiraviy | Hech qaysi
-? Legenda nima? | Ranglar izohi | Sarlavha | O'q
+? Haroratning oylar bo'yicha o'zgarishi uchun? | Chiziqli | Doiraviy | Hech qaysi | Halqasimon
+? Legenda nima? | Ranglar izohi | Diagramma nomi | O'qdagi sonlar | Ustun balandligi
 
 # 28
 **Mini-loyiha: "Sinf statistikasi".**
@@ -317,8 +317,8 @@ Elementlar: **sarlavha**, **o'qlar nomi**, **legenda** (qaysi rang nimani bildir
 4. 2 xil diagramma tuzing.
 5. 3 ta xulosa yozing: eng ko'p, eng kam, qiziq fakt.
 > Statistika — raqamlardan hikoya.
-? O'rtachani hisoblovchi funksiya? | AVERAGE | SUM | MAX
-? Hisobotda xulosa nima uchun? | Raqamlarni tushuntirish uchun | Bezak uchun | Kerak emas
+? O'rtachani hisoblovchi funksiya? | AVERAGE | SUM | MAX | COUNT
+? Hisobotda xulosa nima uchun? | Raqamlarni tushuntirish uchun | Jadvalni chiroyli bezash uchun | Sahifalar sonini oshirish uchun | Formulalarni yashirish uchun
 
 # 29
 **Ma'lumotlar bazasi (MB)** — tartiblangan ma'lumotlar to'plami.
@@ -329,8 +329,8 @@ Maydon turlari: **matn**, **son**, **sana**, **mantiqiy** (ha/yo'q).
 **Kalit maydon (ID)** — har yozuvni noyob qiluvchi raqam.
 Misollar: kutubxona, shifoxona, maktab elektron jurnali — hamma joyda MB.
 > Bu platformadagi o'quvchilar ro'yxati ham ma'lumotlar bazasida saqlanadi!
-? Bitta o'quvchi haqidagi satr? | Yozuv | Maydon | Jadval
-? Har yozuvni noyob qiluvchi maydon? | Kalit (ID) | Ism | Yosh
+? Bitta o'quvchi haqidagi satr? | Yozuv | Maydon | Jadval | So'rov
+? Har yozuvni noyob qiluvchi maydon? | Kalit (ID) | Ism | Yosh | Sinf
 
 # 30
 **Amaliy ish: kutubxona bazasi modeli.**
@@ -341,8 +341,8 @@ Misollar: kutubxona, shifoxona, maktab elektron jurnali — hamma joyda MB.
 3. 8–10 ta kitob yozuvini kiriting.
 4. ID ni avtoto'ldirish bilan.
 > Har bir maydon faqat bitta ma'lumot saqlaydi: "Muallif" ga yil yozilmaydi.
-? "Yili" maydonining turi? | Son | Matn | Mantiqiy
-? "Bormi" maydonining turi? | Mantiqiy (ha/yo'q) | Sana | Son
+? "Yili" maydonining turi? | Son | Matn | Mantiqiy | Rasm
+? "Bormi" maydonining turi? | Mantiqiy (ha/yo'q) | Sana (kun.oy.yil) | Son (butun) | Matn (qisqa)
 
 # 31
 **So'rov (Query)** — bazadan shartga mos yozuvlarni tanlash.
@@ -351,8 +351,8 @@ Excel'da: **Данные → Фильтр**, ustundagi strelka → kerakli qiyma
 Taqqoslash belgilari: **=** teng, **<>** teng emas, **>** katta, **<** kichik, **>=**, **<=**.
 SQL tilida: SELECT * FROM o'quvchilar WHERE sinf = '6-A'
 > Query — bazaga beriladigan savol.
-? Query nima? | Bazaga savol (tanlash) | Rasm | Taqdimot
-? "Teng emas" belgisi? | <> | = | >=
+? Query nima? | Bazaga savol (tanlash) | Bazaga yangi jadval qo'shish | Bazaning zaxira nusxasi | Bazani parol bilan yopish
+? "Teng emas" belgisi? | <> | = | >= | <=
 
 # 32
 **AND (VA)** — ikkala shart ham bajarilishi kerak.
@@ -360,8 +360,8 @@ SQL tilida: SELECT * FROM o'quvchilar WHERE sinf = '6-A'
 **OR (YOKI)** — kamida bitta shart: **Sinf = "6-A" OR Sinf = "6-B"**.
 Hayotiy misol: "Do'konda narxi 20 000 dan arzon **VA** rangi ko'k ryukzak".
 > AND natijani toraytiradi, OR kengaytiradi.
-? AND da nechta shart bajarilishi kerak? | Ikkalasi | Bittasi | Hech biri
-? Natijani toraytiradigan operator? | AND | OR | NOT
+? AND da nechta shart bajarilishi kerak? | Ikkalasi | Bittasi | Hech biri | Aynan uchtasi
+? Natijani toraytiradigan operator? | AND | OR | NOT | Hech qaysi
 
 # 33
 **Amaliy ish: 2 shartli qidiruv.**
@@ -373,17 +373,17 @@ Excel'da:
 4. Natija: ikkala shartga mos o'quvchilar.
 5. Filtrni olib tashlash: **Очистить**.
 > Filtr ma'lumotni o'chirmaydi, faqat yashiradi.
-? Filtr ma'lumotni o'chiradimi? | Yo'q, yashiradi | Ha | Ba'zan
-? 80 dan katta shart qaysi filtr? | Числовые фильтры → больше | Сортировка | Цвет
+? Filtr ma'lumotni o'chiradimi? | Yo'q, yashiradi | Ha, butunlay | Ha, savatga | Yo'q, bo'yaydi
+? 80 dan katta shart qaysi filtr? | Числовые фильтры → больше | Текстовые фильтры → содержит | Сортировка → по возрастанию | Числовые фильтры → меньше
 
 # 34
 **Nazorat ishi: Excel, ma'lumotlar bazasi va query.**
 Takrorlang: katak, diapazon, ma'lumot turlari, formula, nisbiy manzil, SUM/AVERAGE, diagramma turlari, MB (jadval, yozuv, maydon, kalit), query, AND/OR.
-? =A2*B2 ni pastga nusxalasak 3-satrda? | =A3*B3 | =A2*B2 | =A1*B1
-? Maydon nima? | Ustun (xususiyat) | Satr | Fayl
-? Ikki shart ham bajarilishi kerak? | AND | OR | =
-? Butunning qismlari uchun diagramma? | Doiraviy | Chiziqli | Ustunli
-? O'rtacha funksiya? | AVERAGE | SUM | COUNT
+? =A2*B2 ni pastga nusxalasak 3-satrda? | =A3*B3 | =A2*B2 | =A1*B1 | =A3*B2
+? Maydon nima? | Ustun (xususiyat) | Satr (yozuv) | Katak (manzil) | Varaq (sahifa)
+? Ikki shart ham bajarilishi kerak? | AND | OR | = | NOT
+? Butunning qismlari uchun diagramma? | Doiraviy | Chiziqli | Ustunli | Nuqtali
+? O'rtacha funksiya? | AVERAGE | SUM | COUNT | MEDIAN
 
 # 35
 **Sikl (takrorlash algoritmi)** — bir xil amallarning bir necha marta bajarilishi.
@@ -393,8 +393,8 @@ Sikl turlari:
 - **Shartli** — shart bajarilguncha: "Choynak qaynamaguncha kut".
 Har siklda: **tana** (takrorlanadigan qism) va **to'xtash sharti** bo'ladi.
 > To'xtash sharti yo'q sikl — cheksiz sikl!
-? Necha marta ekani ma'lum sikl? | Hisoblagichli | Shartli | Cheksiz
-? "Qaynamaguncha kut" qanday sikl? | Shartli | Hisoblagichli | Chiziqli
+? Necha marta ekani ma'lum sikl? | Hisoblagichli | Shartli | Cheksiz | Ichma-ich
+? "Qaynamaguncha kut" qanday sikl? | Shartli | Hisoblagichli | Chiziqli | Tarmoqlanuvchi
 
 # 36
 **Amaliy ish: takrorlanuvchi jarayonlar.**
@@ -405,8 +405,8 @@ Sikl bilan:
 2.     bir qadam yur.
 Kundalik misollar: har kuni tishni yuvish (kun sayin takrorlanadi), uy vazifasi har fan bo'yicha.
 > Platformadagi **Dasturlash** bo'limida robot o'yinida ×2, ×3 bilan siklni sinab ko'ring.
-? Sikl bilan algoritm qanday bo'ladi? | Qisqaroq | Uzunroq | Bir xil
-? 6 marta takrorlansa, "qadam" necha marta bajariladi? | 6 | 1 | 12
+? Sikl bilan algoritm qanday bo'ladi? | Qisqaroq | Uzunroq | Bir xil | Tarmoqlangan
+? 6 marta takrorlansa, "qadam" necha marta bajariladi? | 6 | 1 | 12 | 3
 
 # 37
 **Sikl blok-sxemasi:**
@@ -417,8 +417,8 @@ Kundalik misollar: har kuni tishni yuvish (kun sayin takrorlanadi), uy vazifasi 
 5. **Yo'q** → Oval: Tamom.
 Orqaga qaytuvchi strelka siklni hosil qiladi.
 > Hisoblagich har safar oshmasa — sikl hech qachon tugamaydi.
-? Siklda orqaga qaytuvchi strelka qayerga boradi? | Shart (romb)ga | Tamomga | Boshlashga
-? i = i + 1 nima qiladi? | Hisoblagichni bittaga oshiradi | Nolga tenglaydi | O'chiradi
+? Siklda orqaga qaytuvchi strelka qayerga boradi? | Shart (romb)ga | Tamom (oval)ga | Boshlash (oval)ga | Kiritish shakliga
+? i = i + 1 nima qiladi? | Hisoblagichni bittaga oshiradi | Hisoblagichni nolga tenglaydi | Hisoblagichni ikkiga ko'paytiradi | Hisoblagichni bittaga kamaytiradi
 
 # 38
 **Amaliy ish: 3, 5, 10 marta takrorlash.**
@@ -427,8 +427,8 @@ Boshlash → i = 1 → [i ≤ 5 ?] → Ha: "i ni ayt" → i = i + 1 → qaytish;
 Natija: 1, 2, 3, 4, 5.
 10 gacha sanash uchun faqat shartni **i ≤ 10** ga o'zgartirish kifoya — bu siklning kuchi!
 > Algoritmni "qog'ozda bajarib" tekshiring: har qadamda i qiymatini yozing.
-? 1 dan 10 gacha sanash uchun shart? | i ≤ 10 | i ≤ 5 | i = 1
-? i = 1 dan boshlab i ≤ 3 bo'lsa sikl necha marta? | 3 | 2 | 4
+? 1 dan 10 gacha sanash uchun shart? | i ≤ 10 | i ≤ 5 | i = 1 | i ≥ 10
+? i = 1 dan boshlab i ≤ 3 bo'lsa sikl necha marta? | 3 | 2 | 4 | 1
 
 # 39
 Scratch'da sikl bloklari (**Boshqaruv**, to'q sariq):
@@ -437,8 +437,8 @@ Scratch'da sikl bloklari (**Boshqaruv**, to'q sariq):
 - **"... bo'lguncha takrorla" (repeat until)** — shart bajarilguncha.
 Misol: **8 marta takrorla: 10 qadam yur, 0.1 soniya kut** — sprayt silliq yuradi.
 > forever — o'yinlarda doimiy tekshiruv uchun.
-? To'xtatilguncha takrorlash bloki? | forever | repeat 10 | if
-? Shart bajarilguncha takrorlash? | repeat until | forever | say
+? To'xtatilguncha takrorlash bloki? | forever | repeat 10 | if | wait 1
+? Shart bajarilguncha takrorlash? | repeat until | forever | say | repeat 10
 
 # 40
 **Amaliy ish: mini animatsiya.**
@@ -448,8 +448,8 @@ Animatsiya — **kostyumlarni** tez almashtirish (multfilm kabi):
 3. **"chetga tegsa qaytar"** bloki bilan sahna chetidan qaytish.
 4. **"aylanish usuli: chap-o'ng"** — teskari bo'lib qolmasligi uchun.
 > Kostyum + harakat + kutish = jonli animatsiya.
-? Animatsiya uchun nima almashtiriladi? | Kostyumlar | Fonlar soni | Ovoz balandligi
-? Sprayt sahna chetidan qaytishi uchun? | "chetga tegsa qaytar" | "kut" | "demoq"
+? Animatsiya uchun nima almashtiriladi? | Kostyumlar | Koordinatalar | Fonlar soni | O'zgaruvchilar
+? Sprayt sahna chetidan qaytishi uchun? | "chetga tegsa qaytar" | "keyingi kostyumga o't" | "x ni 10 ga o'zgartir" | "sichqonchaga qara"
 
 # 41
 **Pen (Qalam)** kengaytmasi — sprayt yurgan iz bo'yicha chiziq chizadi. Qo'shish: chap pastdagi **Kengaytmalar** tugmasi → **Pen**.
@@ -459,8 +459,8 @@ Bloklar:
 - **"qalam rangini ... qil"**, **"qalam o'lchamini ... qil"**.
 - **"hammasini o'chir" (erase all)** — tozalash.
 > Har dastur boshida "hammasini o'chir" qo'ying.
-? Chizishni boshlash bloki? | pen down | pen up | erase all
-? Pen qayerdan qo'shiladi? | Kengaytmalar | Tovushlar | Fonlar
+? Chizishni boshlash bloki? | pen down | pen up | erase all | set color
+? Pen qayerdan qo'shiladi? | Kengaytmalar | Tovushlar | Fonlar | Kostyumlar
 
 # 42
 **Burilish va shakllar:** muntazam shakl chizish uchun burilish burchagi = **360° ÷ tomonlar soni**.
@@ -470,8 +470,8 @@ Bloklar:
 Kvadrat: **4 marta takrorla: 100 qadam yur, 90° buril**.
 Uchburchak: **3 marta takrorla: 100 qadam yur, 120° buril**.
 > Ko'p tomon (masalan 36 ta, 10°) — deyarli aylana!
-? Uchburchak uchun burilish burchagi? | 120° | 90° | 60°
-? Oltiburchakda necha marta takrorlanadi? | 6 | 4 | 3
+? Uchburchak uchun burilish burchagi? | 120° | 90° | 60° | 180°
+? Oltiburchakda necha marta takrorlanadi? | 6 | 4 | 3 | 12
 
 # 43
 **Amaliy ish: geometrik uycha.**
@@ -481,8 +481,8 @@ Uchburchak: **3 marta takrorla: 100 qadam yur, 120° buril**.
 4. Har qismga boshqa rang.
 Yoki robot: kvadrat bosh, to'rtburchak tana, chiziq qo'llar.
 > Murakkab rasm — oddiy shakllar + qalamni to'g'ri ko'tarish.
-? Derazaga o'tishda qalam? | Ko'tariladi | Tushiriladi | O'chiriladi
-? Uy tomi uchun qaysi shakl? | Uchburchak | Doira | Yulduz
+? Derazaga o'tishda qalam? | Ko'tariladi | Tushiriladi | O'chiriladi | Almashtiriladi
+? Uy tomi uchun qaysi shakl? | Uchburchak | Doira | Yulduz | Oltiburchak
 
 # 44
 **Naqsh** — bir shaklni burib, ko'p marta takrorlash.
@@ -492,8 +492,8 @@ Yoki robot: kvadrat bosh, to'rtburchak tana, chiziq qo'llar.
 -     **30° buril** (12 × 30° = 360°)
 Natija — 12 ta kvadratdan iborat "gul".
 > Tashqi sikl necha marta — shuncha shakl; ichki sikl — bitta shakl.
-? Ichma-ich sikl nima? | Sikl ichida sikl | Ikkita fon | Ikkita sprayt
-? 12 ta shakl doira bo'ylab joylashishi uchun burilish? | 30° | 90° | 12°
+? Ichma-ich sikl nima? | Sikl ichida sikl | Sikl ichida shart | Ketma-ket ikki sikl | Sikldan keyingi buyruq
+? 12 ta shakl doira bo'ylab joylashishi uchun burilish? | 30° | 90° | 12° | 60°
 
 # 45
 **Amaliy ish: "Geometrik gul".**
@@ -505,8 +505,8 @@ Natija — 12 ta kvadratdan iborat "gul".
 3. Qalam o'lchamini 2–3 qiling.
 4. Ekran rasmini saqlang.
 > Kichik o'zgarish (rang, burchak) — butunlay yangi naqsh.
-? Kamalak effekti uchun? | Qalam rangini o'zgartirish | Fon almashtirish | Kutish
-? 36 × 10° = ? | 360° | 36° | 100°
+? Kamalak effekti uchun? | Qalam rangini o'zgartirish | Qalam qalinligini oshirish | Sahna fonini almashtirish | Sprayt o'lchamini kamaytirish
+? 36 × 10° = ? | 360° | 36° | 100° | 3600°
 
 # 46
 **Dastur natijasini taxmin qilish** — kodni ishga tushirmasdan "kallada bajarish". Bu muhim dasturchi ko'nikmasi.
@@ -516,8 +516,8 @@ Misol: x: 0, y: 0 dan boshlab:
 Javob: **x = 60, y = −50**.
 Usul: har qadamdan keyin o'zgaruvchilar qiymatini jadvalga yozing (**trassirovka**).
 > Avval taxmin — keyin tekshir.
-? Kodni kallada bajarish jadvali? | Trassirovka | Animatsiya | Filtr
-? x=0, "4 marta x ni 10 ga o'zgartir" dan keyin x = ? | 40 | 10 | 14
+? Kodni kallada bajarish jadvali? | Trassirovka | Animatsiya | Filtr | Kompilyatsiya
+? x=0, "4 marta x ni 10 ga o'zgartir" dan keyin x = ? | 40 | 10 | 14 | 30
 
 # 47
 **Protsedura (Custom Block, "Mening bloklarim")** — o'zingiz yaratgan, nom berilgan blok.
@@ -528,8 +528,8 @@ Foydasi:
 - O'qish oson.
 Parametr bilan: **"kvadrat chiz (o'lcham)"** — har safar boshqa o'lcham.
 > Protsedura — o'z buyrug'ingizni yaratish.
-? Scratch'da protsedura qayerda yaratiladi? | Mening bloklarim | Tovush | Ko'rinish
-? Protseduraning foydasi? | Kod qisqaradi va takrorlanmaydi | Rang qo'shiladi | Fon o'zgaradi
+? Scratch'da protsedura qayerda yaratiladi? | Mening bloklarim | Tovush | Ko'rinish | O'zgaruvchilar
+? Protseduraning foydasi? | Kod qisqaradi va takrorlanmaydi | Kod uzayadi va takrorlanadi | Sprayt rangi o'zgaradi | Sahna foni almashadi
 
 # 48
 **Amaliy ish: o'z protsedurangiz.**
@@ -538,8 +538,8 @@ Parametr bilan: **"kvadrat chiz (o'lcham)"** — har safar boshqa o'lcham.
 3. Asosiy dasturda: **to'rtburchak chiz (50)**, **to'rtburchak chiz (100)**, **to'rtburchak chiz (150)**.
 4. Natija: 3 ta har xil kvadrat.
 > Parametr — protseduraga beriladigan qiymat.
-? Protseduraga beriladigan qiymat? | Parametr | Sprayt | Fon
-? "to'rtburchak chiz (100)" da 100 nima? | O'lcham parametri | Rang | Vaqt
+? Protseduraga beriladigan qiymat? | Parametr | Sprayt | Fon | Hodisa
+? "to'rtburchak chiz (100)" da 100 nima? | O'lcham parametri | Takrorlash soni | Burilish burchagi | Kutish vaqti
 
 # 49
 **Dekompozitsiya** — katta masalani kichik, mustaqil vazifalarga bo'lish.
@@ -551,8 +551,8 @@ Parametr bilan: **"kvadrat chiz (o'lcham)"** — har safar boshqa o'lcham.
 5. O'yin tugashi.
 Har bir qismni alohida yozib, alohida tekshirish oson. Har biri — protsedura bo'lishi mumkin.
 > Dasturchilar "fil"ni bo'laklab yeydi.
-? Dekompozitsiya nima? | Masalani kichik qismlarga bo'lish | Rasm chizish | Xato
-? Dekompozitsiyaning foydasi? | Har qismni alohida tekshirish oson | Kod uzayadi | Hech qanday
+? Dekompozitsiya nima? | Masalani kichik qismlarga bo'lish | Masalani boshqa tilga tarjima qilish | Tayyor kodni nusxalash | Dasturdagi xatoni tuzatish
+? Dekompozitsiyaning foydasi? | Har qismni alohida tekshirish oson | Kodni umuman yozish shart bo'lmaydi | Dastur hajmi doim kattalashadi | Xatolar o'zi tuzalib ketadi
 
 # 50
 **Nazorat ishi: algoritm va Scratch.** Takrorlang:
@@ -560,11 +560,11 @@ Har bir qismni alohida yozib, alohida tekshirish oson. Har biri — protsedura b
 - repeat, forever, repeat until.
 - Pen: pen down/up, burchaklar (360 ÷ n).
 - Ichma-ich sikl, trassirovka, protsedura, dekompozitsiya.
-? Beshburchak uchun burilish burchagi? | 72° | 90° | 60°
-? Chizmasdan yurish uchun? | pen up | pen down | erase all
-? O'z blokingiz nima deyiladi? | Protsedura | Sprayt | Kostyum
-? Sikl ichida sikl? | Ichma-ich sikl | Shart | Hodisa
-? x=5, "3 marta x ni 5 ga o'zgartir" → x = ? | 20 | 15 | 5
+? Beshburchak uchun burilish burchagi? | 72° | 90° | 60° | 108°
+? Chizmasdan yurish uchun? | pen up | pen down | erase all | set size
+? O'z blokingiz nima deyiladi? | Protsedura | Sprayt | Kostyum | O'zgaruvchi
+? Sikl ichida sikl? | Ichma-ich sikl | Shart | Hodisa | Cheksiz sikl
+? x=5, "3 marta x ni 5 ga o'zgartir" → x = ? | 20 | 15 | 5 | 8
 
 # 51
 **Python** — sodda va kuchli dasturlash tili. Unda YouTube, Instagram qismlari, sun'iy intellekt yozilgan.
@@ -581,8 +581,8 @@ print(ism, yosh)
 ```
 Matn qo'shtirnoqda, son — qo'shtirnoqsiz.
 > Python'da qator boshidagi bo'sh joy (chekinish) muhim.
-? Python'da ekranga chiqarish? | print() | echo | show
-? "12" va 12 farqi? | Birinchisi matn, ikkinchisi son | Farqi yo'q | Ikkalasi matn
+? Python'da ekranga chiqarish? | print() | echo | show | input()
+? "12" va 12 farqi? | Birinchisi matn, ikkinchisi son | Birinchisi son, ikkinchisi matn | Ikkalasi ham bir xil son | Ikkalasi ham bir xil matn
 
 # 52
 **input()** — foydalanuvchidan ma'lumot olish:
@@ -596,8 +596,8 @@ yosh = int(input("Yoshingiz: "))
 print("Kelasi yil", yosh + 1, "yoshda bo'lasiz")
 ```
 > int() siz "12" + 1 xato beradi.
-? Foydalanuvchidan ma'lumot olish? | input() | print() | int()
-? input() nima qaytaradi? | Matn | Son | Hech narsa
+? Foydalanuvchidan ma'lumot olish? | input() | print() | int() | str()
+? input() nima qaytaradi? | Matn | Son | Hech narsa | Ro'yxat
 
 # 53
 **if / else** — tanlash (tarmoqlanish):
@@ -613,8 +613,8 @@ else:
 - Taqqoslash: **==** teng, **!=** teng emas, **>, <, >=, <=**.
 **elif** — qo'shimcha shart.
 > "=" — qiymat berish, "==" — tenglikni tekshirish.
-? Tenglikni tekshirish belgisi? | == | = | :=
-? if dan keyin qanday belgi? | : | ; | .
+? Tenglikni tekshirish belgisi? | == | = | := | !=
+? if dan keyin qanday belgi? | : | ; | . | ,
 
 # 54
 **Mini-loyiha: "Sonni tekshirish".**
@@ -634,8 +634,8 @@ else:
 **%** — bo'lishdagi qoldiq. son % 2 == 0 bo'lsa — juft.
 Dasturni 3 xil qiymatda sinab ko'ring: 7, −4, 0.
 > Test qilish: har bir yo'lni (if, elif, else) kamida bir marta tekshiring.
-? 7 % 2 = ? | 1 | 0 | 3
-? Juftlikni tekshirish? | son % 2 == 0 | son / 2 | son > 2
+? 7 % 2 = ? | 1 | 0 | 3 | 3.5
+? Juftlikni tekshirish? | son % 2 == 0 | son / 2 == 0 | son // 2 == 1 | son % 2 == 1
 
 # 55
 **URL** — web-manzil. https://www.maktab.uz/darslar/informatika
@@ -644,8 +644,8 @@ Dasturni 3 xil qiymatda sinab ko'ring: 7, −4, 0.
 - **/darslar/informatika** — sahifa yo'li.
 **Web-sahifa** — bitta sahifa. **Web-sayt** — bitta domendagi bog'langan sahifalar to'plami.
 > Domen nomini sotib olish va uni sozlash — har yili to'lanadi.
-? URL'da domen qaysi qism? | www.maktab.uz | https | /darslar
-? Web-sayt nima? | Bog'langan sahifalar to'plami | Bitta rasm | Brauzer
+? URL'da domen qaysi qism? | www.maktab.uz | https | /darslar | index.html
+? Web-sayt nima? | Bog'langan sahifalar to'plami | Bitta sahifadagi rasmlar | Sahifani ochuvchi dastur | Kompyuterlar tarmog'i
 
 # 56
 **Ishonchli manba** mezonlari:
@@ -656,8 +656,8 @@ Dasturni 3 xil qiymatda sinab ko'ring: 7, −4, 0.
 5. **Domen** — .gov.uz, .edu odatda ishonchliroq.
 6. **Boshqa manbalar** tasdiqlaydimi?
 > Sarlavhada "SHOK!", "Hech kim bilmaydi!" bo'lsa — ehtiyot bo'ling.
-? Ishonchli manba belgisi? | Muallif va manbalar ko'rsatilgan | "SHOK!" sarlavha | Muallif yo'q
-? .gov.uz domeni qanday sayt? | Davlat sayti | Do'kon | O'yin
+? Ishonchli manba belgisi? | Muallif va manbalar ko'rsatilgan | Sarlavhasi hayajonli va katta | Muallifi ko'rsatilmagan | Sahifada reklama juda ko'p
+? .gov.uz domeni qanday sayt? | Davlat sayti | Do'kon | O'yin | Ta'lim sayti
 
 # 57
 **Amaliy ish: 3 ta manbani tekshirish.**
@@ -667,8 +667,8 @@ Mavzu tanlang (masalan, "Quyosh tizimida nechta sayyora bor?").
 3. Har birini "ishonchli" yoki "tekshirish kerak" guruhiga ajrating.
 4. Xulosa: qaysi javob to'g'ri va nega?
 > Javoblar farq qilsa — eng rasmiy manbaga ishoning.
-? Javoblar farq qilsa qaysi biriga ishonamiz? | Eng rasmiy manbaga | Birinchisiga | Eng qisqasiga
-? Manbalar jadvalida nima bo'ladi? | Muallif, sana, javob | Faqat rang | Hech narsa
+? Javoblar farq qilsa qaysi biriga ishonamiz? | Eng rasmiy manbaga | Eng chiroyli saytga | Birinchi chiqqaniga | Eng uzun matnlisiga
+? Manbalar jadvalida nima bo'ladi? | Muallif, sana, javob | Rang, shrift, fon | Parol, login, kod | Narx, hajm, tezlik
 
 # 58
 **HTML** — web-sahifalar tili. U **teglar**dan iborat:
@@ -688,8 +688,8 @@ Mavzu tanlang (masalan, "Quyosh tizimida nechta sayyora bor?").
 - **h1** — katta sarlavha, **p** — paragraf.
 Platformaning **Kod maydoni**da bu kodni yozib, natijani darhol ko'ring!
 > Teg ochiladi <p> va yopiladi </p>.
-? Sahifaning ko'rinadigan qismi qaysi tegda? | body | head | title
-? Paragraf tegi? | p | h1 | br
+? Sahifaning ko'rinadigan qismi qaysi tegda? | body | head | title | meta
+? Paragraf tegi? | p | h1 | br | a
 
 # 59
 **Elektron xat tuzilishi:**
@@ -701,8 +701,8 @@ Platformaning **Kod maydoni**da bu kodni yozib, natijani darhol ko'ring!
 **Rasmiy uslub** — o'qituvchi, direktor, tashkilotga: "Siz", aniq va hurmatli.
 **Norasmiy** — do'stga: erkinroq, emoji mumkin.
 > O'qituvchiga yozilgan xatda emoji va qisqartmalar ishlatmang.
-? O'qituvchiga xat qanday uslubda? | Rasmiy | Norasmiy | Ixtiyoriy
-? Xat oxirida nima bo'ladi? | Imzo | Mavzu | Ilova
+? O'qituvchiga xat qanday uslubda? | Rasmiy | Norasmiy | Ixtiyoriy | She'riy
+? Xat oxirida nima bo'ladi? | Imzo | Ilova (fayl) | Mavzu | Parol
 
 # 60
 **Amaliy ish: o'qituvchiga rasmiy xat.**
@@ -712,8 +712,8 @@ Men "Mening raqamli portfoliom" loyihasining 1-bosqichini yakunladim. Ilovada ti
 Hurmat bilan,
 [Ism Familiya], 6-A sinf
 > Yuborishdan oldin xatni qayta o'qing va ilova biriktirilganini tekshiring.
-? Rasmiy xat qanday boshlanadi? | "Hurmatli ..." | "Hey!" | Emoji bilan
-? Yuborishdan oldin nima tekshiriladi? | Ilova va imlo | Fon rangi | Hech narsa
+? Rasmiy xat qanday boshlanadi? | "Hurmatli ..." | "Hey, ustoz!" | "Salom hammaga" | "Qalaysiz?"
+? Yuborishdan oldin nima tekshiriladi? | Ilova va imlo | Fon va ranglar | Xat hajmi (KB) | Shrift nomi
 
 # 61
 **Ilova (attachment)** — xatga biriktirilgan fayl.
@@ -724,8 +724,8 @@ Hurmat bilan,
 - "Hisob.pdf.exe" kabi ikki kengaytmali nomlar — aldov.
 - Antivirus bilan tekshiring.
 > Shubhali ilova — ochilmaydi, o'chiriladi.
-? Bir nechta faylni bitta faylga siqish? | ZIP arxiv | PDF | PNG
-? "Hisob.pdf.exe" — bu? | Xavfli aldov fayl | Oddiy PDF | Rasm
+? Bir nechta faylni bitta faylga siqish? | ZIP arxiv | PDF | PNG | Matnli fayl
+? "Hisob.pdf.exe" — bu? | Xavfli aldov fayl | Oddiy PDF hujjat | Siqilgan arxiv | Hisobot nusxasi
 
 # 62
 Pochta **papkalari:**
@@ -736,8 +736,8 @@ Pochta **papkalari:**
 - **Корзина / Trash** — o'chirilganlar.
 Tartibli pochta qoidalari: o'qilganini arxivlash, keraksizini o'chirish, muhimini **yulduzcha** bilan belgilash, mavzular bo'yicha **yorliqlar**.
 > Spam papkasidagi havolalarni bosmang.
-? Yozilib yuborilmagan xatlar? | Drafts (Черновики) | Inbox | Sent
-? Muhim xatni belgilash? | Yulduzcha | O'chirish | Spam
+? Yozilib yuborilmagan xatlar? | Drafts (Черновики) | Inbox (Входящие) | Sent (Отправленные) | Trash (Корзина)
+? Muhim xatni belgilash? | Yulduzcha | O'chirish | Spam | Arxivlash
 
 # 63
 **Taqdimot tuzilishi:**
@@ -747,8 +747,8 @@ Tartibli pochta qoidalari: o'qilganini arxivlash, keraksizini o'chirish, muhimin
 **Maket (Макет)** — slayddagi elementlar joylashuvi: "Заголовок и объект", "Два объекта", "Только заголовок".
 **Dizayn mavzusi** — barcha slaydlar uchun yagona uslub.
 > 6×6 qoidasi: slaydda 6 tadan ko'p qator, qatorda 6 tadan ko'p so'z bo'lmasin.
-? Har slaydda nechta asosiy g'oya? | Bitta | O'nta | Hech qancha
-? Elementlar joylashuvi nima deyiladi? | Maket | Animatsiya | O'tish
+? Har slaydda nechta asosiy g'oya? | Bitta | O'nta | Hech qancha | Uch-to'rtta
+? Elementlar joylashuvi nima deyiladi? | Maket | Animatsiya | O'tish | Uslub
 
 # 64
 Slaydga **multimedia** qo'shish (**Вставка**):
@@ -758,8 +758,8 @@ Slaydga **multimedia** qo'shish (**Вставка**):
 - **Video** — Видео → fayldan.
 **Vizual ierarxiya** — ko'z avval eng muhimini ko'rishi kerak: katta sarlavha → rasm → kichik matn. Muhimini kattaroq, yorqinroq, tepada joylashtiring.
 > Rasm — gapirmasdan tushuntiradi.
-? Ko'z avval nimani ko'rishi kerak? | Eng muhim narsani | Kichik matnni | Raqamni
-? Ovoz qayerdan qo'shiladi? | Вставка → Звук | Дизайн | Переходы
+? Ko'z avval nimani ko'rishi kerak? | Eng muhim narsani | Eng mayda matnni | Slayd raqamini | Fon naqshini
+? Ovoz qayerdan qo'shiladi? | Вставка → Звук | Дизайн → Темы | Переходы → Время | Вид → Заметки
 
 # 65
 - **O'tish (Transition)** — slayddan slaydga: **Переходы** bo'limi. Davomiylik va ovozni sozlash mumkin.
@@ -770,8 +770,8 @@ Slaydga **multimedia** qo'shish (**Вставка**):
   - **Пути перемещения** — yo'l bo'ylab harakat.
 - **Область анимации** — animatsiyalar tartibi va vaqtini boshqarish.
 > Animatsiya ma'noga xizmat qilsin, ko'z chalg'itmasin.
-? Obyekt paydo bo'lishi qaysi guruh? | Вход | Выход | Переходы
-? Slaydlar orasidagi effekt? | Transition | Animatsiya | Maket
+? Obyekt paydo bo'lishi qaysi guruh? | Вход | Выход | Переходы | Выделение
+? Slaydlar orasidagi effekt? | Transition | Animatsiya | Maket | Design
 
 # 66
 **Giperhavola (hyperlink)** — bosilganda boshqa slayd, fayl yoki saytga o'tkazadi.
@@ -779,8 +779,8 @@ Qo'shish: obyektni belgilash → **Вставка → Ссылка** → "Мес
 **Harakat tugmalari (Управляющие кнопки)** — Фигуры ro'yxati oxirida: "Oldinga", "Orqaga", "Bosh sahifa".
 Interaktiv taqdimot: menyu slaydi → har bo'limga havola → har bo'limdan "Menyuga qaytish" tugmasi. Viktorinalar ham shunday quriladi!
 > Interaktiv taqdimot — kichik "sayt" kabi.
-? Boshqa slaydga o'tkazuvchi element? | Giperhavola | Animatsiya | Rasm
-? Harakat tugmalari qayerda? | Фигуры ro'yxati oxirida | Дизайн | Файл
+? Boshqa slaydga o'tkazuvchi element? | Giperhavola | Izoh maydoni | O'tish effekti | Slayd raqami
+? Harakat tugmalari qayerda? | Фигуры ro'yxati oxirida | Дизайн → Темы bo'limida | Переходы ro'yxatida | Вид → Режимы bo'limida
 
 # 67
 **Yakuniy loyiha: 6–8 slaydli IT taqdimoti.**
@@ -792,8 +792,8 @@ Talablar:
 5. 6×6 qoidasi.
 Mavzular: "Sun'iy intellekt", "Kiberxavfsizlik", "IT kasblari", "Robotlar".
 > Taqdimot — sizni ko'rsatadi, slaydlar faqat yordamchi.
-? Nechta xil multimedia talab qilinadi? | Kamida 3 | 1 | 0
-? 6×6 qoidasi nima haqida? | Slayddagi matn hajmi | Slaydlar soni | Rasm o'lchami
+? Nechta xil multimedia talab qilinadi? | Kamida 3 | Ko'pi bilan 1 | Aynan 2 | Kamida 10
+? 6×6 qoidasi nima haqida? | Slayddagi matn hajmi | Slaydlar soni | Rasm o'lchami | Animatsiya vaqti
 
 # 68
 **Yakuniy loyiha himoyasi va o'z-o'zini baholash.**
@@ -803,8 +803,8 @@ O'z-o'zini baholash savollari:
 - Qaysi qism eng yaxshi chiqdi?
 - Nimani yaxshilasam bo'ladi?
 Yil davomida: kompyuter tuzilishi, Word, rasmlar, Excel va MB, algoritmlar, Scratch, Python, HTML, email, taqdimot.
-? Python'da ma'lumot olish? | input() | print() | if
-? Muntazam beshburchak burilishi? | 72° | 90° | 120°
-? Bitta obyekt satri MB'da? | Yozuv | Maydon | Jadval
-? Ikkala shart bajarilishi kerak? | AND | OR | NOT
-? Rasmiy xat qanday boshlanadi? | Hurmatli ... | Hey | Emoji
+? Python'da ma'lumot olish? | input() | print() | if | range()
+? Muntazam beshburchak burilishi? | 72° | 90° | 120° | 108°
+? Bitta obyekt satri MB'da? | Yozuv | Maydon | Jadval | So'rov
+? Ikkala shart bajarilishi kerak? | AND | OR | NOT | XOR
+? Rasmiy xat qanday boshlanadi? | Hurmatli ... | Hey | Emoji | Salom, do'stim

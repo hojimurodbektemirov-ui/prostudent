@@ -9,9 +9,9 @@ Afzalliklari:
 - Stilni o'zgartirsangiz (o'ng tugma → **Изменить**), u qo'llangan hamma joy birdan yangilanadi.
 - Stillar asosida **avtomatik mundarija** (Ссылки → Оглавление) va **Navigatsiya paneli** ishlaydi.
 > Sarlavhani qo'lda kattalashtirmang — unga stil bering.
-? Bo'lim sarlavhasi uchun qaysi stil? | Heading 2 | Normal | Title
-? Avtomatik mundarija nima asosida tuziladi? | Sarlavha stillari | Rasmlar | Jadvallar
-? Stilni o'zgartirsak nima bo'ladi? | U qo'llangan hamma joy yangilanadi | Faqat bitta so'z o'zgaradi | Hech narsa
+? Bo'lim sarlavhasi uchun qaysi stil? | Heading 2 | Normal | Title | Subtitle
+? Avtomatik mundarija nima asosida tuziladi? | Sarlavha stillari | Rasmlar | Jadvallar | Kolontitullar
+? Stilni o'zgartirsak nima bo'ladi? | U qo'llangan hamma joy yangilanadi | Faqat birinchi so'z yangilanadi | Hujjatdagi barcha matn o'chadi | Faqat yangi yozilgan matn o'zgaradi
 
 # 2
 **Wrap Text (Обтекание текстом)** — rasm va matnning o'zaro joylashuvi:
@@ -22,9 +22,9 @@ Afzalliklari:
 **Crop (Обрезка)** — rasmning keraksiz chetlarini kesish: rasmni tanlang → **Формат рисунка → Обрезка** → qora chiziqlarni suring.
 **O'lcham** — burchakdagi doirachadan tortish (proporsiya saqlanadi) yoki aniq santimetr kiritish.
 > Rasmni yon tomondan tortsangiz, u cho'ziladi va xunuk ko'rinadi.
-? Matn rasm atrofidan oqishi uchun? | Square | In Line with Text | Behind Text
-? Rasmning keraksiz chetini olib tashlash? | Crop | Rotate | Wrap
-? Proporsiyani saqlab kattalashtirish uchun qayerdan tortiladi? | Burchakdan | Yon tomondan | Markazdan
+? Matn rasm atrofidan oqishi uchun? | Square | In Line with Text | Behind Text | In Front of Text
+? Rasmning keraksiz chetini olib tashlash? | Crop | Rotate | Wrap | Resize
+? Proporsiyani saqlab kattalashtirish uchun qayerdan tortiladi? | Burchakdan | Yon chetidan | Ustki o'rtadan | Pastki o'rtadan
 
 # 3
 **Jadval** — satr va ustunlardan iborat to'r. Ma'lumotni tartibli ko'rsatadi.
@@ -35,8 +35,8 @@ Jadval bilan ishlash (**Макет / Layout**):
 - **Разделить ячейки** — bo'lish.
 **Конструктор / Design** — tayyor jadval uslublari, chegaralar va to'ldirish rangi.
 > Jadvalning birinchi satri sarlavha bo'lsin va u ajralib tursin.
-? Kataklarni birlashtirish buyrug'i? | Объединить ячейки | Разделить ячейки | Удалить
-? Jadval qayerdan qo'shiladi? | Вставка → Таблица | Файл → Печать | Главная → Стили
+? Kataklarni birlashtirish buyrug'i? | Объединить ячейки | Разделить ячейки | Удалить | Объединить таблицы
+? Jadval qayerdan qo'shiladi? | Вставка → Таблица | Макет → Поля | Вид → Масштаб | Дизайн → Темы
 
 # 4
 **Ro'yxatlar** matnni tartibli qiladi:
@@ -45,8 +45,8 @@ Jadval bilan ishlash (**Макет / Layout**):
 - **Ko'p darajali** — ichma-ich: bob → bo'lim → band. **Tab** — darajani pasaytirish, **Shift+Tab** — ko'tarish.
 Tugmalar: **Главная → Маркеры / Нумерация / Многоуровневый список**.
 > Ro'yxat bandlari qisqa va bir xil tuzilishda bo'lsin.
-? Retsept qadamlari uchun qaysi ro'yxat? | Raqamli | Belgili | Ro'yxatsiz
-? Ro'yxatda darajani pasaytirish tugmasi? | Tab | Enter | Delete
+? Retsept qadamlari uchun qaysi ro'yxat? | Raqamli | Belgili | Ro'yxatsiz | Ko'p ustunli
+? Ro'yxatda darajani pasaytirish tugmasi? | Tab | Enter | Delete | Backspace
 
 # 5
 **Header (колонтитул верхний)** — har bir sahifaning tepasidagi maydon. **Footer** — pastidagi.
@@ -55,8 +55,8 @@ Qo'shish: **Вставка → Верхний / Нижний колонтиту�
 Sahifa raqami: **Вставка → Номер страницы**.
 Header'ni bir marta yozasiz — u barcha sahifalarda chiqadi.
 > Header/Footer'dan chiqish: asosiy matnga ikki marta bosing.
-? Sahifa raqami odatda qayerda bo'ladi? | Footer'da | Matn o'rtasida | Jadvalda
-? Header necha sahifada chiqadi? | Barcha sahifalarda | Faqat birinchisida | Hech birida
+? Sahifa raqami odatda qayerda bo'ladi? | Footer'da | Matn o'rtasida | Jadvalda | Sarlavhada
+? Header necha sahifada chiqadi? | Barcha sahifalarda | Faqat titulda | Faqat oxirgisida | Faqat toq sahifalarda
 
 # 6
 **Ustunlar (Колонки)** — matnni gazeta yoki jurnal kabi 2–3 ustunga bo'lish.
@@ -65,8 +65,8 @@ Header'ni bir marta yozasiz — u barcha sahifalarda chiqadi.
 - **Разрыв колонки** — matnni majburan keyingi ustunga o'tkazish.
 Faqat bir qismni ustunlarga bo'lish uchun avval o'sha matnni belgilang.
 > Gazeta, buklet va e'lonlar uchun 2–3 ustun qulay.
-? Matnni ustunlarga bo'lish qaysi bo'limda? | Макет (Layout) | Вставка | Рецензирование
-? Matnni keyingi ustunga majburan o'tkazish? | Разрыв колонки | Enter | Delete
+? Matnni ustunlarga bo'lish qaysi bo'limda? | Макет (Layout) | Дизайн (Design) | Вид (View) | Ссылки (References)
+? Matnni keyingi ustunga majburan o'tkazish? | Разрыв колонки | Разрыв страницы | Новый абзац | Конец раздела
 
 # 7
 **Sahifa sozlamalari (Макет):**
@@ -75,8 +75,8 @@ Faqat bir qismni ustunlarga bo'lish uchun avval o'sha matnni belgilang.
 - **Размер** — qog'oz o'lchami (A4, A5).
 **Print Preview (Файл → Печать, Ctrl+P)** — chop etishdan oldin sahifa qanday chiqishini ko'rish: sahifalar soni, rasm va jadvallar joylashuvi.
 > Avval Print Preview — keyin chop etish. Qog'oz va bo'yoq tejaladi.
-? Chetki maydonlar qanday ataladi? | Поля (Margins) | Колонки | Стили
-? Chop etishdan oldin ko'rish? | Print Preview | Save As | Undo
+? Chetki maydonlar qanday ataladi? | Поля (Margins) | Колонки (Columns) | Стили (Styles) | Отступы (Indents)
+? Chop etishdan oldin ko'rish? | Print Preview | Save As | Undo | Page Layout
 
 # 8
 **Internetda xavfsizlik — amaliyot.**
@@ -88,8 +88,8 @@ Asosiy qoidalar:
 5. **Shaxsiy ma'lumot**: manzil, pasport, karta raqamini bermang.
 6. **Yangilanishlar va antivirus**: tizimni yangilab turing.
 > Shubha bo'lsa — bosmang, kattalardan so'rang.
-? 2FA nima? | Ikki bosqichli tasdiqlash | Antivirus | Brauzer
-? Xavfsiz sayt belgisi? | https va qulf | Ko'p reklama | Qizil sarlavha
+? 2FA nima? | Ikki bosqichli tasdiqlash | Ikki nusxada saqlash | Ikki xil antivirus | Ikki marta kirish
+? Xavfsiz sayt belgisi? | https va qulf | http va yashil matn | Sovg'a va chegirma | Ko'p reklama va oyna
 
 # 9
 **Nazorat ishi: Word.** Takrorlang:
@@ -98,10 +98,10 @@ Asosiy qoidalar:
 - Jadval, ro'yxatlar.
 - Header/Footer, sahifa raqami.
 - Ustunlar, chetki maydonlar, Print Preview.
-? Sarlavha uslubi? | Heading 1 | Normal | Footer
-? Sahifa pastidagi maydon? | Footer | Header | Margin
-? Gazeta ko'rinishi uchun? | Ustunlar | Jadval | WordArt
-? Rasm atrofidan matn oqishi? | Square | Crop | Bullets
+? Sarlavha uslubi? | Heading 1 | Normal | Footer | Title Page
+? Sahifa pastidagi maydon? | Footer | Header | Margin | Body
+? Gazeta ko'rinishi uchun? | Ustunlar | Jadval | WordArt | Sarlavha
+? Rasm atrofidan matn oqishi? | Square | Crop | Bullets | In Line
 
 # 10
 **Loyiha xususiyatlari** — ish boshlashdan oldin aniqlanadi:
@@ -112,8 +112,8 @@ Asosiy qoidalar:
 - **Muddat va resurslar** — qachongacha, qaysi dastur, qanday rasmlar.
 Bu reja **loyiha topshirig'i (brief)** deyiladi.
 > Auditoriya dizaynni belgilaydi: bolalarga — yorqin, rasmiylarga — sokin.
-? "Kim uchun?" savoli? | Auditoriya | Maqsad | Muddat
-? Loyiha rejasi hujjati nima deyiladi? | Brief | Footer | Slayd
+? "Kim uchun?" savoli? | Auditoriya | Maqsad | Muddat | Natija
+? Loyiha rejasi hujjati nima deyiladi? | Brief | Footer | Slayd | Mundarija
 
 # 11
 **O'tish effekti (Transition)** — bir slayddan keyingisiga o'tish usuli.
@@ -123,8 +123,8 @@ Bu reja **loyiha topshirig'i (brief)** deyiladi.
 - **Длительность** — davomiylik (masalan, 1 soniya).
 - **Применить ко всем** — barcha slaydlarga.
 > Bitta taqdimotda 1–2 xil o'tish effekti yetarli — ko'pi chalg'itadi.
-? Slaydlar orasidagi effekt? | Transition | Animation | Layout
-? Barcha slaydlarga qo'llash? | Применить ко всем | Удалить | Сохранить
+? Slaydlar orasidagi effekt? | Transition | Animation | Layout | Trigger
+? Barcha slaydlarga qo'llash? | Применить ко всем | Без перехода | Просмотр слайда | Смена слайда
 
 # 12
 **Vaqt va audio:**
@@ -132,8 +132,8 @@ Bu reja **loyiha topshirig'i (brief)** deyiladi.
 - **Audio**: Вставка → **Звук** → fayldan. **Воспроизведение** bo'limida: "Для всех слайдов" (fon musiqasi), "Непрерывно", "Скрыть при показе".
 - **Записать показ слайдов** — ovozli sharh bilan yozib olish.
 > Musiqa ovozi sharhdan baland bo'lmasin.
-? Slayd o'zi almashishi uchun? | Смена слайда → После | Animatsiya | Шрифт
-? Fon musiqasi barcha slaydlarda chalinishi? | Для всех слайдов | Только щелчок | Удалить
+? Slayd o'zi almashishi uchun? | Смена слайда → После | Анимация → Вход | Дизайн → Фон | Слайд → Макет
+? Fon musiqasi barcha slaydlarda chalinishi? | Для всех слайдов | По щелчку мыши | Остановить после слайда | Скрыть при показе
 
 # 13
 **Animatsiya** — slayd ichidagi obyekt (matn, rasm) harakati. **Анимация** bo'limi:
@@ -143,8 +143,8 @@ Bu reja **loyiha topshirig'i (brief)** deyiladi.
 - **Пути перемещения** — chizilgan yo'l bo'ylab harakat.
 **Добавить анимацию** — bitta obyektga bir nechta effekt.
 > Animatsiya ma'noga xizmat qilsin: punktlar birma-bir chiqishi tushunishni osonlashtiradi.
-? Obyektning paydo bo'lishi qaysi guruh? | Вход | Выход | Выделение
-? Obyektni yo'l bo'ylab harakatlantirish? | Пути перемещения | Переходы | Макет
+? Obyektning paydo bo'lishi qaysi guruh? | Вход | Выход | Выделение | Переход
+? Obyektni yo'l bo'ylab harakatlantirish? | Пути перемещения | Эффекты выделения | Смена слайдов | Порядок анимации
 
 # 14
 **Animatsiya vaqtini moslash** — **Область анимации (Animation Pane)**:
@@ -154,18 +154,18 @@ Bu reja **loyiha topshirig'i (brief)** deyiladi.
 - **Задержка** — kechikish.
 Sozlagach **F5** bilan boshidan sinab ko'ring.
 > "После предыдущего" — taqdimotni avtomatik ssenariyga aylantiradi.
-? Animatsiyalar tartibi qayerda boshqariladi? | Область анимации | Переходы | Дизайн
-? Oldingi effektdan keyin avtomatik boshlanish? | После предыдущего | По щелчку | Задержка
+? Animatsiyalar tartibi qayerda boshqariladi? | Область анимации | Сортировщик слайдов | Образец слайдов | Смена слайдов
+? Oldingi effektdan keyin avtomatik boshlanish? | После предыдущего | По щелчку мыши | С предыдущим | Без анимации
 
 # 15
 **Nazorat ishi: taqdimot.**
 - **Transition** — slaydlar **orasidagi** effekt.
 - **Animation** — slayd **ichidagi** obyekt effekti.
 Takrorlang: loyiha brief'i, o'tish, vaqt, audio, animatsiya guruhlari, Animation Pane.
-? Slayddagi rasmning paydo bo'lishi — bu? | Animatsiya | O'tish | Maket
-? Slayd avtomatik almashishi qayerda sozlanadi? | Переходы | Анимация | Вид
-? Animatsiyani oldingisi bilan birga boshlash? | С предыдущим | По щелчку | Выход
-? Taqdimotni boshidan ko'rsatish tugmasi? | F5 | F7 | F2
+? Slayddagi rasmning paydo bo'lishi — bu? | Animatsiya | O'tish | Maket | Shablon
+? Slayd avtomatik almashishi qayerda sozlanadi? | Переходы | Анимация | Вид | Дизайн
+? Animatsiyani oldingisi bilan birga boshlash? | С предыдущим | После предыдущего | По щелчку мыши | Задержка
+? Taqdimotni boshidan ko'rsatish tugmasi? | F5 | F7 | F2 | F12
 
 # 16
 Elektron jadval loyihasini boshlashdan oldin:
@@ -175,8 +175,8 @@ Elektron jadval loyihasini boshlashdan oldin:
 - **Natija**: qanday hisob yoki diagramma chiqadi?
 Masalan: "Oilaviy byudjet" — ota-onalar uchun; maqsad — oylik xarajatni nazorat qilish.
 > Maqsad aniq bo'lsa, jadval tuzilishi o'zi aniq bo'ladi.
-? Jadval loyihasida "kim foydalanadi?" — bu? | Auditoriya | Formula | Diagramma
-? Oilaviy byudjet jadvalining maqsadi? | Xarajatlarni nazorat qilish | Rasm chizish | Musiqa
+? Jadval loyihasida "kim foydalanadi?" — bu? | Auditoriya | Formula | Diagramma | Hisobot
+? Oilaviy byudjet jadvalining maqsadi? | Xarajatlarni nazorat qilish | Daromadni yashirish | Kurslarni taqqoslash | Diagrammani bezash
 
 # 17
 **Elektron jadvalni loyihalash** — avval qog'ozda maket:
@@ -186,8 +186,8 @@ Masalan: "Oilaviy byudjet" — ota-onalar uchun; maqsad — oylik xarajatni nazo
 4. **Natija bloki** — jami, o'rtacha, eng katta.
 Dizayn: sarlavha satri qalin va rangli, raqamlar bir xil formatda, ustun kengligi moslangan.
 > Kirish va hisob kataklarini rang bilan ajratish xatolarni kamaytiradi.
-? Foydalanuvchi to'ldiradigan kataklar? | Kirish kataklari | Formula kataklari | Sarlavha
-? Loyihalashni nimadan boshlaymiz? | Maketdan | Diagrammadan | Chop etishdan
+? Foydalanuvchi to'ldiradigan kataklar? | Kirish kataklari | Formula kataklari | Sarlavha | Izoh kataklari
+? Loyihalashni nimadan boshlaymiz? | Maketdan | Diagrammadan | Chop etishdan | Hisobotdan
 
 # 18
 **Formulalar** "=" bilan boshlanadi:
@@ -197,8 +197,8 @@ Dizayn: sarlavha satri qalin va rangli, raqamlar bir xil formatda, ustun kenglig
 - **=COUNT(...)** — sonli kataklar soni.
 **Sinovdan o'tkazish (testing)**: natijasi oldindan ma'lum bo'lgan qiymatlarni kiriting (masalan 10, 20, 30 → jami 60, o'rtacha 20) va formula to'g'ri ishlashini tekshiring. Bo'sh katak va noto'g'ri qiymatni ham sinang.
 > Har formulani kamida 3 xil qiymat bilan tekshiring.
-? O'rtacha qiymat funksiyasi? | AVERAGE | SUM | COUNT
-? 10, 20, 30 uchun =SUM natijasi? | 60 | 20 | 30
+? O'rtacha qiymat funksiyasi? | AVERAGE | SUM | COUNT | MEDIAN
+? 10, 20, 30 uchun =SUM natijasi? | 60 | 20 | 30 | 10
 
 # 19
 **Model** — haqiqiy jarayon yoki obyektning soddalashtirilgan nusxasi. **Modellashtirish** — model yordamida "nima bo'ladi, agar...?" savoliga javob topish.
@@ -208,8 +208,8 @@ Elektron jadvaldagi model:
 - **Natija**: oy oxiridagi jamg'arma.
 Kirish qiymatini o'zgartirsangiz, natija darhol qayta hisoblanadi.
 > "Agar har oy 50 000 so'm tejasam, yil oxirida qancha bo'ladi?" — model javob beradi.
-? Model nima? | Jarayonning soddalashtirilgan nusxasi | Rasm | Shrift
-? Modelda kirish qiymati o'zgarsa? | Natija qayta hisoblanadi | Hech narsa o'zgarmaydi | Fayl o'chadi
+? Model nima? | Jarayonning soddalashtirilgan nusxasi | Jarayonning to'liq aniq nusxasi | Jarayon haqidagi hikoya | Jarayonni to'xtatish usuli
+? Modelda kirish qiymati o'zgarsa? | Natija qayta hisoblanadi | Natija eski holida qoladi | Kirish qiymati o'chib ketadi | Formula matnga aylanadi
 
 # 20
 **Ma'lumot to'plash shakli (so'rovnoma)**:
@@ -219,8 +219,8 @@ Kirish qiymatini o'zgartirsangiz, natija darhol qayta hisoblanadi.
 Elektron jadvalda: har savol — ustun, har javob beruvchi — satr.
 Onlayn shakllar: **Google Forms**, **Microsoft Forms** — javoblar avtomatik jadvalga tushadi.
 > Yaxshi savol: "Haftada necha soat kitob o'qiysiz?" — natijasi son.
-? So'rovnoma jadvalida har bir javob beruvchi? | Satr | Ustun | Varaq
-? Javoblari avtomatik jadvalga tushadigan vosita? | Google Forms | Paint | Audacity
+? So'rovnoma jadvalida har bir javob beruvchi? | Satr | Ustun | Varaq | Katak nomi
+? Javoblari avtomatik jadvalga tushadigan vosita? | Google Forms | Paint | Audacity | PowerPoint
 
 # 21
 **Formatlash** jadvalni o'qishga qulay qiladi:
@@ -230,8 +230,8 @@ Onlayn shakllar: **Google Forms**, **Microsoft Forms** — javoblar avtomatik ja
 - **Выравнивание**: matn chapda, son o'ngda; sarlavha markazda.
 - **Форматировать как таблицу** — tayyor uslub, filtrlar bilan.
 > Format qiymatni o'zgartirmaydi — faqat ko'rinishini.
-? 0.25 ni 25% ko'rinishida ko'rsatish? | Foiz formati | Hoshiya | Diagramma
-? Format qiymatni o'zgartiradimi? | Yo'q, faqat ko'rinishini | Ha | Ba'zan
+? 0.25 ni 25% ko'rinishida ko'rsatish? | Foiz formati | Hoshiya | Diagramma | Sana formati
+? Format qiymatni o'zgartiradimi? | Yo'q, faqat ko'rinishini | Ha, yaxlitlab saqlaydi | Ha, matnga aylantiradi | Yo'q, katakni o'chiradi
 
 # 22
 **Elektron jadvalni baholash mezonlari:**
@@ -242,8 +242,8 @@ Onlayn shakllar: **Google Forms**, **Microsoft Forms** — javoblar avtomatik ja
 5. **Xatolarga chidamlilik** — noto'g'ri qiymat kiritilsa nima bo'ladi?
 Baholashni boshqa odamga ham bajartiring — u siz ko'rmagan xatoni topadi.
 > Fikr-mulohaza (feedback) — eng yaxshi tekshiruv.
-? Formulalar to'g'ri ishlashi qaysi mezon? | To'g'rilik | Rang | Shrift
-? Baholashda kim yordam beradi? | Boshqa foydalanuvchi | Hech kim | Faqat kompyuter
+? Formulalar to'g'ri ishlashi qaysi mezon? | To'g'rilik | Rang | Shrift | Dizayn
+? Baholashda kim yordam beradi? | Boshqa foydalanuvchi | Hech kim | Faqat kompyuter | Faqat muallif
 
 # 23
 **Diagramma** natijani bir qarashda tushuntiradi:
@@ -253,8 +253,8 @@ Baholashni boshqa odamga ham bajartiring — u siz ko'rmagan xatoni topadi.
 - **Nuqtali (scatter)** — ikki o'zgaruvchi bog'liqligi.
 Qo'shish: ma'lumotni belgilang → **Вставка → Диаграммы** → sarlavha, o'qlar nomi, legenda.
 > Diagrammani tanlashdan oldin so'rang: men nimani ko'rsatmoqchiman?
-? Oylar bo'yicha harorat o'zgarishi uchun? | Chiziqli | Doiraviy | Jadval
-? Byudjet ulushlari uchun? | Doiraviy | Chiziqli | Nuqtali
+? Oylar bo'yicha harorat o'zgarishi uchun? | Chiziqli | Doiraviy | Jadval | Halqasimon
+? Byudjet ulushlari uchun? | Doiraviy | Chiziqli | Nuqtali | Gistogramma
 
 # 24
 **Shartli formatlash** — katak rangi qiymatga qarab o'zgaradi: **Главная → Условное форматирование**.
@@ -262,8 +262,8 @@ Qo'shish: ma'lumotni belgilang → **Вставка → Диаграммы** →
 - **Гистограммы, Цветовые шкалы** — qiymat kattaligini rangli chiziq bilan ko'rsatish.
 **Maqsadni qidirish (Goal Seek)** — **Данные → Анализ "что если" → Подбор параметра**: "Jami 100 bo'lishi uchun qaysi qiymat kerak?" savoliga javob topadi.
 > Shartli formatlash muammoli joylarni bir zumda ko'rsatadi.
-? 60 dan past ballarni qizil qilish? | Shartli formatlash | Saralash | Diagramma
-? Kerakli natija uchun kirish qiymatini topish? | Goal Seek | Filter | Crop
+? 60 dan past ballarni qizil qilish? | Shartli formatlash | Saralash | Diagramma | Guruhlash
+? Kerakli natija uchun kirish qiymatini topish? | Goal Seek | Filter | Crop | Data Bars
 
 # 25
 **Nazorat ishi: Excel.** Takrorlang:
@@ -271,10 +271,10 @@ Qo'shish: ma'lumotni belgilang → **Вставка → Диаграммы** →
 - SUM, AVERAGE, MAX, MIN, COUNT.
 - Model, so'rovnoma, formatlash.
 - Diagramma turlari, shartli formatlash, Goal Seek.
-? Eng katta qiymat funksiyasi? | MAX | MIN | SUM
-? Qiymatga qarab katak rangini o'zgartirish? | Shartli formatlash | Hoshiya | Freeze
-? "Nima bo'ladi, agar...?" savoliga javob beruvchi? | Model | Footer | Slayd
-? Formula belgisi? | = | # | @
+? Eng katta qiymat funksiyasi? | MAX | MIN | SUM | COUNT
+? Qiymatga qarab katak rangini o'zgartirish? | Shartli formatlash | Hoshiya | Freeze | Saralash
+? "Nima bo'ladi, agar...?" savoliga javob beruvchi? | Model | Footer | Slayd | Kolontitul
+? Formula belgisi? | = | # | @ | $
 
 # 26
 **Takrorlash: Excel.**
@@ -285,8 +285,8 @@ Mini-amaliyot — "Sinf baholari":
 4. 60 dan pastini shartli formatlash bilan qizil qiling.
 5. Ustunli diagramma yarating.
 > Bitta mashqda butun bo'limni takrorlash mumkin.
-? O'rtachani pastga nusxalash qanday? | To'ldirish markerini sudrash | Qayta yozish | Ctrl+P
-? Eng yaxshi natijani topish? | MAX | MIN | COUNT
+? O'rtachani pastga nusxalash qanday? | To'ldirish markerini sudrash | Katakni ikki marta bosish | Satr raqamini belgilash | Formula satrini tozalash
+? Eng yaxshi natijani topish? | MAX | MIN | COUNT | AVERAGE
 
 # 27
 **Ma'lumotlar bazasi (MB)** — tartiblangan, bog'langan ma'lumotlar to'plami.
@@ -295,8 +295,8 @@ Keyin **maydonlar** tanlanadi — har biri bitta xususiyat:
 Kitob_ID | Nomi | Muallif | Yil | Janr | Mavjud (ha/yo'q)
 Qoidalar: har maydon **bitta** ma'lumot saqlaydi; nomlar qisqa va aniq; **ID** — har yozuvni noyob qiladi.
 > Maydonni bo'lib saqlang: "Ism" va "Familiya" alohida — qidirish oson.
-? MB loyihasi nimadan boshlanadi? | Maqsaddan | Rangdan | Diagrammadan
-? Har yozuvni noyob qiluvchi maydon? | ID | Janr | Yil
+? MB loyihasi nimadan boshlanadi? | Maqsaddan | Rangdan | Diagrammadan | Hisobotdan
+? Har yozuvni noyob qiluvchi maydon? | ID | Janr | Yil | Muallif
 
 # 28
 **Ma'lumot turlari:**
@@ -308,8 +308,8 @@ Qoidalar: har maydon **bitta** ma'lumot saqlaydi; nomlar qisqa va aniq; **ID** �
 To'g'ri tur tanlash: saralash, hisoblash va tekshirish to'g'ri ishlaydi.
 MB jadvalini yaratish (Access yoki Excel/Google Sheets'da): maydon nomlari → turlari → birlamchi kalit.
 > Telefon raqami — **matn**, chunki u bilan hisoblanmaydi va "+998" bor.
-? Telefon raqami qaysi tur? | Matn | Son | Sana
-? "Mavjud: ha/yo'q" qaysi tur? | Mantiqiy | Matn | Valyuta
+? Telefon raqami qaysi tur? | Matn | Son | Sana | Mantiqiy
+? "Mavjud: ha/yo'q" qaysi tur? | Mantiqiy | Matn | Valyuta | Giperhavola
 
 # 29
 **Ochiladigan ro'yxat** — maydonga faqat tayyor variantlardan tanlash: Janr = {Ertak, Roman, Ilmiy, She'r}.
@@ -317,8 +317,8 @@ Excel'da: **Данные → Проверка данных → Список**. A
 Foydasi: yozuv xatolari bo'lmaydi ("Ertak", "ertak", "Ertk" emas).
 **Forma (Form)** — yozuvlarni bittadan qulay kiritish oynasi: maydon nomlari, kiritish joylari, tugmalar ("Keyingi", "Saqlash").
 > Forma — oddiy foydalanuvchi uchun bazaning "yuzi".
-? Ochiladigan ro'yxatning foydasi? | Yozuv xatolarini kamaytiradi | Rang qo'shadi | Faylni kichraytiradi
-? Yozuvlarni qulay kiritish oynasi? | Forma | Hisobot | Query
+? Ochiladigan ro'yxatning foydasi? | Yozuv xatolarini kamaytiradi | Yozuvlar sonini ko'paytiradi | Kalit maydonni o'chiradi | Fayl hajmini kichraytiradi
+? Yozuvlarni qulay kiritish oynasi? | Forma | Hisobot | Query | Diagramma
 
 # 30
 **Bazani sinovdan o'tkazish:**
@@ -331,16 +331,16 @@ Foydasi: yozuv xatolari bo'lmaydi ("Ertak", "ertak", "Ertk" emas).
 - **Shifrlash**.
 - Shaxsiy ma'lumotlarni keraksiz yig'maslik.
 > Zaxira nusxasi yo'q baza — bir xato bilan yo'qolishi mumkin bo'lgan baza.
-? Bazani himoyalash usuli? | Zaxira nusxa | Ko'proq rang | Kattaroq shrift
-? Yilga matn kiritilsa, yaxshi baza nima qiladi? | Qabul qilmaydi | Saqlaydi | O'chiradi
+? Bazani himoyalash usuli? | Zaxira nusxa | Ko'proq rang | Kattaroq shrift | Ko'proq jadval
+? Yilga matn kiritilsa, yaxshi baza nima qiladi? | Qabul qilmaydi | O'zi tuzatadi | Matnni saqlaydi | Bazani o'chiradi
 
 # 31
 **Ma'lumotni Word'ga yuborish** — bazadan hisobot, xat yoki ro'yxat tayyorlash.
 - Oddiy usul: bazadagi jadvalni nusxalab Word'ga qo'yish va formatlash.
 - **Слияние (Mail Merge)**: Word'dagi bitta xat shabloni + bazadagi ro'yxat = har bir odam uchun alohida xat yoki sertifikat. **Рассылки → Начать слияние → Выбрать получателей → Вставить поле слияния**.
 > Mail Merge bilan 30 ta sertifikatni 1 daqiqada tayyorlash mumkin.
-? Bitta shablondan ko'p shaxsiy xat yaratish? | Mail Merge | Crop | Freeze
-? Mail Merge qaysi bo'limda? | Рассылки | Вставка | Вид
+? Bitta shablondan ko'p shaxsiy xat yaratish? | Mail Merge | Crop | Freeze | Print Preview
+? Mail Merge qaysi bo'limda? | Рассылки | Вставка | Вид | Рецензирование
 
 # 32
 **Ma'lumotni Excel'ga yuborish** — hisoblash va diagramma uchun.
@@ -348,8 +348,8 @@ Foydasi: yozuv xatolari bo'lmaydi ("Ertak", "ertak", "Ertk" emas).
 - Universal format: **CSV** (vergul bilan ajratilgan matn) — deyarli har qanday dastur ochadi.
 Excel'da: ma'lumotlarni saralash, **=COUNTIF** bilan sanash (masalan, har janrda nechta kitob), diagramma qurish.
 > CSV — dasturlar orasidagi "umumiy til".
-? Dasturlar orasida ma'lumot almashish uchun qulay format? | CSV | MP3 | PNG
-? Har janrda nechta kitob borligini sanash? | COUNTIF | ROUND | MAX
+? Dasturlar orasida ma'lumot almashish uchun qulay format? | CSV | MP3 | PNG | PPTX
+? Har janrda nechta kitob borligini sanash? | COUNTIF | ROUND | MAX | SUM
 
 # 33
 **Nazorat ishi: ma'lumotlar bazasi.**
@@ -358,10 +358,10 @@ Excel'da: ma'lumotlarni saralash, **=COUNTIF** bilan sanash (masalan, har janrda
 - **Ma'lumot turi** — matn, son, sana, mantiqiy.
 - **Forma** — kiritish oynasi.
 Yana: ochiladigan ro'yxat, sinov, xavfsizlik, eksport.
-? Bitta kitob haqidagi satr? | Yozuv | Maydon | Forma
-? Sana qaysi tur? | Date | Text | Yes/No
-? Ma'lumot kiritish oynasi? | Forma | Hisobot | Kalit
-? Zaxira nusxa nima uchun? | Ma'lumot yo'qolmasligi uchun | Bezak uchun | Tezlik uchun
+? Bitta kitob haqidagi satr? | Yozuv | Maydon | Forma | Kalit
+? Sana qaysi tur? | Date | Text | Yes/No | Currency
+? Ma'lumot kiritish oynasi? | Forma | Hisobot | Kalit | So'rov
+? Zaxira nusxa nima uchun? | Ma'lumot yo'qolmasligi uchun | Bazani tezlashtirish uchun | Jadvalni bezatish uchun | Yozuvlarni saralash uchun
 
 # 34
 **Takrorlash: MB.**
@@ -371,8 +371,8 @@ Bazangizni yaxshilang:
 3. Turlar va ochiladigan ro'yxatlarni tekshiring.
 4. Bazani saralab, Excel'ga eksport qiling.
 > Toza baza — to'g'ri xulosa.
-? Takroriy yozuvlar qanday muammo? | Natijani buzadi | Foydali | Hech qanday
-? "20025" yil — bu? | Kiritish xatosi | To'g'ri qiymat | Kalit
+? Takroriy yozuvlar qanday muammo? | Natijani buzadi | Bazani tezlashtiradi | Kalitni yaxshilaydi | Joyni tejaydi
+? "20025" yil — bu? | Kiritish xatosi | Kelajakdagi yil | Kalit maydon qiymati | Matnli ma'lumot
 
 # 35
 **Dasturlash asoslari:**
@@ -383,8 +383,8 @@ Bazangizni yaxshilang:
 - **Hodisa (event)** — dasturni ishga tushiruvchi narsa: bayroq bosildi, tugma bosildi.
 - **Sikl**, **shart**, **o'zgaruvchi** — dasturning asosiy "g'ishtlari".
 > Algoritm — reja, dastur — uning kompyuter tushunadigan tildagi ko'rinishi.
-? Dasturni ishga tushiruvchi narsa? | Hodisa | Kostyum | Fon
-? Algoritm va dastur farqi? | Algoritm — reja, dastur — kod | Farqi yo'q | Dastur — rasm
+? Dasturni ishga tushiruvchi narsa? | Hodisa | Kostyum | Fon | O'zgaruvchi
+? Algoritm va dastur farqi? | Algoritm — reja, dastur — kod | Algoritm — kod, dastur — reja | Ikkalasi bitta narsa, farqi yo'q | Algoritm faqat matematikada bo'ladi
 
 # 36
 **Amaliy mashg'ulot: harakatlanuvchi qahramon.**
@@ -394,8 +394,8 @@ Scratch'da:
 3. **"aylanish usuli: chap-o'ng"** — qahramon teskari bo'lib qolmaydi.
 4. Strelka tugmalari bilan boshqarish: **"o'ng strelka bosilganda"** → **"x ni 10 ga o'zgartir"**.
 > Har bir yangi blokni qo'shgach, darhol sinab ko'ring.
-? Qahramon chetdan qaytishi uchun? | "chetga tegsa qaytar" | "kut" | "o'chir"
-? Strelka bilan boshqarish qaysi bloklar guruhi? | Hodisalar | Tovush | Pen
+? Qahramon chetdan qaytishi uchun? | "chetga tegsa qaytar" | "keyingi kostyumga o't" | "x ni 10 ga o'zgartir" | "2 soniya kut"
+? Strelka bilan boshqarish qaysi bloklar guruhi? | Hodisalar | Tovush | Pen | Ko'rinish
 
 # 37
 **O'zgaruvchi** — nomlangan xotira katagi, qiymati o'zgarib turadi: **Score**, **Hayot**, **Vaqt**.
@@ -405,8 +405,8 @@ Scratch'da (**O'zgaruvchilar**):
 - O'zgaruvchini ifodada ishlatish: **"Score × 2"**.
 O'zgaruvchi **global** (hamma spraytlar uchun) yoki **lokal** (faqat shu sprayt) bo'ladi.
 > O'yin boshida o'zgaruvchilarni boshlang'ich qiymatga qaytaring.
-? O'zgaruvchiga 1 qo'shish bloki? | "1 ga o'zgartir" | "1 ga tenglashtir" | "1 qadam yur"
-? Hamma spraytlar ko'radigan o'zgaruvchi? | Global | Lokal | Kostyum
+? O'zgaruvchiga 1 qo'shish bloki? | "1 ga o'zgartir" | "1 ga tenglashtir" | "1 marta takrorla" | "1 soniya kut"
+? Hamma spraytlar ko'radigan o'zgaruvchi? | Global | Lokal | Kostyum | Parametr
 
 # 38
 **Amaliy: "Spraytni bos — ochko ol" o'yini.**
@@ -415,8 +415,8 @@ O'zgaruvchi **global** (hamma spraytlar uchun) yoki **lokal** (faqat shu sprayt)
 3. G'alaba: **"doimo takrorla"** ichida **"agar Score = 10 bo'lsa"** → **"G'alaba!" de** → **"hammasini to'xtat"**.
 4. Qiyinlashtirish: sprayt o'zi ham harakatlansin.
 > Tasodifiy joy — o'yinni qiziqarli qiladi.
-? Sprayt bosilganda ishlaydigan hodisa? | "bu sprayt bosilganda" | "bayroq bosilganda" | "tugma bosilganda"
-? G'alabani tekshirish uchun qaysi blok? | "agar ... bo'lsa" | "kut" | "kostyum"
+? Sprayt bosilganda ishlaydigan hodisa? | "bu sprayt bosilganda" | "bayroq bosilganda" | "tugma bosilganda" | "fon almashganda"
+? G'alabani tekshirish uchun qaysi blok? | "agar ... bo'lsa" | "... marta takrorla" | "... soniya kut" | "... ni de"
 
 # 39
 **Shartli dasturlash** — dastur vaziyatga qarab qaror qiladi:
@@ -425,8 +425,8 @@ O'zgaruvchi **global** (hamma spraytlar uchun) yoki **lokal** (faqat shu sprayt)
 **To'qnashuv (collision)** — ikki obyekt bir-biriga tegishi: **"... ga tegdimi?"**, **"... rangga tegdimi?"** sezish bloklari.
 Ssenariy: qahramon devorga tegsa → **"180 gradus buril"** yoki orqaga qayt; dushmanga tegsa → **Hayot −1**.
 > To'qnashuvni tekshirish doim "doimo takrorla" ichida bo'lishi kerak.
-? Ikki obyektning tegishi nima deyiladi? | To'qnashuv | Sikl | Kostyum
-? Tegishni tekshiruvchi bloklar qaysi guruhda? | Sezish | Tovush | Ko'rinish
+? Ikki obyektning tegishi nima deyiladi? | To'qnashuv | Sikl | Kostyum | Animatsiya
+? Tegishni tekshiruvchi bloklar qaysi guruhda? | Sezish | Tovush | Ko'rinish | Operatorlar
 
 # 40
 **Validatsiya** — kiritilgan ma'lumot to'g'riligini tekshirish.
@@ -436,8 +436,8 @@ Bu **"... bo'lguncha takrorla"** sikli bilan qulay:
 repeat until (javob > 5 va javob < 100): so'ra va kut.
 Bo'y uchun ham chegaralar (50–250 sm).
 > Foydalanuvchi har doim xato kiritishi mumkin — dastur bunga tayyor bo'lsin.
-? Validatsiya nima? | Kiritilgan ma'lumotni tekshirish | Rasm chizish | Musiqa
-? Scratch'da so'ralgan qiymat qaysi blokda? | "javob" | "x" | "kostyum"
+? Validatsiya nima? | Kiritilgan ma'lumotni tekshirish | Kiritilgan ma'lumotni shifrlash | Dasturni boshqa tilga o'girish | Ma'lumotni diskka saqlash
+? Scratch'da so'ralgan qiymat qaysi blokda? | "javob" | "x" | "kostyum" | "taymer"
 
 # 41
 **Kostyum** — spraytning tashqi ko'rinishi. Bir spraytda bir nechta kostyum bo'ladi.
@@ -448,8 +448,8 @@ Bo'y uchun ham chegaralar (50–250 sm).
 - **Taymer** (Sezish) va **"taymerni nolga tushir"** — o'yin vaqti.
 Misol: doimo takrorla → keyingi kostyum → 0.2 soniya kut.
 > Kutish vaqti kichik — tez animatsiya; katta — sekin.
-? Spraytning tashqi ko'rinishi? | Kostyum | Fon | Skript
-? Animatsiya tezligini nima belgilaydi? | Kutish vaqti | Fon rangi | Sprayt nomi
+? Spraytning tashqi ko'rinishi? | Kostyum | Fon | Skript | O'zgaruvchi
+? Animatsiya tezligini nima belgilaydi? | Kutish vaqti | Fon rangi | Sprayt nomi | Sahna o'lchami
 
 # 42
 **Testlash va debaglash:**
@@ -462,8 +462,8 @@ Usullar:
 4. Bitta o'zgartirish → yana test.
 Tipik xatolar: o'zgaruvchi nolga qaytarilmagan, shart sikl tashqarisida, noto'g'ri tartib.
 > Bir vaqtda faqat bitta narsani o'zgartiring.
-? Xatoni topish va tuzatish? | Debaglash | Kompilyatsiya | Animatsiya
-? Debaglashda birinchi qadam? | Xatoni qayta hosil qilish | Dasturni o'chirish | Fon almashtirish
+? Xatoni topish va tuzatish? | Debaglash | Kompilyatsiya | Animatsiya | Validatsiya
+? Debaglashda birinchi qadam? | Xatoni qayta hosil qilish | Kodni boshidan qayta yozish | Loyihani o'chirib tashlash | Dasturga yangi funksiya qo'shish
 
 # 43
 **Nazorat ishi: Scratch.**
@@ -471,10 +471,10 @@ Tipik xatolar: o'zgaruvchi nolga qaytarilmagan, shart sikl tashqarisida, noto'g'
 - **Shart**: agar chetga tegsa → buril.
 - **Validatsiya**: yosh 5–100 oralig'ida bo'lguncha so'ra.
 - **Debaglash**: xatoni qayta hosil qil → tekshir → tuzat.
-? Foydalanuvchi kiritgan qiymat qaysi blokda? | javob | taymer | x
-? To'qnashuvni tekshirish qayerda bo'lishi kerak? | doimo takrorla ichida | Faqat boshida | Hech qayerda
-? Kostyumlarni almashtirib hosil bo'ladi? | Animatsiya | Validatsiya | Shart
-? Score o'yin boshida? | 0 ga tenglashtiriladi | O'chiriladi | 100 bo'ladi
+? Foydalanuvchi kiritgan qiymat qaysi blokda? | javob | taymer | x | kostyum
+? To'qnashuvni tekshirish qayerda bo'lishi kerak? | doimo takrorla ichida | "bayroq bosilganda" dan oldin | "10 marta takrorla" ichida | Sprayt yashirilgandan keyin
+? Kostyumlarni almashtirib hosil bo'ladi? | Animatsiya | Validatsiya | Shart | Debaglash
+? Score o'yin boshida? | 0 ga tenglashtiriladi | O'chiriladi | 100 bo'ladi | 1 ga o'zgartiriladi
 
 # 44
 **HTML (HyperText Markup Language)** — veb-sahifalar tuzilishini belgilovchi til. Sahifa **teglar**dan iborat.
@@ -494,8 +494,8 @@ Tipik xatolar: o'zgaruvchi nolga qaytarilmagan, shart sikl tashqarisida, noto'g'
 - Faylni **index.html** nomi bilan saqlab, brauzerda oching.
 Platformadagi **Kod maydoni**da `!` yozib **Tab** bossangiz, shu shablon tayyor bo'ladi.
 > Har bir ochilgan teg yopilishi kerak: <h1> ... </h1>.
-? Sahifaning ko'rinadigan qismi? | body | head | title
-? Brauzer yorlig'idagi nom qaysi tegda? | title | h1 | body
+? Sahifaning ko'rinadigan qismi? | body | head | title | html
+? Brauzer yorlig'idagi nom qaysi tegda? | title | h1 | body | meta
 
 # 45
 **Matn teglari:**
@@ -511,8 +511,8 @@ Platformadagi **Kod maydoni**da `!` yozib **Tab** bossangiz, shu shablon tayyor 
 - **strong** — qalin (muhim), **em** — kursiv (urg'u).
 - Ro'yxatlar: **ul/ol** va **li**.
 > HTML tuzilmani beradi; ko'rinishni CSS bezaydi.
-? Paragraf tegi? | p | br | h1
-? Qalin (muhim) matn tegi? | strong | em | hr
+? Paragraf tegi? | p | br | h1 | li
+? Qalin (muhim) matn tegi? | strong | em | hr | br
 
 # 46
 **Havola (link)** — **a** tegi:
@@ -525,8 +525,8 @@ Platformadagi **Kod maydoni**da `!` yozib **Tab** bossangiz, shu shablon tayyor 
 - **target="_blank"** — yangi oynada ochish.
 - **#id** — shu sahifadagi bo'limga o'tish.
 > Havola matni nima ochilishini aytsin: "Dars jadvali", "bu yerni bosing" emas.
-? Havola manzili qaysi atributda? | href | src | alt
-? Yangi oynada ochish? | target="_blank" | href="#" | alt
+? Havola manzili qaysi atributda? | href | src | alt | link
+? Yangi oynada ochish? | target="_blank" | href="#" | alt | target="_self"
 
 # 47
 **Rasm** — **img** tegi (yopilmaydi):
@@ -538,8 +538,8 @@ Platformadagi **Kod maydoni**da `!` yozib **Tab** bossangiz, shu shablon tayyor 
 - **width / height** — o'lcham (pikselda). Faqat bittasini bersangiz, proporsiya saqlanadi.
 Rasmni papkaga tartibli joylang: **rasmlar/** papkasi.
 > alt — majburiy odat: u ko'zi ojiz foydalanuvchilar uchun.
-? Rasm manzili qaysi atributda? | src | href | alt
-? alt nima uchun? | Rasm tavsifi | Rasm o'lchami | Rasm rangi
+? Rasm manzili qaysi atributda? | src | href | alt | title
+? alt nima uchun? | Rasm tavsifi | Rasm o'lchami | Rasm muallifi | Rasm manzili
 
 # 48
 **Ranglar va dizayn** — **CSS** bilan:
@@ -561,8 +561,8 @@ Rang yozish usullari:
 - RGB: **rgb(47, 107, 255)**.
 Dizayn qoidasi: 2–3 asosiy rang, matn va fon kontrasti yuqori.
 > Och fonda to'q matn — o'qish oson.
-? Fon rangi xususiyati? | background-color | color | font
-? #000000 qaysi rang? | Qora | Oq | Qizil
+? Fon rangi xususiyati? | background-color | text-color | font-family | border-color
+? #000000 qaysi rang? | Qora | Oq | Qizil | Kulrang
 
 # 49
 **Nazorat ishi: HTML.**
@@ -573,10 +573,10 @@ Dizayn qoidasi: 2–3 asosiy rang, matn va fon kontrasti yuqori.
 <img src="rasm.png" alt="Tavsif">
 ```
 Takrorlang: html/head/body, matn teglari, havola, rasm, ranglar.
-? Rasm tegi? | img | a | p
-? Havola tegi? | a | link | href
-? Eng katta sarlavha? | h1 | h6 | p
-? Matn rangi xususiyati? | color | background | src
+? Rasm tegi? | img | a | p | src
+? Havola tegi? | a | link | href | nav
+? Eng katta sarlavha? | h1 | h6 | p | head
+? Matn rangi xususiyati? | color | background | src | text-color
 
 # 50
 **Saytni internetga joylash (hosting):**
@@ -587,8 +587,8 @@ Takrorlang: html/head/body, matn teglari, havola, rasm, ranglar.
 5. Xohlasangiz **domen** sotib olib ulang (maktab.uz).
 Tekshiring: hamma havolalar va rasmlar ishlayaptimi, telefonda qanday ko'rinadi.
 > Bosh sahifa doim **index.html** deb nomlanadi.
-? Bosh sahifa fayl nomi? | index.html | main.css | home.png
-? Bepul hostingga misol? | GitHub Pages | Word | Audacity
+? Bosh sahifa fayl nomi? | index.html | main.css | home.png | style.html
+? Bepul hostingga misol? | GitHub Pages | Word | Audacity | Google Chrome
 
 # 51
 **Kompyuter tarmog'i** — ma'lumot almashish uchun ulangan qurilmalar.
@@ -599,8 +599,8 @@ Turlari (hajm bo'yicha):
 Ulanish: **simli** (kabel) va **simsiz** (Wi-Fi).
 Tarmoq foydasi: fayl va printerni birga ishlatish, internetga ulanish, aloqa.
 > Internet — eng katta WAN.
-? Maktab kompyuter sinfi tarmog'i? | LAN | WAN | MAN
-? Eng katta global tarmoq? | Internet | Bluetooth | USB
+? Maktab kompyuter sinfi tarmog'i? | LAN | WAN | MAN | PAN
+? Eng katta global tarmoq? | Internet | Bluetooth | USB | Ethernet
 
 # 52
 **Tarmoq komponentlari:**
@@ -611,8 +611,8 @@ Tarmoq foydasi: fayl va printerni birga ishlatish, internetga ulanish, aloqa.
 - **Modem** — provayder liniyasi signalini raqamli ma'lumotga aylantiradi.
 - **Access point** — Wi-Fi nuqtasi.
 > Uydagi "Wi-Fi qurilmasi" odatda router + modem + access point birga.
-? Turli tarmoqlarni ulovchi qurilma? | Router | Switch | Kabel
-? Har tarmoq kartasining noyob manzili? | MAC | URL | PIN
+? Turli tarmoqlarni ulovchi qurilma? | Router | Switch | Kabel | Monitor
+? Har tarmoq kartasining noyob manzili? | MAC | URL | PIN | DNS
 
 # 53
 **Hub, Switch, Router farqi:**
@@ -622,8 +622,8 @@ Tarmoq foydasi: fayl va printerni birga ishlatish, internetga ulanish, aloqa.
 | Router | **Tarmoqlar orasida** yo'l tanlaydi (IP bo'yicha), internetga ulaydi |
 **Modem** — provayder bilan bog'laydi. **Kabel va jek (RJ-45)** — simli ulanish.
 > Switch — "aqlli tarqatuvchi", Hub — "baqiruvchi".
-? Ma'lumotni hamma portga yuboradigan qurilma? | Hub | Switch | Router
-? IP manzil bo'yicha yo'l tanlovchi? | Router | Hub | Jek
+? Ma'lumotni hamma portga yuboradigan qurilma? | Hub | Switch | Router | Modem
+? IP manzil bo'yicha yo'l tanlovchi? | Router | Hub | Jek | Switch
 
 # 54
 **Tarmoqni loyihalash** bosqichlari:
@@ -633,8 +633,8 @@ Tarmoq foydasi: fayl va printerni birga ishlatish, internetga ulanish, aloqa.
 4. **Sxema** chizish: qurilmalar va ulanishlar.
 5. **Xavfsizlik** va kengayish imkoniyati.
 > Yulduz topologiyada bitta kabel uzilsa, faqat bitta kompyuter o'chadi.
-? Eng keng tarqalgan topologiya? | Yulduz | Halqa | Shina
-? Loyihalash nimadan boshlanadi? | Ehtiyojni aniqlashdan | Kabel sotib olishdan | Parol qo'yishdan
+? Eng keng tarqalgan topologiya? | Yulduz | Halqa | Shina | To'r (mesh)
+? Loyihalash nimadan boshlanadi? | Ehtiyojni aniqlashdan | Kabel sotib olishdan | Uskunalarni ulashdan | Parol o'rnatishdan
 
 # 55
 **Tarmoq administratori** vazifalari:
@@ -645,8 +645,8 @@ Tarmoq foydasi: fayl va printerni birga ishlatish, internetga ulanish, aloqa.
 - **Zaxira nusxa** olish.
 - Muammolarni hal qilish (troubleshooting).
 > Yaxshi administrator muammoni foydalanuvchilar sezmasdan oldin topadi.
-? Kim nimaga kira olishini belgilash? | Huquqlar berish | Monitoring | Backup
-? Tarmoq tezligi va nosozliklarni kuzatish? | Monitoring | Validatsiya | Animatsiya
+? Kim nimaga kira olishini belgilash? | Huquqlar berish | Monitoring | Backup | Chop etish
+? Tarmoq tezligi va nosozliklarni kuzatish? | Monitoring | Validatsiya | Animatsiya | Loyihalash
 
 # 56
 **Tarmoq xavfsizligi:**
@@ -657,8 +657,8 @@ Tarmoq foydasi: fayl va printerni birga ishlatish, internetga ulanish, aloqa.
 5. **Mehmon tarmog'i** — tashrif buyuruvchilar uchun alohida Wi-Fi.
 6. Ochiq jamoat Wi-Fi'da maxfiy ishlarni qilmaslik yoki **VPN** ishlatish.
 > Eng zaif bo'g'in — ko'pincha parol.
-? Keraksiz ulanishlarni bloklovchi vosita? | Firewall | Switch | Modem
-? Wi-Fi shifrlash standarti? | WPA2/WPA3 | HTML | CSV
+? Keraksiz ulanishlarni bloklovchi vosita? | Firewall | Switch | Modem | Router
+? Wi-Fi shifrlash standarti? | WPA2/WPA3 | HTML | CSV | HTTP/FTP
 
 # 57
 **Amaliy: maktab tarmog'ini loyihalash.**
@@ -669,8 +669,8 @@ Sxema elementlari:
 - **Printer** va **server** (fayllar, zaxira).
 Har elementni yorliq bilan belgilang va ulanish turini (kabel / Wi-Fi) ko'rsating.
 > O'quvchilar, o'qituvchilar va mehmonlar tarmoqlarini ajratish — xavfsizlik uchun muhim.
-? Maktab tarmog'ida internetga chiqish qaysi qurilma orqali? | Router | Printer | Switch
-? Mehmonlar uchun alohida tarmoq nima uchun? | Xavfsizlik uchun | Tezlikni pasaytirish uchun | Bezak uchun
+? Maktab tarmog'ida internetga chiqish qaysi qurilma orqali? | Router | Printer | Switch | Hub
+? Mehmonlar uchun alohida tarmoq nima uchun? | Xavfsizlik uchun | Tezlikni pasaytirish uchun | Kabelni tejash uchun | Saytni bezash uchun
 
 # 58
 **Nazorat ishi: tarmoqlar.**
@@ -679,10 +679,10 @@ Har elementni yorliq bilan belgilang va ulanish turini (kabel / Wi-Fi) ko'rsatin
 - **Modem** — provayder signalini o'zgartiradi.
 - **Kabel/jek** — simli ulanish.
 Yana: LAN/WAN, topologiya, administrator, xavfsizlik.
-? Lokal tarmoq qisqartmasi? | LAN | WAN | VPN
-? Hub va switch farqi? | Switch faqat kerakli qurilmaga yuboradi | Farqi yo'q | Hub tezroq
-? Tarmoq himoya ekrani? | Firewall | Router | Jek
-? Yulduz topologiyada markazda nima? | Switch | Printer | Modem
+? Lokal tarmoq qisqartmasi? | LAN | WAN | VPN | MAN
+? Hub va switch farqi? | Switch faqat kerakli qurilmaga yuboradi | Hub faqat kerakli qurilmaga yuboradi | Ikkalasi ham ma'lumotni hammaga yuboradi | Hub IP, switch URL bilan ishlaydi
+? Tarmoq himoya ekrani? | Firewall | Router | Jek | DHCP
+? Yulduz topologiyada markazda nima? | Switch | Printer | Modem | Monitor
 
 # 59
 **Animatsiya** — ketma-ket kadrlar (rasmlar) tez almashib, harakat illyuziyasini beradi. Odatda **12–24 kadr/soniya (fps)**.
@@ -690,8 +690,8 @@ Turlari: **2D** (chizma), **3D**, **stop-motion** (plastilin, o'yinchoqlar).
 **Video** — kamera bilan yozilgan haqiqiy tasvirlar ketma-ketligi (odatda 24–60 fps).
 Asosiy tushunchalar: **kadr**, **fps**, **o'lcham (1920×1080)**, **format (MP4)**, **montaj** (kesish, birlashtirish).
 > Animatsiya — chiziladi, video — suratga olinadi.
-? Harakat illyuziyasi nimadan hosil bo'ladi? | Kadrlarning tez almashishidan | Rangdan | Ovozdan
-? fps nima? | Soniyadagi kadrlar soni | Fayl hajmi | Rang soni
+? Harakat illyuziyasi nimadan hosil bo'ladi? | Kadrlarning tez almashishidan | Ranglarning almashinuvidan | Ovozning balandligidan | Kadrlarning kattaligidan
+? fps nima? | Soniyadagi kadrlar soni | Kadrning eni va bo'yi | Videoning umumiy hajmi | Rasmdagi ranglar soni
 
 # 60
 **Pencil2D** — bepul 2D animatsiya dasturi.
@@ -701,8 +701,8 @@ Asosiy elementlar:
 - **Onion skin** — oldingi kadr xira ko'rinadi, keyingisini moslab chizish oson.
 Ish tartibi: 1-kadrda chizing → yangi kadr (**Add Frame**) → biroz o'zgartirib chizing → **Play** → **FPS** sozlang → **File → Export → Movie/GIF**.
 > Onion skin — animatorning eng yaxshi yordamchisi.
-? Oldingi kadrni xira ko'rsatuvchi vosita? | Onion skin | Timeline | Export
-? Animatsiyani GIF qilib saqlash? | Export | Save Frame | Undo
+? Oldingi kadrni xira ko'rsatuvchi vosita? | Onion skin | Timeline | Export | Layer
+? Animatsiyani GIF qilib saqlash? | Export | Save Frame | Undo | Import
 
 # 61
 **Takrorlash: animatsiya.**
@@ -712,8 +712,8 @@ Animatsiyangizni yaxshilang:
 - Bir kadrni 2 marta takrorlash — harakatni sekinlatadi.
 - Fon va qahramonni alohida qatlamga ajrating.
 > 12 fps — maktab loyihasi uchun yaxshi muvozanat.
-? Harakatni silliqroq qilish uchun? | Kadrlar sonini oshirish | Rangni o'zgartirish | Ovozni o'chirish
-? FPS kichik bo'lsa animatsiya? | Sekin va sakrab | Silliq | Ovozli
+? Harakatni silliqroq qilish uchun? | Kadrlar sonini oshirish | Kadrlar sonini kamaytirish | Rasm rangini o'zgartirish | Fayl formatini almashtirish
+? FPS kichik bo'lsa animatsiya? | Sekin va sakrab | Silliq | Ovozli | Juda ravon va tez
 
 # 62
 **Adobe Express (oldingi Spark)** — onlayn video, poster va slaydli video yaratish xizmati (shablonlar bilan). O'xshash vositalar: **Canva**, **CapCut**.
@@ -724,8 +724,8 @@ Video tayyorlashdan oldin **ssenariy**:
 5. Xulosa va chaqiriq.
 Har slayd 3–6 soniya.
 > Ssenariy — videoning "algoritmi".
-? Video tayyorlashdan oldin nima yoziladi? | Ssenariy | Kod | Formula
-? Shablonli onlayn video vositasi? | Adobe Express / Canva | Excel | Access
+? Video tayyorlashdan oldin nima yoziladi? | Ssenariy | Kod | Formula | Eksport
+? Shablonli onlayn video vositasi? | Adobe Express / Canva | Microsoft Excel | Audacity / GIMP | Pencil2D / Krita
 
 # 63
 **Saundtrek va ovozli sharh (narration):**
@@ -734,8 +734,8 @@ Har slayd 3–6 soniya.
 - Ovoz balandligi: sharh — baland, musiqa — past (**ducking**).
 - Mikrofon: shovqinsiz xonada, og'izdan 15–20 sm.
 > Avval matn — keyin yozuv. Ikkinchi urinish doim yaxshiroq.
-? Fon musiqasi nima deyiladi? | Saundtrek | Narration | Kadr
-? Sharh va musiqa balandligi? | Sharh balandroq | Musiqa balandroq | Teng
+? Fon musiqasi nima deyiladi? | Saundtrek | Narration | Kadr | Titr
+? Sharh va musiqa balandligi? | Sharh balandroq | Musiqa balandroq | Ikkalasi teng | Sharh umuman yo'q
 
 # 64
 **Auditoriya talablari** — video kim uchun?
@@ -744,8 +744,8 @@ Har slayd 3–6 soniya.
 - **Ota-onalar / o'qituvchilar**: aniq faktlar, sokin uslub, subtitr.
 Shuningdek: til, video uzunligi, qaysi platformada ko'riladi (telefon — vertikal 9:16, kompyuter — 16:9).
 > Bir xil video hamma uchun yaxshi bo'lolmaydi.
-? Telefon uchun video formati? | Vertikal 9:16 | 4:3 | Kvadrat 1:1 faqat
-? Kichik bolalar uchun video? | Qisqa va yorqin | Uzun va rasmiy | Ovozsiz
+? Telefon uchun video formati? | Vertikal 9:16 | Gorizontal 16:9 | Kvadrat 1:1 | Eski televizor 4:3
+? Kichik bolalar uchun video? | Qisqa va yorqin | Uzun va rasmiy | Sekin va matnli | Ovozsiz va oq-qora
 
 # 65
 **Reklama videosi** — mahsulotni qisqa va esda qoladigan qilib ko'rsatish.
@@ -756,8 +756,8 @@ Shuningdek: til, video uzunligi, qaysi platformada ko'riladi (telefon — vertik
 - **A**ction — harakatga chaqiriq: "Hozir sinab ko'ring!".
 20–30 soniyalik reklama: 1 g'oya, 1 asosiy xabar, aniq chaqiriq.
 > Halol reklama — mahsulotda yo'q xususiyatni va'da qilmaydi.
-? AIDA'dagi birinchi bosqich? | Diqqatni tortish | Harakat | Istak
-? Reklama oxirida nima bo'ladi? | Harakatga chaqiriq | Sarlavha | Hech narsa
+? AIDA'dagi birinchi bosqich? | Diqqatni tortish | Istakni uyg'otish | Harakatga undash | Qiziqtirish
+? Reklama oxirida nima bo'ladi? | Harakatga chaqiriq | Diqqatni tortish | Muallif rasmi | Uzun tushuntirish
 
 # 66
 **Audacity** — bepul audio muharrir.
@@ -767,8 +767,8 @@ Asosiy amallar:
 - **Эффекты**: Noise Reduction (shovqinni kamaytirish), Normalize (balandlikni tekislash), Fade In/Out (sekin kirish/chiqish).
 - **Eksport**: **Файл → Экспорт → MP3/WAV**.
 > Shovqinni kamaytirish uchun avval "jimlik" qismini namuna sifatida belgilang.
-? Ovozning sekin pasayib tugashi? | Fade Out | Normalize | Delete
-? Audio eksport formati? | MP3 | DOCX | PNG
+? Ovozning sekin pasayib tugashi? | Fade Out | Normalize | Delete | Fade In
+? Audio eksport formati? | MP3 | DOCX | PNG | XLSX
 
 # 67
 **Nazorat ishi: multimedia.**
@@ -776,10 +776,10 @@ Asosiy amallar:
 - **Adobe Express / Canva** — shablonli video.
 - **Audacity** — audio yozish va tahrirlash.
 Yana: kadr, fps, ssenariy, narration, auditoriya, AIDA.
-? Audio tahrirlash dasturi? | Audacity | Pencil2D | Excel
-? Animatsiya dasturi? | Pencil2D | Audacity | Access
-? Soniyadagi kadrlar soni? | fps | MB | dpi
-? Reklama modeli? | AIDA | LAN | HTML
+? Audio tahrirlash dasturi? | Audacity | Pencil2D | Excel | GIMP
+? Animatsiya dasturi? | Pencil2D | Audacity | Access | Excel
+? Soniyadagi kadrlar soni? | fps | MB | dpi | GHz
+? Reklama modeli? | AIDA | LAN | HTML | SMART
 
 # 68
 **Yil yakuni!** 7-sinfda o'rgandik:
@@ -790,8 +790,8 @@ Yana: kadr, fps, ssenariy, narration, auditoriya, AIDA.
 - **Scratch**: o'zgaruvchi, shart, validatsiya, debaglash.
 - **HTML**, **tarmoqlar**, **multimedia**.
 Yakuniy loyiha g'oyasi: sayt, o'yin yoki video — nom, maqsad, auditoriya.
-? Matnni gazeta ko'rinishiga keltirish? | Ustunlar | Jadval | Footer
-? Tarmoqlarni ulovchi qurilma? | Router | Hub | Jek
-? HTML'da rasm tegi? | img | a | p
-? Bazaga kiritish oynasi? | Forma | Query | Slayd
-? Scratch'da kiritilgan qiymat? | javob | x | kostyum
+? Matnni gazeta ko'rinishiga keltirish? | Ustunlar | Jadval | Footer | Mundarija
+? Tarmoqlarni ulovchi qurilma? | Router | Hub | Jek | Monitor
+? HTML'da rasm tegi? | img | a | p | src
+? Bazaga kiritish oynasi? | Forma | Query | Slayd | Hisobot
+? Scratch'da kiritilgan qiymat? | javob | x | kostyum | taymer

@@ -29,9 +29,9 @@ Shart katakdan olinishi ham mumkin:
 > Katta-kichik harf farqlanmaydi: "7-a" ham "7-A" ni topadi.`),
   quiz: [
     Q(`5 baholar sonini topish formulasi?`, `=СЧЁТЕСЛИ(C2:C11;5)`, [`=СЧЁТ(C2:C11;5)`, `=СУММЕСЛИ(C2:C11;5)`, `=СЧЁТЕСЛИ(5;C2:C11)`]),
-    Q(`4 va undan yuqori baholar sharti?`, `">=4"`, [`>=4 (qo'shtirnoqsiz)`, `"=>4"`, `"4+"`]),
-    Q(`"A*" sharti nimani topadi?`, `A bilan boshlanadigan matnlarni`, [`Faqat «A» ni`, `A bilan tugaydiganlarni`, `Yulduzchali kataklarni`]),
-    Q(`СЧЁТЕСЛИ nechta argumentga ega?`, `2: oraliq va shart`, [`1`, `3`, `4`]),
+    Q(`4 va undan yuqori baholar sharti?`, `">=4"`, [`>=4 (qo'shtirnoqsiz)`, `"=>4"`, `">4"`]),
+    Q(`"A*" sharti nimani topadi?`, `A bilan boshlanadigan matnlarni`, [`Faqat «A*» yozuvining o'zini`, `A bilan tugaydigan matnlarni`, `Ichida yulduzcha bor kataklarni`]),
+    Q(`СЧЁТЕСЛИ nechta argumentga ega?`, `2: oraliq va shart`, [`1: faqat oraliq`, `3: oraliq, shart, natija`, `2: shart va natija`]),
     Q(`F2 dagi sondan katta qiymatlarni sanash?`, `=СЧЁТЕСЛИ(C2:C11;">"&F2)`, [`=СЧЁТЕСЛИ(C2:C11;">F2")`, `=СЧЁТЕСЛИ(C2:C11;>F2)`, `=СЧЁТ(C2:C11>F2)`]),
     Q(`"<>5" nimani bildiradi?`, `5 ga teng emas`, [`5 dan kichik`, `5 dan katta`, `5 yoki undan katta`])
   ],
@@ -69,10 +69,10 @@ Agar uchinchi argument bo'lmasa, birinchi oraliqning o'zi qo'shiladi: =СУММ�
 =СУММЕСЛИ($B$2:$B$10;E2;$C$2:$C$10). Uni pastga torting, E3 dagi «Sabzavot» uchun ham ishlaydi.`),
   quiz: [
     Q(`СУММЕСЛИ ning uchinchi argumenti nima?`, `Qo'shiladigan oraliq`, [`Shart`, `Natija katagi`, `Kataklar soni`]),
-    Q(`=СУММЕСЛИ(B2:B10;"Meva";C2:C10) nima qiladi?`, `B ustunida «Meva» bo'lgan qatorlarning C qiymatlarini qo'shadi`, [`Mevalar sonini sanaydi`, `B va C ni qo'shadi`, `Meva so'zini topadi`]),
+    Q(`=СУММЕСЛИ(B2:B10;"Meva";C2:C10) nima qiladi?`, `B ustunida «Meva» bo'lgan qatorlarning C qiymatlarini qo'shadi`, [`C ustunida «Meva» bo'lgan qatorlarning B qiymatlarini qo'shadi`, `B ustunida «Meva» so'zi necha marta uchraganini sanaydi`, `B va C ustunlaridagi barcha sonlarni qo'shib chiqadi`]),
     Q(`Shart bo'yicha o'rtacha funksiyasi?`, `СРЗНАЧЕСЛИ`, [`СРЗНАЧ`, `СУММЕСЛИ`, `СЧЁТЕСЛИ`]),
-    Q(`Formulani pastga tortishda oraliqlar qanday yoziladi?`, `$ bilan: $B$2:$B$10`, [`Oddiy B2:B10`, `Qo'shtirnoqda`, `Farqi yo'q`]),
-    Q(`Uchinchi argument yozilmasa nima qo'shiladi?`, `Birinchi oraliqning o'zi`, [`Hech narsa`, `Xato chiqadi`, `Butun varaq`]),
+    Q(`Formulani pastga tortishda oraliqlar qanday yoziladi?`, `$ bilan: $B$2:$B$10`, [`Oddiy: B2:B10`, `Qo'shtirnoqda: "B2:B10"`, `Qavsda: (B2:B10)`]),
+    Q(`Uchinchi argument yozilmasa nima qo'shiladi?`, `Birinchi oraliqning o'zi`, [`Shartdagi sonning o'zi`, `Eng oxirgi ustun`, `Butun varaqdagi sonlar`]),
     Q(`Inglizcha SUMIF bizda?`, `СУММЕСЛИ`, [`СУММЕСЛИМН`, `СУММПРОИЗВ`, `ЕСЛИСУММ`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 110, B: 100, E: 100, F: 110, G: 120 },
@@ -103,9 +103,9 @@ Agar uchinchi argument bo'lmasa, birinchi oraliqning o'zi qo'shiladi: =СУММ�
 Barcha shartlar **bir vaqtda** bajarilishi kerak (И kabi). Oraliqlar bir xil o'lchamda bo'lishi shart.`),
   quiz: [
     Q(`СУММЕСЛИМН da qo'shiladigan oraliq qayerda yoziladi?`, `Birinchi argumentda`, [`Oxirgi argumentda`, `Ikkinchi argumentda`, `Yozilmaydi`]),
-    Q(`«-МН» qo'shimchasi nimani bildiradi?`, `Bir nechta shart`, [`Manfiy sonlar`, `Matn`, `Maksimum`]),
-    Q(`СЧЁТЕСЛИМН da shartlar qanday bog'langan?`, `Hammasi bir vaqtda bajarilishi kerak`, [`Bittasi yetarli`, `Faqat birinchisi`, `Tasodifiy`]),
-    Q(`Toshkentdagi olma savdolari sonini sanash?`, `=СЧЁТЕСЛИМН(A2:A13;"Toshkent";B2:B13;"Olma")`, [`=СЧЁТЕСЛИ(A2:A13;"Toshkent";"Olma")`, `=СЧЁТЕСЛИМН("Toshkent";"Olma")`, `=СУММЕСЛИ(A2:B13;"Toshkent Olma")`]),
+    Q(`«-МН» qo'shimchasi nimani bildiradi?`, `Bir nechta shart`, [`Manfiy sonlar`, `Matnli natija`, `Eng katta qiymat`]),
+    Q(`СЧЁТЕСЛИМН da shartlar qanday bog'langan?`, `Hammasi bir vaqtda bajarilishi kerak`, [`Kamida bittasi bajarilsa yetarli`, `Faqat birinchisi hisobga olinadi`, `Hech biri bajarilmasligi kerak`]),
+    Q(`Toshkentdagi olma savdolari sonini sanash?`, `=СЧЁТЕСЛИМН(A2:A13;"Toshkent";B2:B13;"Olma")`, [`=СЧЁТЕСЛИ(A2:A13;"Toshkent";B2:B13;"Olma")`, `=СЧЁТЕСЛИМН("Toshkent";A2:A13;"Olma";B2:B13)`, `=СУММЕСЛИ(A2:B13;"Toshkent";"Olma")`]),
     Q(`Oraliqlar o'lchami qanday bo'lishi kerak?`, `Bir xil`, [`Har xil bo'lishi mumkin`, `Faqat bitta ustun`, `Faqat 10 qator`]),
     Q(`Inglizcha SUMIFS bizda?`, `СУММЕСЛИМН`, [`СУММЕСЛИ`, `СУММПРОИЗВ`, `СУММКВ`])
   ],
@@ -187,7 +187,7 @@ Son bilan matnni ham birlashtirish mumkin: ="Jami: "&B10&" so'm".`),
     Q(`=ДЛСТР("Excel")?`, `5`, [`4`, `6`, `Excel`]),
     Q(`=ПРАВСИМВ("12345";2)?`, `45`, [`12`, `5`, `2`]),
     Q(`Matnlarni birlashtiruvchi funksiya?`, `СЦЕПИТЬ`, [`СОЕДИНИТЬ`, `СУММ`, `ПСТР`]),
-    Q(`Bo'sh joy qanday qo'shiladi?`, `" " (qo'shtirnoq ichida bo'sh joy)`, [`_`, `&&`, `Avtomatik qo'shiladi`])
+    Q(`Bo'sh joy qanday qo'shiladi?`, `" " (qo'shtirnoq ichida bo'sh joy)`, [`_ (pastki chiziq belgisi)`, `&& (ikki marta & belgisi)`, `Avtomatik, & o'zi qo'shadi`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 90, B: 100, C: 150, D: 120, E: 110 },
     task: `<p>C: to'liq ism («Ism Familiya»). D: qisqa ko'rinish «B. Aliyev» (ismning birinchi harfi, nuqta, bo'sh joy, familiya). E: to'liq ismning uzunligi (ДЛСТР).</p>`,
@@ -258,7 +258,7 @@ Bu yerda НАЙТИ @ ning o'rnini topadi. Undan 1 ayiramiz va shuncha belgini c
     Q(`=ПСТР("Toshkent";2;3)?`, `osh`, [`Tos`, `ken`, `osk`]),
     Q(`=НАЙТИ("k";"Toshkent")?`, `5`, [`4`, `6`, `1`]),
     Q(`=ПОДСТАВИТЬ("a-b-c";"-";"/")?`, `a/b/c`, [`a-b/c`, `abc`, `a/b-c`]),
-    Q(`Email'dan @ gacha qismni olish?`, `=ЛЕВСИМВ(E2;НАЙТИ("@";E2)-1)`, [`=ПРАВСИМВ(E2;"@")`, `=НАЙТИ("@";E2)`, `=ПСТР(E2;"@")`]),
+    Q(`Email'dan @ gacha qismni olish?`, `=ЛЕВСИМВ(E2;НАЙТИ("@";E2)-1)`, [`=ПРАВСИМВ(E2;НАЙТИ("@";E2)-1)`, `=ЛЕВСИМВ(E2;НАЙТИ("@";E2))`, `=ПСТР(E2;"@";1)`]),
     Q(`Bo'sh joylarni butunlay olib tashlash?`, `=ПОДСТАВИТЬ(A2;" ";"")`, [`=СЖПРОБЕЛЫ(A2)`, `=ДЛСТР(A2)`, `=ПСТР(A2;" ")`]),
     Q(`Harf kattaligini farqlamaydigan qidiruv funksiyasi?`, `ПОИСК`, [`НАЙТИ`, `ПСТР`, `ВПР`])
   ],
@@ -296,8 +296,8 @@ Bu yerda НАЙТИ @ ning o'rnini topadi. Undan 1 ayiramiz va shuncha belgini c
     Q(`Bugungi sanani beruvchi funksiya?`, `СЕГОДНЯ()`, [`ДАТА()`, `ТДАТА(1)`, `ДЕНЬ()`]),
     Q(`10.09.2026 − 01.09.2026 natijasi?`, `9 (kun)`, [`10`, `1`, `Xato`]),
     Q(`=ГОД(ДАТА(2012;5;20))?`, `2012`, [`20`, `5`, `2026`]),
-    Q(`Yoshni yillarda hisoblash?`, `=РАЗНДАТ(B2;СЕГОДНЯ();"y")`, [`=ГОД(B2)`, `=СЕГОДНЯ()-B2`, `=РАЗНДАТ(B2;"y")`]),
-    Q(`Excel sanani ichida nima sifatida saqlaydi?`, `Son (kunlar soni)`, [`Matn`, `Rasm`, `Formula`]),
+    Q(`Yoshni yillarda hisoblash?`, `=РАЗНДАТ(B2;СЕГОДНЯ();"y")`, [`=РАЗНДАТ(B2;СЕГОДНЯ();"d")`, `=ГОД(B2)-СЕГОДНЯ()`, `=СЕГОДНЯ()-B2`]),
+    Q(`Excel sanani ichida nima sifatida saqlaydi?`, `Son (kunlar soni)`, [`Matn (oddiy yozuv)`, `Formula (hisob)`, `Mantiqiy (ИСТИНА)`]),
     Q(`=МЕСЯЦ("15.03.2025")?`, `3`, [`15`, `2025`, `Март`])
   ],
   prac: { type: 'sheet', w: { A: 150, B: 110, C: 70, D: 70, E: 110 },
@@ -332,10 +332,10 @@ Bu yerda НАЙТИ @ ning o'rnini topadi. Undan 1 ayiramiz va shuncha belgini c
 - Topilmasa **#Н/Д** chiqadi. Uni ЕСЛИОШИБКА bilan «topilmadi» ga almashtirish mumkin.`),
   quiz: [
     Q(`ВПР qidiruvni jadvalning qaysi ustunida qiladi?`, `Birinchi ustunida`, [`Oxirgi ustunida`, `Istalgan ustunida`, `3-chi ustunida`]),
-    Q(`Aniq moslik uchun 4-argument?`, `ЛОЖЬ (yoki 0)`, [`ИСТИНА`, `1`, `Yozilmaydi`]),
+    Q(`Aniq moslik uchun 4-argument?`, `ЛОЖЬ (yoki 0)`, [`ИСТИНА (yoki 1)`, `"Non" (qiymat)`, `3 (ustun raqami)`]),
     Q(`Qiymat topilmasa nima chiqadi?`, `#Н/Д`, [`0`, `#ИМЯ?`, `Bo'sh`]),
-    Q(`=ВПР("Non";A2:C10;3;ЛОЖЬ) nima qaytaradi?`, `«Non» qatoridagi 3-ustun qiymatini`, [`3 ta nonni`, `A3 katagini`, `Non so'zini`]),
-    Q(`Nima uchun jadval $A$3:$B$8 ko'rinishida yoziladi?`, `Formula nusxalanganda jadval siljimasligi uchun`, [`Chiroyli bo'lishi uchun`, `Pul formati uchun`, `Shart emas`]),
+    Q(`=ВПР("Non";A2:C10;3;ЛОЖЬ) nima qaytaradi?`, `«Non» qatoridagi 3-ustun qiymatini`, [`«Non» so'zi yozilgan katak manzilini`, `«Non» so'zi necha marta uchraganini`, `3-qatordagi birinchi ustun qiymatini`]),
+    Q(`Nima uchun jadval $A$3:$B$8 ko'rinishida yoziladi?`, `Formula nusxalanganda jadval siljimasligi uchun`, [`Jadvaldagi sonlar pul formatida chiqishi uchun`, `Jadvalni boshqalar o'zgartira olmasligi uchun`, `Jadvalning rangi va chegarasi saqlanishi uchun`]),
     Q(`Inglizcha VLOOKUP bizda?`, `ВПР`, [`ГПР`, `ПОИСКПОЗ`, `ПРОСМОТР`])
   ],
   prac: { type: 'sheet', w: { A: 110, B: 90, D: 110, E: 70, F: 90, G: 100 },
@@ -371,12 +371,12 @@ Bu ichma-ich ЕСЛИ dan qulayroq: shkalani o'zgartirish uchun formulaga tegmas
 
 **Shart:** shkala jadvali **o'sish tartibida** (kichikdan kattaga) bo'lishi kerak!`),
   quiz: [
-    Q(`Taxminiy qidiruv uchun 4-argument?`, `ИСТИНА yoki yozilmaydi`, [`ЛОЖЬ`, `0`, `"~"`]),
+    Q(`Taxminiy qidiruv uchun 4-argument?`, `ИСТИНА yoki yozilmaydi`, [`ЛОЖЬ yoki 0`, `"~" belgisi`, `Jadvalning nomi`]),
     Q(`Shkala 0, 56, 71, 86. 70 ball uchun qaysi qator topiladi?`, `56`, [`71`, `0`, `#Н/Д`]),
     Q(`Shkala jadvali qanday tartibda bo'lishi kerak?`, `O'sish tartibida`, [`Kamayish tartibida`, `Tartib muhim emas`, `Alifbo tartibida`]),
-    Q(`Bu usulning ichma-ich ЕСЛИ dan afzalligi?`, `Shkalani formulaga tegmasdan o'zgartirish mumkin`, [`Tezroq yoziladi`, `Xato bermaydi`, `Rangli bo'ladi`]),
+    Q(`Bu usulning ichma-ich ЕСЛИ dan afzalligi?`, `Shkalani formulaga tegmasdan o'zgartirish mumkin`, [`Formula xato qiymatni ham avtomatik tuzatib beradi`, `Shkala jadvalisiz ham to'g'ri ishlayveradi`, `Natija rangli bo'lib ko'rinadi`]),
     Q(`Shkala 0/56/71/86 da 100 ball natijasi?`, `5`, [`4`, `#Н/Д`, `100`]),
-    Q(`Taxminiy ВПР qanday qiymatni topadi?`, `Qidirilgandan kichik yoki teng eng kattasini`, [`Eng yaqin kattasini`, `Faqat aniq tengini`, `Birinchisini`])
+    Q(`Taxminiy ВПР qanday qiymatni topadi?`, `Qidirilgandan kichik yoki teng eng kattasini`, [`Qidirilgandan katta yoki teng eng kichigini`, `Faqat qidirilganga aniq teng qiymatni`, `Jadvaldagi eng birinchi qiymatni`])
   ],
   prac: { type: 'sheet', w: { A: 150, E: 80, F: 70 },
     task: `<p>Baho shkalasi <code>E2:F5</code> da. C ustunida ВПР taxminiy qidiruv bilan bahoni toping: <code>=ВПР(B2;$E$2:$F$5;2;ИСТИНА)</code></p>`,
@@ -408,10 +408,10 @@ E2 dagi ismni A ustunidan topib, B ustunidagi ballini qaytaradi.
 =ИНДЕКС(A2:A9;ПОИСКПОЗ(МАКС(B2:B9);B2:B9;0)): eng katta ballni topib, o'sha o'quvchining ismini beradi.`),
   quiz: [
     Q(`=ПОИСКПОЗ("Non";{"Olma";"Non";"Sut"};0) natijasi?`, `2`, [`1`, `Non`, `3`]),
-    Q(`=ИНДЕКС(A1:A5;4) nima qaytaradi?`, `A4 dagi qiymatni`, [`4 sonini`, `A1 ni`, `Xato`]),
+    Q(`=ИНДЕКС(A1:A5;4) nima qaytaradi?`, `A4 dagi qiymatni`, [`4 sonining o'zini`, `A1 dagi qiymatni`, `A5 dagi qiymatni`]),
     Q(`ПОИСКПОЗ dagi 0 nimani bildiradi?`, `Aniq moslik`, [`Nol qidirish`, `Taxminiy`, `Kamayish tartibi`]),
-    Q(`ИНДЕКС+ПОИСКПОЗ ning ВПР dan afzalligi?`, `Chapdagi ustundan ham qiymat oladi`, [`Qisqa yoziladi`, `Hech qanday`, `Faqat sonlar bilan ishlaydi`]),
-    Q(`Eng yuqori ball egasining ismi?`, `=ИНДЕКС(A2:A9;ПОИСКПОЗ(МАКС(B2:B9);B2:B9;0))`, [`=МАКС(A2:A9)`, `=ВПР(МАКС(B2:B9);A2:B9;1)`, `=ПОИСКПОЗ(МАКС(B2:B9))`]),
+    Q(`ИНДЕКС+ПОИСКПОЗ ning ВПР dan afzalligi?`, `Chapdagi ustundan ham qiymat oladi`, [`Bir vaqtda bir nechta jadvalni bo'yaydi`, `Faqat birinchi ustundan qidiradi`, `Formulasi ancha qisqa yoziladi`]),
+    Q(`Eng yuqori ball egasining ismi?`, `=ИНДЕКС(A2:A9;ПОИСКПОЗ(МАКС(B2:B9);B2:B9;0))`, [`=ИНДЕКС(B2:B9;ПОИСКПОЗ(МАКС(A2:A9);A2:A9;0))`, `=ВПР(МАКС(B2:B9);A2:B9;1;ЛОЖЬ)`, `=ПОИСКПОЗ(МАКС(B2:B9);B2:B9;0)`]),
     Q(`Inglizcha MATCH bizda?`, `ПОИСКПОЗ`, [`ИНДЕКС`, `НАЙТИ`, `ПОИСК`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 150, D: 190, E: 150 },
@@ -445,7 +445,7 @@ Yangi Excel'da РАНГ o'rniga **РАНГ.РВ** ham bor, ikkalasi bir xil ishl
   quiz: [
     Q(`Ballar 90, 75, 82. =РАНГ(82;...) natijasi?`, `2`, [`1`, `3`, `82`]),
     Q(`Ikkinchi eng katta qiymat?`, `=НАИБОЛЬШИЙ(B2:B11;2)`, [`=МАКС(B2:B11;2)`, `=РАНГ(B2:B11;2)`, `=НАИМЕНЬШИЙ(B2:B11;2)`]),
-    Q(`РАНГ da oraliq nima uchun $ bilan yoziladi?`, `Pastga tortganda siljimasligi uchun`, [`Pul formati uchun`, `Tezroq ishlashi uchun`, `Majburiy emas`]),
+    Q(`РАНГ da oraliq nima uchun $ bilan yoziladi?`, `Pastga tortganda siljimasligi uchun`, [`Natija pul formatida chiqishi uchun`, `O'rinlar kamayish bo'yicha chiqishi uchun`, `Bo'sh kataklar hisoblanmasligi uchun`]),
     Q(`=НАИМЕНЬШИЙ(B2:B11;1) qaysi funksiyaga teng?`, `МИН`, [`МАКС`, `СРЗНАЧ`, `РАНГ`]),
     Q(`Yugurishda eng kam vaqt 1-o'rin bo'lishi uchun РАНГ ning 3-argumenti?`, `1`, [`0`, `-1`, `Yozilmaydi`]),
     Q(`=НАИБОЛЬШИЙ({5;9;7};1)?`, `9`, [`5`, `7`, `3`])
@@ -487,9 +487,9 @@ Yangi Excel'da РАНГ o'rniga **РАНГ.РВ** ham bor, ikkalasi bir xil ishl
     Q(`«Полужирный» qaysi harf bilan belgilangan?`, `Ж`, [`К`, `Ч`, `B`]),
     Q(`Katak fonini bo'yash tugmasi?`, `Цвет заливки`, [`Цвет текста`, `Граница`, `Стили`]),
     Q(`Курсив tugmalar birikmasi?`, `Ctrl+I`, [`Ctrl+K`, `Ctrl+B`, `Ctrl+U`]),
-    Q(`«По центру» nima?`, `Markazga tekislash`, [`Chapga`, `O'ngga`, `Tepaga`]),
-    Q(`Bir nechta katakka format berish uchun avval nima qilinadi?`, `Oraliq belgilanadi`, [`Fayl saqlanadi`, `Formula yoziladi`, `Hech narsa`]),
-    Q(`«Ч» harfi nimani bildiradi?`, `Подчеркнутый (tagiga chizish)`, [`Черный rang`, `Число format`, `Чертеж`])
+    Q(`«По центру» nima?`, `Markazga tekislash`, [`Chapga tekislash`, `Eniga cho'zish`, `Kataklarni birlashtirish`]),
+    Q(`Bir nechta katakka format berish uchun avval nima qilinadi?`, `Oraliq belgilanadi`, [`Fayl saqlanadi`, `Filtr yoqiladi`, `Yangi varaq ochiladi`]),
+    Q(`«Ч» harfi nimani bildiradi?`, `Подчеркнутый (tagiga chizish)`, [`Черный (qora rang)`, `Число (son formati)`, `Чередование (navbatli rang)`])
   ],
   prac: { type: 'sheet', w: { A: 140, B: 100, C: 100, D: 100 },
     task: `<p>Jadvalni bezang: sarlavha qatori <code>A1:D1</code> qalin, rangli fonda va markazda bo'lsin. Jami qatori <code>A7:D7</code> qalin bo'lsin. Ombor nomi <code>A9</code> qiya (Курсив) bo'lsin.</p>`,
@@ -528,9 +528,9 @@ Yonidagi tugmalar:
   quiz: [
     Q(`Pul summalari uchun format?`, `Денежный`, [`Процентный`, `Дата`, `Общий`]),
     Q(`0,25 Процентный formatda qanday ko'rinadi?`, `25%`, [`0,25%`, `2,5%`, `25`]),
-    Q(`Format o'zgarsa katakdagi qiymat o'zgaradimi?`, `Yo'q, faqat ko'rinishi`, [`Ha`, `Faqat pul formatida`, `Faqat sanada`]),
+    Q(`Format o'zgarsa katakdagi qiymat o'zgaradimi?`, `Yo'q, faqat ko'rinishi`, [`Ha, son yaxlitlanadi`, `Ha, son matnga aylanadi`, `Yo'q, faqat formulasi`]),
     Q(`«Увеличить разрядность» nima qiladi?`, `Kasr xonalari sonini ko'paytiradi`, [`Shriftni kattalashtiradi`, `Sonni 10 ga ko'paytiradi`, `Ustunni kengaytiradi`]),
-    Q(`1234567 ni 1 234 567 ko'rinishiga keltiruvchi tugma?`, `000 (разделитель)`, [`%`, `Ж`, `Σ`]),
+    Q(`1234567 ni 1 234 567 ko'rinishiga keltiruvchi tugma?`, `000 (разделитель)`, [`% (процентный)`, `Ж (полужирный)`, `Σ (автосумма)`]),
     Q(`Telefon kodini nol bilan saqlash uchun format?`, `Текстовый`, [`Числовой`, `Денежный`, `Дата`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 110, B: 130, C: 90, D: 110, E: 100 },
@@ -567,7 +567,7 @@ Bitta oraliqqa **bir nechta qoida** qo'yish mumkin: past ballar qizil, yuqorilar
 
 **Удалить правила**: qoidalarni olib tashlash.`),
   quiz: [
-    Q(`Shartli formatlash ruscha qanday?`, `Условное форматирование`, [`Формат ячеек`, `Стили ячеек`, `Заливка`]),
+    Q(`Shartli formatlash ruscha qanday?`, `Условное форматирование`, [`Формат ячеек`, `Стили ячеек по образцу`, `Форматировать как таблицу`]),
     Q(`56 dan kichik ballarni qizil qilish uchun qaysi qoida?`, `Меньше…`, [`Больше…`, `Равно…`, `Текст содержит…`]),
     Q(`Qiymat o'zgarsa rang nima bo'ladi?`, `Avtomatik o'zgaradi`, [`O'zgarmaydi`, `O'chib ketadi`, `Xato chiqadi`]),
     Q(`Bir oraliqqa nechta qoida qo'yish mumkin?`, `Bir nechta`, [`Faqat bitta`, `Faqat ikkita`, `Qo'yib bo'lmaydi`]),
@@ -604,10 +604,10 @@ Qayerda: **Данные → Сортировка и фильтр**, yoki **Гл�
   quiz: [
     Q(`Ballarni kattadan kichikka saralash?`, `Сортировка от Я до А`, [`Сортировка от А до Я`, `Фильтр`, `Условное форматирование`]),
     Q(`Saralash qaysi vkladkada?`, `Данные (yoki Главная)`, [`Вставка`, `Формулы`, `Вид`]),
-    Q(`To'g'ri saralash uchun nima tanlanadi?`, `Kerakli ustundagi bitta katak`, [`Faqat butun ustun`, `Sarlavha qatori`, `Bo'sh katak`]),
-    Q(`Faqat bitta ustunni belgilab saralash nima bilan xavfli?`, `Qatorlardagi ma'lumot aralashib ketadi`, [`Fayl o'chadi`, `Hech narsa bo'lmaydi`, `Formula yo'qoladi`]),
+    Q(`To'g'ri saralash uchun nima tanlanadi?`, `Kerakli ustundagi bitta katak`, [`Faqat sarlavha qatori`, `Jadvaldan tashqaridagi katak`, `Boshqa varaqdagi katak`]),
+    Q(`Faqat bitta ustunni belgilab saralash nima bilan xavfli?`, `Qatorlardagi ma'lumot aralashib ketadi`, [`Jadvaldagi formulalar o'chib ketadi`, `Sarlavha qatori yo'qolib qoladi`, `Ustundagi sonlar matnga aylanadi`]),
     Q(`Ismlarni alifbo tartibida saralash?`, `Сортировка от А до Я`, [`Сортировка от Я до А`, `РАНГ`, `Фильтр`]),
-    Q(`Sarlavha qatori saralanadimi?`, `Yo'q, Excel uni sarlavha deb taniydi`, [`Ha`, `Faqat raqam bo'lsa`, `Har doim birinchi qoladi`])
+    Q(`Sarlavha qatori saralanadimi?`, `Yo'q, Excel uni sarlavha deb taniydi`, [`Ha, u ham oddiy qator kabi siljiydi`, `Ha, u doim eng pastga tushadi`, `Yo'q, u saralashda o'chib ketadi`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 150, B: 70 },
     task: `<p>Jadvalni ballar bo'yicha <b>kattadan kichikka</b> saralang. C ustunidagi biror katakni tanlang va <b>Данные → Сортировка от Я до А</b> ni bosing.</p>`,
@@ -642,11 +642,11 @@ Natija: boshqa qatorlar **yashiriladi**, lekin o'chirilmaydi. Satr raqamlari ket
 > ▾ menyusida saralash ham bor: «Сортировка от А до Я».`),
   quiz: [
     Q(`Filtrni yoqish yo'li?`, `Данные → Фильтр`, [`Вставка → Фильтр`, `Формулы → Фильтр`, `Файл → Фильтр`]),
-    Q(`Filtrlangan qatorlar bilan nima bo'ladi?`, `Yashiriladi, o'chirilmaydi`, [`O'chiriladi`, `Boshqa varaqqa ko'chadi`, `Qizil bo'ladi`]),
+    Q(`Filtrlangan qatorlar bilan nima bo'ladi?`, `Yashiriladi, o'chirilmaydi`, [`Butunlay o'chiriladi`, `Yangi varaqqa ko'chadi`, `Jadval oxiriga tushadi`]),
     Q(`Filtr tugmalar birikmasi?`, `Ctrl+Shift+L`, [`Ctrl+F`, `Alt+=`, `Ctrl+L`]),
-    Q(`Filtr ishlayotganini qanday bilish mumkin?`, `Satr raqamlari ketma-ketligi uziladi va ▾ belgisi o'zgaradi`, [`Ekran qizaradi`, `Fayl nomi o'zgaradi`, `Bilib bo'lmaydi`]),
+    Q(`Filtr ishlayotganini qanday bilish mumkin?`, `Satr raqamlari ketma-ketligi uziladi va ▾ belgisi o'zgaradi`, [`Jadval sarlavhasi qizaradi va qatorlar qalin bo'ladi`, `Fayl nomi yonida «Фильтр» so'zi paydo bo'ladi`, `Ustunlarning harflari almashadi va kengayadi`]),
     Q(`«(Выделить все)» nima?`, `Hammasini belgilash`, [`Hammasini o'chirish`, `Saralash`, `Bekor qilish`]),
-    Q(`Hamma qatorlarni qaytarish uchun?`, `Очистить (filtrni tozalash)`, [`Ctrl+Z`, `Faylni qayta ochish`, `Delete`])
+    Q(`Hamma qatorlarni qaytarish uchun?`, `Очистить (filtrni tozalash)`, [`Удалить (qatorni o'chirish)`, `Сортировка (tartiblash)`, `Закрыть (faylni yopish)`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 150, B: 70, C: 110 },
     task: `<p>Filtrni yoqing va faqat <b>Samarqand</b> shahridagi o'quvchilar ko'rinsin. Jadval ichidagi katakni tanlang, <b>Данные → Фильтр</b>, keyin «Shahar» ustunidagi ▾ ni bosing.</p>`,
@@ -747,12 +747,12 @@ Rejalashtirish tartibi:
 
 > Yaxshi jadvalda kiritiladigan sonlar va hisoblanadigan formulalar alohida turadi. Sonni o'zgartirsangiz, hamma narsa o'zi qayta hisoblanadi.`),
   quiz: [
-    Q(`Har bir xarajatning ulushi formulasi (jami B11 da)?`, `=B5/$B$11`, [`=B5*B11`, `=B11/B5`, `=B5/B11*100%`]),
-    Q(`Ulushni foizda ko'rsatish uchun?`, `Процентный format`, [`Денежный format`, `ОКРУГЛ`, `Ж tugmasi`]),
-    Q(`Qoldiq formulasi?`, `=Daromad − Jami xarajat`, [`=Daromad + Xarajat`, `=СРЗНАЧ(...)`, `=Xarajat/Daromad`]),
+    Q(`Har bir xarajatning ulushi formulasi (jami B11 da)?`, `=B5/$B$11`, [`=B5/B11`, `=B5*$B$11`, `=$B$11/B5`]),
+    Q(`Ulushni foizda ko'rsatish uchun?`, `Процентный format`, [`Денежный format`, `Числовой format`, `Текстовый format`]),
+    Q(`Qoldiq formulasi?`, `=Daromad − Jami xarajat`, [`=Jami xarajat − Daromad`, `=Daromad + Jami xarajat`, `=Daromad / Jami xarajat`]),
     Q(`Xarajatlar tarkibi uchun qaysi diagramma?`, `Круговая`, [`График`, `Гистограмма`, `Diagramma kerak emas`]),
     Q(`«Tejamkor oy» xulosasi uchun funksiya?`, `ЕСЛИ`, [`СУММ`, `ВПР`, `СЧЁТ`]),
-    Q(`Nima uchun $B$11 yoziladi?`, `Formula pastga tortilganda jami katak siljimasligi uchun`, [`Chiroyli bo'lishi uchun`, `Pul formati uchun`, `Majburiy emas`])
+    Q(`Nima uchun $B$11 yoziladi?`, `Formula pastga tortilganda jami katak siljimasligi uchun`, [`Jami xarajat pul formatida ko'rinishi uchun`, `Jami katakni hech kim o'zgartirmasligi uchun`, `Formula tezroq hisoblanishi uchun`])
   ],
   prac: { type: 'sheet', w: { A: 170, B: 120, C: 90 },
     task: `<p>Oylik oilaviy byudjetni to'ldiring:</p><ul><li><code>B3</code>: jami daromad (СУММ B1:B2)</li><li><code>B11</code>: jami xarajat (СУММ B5:B10)</li><li><code>C5:C10</code>: ulush =B5/$B$11, Процентный format</li><li><code>B13</code>: qoldiq = daromad − xarajat</li><li><code>B14</code>: ЕСЛИ qoldiq &gt; 0 bo'lsa «Tejamkor oy», aks holda «Ortiqcha xarajat»</li><li><code>A5:B10</code> bo'yicha Круговая diagramma</li></ul>`,
@@ -786,10 +786,10 @@ Bu ko'nikmalar haqiqiy maktab hisobotlarida ishlatiladi. Tabriklaymiz, Excel kur
   quiz: [
     Q(`O'rtachani 1 xonagacha yaxlitlash?`, `=ОКРУГЛ(СРЗНАЧ(B2:E2);1)`, [`=СРЗНАЧ(ОКРУГЛ(B2:E2))`, `=ОКРУГЛ(B2:E2;1)`, `=СРЗНАЧ(B2:E2;1)`]),
     Q(`Reyting formulasi (F2:F11 o'rtachalar)?`, `=РАНГ(F2;$F$2:$F$11)`, [`=РАНГ(F2:F11)`, `=МАКС(F2;F2:F11)`, `=НАИБОЛЬШИЙ(F2;1)`]),
-    Q(`A'lochilar sonini sanash (H ustunida daraja)?`, `=СЧЁТЕСЛИ(H2:H11;"A'lochi")`, [`=СЧЁТ(H2:H11)`, `=СУММ(H2:H11)`, `=СЧЁТЕСЛИ("A'lochi")`]),
-    Q(`Past o'rtachalarni qizil qilish uchun?`, `Условное форматирование → Меньше…`, [`Цвет текста`, `Фильтр`, `Сортировка`]),
+    Q(`A'lochilar sonini sanash (H ustunida daraja)?`, `=СЧЁТЕСЛИ(H2:H11;"A'lochi")`, [`=СЧЁТ(H2:H11;"A'lochi")`, `=СЧЁТЕСЛИ("A'lochi";H2:H11)`, `=СУММЕСЛИ(H2:H11;A'lochi)`]),
+    Q(`Past o'rtachalarni qizil qilish uchun?`, `Условное форматирование → Меньше…`, [`Условное форматирование → Больше…`, `Сортировка и фильтр → По цвету`, `Главная → Цвет заливки → Красный`]),
     Q(`4,5 → «A'lochi», 3,5 → «Yaxshi» uchun qaysi funksiya?`, `Ichma-ich ЕСЛИ`, [`СУММ`, `ДЛСТР`, `СЕГОДНЯ`]),
-    Q(`Reytingda 1-o'rin kimga beriladi?`, `Eng yuqori o'rtachaga`, [`Eng pastiga`, `Alifbo bo'yicha birinchiga`, `Tasodifiy`])
+    Q(`Reytingda 1-o'rin kimga beriladi?`, `Eng yuqori o'rtachaga`, [`Eng past o'rtachaga`, `Ismi alifboda birinchiga`, `Jurnalda birinchi turganga`])
   ],
   prac: { type: 'sheet', head: true, w: { A: 150, F: 80, G: 70, H: 130, J: 150 },
     task: `<ul><li><code>F2:F11</code>: o'rtacha, 1 xonagacha: <code>=ОКРУГЛ(СРЗНАЧ(B2:E2);1)</code></li><li><code>G2:G11</code>: reyting (РАНГ, <code>$F$2:$F$11</code>)</li><li><code>H2:H11</code>: ≥ 4,5 «A'lochi», ≥ 3,5 «Yaxshi», aks holda «Qo'shimcha dars»</li><li><code>K1</code>: a'lochilar soni (СЧЁТЕСЛИ)</li><li><code>F2:F11</code> da 3,5 dan kichiklar qizil (Условное форматирование)</li></ul>`,

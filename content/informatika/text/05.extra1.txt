@@ -1,376 +1,376 @@
 # 1
 **Qurilmalar guruhlari:** **kiritish** (klaviatura, sichqoncha, mikrofon, kamera, skaner), **chiqarish** (monitor, printer, karnay, proyektor), **saqlash** (qattiq disk, SSD, fleshka), **qayta ishlash** (protsessor).
 **Bilasizmi?** Birinchi elektron kompyuter ENIAC (1946) 27 tonna og'irlikda bo'lgan, bugungi telefon esa undan millionlab marta kuchli.
-? Skaner qanday qurilma? | Kiritish | Chiqarish | Saqlash
-? Printer qanday qurilma? | Chiqarish | Kiritish | Qayta ishlash
-? SSD nima uchun kerak? | Ma'lumotni saqlash uchun | Ovoz chiqarish uchun | Chop etish uchun
-? ENIAC kompyuteri qancha og'irlikda bo'lgan? | 27 tonna | 2 kilogramm | 270 gramm
-? Kompyuter qizib ketsa, birinchi nima qilinadi? | O'qituvchiga aytiladi | Suv sepiladi | Simni tishlab uziladi
-? Ko'zni dam oldirish qoidasi "20-20-20" nimani bildiradi? | Har 20 daqiqada 20 soniya 20 qadam uzoqqa qarash | 20 soat ishlash | 20 marta ko'z qisish
-? Monitor yuqori cheti ko'z bilan qanday holatda bo'lishi kerak? | Ko'z balandligida yoki biroz pastda | Juda balandda | Polda
-? Qaysi qurilma ham kiritish, ham chiqarish? | Sensorli ekran | Sichqoncha | Karnay
+? Skaner qanday qurilma? | Kiritish | Chiqarish | Saqlash | Qayta ishlash
+? Printer qanday qurilma? | Chiqarish | Kiritish | Qayta ishlash | Saqlash
+? SSD nima uchun kerak? | Ma'lumotni saqlash uchun | Ovozni kuchaytirish uchun | Tasvirni chiqarish uchun | Internetga ulanish uchun
+? ENIAC kompyuteri qancha og'irlikda bo'lgan? | 27 tonna | 27 kilogramm | 270 kilogramm | 2 tonna
+? Kompyuter qizib ketsa, birinchi nima qilinadi? | O'qituvchiga aytiladi | Sichqoncha almashtiriladi | Monitor o'chirib qo'yiladi | Yangi dastur o'rnatiladi
+? Ko'zni dam oldirish qoidasi "20-20-20" nimani bildiradi? | Har 20 daqiqada 20 soniya 20 qadam uzoqqa qarash | Har 20 soatda 20 daqiqa ekrandan uzoqda uxlash | Har 20 daqiqada 20 marta ko'zni ishqalash | 20 daqiqa ishlab, 20 soat dam olish
+? Monitor yuqori cheti ko'z bilan qanday holatda bo'lishi kerak? | Ko'z balandligida yoki biroz pastda | Ko'zdan 20–30 sm balandroqda turishi | Tizza balandligida, pastda | Bosh tepasida, qiya holatda
+? Qaysi qurilma ham kiritish, ham chiqarish? | Sensorli ekran | Sichqoncha | Karnay | Oddiy klaviatura
 
 # 2
 **Operatsion tizim vazifalari:** dasturlarni ishga tushirish, xotira va fayllarni boshqarish, qurilmalar bilan ishlash, foydalanuvchi bilan muloqot (oyna, menyu, belgilar).
 **Oynalar bilan ishlash:** Alt+Tab — oynalar o'rtasida o'tish, Win+D — ish stolini ko'rsatish.
-? Oynalar o'rtasida o'tish tugmalari? | Alt+Tab | Ctrl+B | Shift+Enter
-? Ish stolini tez ko'rsatish? | Win+D | Ctrl+P | Alt+F
-? Operatsion tizim nima qiladi? | Kompyuter resurslarini boshqaradi | Faqat rasm chizadi | Faqat musiqa qo'yadi
-? macOS qaysi kompaniya kompyuterlarida? | Apple | Samsung | Microsoft
-? Dastur "javob bermasa" uni qanday yopish mumkin? | Vazifalar dispetcheri (Ctrl+Shift+Esc) | Monitorni o'chirish | Klaviaturani urish
-? Linux qanday tizim? | Bepul ochiq kodli OT | Pullik o'yin | Brauzer
-? Pusk menyusi nima uchun? | Dasturlar va sozlamalarni ochish | Faylni o'chirish | Ovoz chiqarish
-? Operatsion tizim qayerda saqlanadi? | Qattiq diskda (SSD) | Monitorda | Sichqonchada
+? Oynalar o'rtasida o'tish tugmalari? | Alt+Tab | Ctrl+B | Shift+Enter | Ctrl+Tab
+? Ish stolini tez ko'rsatish? | Win+D | Ctrl+P | Alt+F | Win+L
+? Operatsion tizim nima qiladi? | Kompyuter resurslarini boshqaradi | Faqat matnli hujjat yaratadi | Faqat internet tezligini oshiradi | Faqat fayllarni chop etadi
+? macOS qaysi kompaniya kompyuterlarida? | Apple | Samsung | Microsoft | Lenovo
+? Dastur "javob bermasa" uni qanday yopish mumkin? | Vazifalar dispetcheri (Ctrl+Shift+Esc) | Yangi papka yaratish (Ctrl+Shift+N) | Hujjatni saqlash (Ctrl+S) | Oynani kichraytirish (Win+D)
+? Linux qanday tizim? | Bepul ochiq kodli OT | Pullik matn muharriri | Bepul internet brauzer | Pullik antivirus dasturi
+? Pusk menyusi nima uchun? | Dasturlar va sozlamalarni ochish | Matnlarni nusxalash va joylash | Faqat ovozni sozlash uchun | Fayllarni chop etish uchun
+? Operatsion tizim qayerda saqlanadi? | Qattiq diskda (SSD) | Tezkor xotirada (RAM) | Videokartada (GPU) | Protsessorda (CPU)
 
 # 3
 **Muhim tugmalar:** **Esc** — bekor qilish, **Tab** — keyingi maydon, **Delete** — o'ngdagi belgini o'chirish, **Backspace** — chapdagini, **Home/End** — qator boshi/oxiri, **Ctrl** va **Alt** — tezkor buyruqlar uchun.
-? Qator oxiriga o'tish tugmasi? | End | Home | Esc
-? Formadagi keyingi maydonga o'tish? | Tab | Enter | Shift
-? Ochilgan menyuni yopish tugmasi? | Esc | Delete | Space
-? Sichqonchaning g'ildiragini bosib turish nima qiladi? | Sahifani aylantirish rejimi | Faylni o'chiradi | Kompyuterni o'chiradi
-? Sichqonchani ikki marta bosish nima uchun? | Fayl yoki dasturni ochish | Belgilash | Nusxa olish
-? Kursor shakli matn ustida qanday bo'ladi? | Vertikal chiziq (I) | Qo'l | Soat
-? Raqamlar blokini yoqish tugmasi? | Num Lock | Caps Lock | Scroll Lock
-? Kursor "soat" shakliga kirsa nima bo'lyapti? | Kompyuter ishlayapti, kutish kerak | Buzildi | O'chdi
+? Qator oxiriga o'tish tugmasi? | End | Home | Esc | Tab
+? Formadagi keyingi maydonga o'tish? | Tab | Enter | Shift | Esc
+? Ochilgan menyuni yopish tugmasi? | Esc | Delete | Space | Tab
+? Sichqonchaning g'ildiragini bosib turish nima qiladi? | Sahifani aylantirish rejimi | Yangi papka yaratish rejimi | Matnni o'chirish rejimi | Ekranni qulflash rejimi
+? Sichqonchani ikki marta bosish nima uchun? | Fayl yoki dasturni ochish | Faylni savatga tashlash | Kontekst menyuni ochish | Sahifani pastga aylantirish
+? Kursor shakli matn ustida qanday bo'ladi? | Vertikal chiziq (I) | Kichik soat belgisi | Qo'l shaklidagi belgi | Aylanuvchi doira
+? Raqamlar blokini yoqish tugmasi? | Num Lock | Caps Lock | Scroll Lock | Print Screen
+? Kursor "soat" shakliga kirsa nima bo'lyapti? | Kompyuter ishlayapti, kutish kerak | Matn yozish mumkin, yozish kerak | Havola topildi, bosish kerak | Fayl o'chirildi, tiklash kerak
 
 # 4
 **To'g'ri o'tirish:** tirsaklar 90° burchakda, bilaklar erkin, oyoqlar polda, ekran ko'z balandligida.
 **Mashq rejasi:** avval asosiy qator, keyin yuqori va pastki qatorlar; aniqlik 95% dan oshgach tezlikni oshiring.
-? Yozishda tirsaklar qanday burchakda bo'lishi kerak? | Taxminan 90° | 30° | 180°
-? Avval nimaga e'tibor beramiz? | Aniqlikka | Tezlikka | Ranglarga
-? Ko'r usulning afzalligi? | Klaviaturaga qaramay tez yozish | Faqat bitta barmoq ishlaydi | Sekinlashadi
-? "D" harfini qaysi barmoq bosadi? | Chap qo'l o'rta barmog'i | O'ng bosh barmoq | Chap jimjiloq
-? "J" harfini qaysi barmoq bosadi? | O'ng ko'rsatkich barmoq | Chap ko'rsatkich | O'ng jimjiloq
-? Necha kun mashq qilish natija beradi? | Har kuni muntazam | Bir marta | Yiliga bir
-? Klava.org nima uchun? | Tez yozishni o'rganish uchun | Rasm chizish | Musiqa
-? Yozishda oyoqlar qayerda bo'lsin? | Polda tekis | Stulda | Havoda
+? Yozishda tirsaklar qanday burchakda bo'lishi kerak? | Taxminan 90° | Taxminan 30° | Taxminan 180° | Taxminan 10°
+? Avval nimaga e'tibor beramiz? | Aniqlikka | Tezlikka | Ranglarga | Balandlikka
+? Ko'r usulning afzalligi? | Klaviaturaga qaramay tez yozish | Faqat bitta barmoq bilan yozish | Matnni ovoz bilan yozdirish | Xatolarni avtomatik tuzatish
+? "D" harfini qaysi barmoq bosadi? | Chap qo'l o'rta barmog'i | Chap qo'l jimjilog'i | O'ng qo'l o'rta barmog'i | Chap qo'l ko'rsatkichi
+? "J" harfini qaysi barmoq bosadi? | O'ng ko'rsatkich barmoq | Chap ko'rsatkich barmoq | O'ng o'rta barmoq | O'ng jimjiloq barmoq
+? Necha kun mashq qilish natija beradi? | Har kuni muntazam | Oyiga bir marta | Faqat dam olish kuni | Faqat darsda bir marta
+? Klava.org nima uchun? | Tez yozishni o'rganish uchun | Rasm chizishni o'rganish uchun | Musiqa yozishni o'rganish uchun | Video montaj qilish uchun
+? Yozishda oyoqlar qayerda bo'lsin? | Polda tekis | Stul ustida | Chalishtirilgan | Oldinga cho'zilgan
 
 # 5
 **Natijani o'lchash:** tezlik = to'g'ri yozilgan belgilar / daqiqa. Aniqlik = to'g'ri belgilar / jami belgilar × 100%.
 **Misol:** 3 daqiqada 300 belgi, 15 ta xato → tezlik 100 belgi/daq, aniqlik 95%.
-? 2 daqiqada 240 belgi yozildi. Tezlik? | 120 belgi/daq | 240 belgi/daq | 480 belgi/daq
-? 200 belgidan 10 tasi xato. Aniqlik? | 95% | 90% | 10%
-? Musobaqada g'olib kim? | Tez va aniq yozgan | Faqat tez yozgan | Ko'p xato qilgan
-? 5-sinf o'quvchisi uchun yaxshi tezlik taxminan? | 80–120 belgi/daq | 1000 belgi/daq | 5 belgi/daq
-? Natijani nima uchun yozib boramiz? | O'sishni ko'rish uchun | Kerak emas | Boshqalarni masxara qilish uchun
-? Xatolar ko'p bo'lsa nima qilish kerak? | Sekinroq va aniqroq yozish | Tezlashtirish | Mashqni tashlash
-? Musobaqada hamma uchun matn qanday bo'lishi kerak? | Bir xil | Har xil | Ixtiyoriy
-? Yozish tezligining yana bir o'lchovi? | So'z/daqiqa | Kilogramm | Metr
+? 2 daqiqada 240 belgi yozildi. Tezlik? | 120 belgi/daq | 240 belgi/daq | 480 belgi/daq | 60 belgi/daq
+? 200 belgidan 10 tasi xato. Aniqlik? | 95% | 90% | 10% | 85%
+? Musobaqada g'olib kim? | Tez va aniq yozgan | Birinchi bo'lib boshlagan | Tez, lekin ko'p xatoli yozgan | Eng uzun matn tanlagan
+? 5-sinf o'quvchisi uchun yaxshi tezlik taxminan? | 80–120 belgi/daq | 5–10 belgi/daq | 500–700 belgi/daq | 1000–1200 belgi/daq
+? Natijani nima uchun yozib boramiz? | O'sishni ko'rish uchun | Matnni chop etish uchun | Kompyuterni tezlatish uchun | Shriftni tanlash uchun
+? Xatolar ko'p bo'lsa nima qilish kerak? | Sekinroq va aniqroq yozish | Yana ham tezroq yozish | Faqat bitta barmoq bilan yozish | Mashqni butunlay to'xtatish
+? Musobaqada hamma uchun matn qanday bo'lishi kerak? | Bir xil | Har xil | Ixtiyoriy | Tarjima qilingan
+? Yozish tezligining yana bir o'lchovi? | So'z/daqiqa | Sahifa/soat | Harf/satr | Megabayt/soniya
 
 # 6
 **Word oynasi:** lenta (menyu bo'limlari), ishchi maydon (oq varaq), holat satri (sahifa, so'zlar soni), masshtab.
 **Yangi hujjat:** Ctrl+N; **ochish:** Ctrl+O; **saqlash:** Ctrl+S.
-? Yangi hujjat yaratish tugmalari? | Ctrl+N | Ctrl+S | Ctrl+O
-? Mavjud hujjatni ochish? | Ctrl+O | Ctrl+N | Ctrl+P
-? So'zlar soni qayerda ko'rinadi? | Holat satrida (pastda) | Lentada | Ko'rinmaydi
-? Lenta nima? | Bo'limlar va buyruqlar paneli | Fayl nomi | Rasm
-? Masshtab (zoom) nima qiladi? | Ko'rinishni kattalashtiradi/kichraytiradi | Harfni kattalashtiradi | O'chiradi
-? Word hujjati birinchi saqlanganda nima so'raladi? | Fayl nomi va joyi | Parol | Hech narsa
-? Matn yozishda qator oxirida Enter bosish kerakmi? | Yo'q, Word o'zi keyingi qatorga o'tkazadi | Ha, har qatorda | Faqat Shift bilan
-? Xatboshi (abzas) qanday boshlanadi? | Enter bosib | Space bosib | Esc bosib
+? Yangi hujjat yaratish tugmalari? | Ctrl+N | Ctrl+S | Ctrl+O | Ctrl+P
+? Mavjud hujjatni ochish? | Ctrl+O | Ctrl+N | Ctrl+P | Ctrl+S
+? So'zlar soni qayerda ko'rinadi? | Holat satrida (pastda) | Sarlavha satrida (tepada) | Chizg'ichda (chap chetda) | Tezkor kirish panelida
+? Lenta nima? | Bo'limlar va buyruqlar paneli | Hujjat nomi yozilgan satr | Sahifalar soni ko'rsatkichi | Matn yoziladigan oq maydon
+? Masshtab (zoom) nima qiladi? | Ko'rinishni kattalashtiradi/kichraytiradi | Matn shriftini kattalashtiradi/kichraytiradi | Sahifa qog'ozini A4 dan A3 ga o'zgartiradi | Hujjatni saqlaydi va yopadi
+? Word hujjati birinchi saqlanganda nima so'raladi? | Fayl nomi va joyi | Shrift nomi va o'lchami | Sahifalar soni va rangi | Printer nomi va turi
+? Matn yozishda qator oxirida Enter bosish kerakmi? | Yo'q, Word o'zi keyingi qatorga o'tkazadi | Ha, har bir qatorning oxirida bosiladi | Ha, lekin faqat Shift bilan birga | Yo'q, qator oxirida Tab bosiladi
+? Xatboshi (abzas) qanday boshlanadi? | Enter bosib | Space bosib | Esc bosib | Alt bosib
 
 # 7
 **Belgilash usullari:** so'z — ikki marta bosish; xatboshi — uch marta bosish; qator — chap chetda bosish; Shift + strelkalar — harfma-harf; Ctrl+A — hammasi.
-? Xatboshini belgilash uchun necha marta bosiladi? | 3 marta | 1 marta | 5 marta
-? Shift + o'ng strelka nima qiladi? | Bir harfni belgilaydi | O'chiradi | Saqlaydi
-? Qatorni belgilash usuli? | Chap chetda bosish | O'ng tugma | Esc
-? Belgilangan matn ustiga yozsa nima bo'ladi? | Yangi matn bilan almashadi | Ikkalasi qoladi | Hech narsa
-? Ctrl + Shift + End nima qiladi? | Kursordan hujjat oxirigacha belgilaydi | Saqlaydi | Yopadi
-? Belgilashni bekor qilish? | Bo'sh joyni bir marta bosish | Ctrl+S | Delete
-? Tahrirlash nima? | Matndagi xato va kamchiliklarni tuzatish | Chop etish | Rasm chizish
-? Bir nechta alohida so'zni belgilash uchun qaysi tugma bosib turiladi? | Ctrl | Alt | Tab
+? Xatboshini belgilash uchun necha marta bosiladi? | 3 marta | 1 marta | 5 marta | 2 marta
+? Shift + o'ng strelka nima qiladi? | Bir harfni belgilaydi | Bir qatorni belgilaydi | Bir harfni o'chiradi | Butun so'zni nusxalaydi
+? Qatorni belgilash usuli? | Chap chetda bosish | O'ng chetda bosish | So'zni ikki marta bosish | Ctrl + Z ni bosish
+? Belgilangan matn ustiga yozsa nima bo'ladi? | Yangi matn bilan almashadi | Yangi matn undan oldin turadi | Yangi matn undan keyin turadi | Matn rangi o'zgarib qoladi
+? Ctrl + Shift + End nima qiladi? | Kursordan hujjat oxirigacha belgilaydi | Kursordan hujjat boshigacha belgilaydi | Faqat kursor turgan so'zni belgilaydi | Hujjat oxiridagi matnni o'chiradi
+? Belgilashni bekor qilish? | Bo'sh joyni bir marta bosish | Delete tugmasini bosish | Ctrl+A tugmalarini bosish | So'zni ikki marta bosish
+? Tahrirlash nima? | Matndagi xato va kamchiliklarni tuzatish | Matnni qog'ozga chop etib chiqarish | Yangi bo'sh hujjat yaratish va saqlash | Matnga rasm va jadval joylashtirish
+? Bir nechta alohida so'zni belgilash uchun qaysi tugma bosib turiladi? | Ctrl | Alt | Tab | Shift
 
 # 8
 **Clipboard (almashinuv buferi)** — nusxalangan yoki kesilgan narsa vaqtincha saqlanadigan joy. Ctrl+V uni qayta-qayta joylay oladi.
 **Sichqoncha bilan:** o'ng tugma → Nusxalash / Kesish / Joylash.
-? Nusxalangan matn qayerda turadi? | Almashinuv buferida | Savatda | Printerda
-? Ctrl+V ni 3 marta bossak? | Matn 3 marta joylanadi | 1 marta | Xato chiqadi
-? Copy inglizcha nima? | Nusxalash | Kesish | Joylash
-? Cut dan keyin asl joyda matn qoladimi? | Yo'q | Ha | Yarmi
-? Paste nima? | Joylash | O'chirish | Saqlash
-? Yangi narsa nusxalasak, eskisi buferda qoladimi? | Yo'q, almashadi | Ha | Ikkalasi birlashadi
-? Kompyuter o'chsa bufer nima bo'ladi? | Tozalanadi | Saqlanadi | Faylga yoziladi
-? Faqat matnni (formatsiz) joylash qayerda? | Joylash parametrlari → "Faqat matn" | Ctrl+B | Ctrl+S
+? Nusxalangan matn qayerda turadi? | Almashinuv buferida | Savat (Корзина) ichida | Printer xotirasida | Ish stoli papkasida
+? Ctrl+V ni 3 marta bossak? | Matn 3 marta joylanadi | Matn faqat 1 marta joylanadi | Matn 3 marta o'chiriladi | Uchta yangi hujjat ochiladi
+? Copy inglizcha nima? | Nusxalash | Kesish | Joylash | Belgilash
+? Cut dan keyin asl joyda matn qoladimi? | Yo'q | Ha | Yarmi | Faqat rasm qoladi
+? Paste nima? | Joylash | O'chirish | Saqlash | Kesish
+? Yangi narsa nusxalasak, eskisi buferda qoladimi? | Yo'q, almashadi | Ha, ikkalasi ham qoladi | Yo'q, savatga tushadi | Ha, faylga saqlanadi
+? Kompyuter o'chsa bufer nima bo'ladi? | Tozalanadi | To'liq saqlanib qoladi | Alohida faylga yoziladi | Savatga ko'chiriladi
+? Faqat matnni (formatsiz) joylash qayerda? | Joylash parametrlari → "Faqat matn" | Joylash parametrlari → "Rasm" | Shrift parametrlari → "Qalin" | Fayl → "Boshqa nom bilan saqlash"
 
 # 9
 **Sudrab ko'chirish (drag & drop):** matnni belgilab, sichqoncha bilan yangi joyga sudrash. Ctrl bosib sudrasa — nusxa olinadi.
 **Bekor qilish:** Ctrl+Z, **qaytarish:** Ctrl+Y.
-? Bekor qilingan amalni qaytarish? | Ctrl+Y | Ctrl+Z | Ctrl+X
-? Ctrl bosib sudrasak nima bo'ladi? | Nusxa olinadi | O'chadi | Hech narsa
-? Delete tugmasi qaysi belgini o'chiradi? | Kursordan o'ngdagini | Chapdagini | Hammasini
-? Butun so'zni chapga qarab o'chirish? | Ctrl+Backspace | Shift+Enter | Alt+F4
-? Ko'chirish va nusxalash farqi? | Ko'chirishda asl joydan yo'qoladi | Farqi yo'q | Nusxalashda yo'qoladi
-? Xatoni darhol bekor qilish? | Ctrl+Z | Ctrl+S | Ctrl+N
-? Abzaslar tartibini almashtirish uchun nima qilamiz? | Kesib, yangi joyga joylaymiz | Qayta yozamiz | Chop etamiz
-? Ctrl+Z necha marta ishlaydi? | Bir necha marta ketma-ket | Faqat bir marta | Umuman ishlamaydi
+? Bekor qilingan amalni qaytarish? | Ctrl+Y | Ctrl+Z | Ctrl+X | Ctrl+S
+? Ctrl bosib sudrasak nima bo'ladi? | Nusxa olinadi | Matn o'chadi | Matn ko'chadi | Matn qalin bo'ladi
+? Delete tugmasi qaysi belgini o'chiradi? | Kursordan o'ngdagini | Kursordan chapdagini | Butun qatordagini | Faqat bo'sh joyni
+? Butun so'zni chapga qarab o'chirish? | Ctrl+Backspace | Shift+Enter | Ctrl+Delete | Alt+Backspace
+? Ko'chirish va nusxalash farqi? | Ko'chirishda asl joydan yo'qoladi | Nusxalashda asl joydan yo'qoladi | Ko'chirishda asl matn joyida qoladi | Nusxalash faqat rasmlar uchun ishlaydi
+? Xatoni darhol bekor qilish? | Ctrl+Z | Ctrl+S | Ctrl+N | Ctrl+Y
+? Abzaslar tartibini almashtirish uchun nima qilamiz? | Kesib, yangi joyga joylaymiz | Nusxalab, o'sha joyga qo'yamiz | Belgilab, rangini o'zgartiramiz | O'chirib, hujjatni saqlaymiz
+? Ctrl+Z necha marta ishlaydi? | Bir necha marta ketma-ket | Faqat bir marta, oxirgi amal uchun | Faqat matn saqlangandan keyin | Faqat o'chirilgan rasm uchun
 
 # 10
 **Shrift parametrlari:** nomi (Times New Roman, Arial, Calibri), o'lchami (pt), rangi, belgilash rangi (marker), qalin/qiya/tagiga chizilgan, ustki/pastki indeks (x², H₂O).
-? H₂O dagi kichik "2" nima deyiladi? | Pastki indeks | Ustki indeks | Kursiv
-? x² dagi "2" nima? | Ustki indeks | Pastki indeks | Qalin
-? Matnni sariq rang bilan "marker"lash vositasi? | Belgilash rangi (Highlight) | Shrift rangi | Fon
-? Rasmiy hujjat uchun mos shrift? | Times New Roman yoki Arial | Juda bezakli shrift | Rasmli shrift
-? Shrift o'lchamini oshirish tugmalari? | Ctrl+] (yoki Ctrl+Shift+>) | Ctrl+Z | Ctrl+P
-? Sarlavha uchun qaysi o'lcham mos? | 16–24 pt | 6 pt | 100 pt
-? Qizil shrift ko'p bo'lsa nima bo'ladi? | Ko'zni charchatadi, tartibsiz ko'rinadi | Chiroyli | Hech narsa
-? Tagiga chizish tugmalari? | Ctrl+U | Ctrl+I | Ctrl+B
+? H₂O dagi kichik "2" nima deyiladi? | Pastki indeks | Ustki indeks | Kursiv | Qalin indeks
+? x² dagi "2" nima? | Ustki indeks | Pastki indeks | Qalin | Kursiv
+? Matnni sariq rang bilan "marker"lash vositasi? | Belgilash rangi (Highlight) | Shrift rangi (Font Color) | Sahifa foni (Page Color) | Shrift effekti (Outline)
+? Rasmiy hujjat uchun mos shrift? | Times New Roman yoki Arial | Comic Sans yoki Impact | Brush Script yoki Jokerman | Webdings yoki Wingdings
+? Shrift o'lchamini oshirish tugmalari? | Ctrl+] (yoki Ctrl+Shift+>) | Ctrl+[ (yoki Ctrl+Shift+<) | Ctrl+P (yoki Ctrl+Shift+S) | Ctrl+E (yoki Ctrl+Shift+C)
+? Sarlavha uchun qaysi o'lcham mos? | 16–24 pt | 4–6 pt | 8–10 pt | 90–100 pt
+? Qizil shrift ko'p bo'lsa nima bo'ladi? | Ko'zni charchatadi, tartibsiz ko'rinadi | Matn tezroq o'qiladi va tushuniladi | Hujjat hajmi ikki baravar kichrayadi | Imlo xatolari avtomatik yo'qoladi
+? Tagiga chizish tugmalari? | Ctrl+U | Ctrl+I | Ctrl+B | Ctrl+P
 
 # 11
 **Rasm qo'shish:** Qo'yish → Rasmlar (fayldan yoki onlayn). **Matnni o'rash:** rasm atrofida matn joylashishi ("Kvadrat", "Matn oldida", "Matn ortida").
 **Rasm formati:** chegaralar, soya, effektlar, kesish.
-? Rasm atrofida matn joylashuvi nima deyiladi? | Matnni o'rash | Formatlash | Saralash
-? Rasm proporsiyasi buzilmasligi uchun qayerdan tortiladi? | Burchakdagi nuqtadan | Yon tomondan | Markazdan
-? Rasmni aylantirish nuqtasi? | Yuqoridagi aylana strelka | Pastki burchak | Yo'q
-? Rasmga ramka qo'shsa bo'ladimi? | Ha, rasm formati orqali | Yo'q | Faqat Paint'da
-? Onlayn rasm ishlatganda nimaga e'tibor beramiz? | Litsenziya va muallifga | Rangiga | Hajmiga xolos
-? Rasmning keraksiz chetini olib tashlash? | Kesish (Crop) | O'chirish | Aylantirish
-? Rasmni matn ortiga qo'yish qachon kerak? | Fon (suv belgisi) sifatida | Hech qachon | Har doim
-? Rasm juda katta hajmli bo'lsa hujjat nima bo'ladi? | Og'irlashadi, sekin ochiladi | Yengillashadi | Hech narsa
+? Rasm atrofida matn joylashuvi nima deyiladi? | Matnni o'rash | Formatlash | Saralash | Matnni tekislash
+? Rasm proporsiyasi buzilmasligi uchun qayerdan tortiladi? | Burchakdagi nuqtadan | Yon tomondagi nuqtadan | Yuqoridagi o'rta nuqtadan | Rasmning o'rtasidan
+? Rasmni aylantirish nuqtasi? | Yuqoridagi aylana strelka | Pastki burchakdagi nuqta | Chap chetdagi kvadrat | O'ng chetdagi nuqta
+? Rasmga ramka qo'shsa bo'ladimi? | Ha, rasm formati orqali | Yo'q, ramka faqat jadvalga | Yo'q, faqat Paint'da mumkin | Ha, faqat chop etilganda
+? Onlayn rasm ishlatganda nimaga e'tibor beramiz? | Litsenziya va muallifga | Rasm nomi uzunligiga | Rasmdagi ranglar soniga | Fayl yaratilgan soatga
+? Rasmning keraksiz chetini olib tashlash? | Kesish (Crop) | O'chirish | Aylantirish | Matnni o'rash
+? Rasmni matn ortiga qo'yish qachon kerak? | Fon (suv belgisi) sifatida | Diagramma ma'lumoti sifatida | Matnni o'qib bo'lmasligi uchun | Rasmni chop etmaslik uchun
+? Rasm juda katta hajmli bo'lsa hujjat nima bo'ladi? | Og'irlashadi, sekin ochiladi | Yengillashadi, tez ochiladi | Sahifalari avtomatik kamayadi | Matni o'chib, faqat rasm qoladi
 
 # 12
 **Shakllar:** to'rtburchak, doira, strelka, yulduz, chaqiriq (callout). **WordArt** — bezakli yozuv: soya, kontur, egilish.
 **Guruhlash:** bir nechta shaklni belgilab — Guruhlash; endi ular birga harakatlanadi.
-? Bir nechta shaklni birga siljitish uchun? | Guruhlash | O'chirish | Nusxalash
-? Chaqiriq (callout) shakli nima uchun? | Gap yoki izoh yozish uchun | Jadval uchun | Rasm kesish uchun
-? WordArt nimani yaratadi? | Bezakli matn | Jadval | Diagramma
-? Shakl konturi nima? | Chegara chizig'i | Ichki rang | Soyasi
-? Shakl ichiga matn yozish mumkinmi? | Ha | Yo'q | Faqat raqam
-? Mukammal kvadrat chizish uchun qaysi tugma bosib turiladi? | Shift | Ctrl | Alt
-? Shakllarni bir-birining ustiga qo'yish tartibi? | Oldinga/orqaga olib chiqish | Mumkin emas | Faqat rang bilan
-? Strelka shakli nimani ko'rsatish uchun qulay? | Yo'nalish va bog'lanish | Rang | Sana
+? Bir nechta shaklni birga siljitish uchun? | Guruhlash | O'chirish | Nusxalash | Saralash
+? Chaqiriq (callout) shakli nima uchun? | Gap yoki izoh yozish uchun | Sonlarni hisoblash uchun | Rasm chetini kesish uchun | Sahifani raqamlash uchun
+? WordArt nimani yaratadi? | Bezakli matn | Jadval | Diagramma | Hisob formulasi
+? Shakl konturi nima? | Chegara chizig'i | Ichki rangi | Soya effekti | Ichidagi matn
+? Shakl ichiga matn yozish mumkinmi? | Ha | Yo'q | Faqat raqam | Faqat rasm
+? Mukammal kvadrat chizish uchun qaysi tugma bosib turiladi? | Shift | Ctrl | Alt | Tab
+? Shakllarni bir-birining ustiga qo'yish tartibi? | Oldinga/orqaga olib chiqish | Chapga/o'ngga tekislash | Kattalashtirish/kichraytirish | Nusxalash/joylashtirish
+? Strelka shakli nimani ko'rsatish uchun qulay? | Yo'nalish va bog'lanish | Matn hajmi va shrifti | Sana va vaqt | Rang va soyalar
 
 # 13
 **Hujjat tuzilishi:** sarlavha (markazda, katta), kirish, asosiy qism (rasm bilan), xulosa, muallif. Sahifa chegarasi: **Dizayn → Sahifa chegaralari**.
 **Tekshiruv ro'yxati:** imlo, bir xil shrift, rasm joyida, sahifa chiroyli.
-? Hujjat qanday qismlardan iborat bo'lishi yaxshi? | Sarlavha, asosiy qism, xulosa | Faqat rasm | Faqat sarlavha
-? Hujjat oxirida nimani ko'rsatish mumkin? | Muallif ismi va sanani | Parolni | Telefonni
-? Rasm ostidagi izoh nima deyiladi? | Rasm nomi (caption) | Sarlavha | Kolontitul
-? Barcha sahifada takrorlanadigan yuqori qism? | Kolontitul (header) | Abzas | Jadval
-? Sahifa raqamini qo'yish qayerda? | Qo'yish → Sahifa raqami | Fayl | Ko'rinish
-? Hujjatni topshirishdan oldin nima qilamiz? | Tekshiramiz va saqlaymiz | Darhol yopamiz | O'chiramiz
-? Hujjatda bir nechta har xil shrift bo'lsa? | Tartibsiz ko'rinadi | Chiroyli | Majburiy
-? "Mening maktabim" hujjatiga qanday rasm mos? | Maktab binosi surati | Kosmik kema | Mashina
+? Hujjat qanday qismlardan iborat bo'lishi yaxshi? | Sarlavha, asosiy qism, xulosa | Sarlavha, rasm, yana sarlavha | Faqat asosiy qism va jadval | Xulosa, sarlavha, mundarija
+? Hujjat oxirida nimani ko'rsatish mumkin? | Muallif ismi va sanani | Kompyuter parolini | Printer nomi va turini | Shrift nomi va o'lchamini
+? Rasm ostidagi izoh nima deyiladi? | Rasm nomi (caption) | Kolontitul (header) | Sahifa raqami (page) | Xatboshi (indent)
+? Barcha sahifada takrorlanadigan yuqori qism? | Kolontitul (header) | Xatboshi (paragraf) | Izoh (comment) | Sarlavha (title)
+? Sahifa raqamini qo'yish qayerda? | Qo'yish → Sahifa raqami | Dizayn → Sahifa rangi | Ko'rinish → Masshtab | Bosh sahifa → Shrift
+? Hujjatni topshirishdan oldin nima qilamiz? | Tekshiramiz va saqlaymiz | Shriftni kattalashtiramiz | Nomini o'chirib tashlaymiz | Rasmlarni olib tashlaymiz
+? Hujjatda bir nechta har xil shrift bo'lsa? | Tartibsiz ko'rinadi | O'qish osonlashadi | Fayl tez ochiladi | Xatolar kamayadi
+? "Mening maktabim" hujjatiga qanday rasm mos? | Maktab binosi surati | Kosmik kema surati | Futbolchi surati | Mashhur aktyor surati
 
 # 14
 **Imlo tekshiruvi:** qizil to'lqin — imlo, ko'k/yashil — grammatika yoki uslub. O'ng tugma → tavsiya etilgan so'z. **F7** — to'liq tekshirish.
 **Ehtiyot:** dastur o'zbek so'zlarini ham xato deb ko'rsatishi mumkin — lug'at bilan tekshiring.
-? Grammatik xato qanday chiziq bilan ko'rsatiladi? | Ko'k yoki yashil | Qizil | Sariq
-? To'g'ri so'zni tanlash uchun? | O'ng tugma bilan tavsiyalar | F5 | Ctrl+Z
-? Dastur har doim to'g'ri tekshiradimi? | Yo'q, lug'at bilan solishtirish kerak | Ha | Faqat o'zbekchada
-? Hujjat tilini qanday o'zgartiramiz? | Ko'rib chiqish → Til | Fayl → Chop | Dizayn
-? So'zni lug'atga qo'shish nima beradi? | U boshqa xato deb belgilanmaydi | O'chiradi | Kattalashtiradi
-? F7 nima qiladi? | Imloni tekshiradi | Saqlaydi | Chop etadi
-? Imlo xatosi ko'p hujjat qanday taassurot qoldiradi? | Beparvo | Yaxshi | Ilmiy
-? Ikki marta yozilgan so'z ("va va") ni dastur topadimi? | Ha, odatda belgilaydi | Yo'q | Faqat katta harfda
+? Grammatik xato qanday chiziq bilan ko'rsatiladi? | Ko'k yoki yashil | Qizil yoki to'q sariq | Kulrang yoki qora | Sariq yoki oq
+? To'g'ri so'zni tanlash uchun? | O'ng tugma bilan tavsiyalar | Chap tugma bilan sudrash | Ctrl+Z bilan bekor qilish | F5 bilan yangilash
+? Dastur har doim to'g'ri tekshiradimi? | Yo'q, lug'at bilan solishtirish kerak | Ha, hech qachon xato qilmaydi | Ha, faqat internet bo'lsa yetarli | Yo'q, u faqat raqamlarni tekshiradi
+? Hujjat tilini qanday o'zgartiramiz? | Ko'rib chiqish → Til | Qo'yish → Belgi | Dizayn → Mavzu | Ko'rinish → Masshtab
+? So'zni lug'atga qo'shish nima beradi? | U boshqa xato deb belgilanmaydi | U avtomatik tarjima qilinadi | U hamma joyda qalin yoziladi | U matndan o'chirib tashlanadi
+? F7 nima qiladi? | Imloni tekshiradi | Hujjatni saqlaydi | Yordamni ochadi | Matnni chop etadi
+? Imlo xatosi ko'p hujjat qanday taassurot qoldiradi? | Beparvo | Yaxshi | Ilmiy | Ishonchli
+? Ikki marta yozilgan so'z ("va va") ni dastur topadimi? | Ha, odatda belgilaydi | Yo'q, faqat harf xatosini topadi | Ha, lekin faqat katta harfda | Yo'q, buni faqat Excel topadi
 
 # 15
 **Qidirish:** Ctrl+F — so'zni topish (navigatsiya paneli). **Almashtirish:** Ctrl+H — "Topish" va "Almashtirish" maydonlari, "Almashtirish" yoki "Hammasini almashtirish".
 **Misol:** hujjatdagi hamma "kompyuter" so'zini "kompyuter (EHM)" bilan almashtirish.
-? So'zni almashtirish oynasi? | Ctrl+H | Ctrl+F | Ctrl+K
-? "Hammasini almashtirish" qachon xavfli? | So'z boshqa so'z ichida ham bo'lsa | Hech qachon | Doim
-? Qidiruv natijalari qayerda ko'rinadi? | Navigatsiya panelida | Savatda | Ko'rinmaydi
-? Qidirish faqat butun so'zni topishi uchun? | "Faqat butun so'zlar" belgilanadi | Ctrl+B | Imkoni yo'q
-? Almashtirish nima uchun kerak? | Ko'p joydagi xatoni birdan tuzatish | Chop etish | Saqlash
-? Qidiruvda katta-kichik harf farqlanadimi? | Sozlamaga bog'liq | Doim | Hech qachon
-? 10 betlik hujjatda bitta so'zni tez topish? | Ctrl+F | Varaqlab o'qish | Imkoni yo'q
-? Almashtirishdan keyin noto'g'ri bo'lsa? | Ctrl+Z bilan bekor qilamiz | Hujjat buzildi | Qayta yozamiz
+? So'zni almashtirish oynasi? | Ctrl+H | Ctrl+F | Ctrl+K | Ctrl+P
+? "Hammasini almashtirish" qachon xavfli? | So'z boshqa so'z ichida ham bo'lsa | So'z matnda faqat bir marta uchrasa | Hujjat bitta sahifadan iborat bo'lsa | So'z katta harf bilan boshlansa
+? Qidiruv natijalari qayerda ko'rinadi? | Navigatsiya panelida | Holat satrida | Sarlavha satrida | Almashinuv buferida
+? Qidirish faqat butun so'zni topishi uchun? | "Faqat butun so'zlar" belgilanadi | "Hammasini almashtirish" bosiladi | "Katta-kichik harf" belgilanadi | "Oldingisini topish" bosiladi
+? Almashtirish nima uchun kerak? | Ko'p joydagi xatoni birdan tuzatish | Matnni boshqa tilga tarjima qilish | Hujjat nomini birdan o'zgartirish | Matnni yangi sahifaga ko'chirish
+? Qidiruvda katta-kichik harf farqlanadimi? | Sozlamaga bog'liq | Doim farqlanadi | Hech qachon farqlanmaydi | Faqat raqamlarda
+? 10 betlik hujjatda bitta so'zni tez topish? | Ctrl+F | Varaqlab o'qish | Imkoni yo'q | Ctrl+S
+? Almashtirishdan keyin noto'g'ri bo'lsa? | Ctrl+Z bilan bekor qilamiz | Ctrl+S bilan saqlaymiz | Ctrl+F bilan qidiramiz | F7 bilan tekshiramiz
 
 # 16
 **Sahifa sozlamalari (Maket):** yo'nalish (kitob — tik, albom — yotiq), o'lcham (A4: 210×297 mm), maydonlar (chetlar), ustunlar.
 **Chop etishdan oldin** — oldindan ko'rish (Ctrl+P).
-? Tik sahifa nima deyiladi? | Kitob (portret) | Albom | Kvadrat
-? A4 o'lchami? | 210×297 mm | 100×100 mm | 500×700 mm
-? Sahifa maydonlari nima? | Matn bilan qog'oz cheti orasidagi joy | Rasm | Jadval
-? Matnni ikki ustunga bo'lish qayerda? | Maket → Ustunlar | Qo'yish → Rasm | Fayl
-? Yotiq sahifa qachon qulay? | Keng jadval yoki poster uchun | Hech qachon | Insho uchun
-? Yangi sahifadan boshlash (sahifa uzilishi)? | Ctrl+Enter | Enter | Shift+Tab
-? Sahifa yo'nalishi qaysi bo'limda? | Maket (Layout) | Qo'yish | Ko'rib chiqish
-? Maktab hujjatlarida odatda qaysi qog'oz? | A4 | A1 | A7
+? Tik sahifa nima deyiladi? | Kitob (portret) | Albom | Kvadrat | Landshaft (yotiq)
+? A4 o'lchami? | 210×297 mm | 148×210 mm | 297×420 mm | 210×210 mm
+? Sahifa maydonlari nima? | Matn bilan qog'oz cheti orasidagi joy | Ikki xatboshi orasidagi bo'sh joy | Sahifa tepasidagi takroriy matn | Jadval kataklari orasidagi chiziq
+? Matnni ikki ustunga bo'lish qayerda? | Maket → Ustunlar | Qo'yish → Jadval | Dizayn → Ranglar | Ko'rinish → Lineyka
+? Yotiq sahifa qachon qulay? | Keng jadval yoki poster uchun | Insho yoki xat yozish uchun | Ariza va tushuntirish xati uchun | She'r yoki hikoya uchun
+? Yangi sahifadan boshlash (sahifa uzilishi)? | Ctrl+Enter | Shift+Enter | Alt+Enter | Ctrl+End
+? Sahifa yo'nalishi qaysi bo'limda? | Maket (Layout) | Qo'yish | Ko'rib chiqish | Bosh sahifa
+? Maktab hujjatlarida odatda qaysi qog'oz? | A4 | A1 | A7 | A2
 
 # 17
 **Chop etish sozlamalari:** printer tanlash, nusxalar soni, sahifalar (hammasi yoki 1–2), bir/ikki tomonlama, rangli/oq-qora.
 **Qog'ozni tejash:** oldindan ko'ring, keraksiz bo'sh sahifalarni olib tashlang.
-? Faqat 2-sahifani chop etish uchun? | "Sahifalar" maydoniga 2 yoziladi | Hammasini chop etib, kerakmasini tashlash | Imkoni yo'q
-? 5 nusxa chop etish? | Nusxalar sonini 5 qilish | 5 marta Ctrl+S | Imkoni yo'q
-? Qog'ozni tejash usuli? | Ikki tomonlama chop etish | Har bir so'zni alohida betda | Katta shrift
-? Rangli siyohni tejash uchun? | Oq-qora chop etish | Rangli | Bo'sh qog'oz
-? Chop etishdan oldin nima muhim? | Oldindan ko'rish | Kompyuterni o'chirish | Faylni o'chirish
-? Printer ishlamasa birinchi nima tekshiriladi? | Yoqilgani, qog'oz va ulanish | Monitor | Sichqoncha
-? "Bo'sh sahifa" chop etilsa sabab nima bo'lishi mumkin? | Hujjat oxirida ortiqcha Enter'lar | Printer yangi | Shrift chiroyli
-? Hujjat qaysi formatda chop etishga yuborilsa ko'rinishi buzilmaydi? | PDF | TXT | MP3
+? Faqat 2-sahifani chop etish uchun? | "Sahifalar" maydoniga 2 yoziladi | "Nusxalar" maydoniga 2 yoziladi | "Masshtab" maydoniga 2 yoziladi | "Hammasi" varianti tanlanadi
+? 5 nusxa chop etish? | Nusxalar sonini 5 qilish | Sahifalar maydoniga 5 yozish | Masshtabni 5% qilish | Shriftni 5 pt qilish
+? Qog'ozni tejash usuli? | Ikki tomonlama chop etish | Shriftni ancha kattalashtirish | Maydonlarni kengaytirish | Har betda bitta abzas qoldirish
+? Rangli siyohni tejash uchun? | Oq-qora chop etish | Ikki nusxada chop etish | Rangli fonda chop etish | Yirik shriftda chop etish
+? Chop etishdan oldin nima muhim? | Oldindan ko'rish | Shriftni almashtirish | Kompyuterni qayta yoqish | Fayl nomini o'zgartirish
+? Printer ishlamasa birinchi nima tekshiriladi? | Yoqilgani, qog'oz va ulanish | Monitor yorqinligi va rangi | Hujjat shrifti va o'lchami | Sichqoncha tezligi va rangi
+? "Bo'sh sahifa" chop etilsa sabab nima bo'lishi mumkin? | Hujjat oxirida ortiqcha Enter'lar | Hujjatda bir nechta shrift borligi | Hujjat nomi juda uzunligi | Hujjat boshida sarlavha borligi
+? Hujjat qaysi formatda chop etishga yuborilsa ko'rinishi buzilmaydi? | PDF | TXT | MP3 | DOCX
 
 # 18
 **PDF** — hamma qurilmada bir xil ko'rinadigan format, tahrirlash qiyin. Word'da: **Fayl → Saqlash (boshqacha) → PDF**.
 **Yaxshi fayl nomi:** `5A_Aliyev_insho_2026-11.docx` — kim, nima, qachon.
-? Qaysi nom yaxshiroq? | 5A_Aliyev_insho.docx | asdfgh.docx | yangi hujjat (3).docx
-? PDF ning afzalligi? | Hamma joyda bir xil ko'rinadi | Oson tahrirlanadi | Musiqa saqlaydi
-? Yangi nom yoki formatda saqlash tugmasi? | F12 (Saqlash boshqacha) | F5 | F1
-? Avtosaqlash nima? | Dastur o'zi vaqti-vaqti bilan saqlaydi | Fayl o'chadi | Chop etadi
-? Fayl nomida qaysi belgilar ishlatilmaydi? | / \ : * ? | Harflar | Raqamlar
-? PDF faylni nima bilan ochamiz? | Brauzer yoki PDF ko'ruvchi | Paint | Kalkulyator
-? Ishni ikki joyda saqlash nima uchun foydali? | Biri yo'qolsa, ikkinchisi qoladi | Joy tejash uchun | Kerak emas
-? Bulutli saqlashga misol? | Google Drive | Monitor | Klaviatura
+? Qaysi nom yaxshiroq? | 5A_Aliyev_insho.docx | hujjat_yangi_oxirgi.docx | asdfgh_12345_qwe.docx | yangi hujjat (3).docx
+? PDF ning afzalligi? | Hamma joyda bir xil ko'rinadi | Matni juda oson tahrirlanadi | Ichida formula hisoblanadi | Faqat Word dasturida ochiladi
+? Yangi nom yoki formatda saqlash tugmasi? | F12 (Saqlash boshqacha) | F5 (Sahifani yangilash) | F1 (Yordam oynasi) | F7 (Imloni tekshirish)
+? Avtosaqlash nima? | Dastur o'zi vaqti-vaqti bilan saqlaydi | Dastur yopilganda faylni o'zi o'chiradi | Dastur faylni o'zi internetdan yuklaydi | Fayl har soatda o'zi chop etiladi
+? Fayl nomida qaysi belgilar ishlatilmaydi? | / \ : * ? | Harflar | Raqamlar | _ - ( )
+? PDF faylni nima bilan ochamiz? | Brauzer yoki PDF ko'ruvchi | Kalkulyator yoki Paint | Media pleyer yoki kamera | Arxivator yoki antivirus
+? Ishni ikki joyda saqlash nima uchun foydali? | Biri yo'qolsa, ikkinchisi qoladi | Fayl hajmi ikki baravar kamayadi | Fayl avtomatik tarjima qilinadi | Kompyuter tezroq ishlaydi
+? Bulutli saqlashga misol? | Google Drive | Monitor | Klaviatura | Microsoft Paint
 
 # 19
 **Fayl va papka:** fayl — ma'lumot; papka — fayllar "qutisi". Yaratish: o'ng tugma → Yaratish. Qayta nomlash: **F2**. O'chirish: **Delete** (savatga), **Shift+Delete** (butunlay).
 **Turlari:** DOCX (Word), PDF, JPG va PNG (rasm), MP4 (video), MP3 (ovoz), ZIP (arxiv).
-? Shift+Delete nima qiladi? | Faylni savatsiz butunlay o'chiradi | Nusxa oladi | Qayta nomlaydi
-? ZIP qanday fayl? | Arxiv (siqilgan) | Rasm | Video
-? Fayl turini nima ko'rsatadi? | Kengaytma (nuqtadan keyingi qism) | Fayl hajmi | Sanasi
-? JPG qanday fayl? | Rasm | Matn | Musiqa
-? Fayl hajmi nimada o'lchanadi? | Bayt, KB, MB, GB | Metr | Litr
-? 1 KB taxminan necha bayt? | 1024 | 10 | 1 000 000
-? Papkalarni tartibli nomlash foydasi? | Faylni tez topish | Kerak emas | Hajm kamayadi
-? Bir papkada ikkita bir xil nomli fayl bo'lishi mumkinmi? | Yo'q | Ha | Faqat rasmlar
+? Shift+Delete nima qiladi? | Faylni savatsiz butunlay o'chiradi | Faylni savatga vaqtincha tashlaydi | Faylni boshqa papkaga ko'chiradi | Fayl nomini o'zgartirishni ochadi
+? ZIP qanday fayl? | Arxiv (siqilgan) | Rasm (fotosurat) | Musiqa (audio) | Taqdimot (slayd)
+? Fayl turini nima ko'rsatadi? | Kengaytma (nuqtadan keyingi qism) | Fayl nomining birinchi harfi | Faylning yaratilgan sanasi | Fayl turgan papka nomi
+? JPG qanday fayl? | Rasm | Matn | Musiqa | Video
+? Fayl hajmi nimada o'lchanadi? | Bayt, KB, MB, GB | Piksel, dyuym, sm | Gerts, vatt, volt | Metr, km, millimetr
+? 1 KB taxminan necha bayt? | 1024 | 10 | 1 000 000 | 100
+? Papkalarni tartibli nomlash foydasi? | Faylni tez topish | Kompyuter xotirasi ko'payadi | Fayl hajmi kamayadi | Internet tezlashadi
+? Bir papkada ikkita bir xil nomli fayl bo'lishi mumkinmi? | Yo'q | Ha, cheksiz | Faqat rasmlar | Faqat matnlar
 
 # 21
 **Grafik muharrir asboblari:** qalam, cho'tka, chelak (to'ldirish), pipetka (rang olish), o'chirg'ich, shakllar, matn, lupa (masshtab), belgilash.
 **Rastr rasm** — mayda nuqtalardan (piksellardan) iborat.
-? Rasm mayda nuqtalardan iborat. Ular nima deyiladi? | Piksellar | Baytlar | Shriftlar
-? Pipetka nima qiladi? | Rasmdan rang oladi | Bo'yaydi | O'chiradi
-? Lupa (masshtab) nima uchun? | Rasmni kattalashtirib ko'rish | Kesish | Bo'yash
-? Paint'ga o'xshash bepul dastur? | GIMP yoki Krita | Excel | Word
-? Rasmni kattalashtirganda "zinapoya" ko'rinsa sabab? | Piksellar kattalashdi | Rasm buzildi | Rang o'zgardi
-? Chelak qanday sohani bo'yaydi? | Yopiq va bir xil rangli sohani | Butun ekranni doim | Faqat chiziqni
-? Ikkinchi rangni (fon rangini) qanday ishlatamiz? | Sichqonchaning o'ng tugmasi bilan | Klaviatura | Ishlatib bo'lmaydi
-? Grafik muharrirda yangi rasm? | Ctrl+N | Ctrl+B | Ctrl+F
+? Rasm mayda nuqtalardan iborat. Ular nima deyiladi? | Piksellar | Baytlar | Shriftlar | Vektorlar
+? Pipetka nima qiladi? | Rasmdan rang oladi | Rasmni kesib oladi | Chiziqni silliqlaydi | Matn yozadi
+? Lupa (masshtab) nima uchun? | Rasmni kattalashtirib ko'rish | Rasm chetlarini kesib olish | Rasm fonini rangga bo'yash | Rasmni chapga aylantirish
+? Paint'ga o'xshash bepul dastur? | GIMP yoki Krita | Excel yoki Access | VLC yoki Audacity | Word yoki Notepad
+? Rasmni kattalashtirganda "zinapoya" ko'rinsa sabab? | Piksellar kattalashdi | Shriftlar almashdi | Fayl formati o'chdi | Monitor kichraydi
+? Chelak qanday sohani bo'yaydi? | Yopiq va bir xil rangli sohani | Faqat chizilgan kontur chizig'ini | Har doim butun rasm maydonini | Faqat matn yozilgan sohani
+? Ikkinchi rangni (fon rangini) qanday ishlatamiz? | Sichqonchaning o'ng tugmasi bilan | Sichqonchaning g'ildiragi bilan | Klaviaturadagi Tab tugmasi bilan | Sichqonchaning chap tugmasi bilan
+? Grafik muharrirda yangi rasm? | Ctrl+N | Ctrl+B | Ctrl+F | Ctrl+P
 
 # 22
 **Shakllar:** chiziq, to'g'ri to'rtburchak, oval, ko'pburchak. **Shift** bosib turilsa — to'g'ri chiziq, kvadrat, aylana chiqadi.
 **Kontur va to'ldirish:** shakl chegarasi rangi va ichki rangi alohida tanlanadi.
-? Mukammal kvadrat uchun qaysi tugma bosib turiladi? | Shift | Ctrl | Esc
-? Gorizontal to'g'ri chiziq chizish uchun? | Chiziq + Shift | Qalam | Chelak
-? Shaklning ichki rangi nima deyiladi? | To'ldirish (fill) | Kontur | Fon
-? Ko'pburchak asbobi nima chizadi? | Ko'p burchakli shakl (uchburchak, yulduz) | Faqat doira | Matn
-? Shakl chizilgach uni siljitsa bo'ladimi (Paint)? | Faqat tanlab turganda | Har doim | Hech qachon
-? Oval asbobi bilan nima chiziladi? | Ellips va aylana | Kvadrat | Chiziq
-? Kontur qalinligi nima? | Chegara chizig'i qalinligi | Rasm hajmi | Rang
-? Shakllardan qanday rasm yasash mumkin? | Uy, robot, mashina | Hech qanday | Faqat matn
+? Mukammal kvadrat uchun qaysi tugma bosib turiladi? | Shift | Ctrl | Esc | Tab
+? Gorizontal to'g'ri chiziq chizish uchun? | Chiziq + Shift | Qalam + Ctrl | Cho'tka + Alt | Chiziq + Tab
+? Shaklning ichki rangi nima deyiladi? | To'ldirish (fill) | Kontur (outline) | Soya (shadow) | Fon (background)
+? Ko'pburchak asbobi nima chizadi? | Ko'p burchakli shakl (uchburchak, yulduz) | Faqat aylana va oval shakllar | Erkin egri chiziq (qalam izi) | Rasm ustiga yoziladigan matn
+? Shakl chizilgach uni siljitsa bo'ladimi (Paint)? | Faqat tanlab turganda | Ha, istalgan vaqtda | Yo'q, hech qachon | Faqat saqlagandan keyin
+? Oval asbobi bilan nima chiziladi? | Ellips va aylana | Kvadrat va romb | Uchburchak va yulduz | To'g'ri chiziq va nuqta
+? Kontur qalinligi nima? | Chegara chizig'i qalinligi | Shakl ichidagi rang to'qligi | Rasm faylining hajmi | Sahifa maydoni kengligi
+? Shakllardan qanday rasm yasash mumkin? | Uy, robot, mashina | Faqat diagrammalar | Faqat bitta uchburchak | Faqat matnli hujjat
 
 # 23
 **Qalam (Pencil)** — ingichka, aniq chiziq (1 piksel). **Cho'tka (Brush)** — turli shakl va qalinlikdagi yumshoq chiziq: kalligrafiya, purkagich (sprey), akvarel.
-? Purkagich (sprey) qanday iz qoldiradi? | Mayda nuqtalar to'plami | To'g'ri chiziq | Matn
-? Mayda detallarni chizish uchun? | Qalam | Purkagich | Chelak
-? Cho'tka turini qayerdan tanlaymiz? | Cho'tkalar menyusidan | Fayl | Ko'rinish
-? Chap tugma bilan chizganda qaysi rang? | Asosiy (1-rang) | Fon rangi | Oq doim
-? Yumshoq chiziq uchun? | Cho'tka | Qalam | O'chirg'ich
-? Qalam chizig'i qalinligi? | Odatda 1 piksel (o'zgartirsa bo'ladi) | 50 piksel | Ko'rinmaydi
-? Bulut rasmini chizishga qaysi asbob mos? | Purkagich yoki yumshoq cho'tka | Chiziq | Lupa
-? Xato chizilgan chiziqni tez bekor qilish? | Ctrl+Z | Ctrl+S | F5
+? Purkagich (sprey) qanday iz qoldiradi? | Mayda nuqtalar to'plami | Bitta uzluksiz to'g'ri chiziq | Yopiq rangli to'rtburchak | Silliq egri chiziq
+? Mayda detallarni chizish uchun? | Qalam | Purkagich | Chelak | Yo'g'on cho'tka
+? Cho'tka turini qayerdan tanlaymiz? | Cho'tkalar menyusidan | Fayl menyusidan | Ranglar palitrasidan | Shakllar ro'yxatidan
+? Chap tugma bilan chizganda qaysi rang? | Asosiy (1-rang) | Fon rangi (2-rang) | Har doim oq rang | Har doim qora rang
+? Yumshoq chiziq uchun? | Cho'tka | Lupa | Chelak | Pipetka
+? Qalam chizig'i qalinligi? | Odatda 1 piksel (o'zgartirsa bo'ladi) | Har doim 50 piksel (o'zgarmaydi) | Odatda 10 santimetr (chop etilganda) | Qalinligi yo'q (ko'rinmaydi)
+? Bulut rasmini chizishga qaysi asbob mos? | Purkagich yoki yumshoq cho'tka | Qalam yoki to'g'ri chiziq | Pipetka yoki lupa | O'chirg'ich yoki matn
+? Xato chizilgan chiziqni tez bekor qilish? | Ctrl+Z | Ctrl+S | F5 | Ctrl+A
 
 # 24
 **RGB modeli:** ekrandagi har bir rang **Qizil (R), Yashil (G), Ko'k (B)** dan hosil bo'ladi; har biri 0–255. (255,0,0) — qizil, (0,0,0) — qora, (255,255,0) — sariq.
 **Ranglarni tahrirlash** oynasida o'z rangingizni yaratishingiz mumkin.
-? RGB(0,0,0) qaysi rang? | Qora | Oq | Qizil
-? RGB(255,0,0) qaysi rang? | Qizil | Yashil | Ko'k
-? RGB(0,0,255) qaysi rang? | Ko'k | Qizil | Sariq
-? RGB(255,255,0) qaysi rang? | Sariq | Qora | Ko'k
-? Har bir rang komponentasi qanday oraliqda? | 0–255 | 0–10 | 1–100
-? Printer qaysi ranglar bilan bosadi? | CMYK (ko'kish, qizg'ish, sariq, qora) | Faqat RGB | Faqat oq
-? O'z rangingizni qayerda yaratasiz? | "Ranglarni tahrirlash" | Chelak | Lupa
-? Kulrang qanday hosil bo'ladi? | R, G, B teng (masalan 128,128,128) | Faqat R | Faqat B
+? RGB(0,0,0) qaysi rang? | Qora | Oq | Qizil | Kulrang
+? RGB(255,0,0) qaysi rang? | Qizil | Yashil | Ko'k | Sariq
+? RGB(0,0,255) qaysi rang? | Ko'k | Qizil | Sariq | Yashil
+? RGB(255,255,0) qaysi rang? | Sariq | Qora | Ko'k | Pushti
+? Har bir rang komponentasi qanday oraliqda? | 0–255 | 0–10 | 1–100 | 0–100
+? Printer qaysi ranglar bilan bosadi? | CMYK (ko'kish, qizg'ish, sariq, qora) | RGB (qizil, yashil, ko'k) | HSB (tus, to'yinganlik, yorqinlik) | Oq-qora (faqat qora va oq)
+? O'z rangingizni qayerda yaratasiz? | "Ranglarni tahrirlash" | "O'lchamni o'zgartirish" | "Erkin belgilash" | "Rasmni aylantirish"
+? Kulrang qanday hosil bo'ladi? | R, G, B teng (masalan 128,128,128) | R katta, G va B nol (255,0,0) | R va G katta, B nol (255,255,0) | Faqat B katta (0,0,255)
 
 # 25
 **Qalinlik** — "O'lcham" menyusidan tanlanadi. **To'ldirish turlari:** bir xil rang, yo'q, gradient (boshqa dasturlarda).
 **Qatlamlar tartibi:** keyin chizilgan shakl oldingisining ustida turadi.
-? Keyin chizilgan shakl qayerda turadi? | Oldingisining ustida | Ostida | Ko'rinmaydi
-? Shaklni kontursiz chizsa bo'ladimi? | Ha, kontur "yo'q" | Yo'q | Faqat qora kontur
-? Gradient nima? | Bir rangdan boshqasiga silliq o'tish | Chiziq | Matn turi
-? Chiziq qalinligi qayerdan tanlanadi? | "O'lcham" menyusidan | Fayl | Ko'rinish
-? Ichi bo'sh doira chizish uchun? | To'ldirish "yo'q" | To'ldirish "bir xil" | Chelak
-? Ikkita bir xil shakl chizishning tez yo'li? | Nusxalash va joylash | Qaytadan chizish | Imkoni yo'q
-? Qalin chiziq qachon mos? | Asosiy konturlar uchun | Mayda detallar uchun | Hech qachon
-? Svetofor chizish uchun qaysi shakllar? | To'rtburchak va 3 ta doira | Faqat chiziqlar | Matn
+? Keyin chizilgan shakl qayerda turadi? | Oldingisining ustida | Oldingisining ostida | Har doim sahifa chetida | Alohida faylda
+? Shaklni kontursiz chizsa bo'ladimi? | Ha, kontur "yo'q" | Yo'q, kontur majburiy | Ha, faqat doirani | Faqat qora kontur bilan
+? Gradient nima? | Bir rangdan boshqasiga silliq o'tish | Rasmni silliq kesib olish usuli | Rasm chetiga chizilgan qalin chiziq | Rasmdagi piksellar soni
+? Chiziq qalinligi qayerdan tanlanadi? | "O'lcham" menyusidan | "Ranglar" menyusidan | "Fayl" menyusidan | "Aylantirish" menyusidan
+? Ichi bo'sh doira chizish uchun? | To'ldirish "yo'q" | To'ldirish "bir xil rang" | Kontur "yo'q" | To'ldirish "akvarel"
+? Ikkita bir xil shakl chizishning tez yo'li? | Nusxalash va joylash | Saqlab, qayta ochish | Belgilab, aylantirish | Kesib, kichraytirish
+? Qalin chiziq qachon mos? | Asosiy konturlar uchun | Mayda detallar uchun | Kichik yozuvlar uchun | Nozik soyalar uchun
+? Svetofor chizish uchun qaysi shakllar? | To'rtburchak va 3 ta doira | Yulduz va 3 ta strelka | Uchburchak va 2 ta oval | Oval va 4 ta kvadrat
 
 # 26
 **Robot rasmi rejasi:** bosh — kvadrat/to'rtburchak, ko'zlar — doira, og'iz — chiziq yoki to'rtburchak, tana — katta to'rtburchak, qo'l-oyoqlar — ingichka to'rtburchak, antenna — chiziq va doira.
 **Saqlash:** PNG — sifatli va shaffof fon mumkin.
-? Robot ko'zi uchun qaysi shakl qulay? | Doira | Uchburchak | Chiziq
-? Rasmni chizishdan oldin nima foydali? | Reja (eskiz) tuzish | Kompyuterni o'chirish | Saqlash
-? Simmetrik rasm qanday? | Ikki tomoni bir xil | Tartibsiz | Rangsiz
-? Robot antennasini qanday chizamiz? | Chiziq va kichik doira | Katta kvadrat | Chelak bilan
-? Ranglar uyg'un bo'lishi uchun? | 3–4 ta mos rang tanlanadi | 20 ta rang | Faqat qora
-? PNG formatning afzalligi? | Sifat yo'qolmaydi | Eng kichik hajm doim | Video saqlaydi
-? Rasm nomi qanday bo'lsin? | robot_Aliyev.png | 1.png | asdf.png
-? Chizilgan robotni Word hujjatiga qo'shsa bo'ladimi? | Ha, rasm sifatida | Yo'q | Faqat chop etib
+? Robot ko'zi uchun qaysi shakl qulay? | Doira | Uchburchak | Chiziq | Strelka
+? Rasmni chizishdan oldin nima foydali? | Reja (eskiz) tuzish | Rang qutisini o'chirish | Faylni darhol saqlash | Rasmni oldin kesish
+? Simmetrik rasm qanday? | Ikki tomoni bir xil | Faqat bir tomoni bo'yalgan | Har tomoni har xil | Faqat oq-qora rangda
+? Robot antennasini qanday chizamiz? | Chiziq va kichik doira | Katta kvadrat va yulduz | Uchta uchburchak | Purkagich va matn
+? Ranglar uyg'un bo'lishi uchun? | 3–4 ta mos rang tanlanadi | Har shaklga yangi rang tanlanadi | Kamida 20 ta rang ishlatiladi | Faqat eng yorqin rang olinadi
+? PNG formatning afzalligi? | Sifat yo'qolmaydi | Ichida ovoz ham saqlanadi | Har doim eng kichik hajm | Matnni tahrirlash mumkin
+? Rasm nomi qanday bo'lsin? | robot_Aliyev.png | robot_rasm_yangi | rasm1_oxirgi.png | asdfgh_qwerty.png
+? Chizilgan robotni Word hujjatiga qo'shsa bo'ladimi? | Ha, rasm sifatida | Yo'q, Word rasm olmaydi | Ha, faqat matn sifatida | Faqat chop etilgandan keyin
 
 # 27
 **Belgilash (Select):** to'rtburchak yoki erkin shaklda. Belgilangan qismni siljitish, o'lchamini o'zgartirish (burchakdan tortish), aylantirish, nusxalash mumkin.
 **Qiyshaytirish (Skew)** — shaklni yonga egish.
-? Erkin shakldagi belgilash? | Erkin belgilash (lasso) | To'rtburchak belgilash | Chelak
-? Belgilangan qismni nusxalab ko'paytirish? | Ctrl+C, Ctrl+V | Ctrl+Z | Delete
-? O'lcham o'zgartirish (Resize) qayerda? | Rasm → O'lchamini o'zgartirish | Fayl | Ko'rinish
-? Foizda kichraytirish: 50% nimani bildiradi? | Ikki baravar kichik | Ikki baravar katta | O'zgarmaydi
-? Ctrl bosib belgilangan qismni sudrasak (ko'p dasturlarda)? | Nusxa hosil bo'ladi | O'chadi | Hech narsa
-? Yulduzlar osmonini tez chizish usuli? | Bitta yulduzni ko'p nusxalash | Har birini qayta chizish | Imkoni yo'q
-? Skew nima qiladi? | Qiyshaytiradi | Bo'yaydi | Kesadi
-? Belgilashni bekor qilish tugmasi? | Esc | Enter | Space
+? Erkin shakldagi belgilash? | Erkin belgilash (lasso) | To'g'ri to'rtburchakli belgilash | Hammasini belgilash (Ctrl+A) | Rang bo'yicha to'ldirish (fill)
+? Belgilangan qismni nusxalab ko'paytirish? | Ctrl+C, Ctrl+V | Ctrl+X, Delete | Ctrl+Z, Ctrl+Y | Ctrl+A, Ctrl+S
+? O'lcham o'zgartirish (Resize) qayerda? | Rasm → O'lchamini o'zgartirish | Fayl → Boshqa nom bilan saqlash | Ko'rinish → Masshtabni oshirish | Rasm → Ranglarni tahrirlash
+? Foizda kichraytirish: 50% nimani bildiradi? | Ikki baravar kichik | Ikki baravar katta | Besh baravar kichik | 50 piksel kichik
+? Ctrl bosib belgilangan qismni sudrasak (ko'p dasturlarda)? | Nusxa hosil bo'ladi | Qism o'chib ketadi | Qism aylanadi | Rangi teskari bo'ladi
+? Yulduzlar osmonini tez chizish usuli? | Bitta yulduzni ko'p nusxalash | Bitta yulduzni juda kattalashtirish | Har birini alohida qayta chizish | Butun fonni chelak bilan bo'yash
+? Skew nima qiladi? | Qiyshaytiradi | Kattalashtiradi | Rangini teskari qiladi | Chetini kesadi
+? Belgilashni bekor qilish tugmasi? | Esc | Enter | Space | Tab
 
 # 28
 **Kesish va joylash:** belgilangan qism Ctrl+X bilan olinadi, uning joyida **fon rangi** qoladi. **Shaffof belgilash** yoqilsa, oq fon ko'chmaydi.
-? Kesilgan joyda nima qoladi? | Fon rangi | Hech narsa (teshik) | Qora rang doim
-? Shaffof belgilash nima beradi? | Oq fon ko'chirilmaydi | Rasm o'chadi | Rang o'zgaradi
-? Boshqa rasmdan qismni olish uchun? | O'sha rasmda nusxalab, bu yerga joylash | Imkoni yo'q | Qayta chizish
-? Joylangan qism qayerda paydo bo'ladi? | Odatda yuqori chap burchakda | Markazda doim | Ko'rinmaydi
-? Joylangan qismni nima qilsa bo'ladi? | Kerakli joyga siljitish | Hech narsa | Faqat o'chirish
-? Ctrl+X va Delete farqi? | Ctrl+X buferga oladi, Delete butunlay o'chiradi | Farqi yo'q | Delete nusxa oladi
-? Bir rasmdagi mushukni boshqa fonga o'tkazish? | Belgilab nusxalab, yangi fonga joylash | Imkoni yo'q | Chop etish
-? Kesib olish inglizcha nima? | Cut | Copy | Crop
+? Kesilgan joyda nima qoladi? | Fon rangi | Hech narsa (teshik) | Qora rang doim | Oldingi rasm nusxasi
+? Shaffof belgilash nima beradi? | Oq fon ko'chirilmaydi | Rasm rangi teskari bo'ladi | Oq fon qora bo'ladi | Rasm chetlari kesiladi
+? Boshqa rasmdan qismni olish uchun? | O'sha rasmda nusxalab, bu yerga joylash | O'sha rasmni o'chirib, yangisini ochish | O'sha rasmni chop etib, yonga qo'yish | Bu rasmni kesib, fonini bo'yash
+? Joylangan qism qayerda paydo bo'ladi? | Odatda yuqori chap burchakda | Odatda pastki o'ng burchakda | Har doim aniq markazda | Alohida yangi oynada
+? Joylangan qismni nima qilsa bo'ladi? | Kerakli joyga siljitish | Faqat o'chirib tashlash | Faqat rangini almashtirish | Faqat fayl nomini o'zgartirish
+? Ctrl+X va Delete farqi? | Ctrl+X buferga oladi, Delete butunlay o'chiradi | Ctrl+X butunlay o'chiradi, Delete buferga oladi | Ikkalasi ham buferga oladi, farqi yo'q | Ctrl+X nusxa qoldiradi, Delete saqlaydi
+? Bir rasmdagi mushukni boshqa fonga o'tkazish? | Belgilab nusxalab, yangi fonga joylash | Mushukni bo'yab, rasmni saqlash | Fonni kesib, mushukni o'chirish | Ikkala rasm nomini bir xil qilish
+? Kesib olish inglizcha nima? | Cut | Copy | Crop | Paste
 
 # 29
 **Crop** — rasmning faqat belgilangan qismini qoldirish. **Rotate** — 90°, 180° aylantirish. **Flip** — ko'zgudagidek akslantirish (gorizontal/vertikal).
-? Rasmni ko'zgudagidek akslantirish? | Flip (akslantirish) | Crop | Resize
-? 90° ni to'rt marta aylantirsak? | Boshlang'ich holat | Teskari | 180°
-? Crop qachon kerak? | Keraksiz chetni olib tashlashda | Rang berishda | Matn yozishda
-? 180° aylantirish nima beradi? | Rasm teskari bo'ladi | O'zgarmaydi | Yo'qoladi
-? Vertikal akslantirish? | Yuqori-past almashadi | Chap-o'ng almashadi | Rang almashadi
-? Telefonda olingan rasm yon turib qolsa? | 90° aylantiramiz | Kesamiz | O'chiramiz
-? Crop qilingandan keyin rasm hajmi? | Kichrayadi | Kattalashadi | O'zgarmaydi
-? Aylantirish qaysi menyuda? | Rasm (Image) → Aylantirish | Fayl | Ranglar
+? Rasmni ko'zgudagidek akslantirish? | Flip (akslantirish) | Crop (qirqish) | Resize (o'lchamini o'zgartirish) | Rotate (90° burish)
+? 90° ni to'rt marta aylantirsak? | Boshlang'ich holat | Ko'zgudagi aksi | Teskari holat (180°) | Yon holat (90°)
+? Crop qachon kerak? | Keraksiz chetni olib tashlashda | Rasmga matn yozishda | Rang va soya berishda | Rasmni kattalashtirishda
+? 180° aylantirish nima beradi? | Rasm teskari bo'ladi | Rasm yonboshlab qoladi | Rasm o'zgarmaydi | Rasm kichrayadi
+? Vertikal akslantirish? | Yuqori-past almashadi | Chap-o'ng almashadi | Oq-qora almashadi | Eni-bo'yi tenglashadi
+? Telefonda olingan rasm yon turib qolsa? | 90° aylantiramiz | 180° aylantiramiz | Chetini kesamiz | Hajmini kamaytiramiz
+? Crop qilingandan keyin rasm hajmi? | Kichrayadi | Kattalashadi | O'zgarmaydi | Ikki baravar oshadi
+? Aylantirish qaysi menyuda? | Rasm (Image) → Aylantirish | Fayl (File) → Chop etish | Ko'rinish (View) → Masshtab | Ranglar (Colors) → Tahrirlash
 
 # 30
 **O'chirg'ich** aslida **fon rangi (2-rang)** bilan bo'yaydi. Katta joy — kattaroq o'chirg'ich yoki belgilab **Delete**.
 **Saqlash:** Fayl → Saqlash boshqacha → format tanlash (PNG, JPG, BMP).
-? O'chirg'ich qaysi rang bilan bo'yaydi? | Fon (2-rang) bilan | Asosiy rang | Oq doim
-? O'chirg'ich o'lchamini qanday kattalashtiramiz? | O'lcham menyusidan | Imkoni yo'q | Ctrl+B
-? Rasmni JPG formatda saqlash qayerda? | Saqlash boshqacha → JPEG | Ctrl+P | Ranglar
-? BMP formatning kamchiligi? | Hajmi juda katta | Ochilmaydi | Rangsiz
-? Saqlanmagan rasm yopilsa nima so'raladi? | O'zgarishlarni saqlaysizmi? | Parol | Hech narsa
-? Belgilangan katta qismni o'chirish? | Delete | Enter | Space
-? Fon rangini qizil qilib o'chirg'ich ishlatsak? | Qizil iz qoladi | Oq qoladi | O'chirmaydi
-? Ishni qanchalik tez-tez saqlash kerak? | Muntazam (Ctrl+S) | Faqat oxirida | Hech qachon
+? O'chirg'ich qaysi rang bilan bo'yaydi? | Fon (2-rang) bilan | Asosiy rang (1-rang) | Har doim qora rang | Atrofdagi rang bilan
+? O'chirg'ich o'lchamini qanday kattalashtiramiz? | O'lcham menyusidan | Fayl menyusidan | Ranglar menyusidan | Ctrl+B tugmalari bilan
+? Rasmni JPG formatda saqlash qayerda? | Saqlash boshqacha → JPEG | Chop etish → JPEG | Ochish → JPEG | Rasm xususiyati → Rang
+? BMP formatning kamchiligi? | Hajmi juda katta | Faqat oq-qora bo'ladi | Faqat telefonda ochiladi | Shaffof bo'lib qoladi
+? Saqlanmagan rasm yopilsa nima so'raladi? | O'zgarishlarni saqlaysizmi? | Rasmni chop etasizmi? | Yangi rasm ochilsinmi? | Rasm nomi to'g'rimi?
+? Belgilangan katta qismni o'chirish? | Delete | Enter | Space | Shift
+? Fon rangini qizil qilib o'chirg'ich ishlatsak? | Qizil iz qoladi | Oq iz qoladi | Qora iz qoladi | Shaffof iz qoladi
+? Ishni qanchalik tez-tez saqlash kerak? | Muntazam (Ctrl+S) | Faqat ish oxirida (F5) | Haftada bir marta (F1) | Faqat xato chiqqanda
 
 # 31
 **JPG** — fotosuratlar uchun, hajmi kichik, lekin sifat biroz yo'qoladi. **PNG** — aniq chiziqlar, logotip, shaffof fon. **GIF** — oddiy animatsiya.
 **Hajmni kamaytirish:** o'lchamini (pikselni) kichraytirish yoki JPG sifatini pasaytirish.
-? Oddiy animatsiyali rasm formati? | GIF | DOCX | MP3
-? Logotip uchun eng yaxshi format? | PNG | JPG | BMP
-? JPG hajmini kamaytirish usuli? | Sifatini pasaytirish yoki o'lchamini kichraytirish | Kattalashtirish | Rang qo'shish
-? Rasm o'lchami nimada ifodalanadi? | Pikselda (eni × bo'yi) | Kilogrammda | Litrda
-? 1920×1080 rasm nechta piksel eni bor? | 1920 | 1080 | 3000
-? Rasmni yuborishdan oldin nega kichraytiramiz? | Tez yuborilishi uchun | Chiroyli bo'lishi uchun | Kerak emas
-? Qaysi format fon shaffofligini saqlamaydi? | JPG | PNG | GIF
-? Skrinshot (ekran surati) uchun qulay format? | PNG | MP4 | ZIP
+? Oddiy animatsiyali rasm formati? | GIF | DOCX | MP3 | TXT
+? Logotip uchun eng yaxshi format? | PNG | JPG | BMP | DOCX
+? JPG hajmini kamaytirish usuli? | Sifatini pasaytirish yoki o'lchamini kichraytirish | Rasmni kattalashtirish yoki yangi rang qo'shish | Rasm nomini qisqartirish yoki papkasini almashtirish | Rasmni 90° ga aylantirish yoki ko'zgudek akslantirish
+? Rasm o'lchami nimada ifodalanadi? | Pikselda (eni × bo'yi) | Kilobaytda (KB × MB) | Santimetrda (faqat bo'yi) | Gertsda (soniyasiga)
+? 1920×1080 rasm nechta piksel eni bor? | 1920 | 1080 | 3000 | 720
+? Rasmni yuborishdan oldin nega kichraytiramiz? | Tez yuborilishi uchun | Rangi yorqinroq bo'lishi uchun | Virusdan himoyalash uchun | Muallifi ko'rinishi uchun
+? Qaysi format fon shaffofligini saqlamaydi? | JPG | PNG | GIF | PNG va GIF
+? Skrinshot (ekran surati) uchun qulay format? | PNG | MP4 | ZIP | DOCX
 
 # 32
 **Kollaj** — bir nechta rasmdan bitta kompozitsiya. Reja: mavzu tanlash → rasmlar yig'ish → fon → rasmlarni joylash, o'lchamini moslash → sarlavha → saqlash.
-? Kollaj uchun rasmlarni qanday joylaymiz? | Muvozanatli va chiroyli tartibda | Bir-birining ustiga tartibsiz | Faqat bitta rasm
-? Kollaj mavzusiga misol? | "Mening ta'tilim" | Tasodifiy rasmlar | Bo'sh fon
-? Rasm o'lchamlarini moslash nima uchun? | Kollaj uyg'un ko'rinishi uchun | Hajm oshishi uchun | Kerak emas
-? Kollaj uchun bepul onlayn vosita? | Canva | Excel | Kalkulyator
-? Begona rasmlardan foydalanishda nima kerak? | Muallif ruxsati yoki erkin litsenziya | Hech narsa | Rasmni bo'yash
-? Kollaj sarlavhasi qanday? | Qisqa va o'qilishi oson | Juda uzun | Ko'rinmas
-? Kollajni qaysi formatda saqlaymiz? | PNG yoki JPG | DOCX | MP3
-? Kollajda ramka (chegara) nima beradi? | Rasmlarni ajratib, tartibli ko'rsatadi | Hajmni kamaytiradi | Kerak emas
+? Kollaj uchun rasmlarni qanday joylaymiz? | Muvozanatli va chiroyli tartibda | Bir-birining ustiga tartibsiz | Faqat bittasini markazga qo'yib | Hammasini bir chiziqqa ustma-ust
+? Kollaj mavzusiga misol? | "Mening ta'tilim" | "Tasodifiy rasmlar" | "Fayl_2026_yangi" | "Nomsiz hujjat"
+? Rasm o'lchamlarini moslash nima uchun? | Kollaj uyg'un ko'rinishi uchun | Rasmlar tezroq chop etilishi uchun | Fayl hajmi kattaroq bo'lishi uchun | Rasmlar soni ko'payishi uchun
+? Kollaj uchun bepul onlayn vosita? | Canva | Excel | Kalkulyator | Notepad
+? Begona rasmlardan foydalanishda nima kerak? | Muallif ruxsati yoki erkin litsenziya | Rasm hajmini kichraytirish kifoya | Rasm nomini o'zgartirish kifoya | Hech qanday ruxsat kerak emas
+? Kollaj sarlavhasi qanday? | Qisqa va o'qilishi oson | Uzun va batafsil | Kichik va xira rangda | Bir necha gapdan iborat
+? Kollajni qaysi formatda saqlaymiz? | PNG yoki JPG | DOCX yoki TXT | MP3 yoki WAV | ZIP yoki EXE
+? Kollajda ramka (chegara) nima beradi? | Rasmlarni ajratib, tartibli ko'rsatadi | Rasmlarning sifatini avtomatik oshiradi | Fayl hajmini ikki baravar kamaytiradi | Rasmlarni bir-biriga aralashtirib yuboradi
 
 # 33
 **Poster** — katta sarlavha, bitta asosiy g'oya, 2–3 rang, ko'zga tashlanadigan rasm, qisqa matn.
 **Kontrast** — fon va matn ranglari farqli bo'lsin (qora fonda oq, oq fonda to'q ko'k).
-? Posterda nechta asosiy g'oya bo'lishi yaxshi? | Bitta | O'nta | Hech qancha
-? Kontrast nima? | Ranglarning bir-biridan aniq farqi | Bir xil ranglar | Rasm hajmi
-? Qaysi juftlik yaxshi o'qiladi? | To'q ko'k fonda oq matn | Sariq fonda oq matn | Qora fonda to'q ko'k
-? IT poster mavzusiga misol? | "Internetda xavfsiz bo'l!" | Ovqat retsepti | Ob-havo
-? Posterdagi matn uzunligi? | Qisqa, bir qarashda o'qiladigan | Uzun maqola | Matnsiz doim
-? Poster sarlavhasini qanday ajratamiz? | Katta, qalin shriftda | Kichik shriftda | Rangsiz
-? Posterni qanday baholaymiz? | 3 metrdan o'qiladimi — tekshiramiz | Hajmiga qarab | Rang soniga qarab
-? Posterda manzil yoki QR-kod nima uchun? | Qo'shimcha ma'lumotga yo'naltirish | Bezak | Kerak emas
+? Posterda nechta asosiy g'oya bo'lishi yaxshi? | Bitta | Kamida beshta | Aynan o'nta | Umuman yo'q
+? Kontrast nima? | Ranglarning bir-biridan aniq farqi | Ranglarning bir xil ohangda bo'lishi | Rasm faylining umumiy hajmi | Matn satrlari orasidagi masofa
+? Qaysi juftlik yaxshi o'qiladi? | To'q ko'k fonda oq matn | Och sariq fonda oq matn | Qora fonda to'q ko'k matn | Qizil fonda pushti matn
+? IT poster mavzusiga misol? | "Internetda xavfsiz bo'l!" | "Oshxonada toza bo'l!" | "Daraxt ekaylik!" | "Sog'lom ovqatlan!"
+? Posterdagi matn uzunligi? | Qisqa, bir qarashda o'qiladigan | Uzun, hamma tafsilot yozilgan | O'rtacha, bir-ikki sahifalik | Mayda, yaqindan o'qiladigan
+? Poster sarlavhasini qanday ajratamiz? | Katta, qalin shriftda | Kichik, kursiv shriftda | Fon bilan bir xil rangda | Eng pastki burchakda
+? Posterni qanday baholaymiz? | 3 metrdan o'qiladimi — tekshiramiz | Fayl hajmi kattami — solishtiramiz | Rangi ko'pmi — sanab chiqamiz | Matni uzunmi — so'zlarni sanaymiz
+? Posterda manzil yoki QR-kod nima uchun? | Qo'shimcha ma'lumotga yo'naltirish | Poster rangini yorqin qilish | Poster hajmini kamaytirish | Rasm muallifini yashirish

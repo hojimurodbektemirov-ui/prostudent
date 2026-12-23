@@ -30,9 +30,9 @@ Fayl kengaytmasi **.pptx**.`),
     Q(`Taqdimotning bitta sahifasi?`, `Слайд`, [`Лист`, `Абзац`, `Книга`]),
     Q(`Birinchi, sarlavhali slayd qanday ataladi?`, `Титульный слайд`, [`Пустой слайд`, `Заголовок раздела`, `Два объекта`]),
     Q(`Chapdagi kichik slaydlar ro'yxati?`, `Область эскизов`, [`Лента`, `Строка состояния`, `Заметки`]),
-    Q(`PowerPoint fayl kengaytmasi?`, `.pptx`, [`.docx`, `.xlsx`, `.ppt.txt`]),
-    Q(`Подзаголовок ga odatda nima yoziladi?`, `Muallif, sinf yoki sana`, [`Butun matn`, `Jadval`, `Rasm`]),
-    Q(`«Макет» nima?`, `Slayddagi joylar (sarlavha, matn, rasm) tartibi`, [`Rang mavzusi`, `Animatsiya`, `Shrift`])
+    Q(`PowerPoint fayl kengaytmasi?`, `.pptx`, [`.docx`, `.xlsx`, `.accdb`]),
+    Q(`Подзаголовок ga odatda nima yoziladi?`, `Muallif, sinf yoki sana`, [`Taqdimotning butun matni`, `Slaydlar soni va hajmi`, `Xulosa va rahmat`]),
+    Q(`«Макет» nima?`, `Slayddagi joylar (sarlavha, matn, rasm) tartibi`, [`Slaydlar orasidagi almashish effekti`, `Taqdimotning rang va shrift mavzusi`, `Slayddagi obyektlarning harakati`])
   ],
   prac: { type: 'slides', slides: [S0('title')],
     task: `<p>Titul slaydni to'ldiring:</p><ul><li>Sarlavha: <b>Mening sevimli fanim</b></li><li>Подзаголовок: ismingiz va sinfingiz (masalan «Bobur Aliyev, 7-A»)</li></ul>`,
@@ -102,12 +102,12 @@ Mavjud slayd maketini o'zgartirish: Главная → **Макет**.
 
 Yangi punkt uchun **Enter** bosiladi.`),
   quiz: [
-    Q(`6×6 qoidasi nima?`, `Slaydda 6 tadan ko'p punkt va punktda 6 tadan ko'p so'z bo'lmasin`, [`6 ta slayd 6 daqiqada`, `6 ta rang va 6 ta shrift`, `6 pt shrift`]),
-    Q(`Slaydga qanday matn yoziladi?`, `Qisqa punktlar`, [`To'liq insho`, `Faqat raqamlar`, `Hech qanday matn`]),
+    Q(`6×6 qoidasi nima?`, `Slaydda 6 tadan ko'p punkt va punktda 6 tadan ko'p so'z bo'lmasin`, [`Taqdimotda 6 ta slayd va har slaydda 6 daqiqadan gapirish bo'lsin`, `Slaydda kamida 6 ta rasm va kamida 6 xil shrift bo'lsin`, `Har 6 slayddan keyin 6 daqiqa tanaffus qilinsin`]),
+    Q(`Slaydga qanday matn yoziladi?`, `Qisqa punktlar`, [`To'liq insho`, `Uzun abzaclar`, `Kitobdan ko'chirma`]),
     Q(`Slayd matni uchun minimal shrift?`, `24 pt`, [`10 pt`, `12 pt`, `72 pt`]),
     Q(`Yangi punkt qanday qo'shiladi?`, `Enter`, [`Tab`, `Ctrl+M`, `F5`]),
-    Q(`Batafsil ma'lumotni kim aytadi?`, `Ma'ruzachi (taqdimot qiluvchi)`, [`Slayd`, `Tinglovchi`, `Hech kim`]),
-    Q(`Bu punkt 6×6 ga mosmi: «Monitor: ko'rsatadi»?`, `Ha`, [`Yo'q, juda qisqa`, `Yo'q, raqam kerak`, `Yo'q, savol kerak`])
+    Q(`Batafsil ma'lumotni kim aytadi?`, `Ma'ruzachi (taqdimot qiluvchi)`, [`Slaydning o'zi (mayda matnda)`, `Tinglovchi (savol berib)`, `Keyingi slayd (davomida)`]),
+    Q(`Bu punkt 6×6 ga mosmi: «Monitor: ko'rsatadi»?`, `Ha`, [`Yo'q, u juda qisqa`, `Yo'q, raqam yetishmaydi`, `Yo'q, kamida 6 so'z kerak`])
   ],
   prac: { type: 'slides', slides: [S0('title', 'Kompyuter', ['Informatika darsi'])],
     task: `<p>2-slayd qo'shing (<b>Заголовок и объект</b>):</p><ul><li>Sarlavha: <b>Kompyuter qismlari</b></li><li>4–6 ta punkt, har biri <b>6 so'zdan oshmasin</b> (masalan «Protsessor: hisoblaydi»).</li></ul>`,
@@ -138,10 +138,10 @@ Yangi punkt uchun **Enter** bosiladi.`),
 > Mavzu taqdimotni «bir oila» qilib ko'rsatadi. Har slayd boshqacha rangda bo'lsa, bu tartibsiz ko'rinadi.`),
   quiz: [
     Q(`Mavzu qaysi vkladkada?`, `Дизайн`, [`Главная`, `Вставка`, `Переходы`]),
-    Q(`Mavzu nechta slaydga qo'llanadi?`, `Hammasiga`, [`Faqat birinchisiga`, `Faqat tanlanganiga`, `Hech qaysi`]),
+    Q(`Mavzu nechta slaydga qo'llanadi?`, `Hammasiga`, [`Faqat birinchisiga`, `Faqat tanlanganiga`, `Faqat oxirgisiga`]),
     Q(`To'q ko'k fonda qaysi matn rangi yaxshi?`, `Oq`, [`To'q ko'k`, `Qora`, `To'q yashil`]),
     Q(`Taqdimotda nechta asosiy rang tavsiya etiladi?`, `2–3`, [`10`, `Faqat 1`, `Har slaydda boshqa`]),
-    Q(`«Контраст» nima?`, `Fon va matn rangi farqi`, [`Shrift o'lchami`, `Animatsiya`, `Slaydlar soni`]),
+    Q(`«Контраст» nima?`, `Fon va matn rangi farqi`, [`Matn va rasm orasidagi masofa`, `Sarlavha shriftining o'lchami`, `Slaydlar almashish tezligi`]),
     Q(`Mavzuning rang variantlari qayerda?`, `Варианты`, [`Макет`, `Переходы`, `Анимация`])
   ],
   prac: { type: 'slides', slides: [S0('title', 'Ona tabiat', ['Ekologiya']), S0('content', 'Muammolar', ['Havo ifloslanishi', 'Suv tanqisligi', 'Chiqindilar']), S0('content', 'Yechimlar', ['Daraxt ekish', 'Suvni tejash', 'Chiqindini saralash'])],
@@ -171,11 +171,11 @@ Rasm bosilganda **Формат рисунка** vkladkasi chiqadi: ramka, soya, 
 > Internetdagi rasmning manbasini oxirgi slaydda ko'rsating.`),
   quiz: [
     Q(`Rasm qaysi vkladkadan?`, `Вставка`, [`Дизайн`, `Главная`, `Слайд-шоу`]),
-    Q(`Bir slaydda nechta rasm yetarli?`, `1–2`, [`10`, `5–6`, `Rasm qo'yilmaydi`]),
+    Q(`Bir slaydda nechta rasm yetarli?`, `1–2`, [`5–6`, `10`, `8–9`]),
     Q(`Rasmni kesish tugmasi?`, `Обрезать`, [`Удалить`, `Вырезать`, `Сжать`]),
     Q(`Sxemalar uchun obyekt?`, `SmartArt`, [`WordArt`, `Колонтитул`, `Примечание`]),
-    Q(`Rasm qanday bo'lishi kerak?`, `Mavzuga mos va sifatli`, [`Iloji boricha ko'p`, `Matn ustida`, `Faqat qora-oq`]),
-    Q(`Internet rasmlari uchun nima kerak?`, `Manbani ko'rsatish`, [`Hech narsa`, `Rasmni bo'yash`, `Kichraytirish`])
+    Q(`Rasm qanday bo'lishi kerak?`, `Mavzuga mos va sifatli`, [`Mavzuga aloqasiz, lekin kulgili`, `Katta va matnning ustida`, `Mayda va juda ko'p`]),
+    Q(`Internet rasmlari uchun nima kerak?`, `Manbani ko'rsatish`, [`Rasmni bo'yab o'zgartirish`, `Rasmni kichraytirish`, `Nomini o'chirish`])
   ],
   prac: { type: 'slides', slides: [S0('title', 'Koinot', ['Astronomiya']), S0('content', 'Kosmosga parvoz', ['Birinchi kosmonavt: 1961', 'Oyga qadam: 1969']), S0('content', 'Bizning maktab', ['Kutubxona', 'Kompyuter xonasi'])],
     task: `<ul><li>«Kosmosga parvoz» slaydiga <b>Вставка → Рисунки</b> dan «Raketa» rasmini qo'ying.</li><li>«Bizning maktab» slaydiga «Maktab» rasmini qo'ying.</li></ul>`,
@@ -206,11 +206,11 @@ Tanlangan effekt **joriy slaydga** qo'llanadi. Hammasiga bir xil qo'yish uchun *
 Chapdagi ro'yxatda o'tishi bor slayd yonida ★ belgisi chiqadi.`),
   quiz: [
     Q(`Slayd almashish effekti ruscha?`, `Переход`, [`Анимация`, `Макет`, `Тема`]),
-    Q(`Hamma slaydga bir xil o'tish?`, `Применить ко всем`, [`Дублировать`, `Создать слайд`, `Удалить`]),
-    Q(`Muloyim, xira o'tish?`, `Выцветание`, [`Сдвиг`, `Масштабирование`, `Нет`]),
-    Q(`Nechta xil o'tish tavsiya etiladi?`, `Bitta`, [`Har slaydga boshqa`, `Iloji boricha ko'p`, `Hech qancha`]),
-    Q(`Переход qaysi slaydga qo'llanadi?`, `Joriy (tanlangan) slaydga`, [`Faqat birinchisiga`, `Oxirgisiga`, `Hammasiga avtomatik`]),
-    Q(`O'tishi bor slayd ro'yxatda qanday belgilanadi?`, `★ belgisi bilan`, [`Qizil rang bilan`, `Raqamsiz`, `Belgilanmaydi`])
+    Q(`Hamma slaydga bir xil o'tish?`, `Применить ко всем`, [`Дублировать слайд`, `Создать слайд`, `Сбросить настройки`]),
+    Q(`Muloyim, xira o'tish?`, `Выцветание`, [`Сдвиг`, `Масштабирование`, `Вращение`]),
+    Q(`Nechta xil o'tish tavsiya etiladi?`, `Bitta`, [`Uchta`, `Beshta`, `Har slaydga boshqa`]),
+    Q(`Переход qaysi slaydga qo'llanadi?`, `Joriy (tanlangan) slaydga`, [`Faqat birinchi slaydga`, `Faqat oxirgi slaydga`, `Hamma slaydga avtomatik`]),
+    Q(`O'tishi bor slayd ro'yxatda qanday belgilanadi?`, `★ belgisi bilan`, [`Qizil rang bilan`, `Tartib raqamisiz`, `✔ belgisi bilan`])
   ],
   prac: { type: 'slides', slides: [S0('title', 'Sport', ['Sog\'lom turmush']), S0('content', 'Futbol', ['Jamoa o\'yini', '11 o\'yinchi']), S0('content', 'Shaxmat', ['Aql o\'yini', '64 katak']), S0('content', 'Suzish', ['Butun tana ishlaydi'])],
     task: `<p><b>Переходы</b> vkladkasida bitta o'tish tanlang (masalan «Выцветание») va <b>Применить ко всем</b> ni bosing. Hamma slaydda bir xil o'tish bo'lsin.</p>`,
@@ -241,11 +241,11 @@ Animatsiya turlari:
 > Bizning muharrirda animatsiya slayddagi asosiy matnga qo'llanadi va slayd-shouda har bosishda bitta punkt chiqadi.`),
   quiz: [
     Q(`Slayd ichidagi obyekt harakati?`, `Анимация`, [`Переход`, `Тема`, `Макет`]),
-    Q(`Punktlarni birma-bir chiqarish nimaga yordam beradi?`, `Tinglovchi diqqatini boshqarishga`, [`Faylni kichraytirishga`, `Rangni o'zgartirishga`, `Hech narsaga`]),
+    Q(`Punktlarni birma-bir chiqarish nimaga yordam beradi?`, `Tinglovchi diqqatini boshqarishga`, [`Fayl hajmini kichraytirishga`, `Slayd fonini o'zgartirishga`, `Matn xatolarini tuzatishga`]),
     Q(`Kirish animatsiyasi guruhi?`, `Вход`, [`Выход`, `Выделение`, `Пути перемещения`]),
-    Q(`Animatsiyalar tartibini sozlash paneli?`, `Область анимации`, [`Область эскизов`, `Лента`, `Заметки`]),
-    Q(`Переход bilan Анимация farqi?`, `Переход butun slaydga, Анимация slayd ichidagi obyektga`, [`Farqi yo'q`, `Анимация faqat rasmga`, `Переход faqat matnga`]),
-    Q(`Bir taqdimotda nechta xil animatsiya yetarli?`, `1–2`, [`10`, `Har punktga boshqa`, `Hech qancha`])
+    Q(`Animatsiyalar tartibini sozlash paneli?`, `Область анимации`, [`Область эскизов`, `Область заметок`, `Образец слайдов`]),
+    Q(`Переход bilan Анимация farqi?`, `Переход butun slaydga, Анимация slayd ichidagi obyektga`, [`Анимация butun slaydga, Переход slayd ichidagi obyektga`, `Анимация faqat rasmga, Переход esa faqat matnga qo'yiladi`, `Ikkalasi bir xil, faqat nomi boshqacha`]),
+    Q(`Bir taqdimotda nechta xil animatsiya yetarli?`, `1–2`, [`5–6`, `10`, `Har punktga boshqa`])
   ],
   prac: { type: 'slides', slides: [S0('title', 'Suv aylanishi', ['Tabiatshunoslik']), S0('content', 'Bosqichlar', ['Bug\'lanish', 'Bulut hosil bo\'lishi', 'Yog\'in', 'Daryo va dengiz']), S0('content', 'Suvni tejash', ['Jo\'mrakni yoping', 'Tomchilarni tuzating', 'Yomg\'ir suvini yig\'ing'])],
     task: `<p>«Bosqichlar» va «Suvni tejash» slaydlariga <b>Анимация</b> qo'ying (masalan «Вылет» yoki «Появление»). Keyin <b>Слайд-шоу → С начала</b> bilan tekshirib ko'ring: punktlar bosilganda chiqishi kerak.</p>`,
@@ -280,10 +280,10 @@ Animatsiya turlari:
   quiz: [
     Q(`Slayd-shouni boshidan boshlash?`, `F5`, [`F2`, `Ctrl+P`, `Esc`]),
     Q(`Namoyishdan chiqish?`, `Esc`, [`Enter`, `F5`, `Delete`]),
-    Q(`Oxirgi slayd odatda?`, `Rahmat (Спасибо за внимание)`, [`Titul`, `Bo'sh`, `Reja`]),
+    Q(`Oxirgi slayd odatda?`, `Rahmat (Спасибо за внимание)`, [`Titul (Титульный слайд)`, `Reja (Содержание доклада)`, `Bo'sh slayd (Пустой слайд)`]),
     Q(`Joriy slayddan boshlash?`, `Shift+F5`, [`Ctrl+F5`, `F5`, `Alt+F5`]),
-    Q(`Ma'ruzada nima qilmaslik kerak?`, `Slaydni so'zma-so'z o'qib berish`, [`Tinglovchiga qarash`, `Tushuntirish`, `Savollarga javob berish`]),
-    Q(`Asosiy qismda nechta slayd tavsiya etiladi?`, `3–5`, [`20–30`, `1`, `Cheklanmagan`])
+    Q(`Ma'ruzada nima qilmaslik kerak?`, `Slaydni so'zma-so'z o'qib berish`, [`Tinglovchilarga qarab gapirish`, `Misol bilan tushuntirish`, `Savollarga javob berish`]),
+    Q(`Asosiy qismda nechta slayd tavsiya etiladi?`, `3–5`, [`20–30`, `1`, `12–15`])
   ],
   prac: { type: 'slides', slides: [S0('title')],
     task: `<p>O'zingiz tanlagan mavzuda (masalan «Mening shahrim», «Sevimli hayvonim») taqdimot tayyorlang:</p><ol><li>1-slayd: Титульный, sarlavha va muallif.</li><li>Kamida 3 ta mazmunli slayd (Заголовок и объект yoki Два объекта), har birida sarlavha va 2+ punkt.</li><li>Oxirgi slayd: «Rahmat» so'zi bor sarlavha.</li><li>Office dan boshqa mavzu (Дизайн).</li><li>Kamida 1 ta rasm.</li><li>Hamma slaydda bir xil o'tish.</li><li>Oxirida <b>Слайд-шоу → С начала</b> bilan ko'rib chiqing.</li></ol>`,

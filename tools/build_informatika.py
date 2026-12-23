@@ -14,7 +14,7 @@ Matn formati (NN.txt):
   1. raqamli band
   > Esda tuting bloki
   ```html ... ```          <- kod bloki
-  ? Savol | to'g'ri javob | xato | xato     <- birinchi variant doim to'g'ri, platformada aralashtiriladi
+  ? Savol | to'g'ri javob | xato | xato | xato || izoh     <- birinchi variant doim to'g'ri, platformada aralashtiriladi
   ? Savol | to'g'ri | xato || izoh          <- " || " dan keyin: javobdan keyin ko'rsatiladigan izoh
 Qo'shimcha matn (NN.extra.txt): xuddi shu format. Har dars bo'limi asosiy matn oxiriga qo'shiladi,
 savollari ham qo'shiladi. Takrorlash va nazorat darslari oldingi darslar savollari bilan 10 tagacha to'ldiriladi.
