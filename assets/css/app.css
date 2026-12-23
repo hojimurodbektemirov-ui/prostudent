@@ -1792,3 +1792,21 @@ a.sh-stat:hover{border-color:var(--bad);transform:translateY(-2px)}
 .pw-c { font: inherit; font-size: .78em; line-height: 1; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; opacity: .75; cursor: pointer; }
 .pw-c:hover, .pw-c:focus-visible { opacity: 1; }
 .pol-pw { margin-top: 2px; } .pol-pw .pw-c { padding: 2px 6px; }
+
+/* Bilim tahlili (o'qituvchi) */
+.bl .panel h2{margin-top:0}.bl-demo{margin:0 0 16px}
+.bl-help{list-style:none;margin:0;padding:0}.bl-help li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.bl-help li:first-child{border-top:0}
+.bl-ws{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bl-w{font:inherit;font-size:14px;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--bad);background:var(--badbg);color:var(--bad);cursor:pointer}
+.bl-mh{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.bl-leg{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mut)}.bl-leg li{display:flex;gap:6px;align-items:center}.bl-leg .bl-c{width:18px;height:18px;min-width:0;border-radius:6px}
+.bl-t{border-collapse:separate;border-spacing:4px;font-size:15px;font-variant-numeric:tabular-nums}
+.bl-t th{font-size:13px;color:var(--mut);font-weight:700;padding:4px 6px;white-space:nowrap}.bl-t th:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;max-width:200px;overflow:hidden;text-overflow:ellipsis}.bl-t tbody th{font-size:15px;color:var(--ink);font-weight:600}.bl-t td{text-align:center;white-space:nowrap}.bl-t tfoot td{font-size:13px;color:var(--mut)}
+.bl-c{display:inline-block;font:inherit;font-weight:700;min-width:44px;height:36px;border-radius:10px;border:1.5px solid transparent;padding:0}button.bl-c{cursor:pointer}
+.bl-c.low{background:var(--badbg);color:var(--bad);border-color:var(--bad)}.bl-c.mid{background:light-dark(#fff1cc,#33280a);color:light-dark(#7a5200,#ffd66b)}.bl-c.high{background:var(--okbg);color:var(--ok)}.bl-c.few{background:transparent;color:var(--mut);border:1.5px dashed var(--line)}
+.bl-n{color:var(--mut)}
+.bl-hard,.bl-ans{list-style:none;margin:0;padding:0}.bl-hard li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.bl-hard li:first-child{border-top:0}.bl-hard p{margin:0 0 4px}.bl-hp b{display:block;font:800 24px/1.1 var(--hf);color:var(--bad)}.bl-hp small{color:var(--mut)}.bl-q{font-weight:600}
+.bl-ans li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.bl-ans p{margin:0}.bl-ans small{color:var(--mut)}.bl-ans .ok>span{color:var(--ok);font-weight:800}.bl-ans .no>span{color:var(--bad);font-weight:800}
+#bld{scroll-margin-top:90px}#bld:focus{outline:0}
+.bl-how summary{cursor:pointer;font-weight:700}
+@media(max-width:560px){.bl-help li{grid-template-columns:1fr}.bl-hard li{grid-template-columns:1fr;gap:6px}.bl-t th:first-child{max-width:130px}}

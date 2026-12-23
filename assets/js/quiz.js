@@ -101,5 +101,5 @@
     return { lv, from: 50 * lv * (lv - 1), to: 50 * (lv + 1) * lv };
   }
 
-  KM.quiz = { box, review, mastery, level, XP1, XP2 };
+  KM.quiz = { hash, itemId, box, review, mastery, level, XP1, XP2 };
 })();

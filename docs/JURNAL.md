@@ -29,6 +29,14 @@ SQL qo'yilmagan bo'lsa ham sayt odatdagidek ishlaydi: yozuvlar o'quvchi brauzeri
 
 Savol matnlari: `node tools/savollar.js > savollar.csv`.
 
+## Bilim tahlili (o'qituvchi paneli)
+`#admin-bilim`: o'qituvchi faqat o'ziga biriktirilgan guruhlarni ko'radi. O'rnatish: Supabase → SQL Editor → `supabase/v15_bilim.sql` → Run (v14 dan keyin).
+
+- Faqat `kind = test`, har savolning birinchi javobi olinadi. Kod mashqlari va xatolar ustida ishlash hisobga kirmaydi.
+- Model: `assets/js/bilim-model.js` (Elo). Parametrlar ASSISTments 2009-2010 ma'lumotidan olingan, maktab ma'lumotida hali qayta tanlanmagan.
+- Test: `node tools/bilim-test.js`.
+- Demo rejimdagi javoblar sun'iy.
+
 ## Rozilik va maxfiylik
 O'quvchilar voyaga yetmagan. Eksportga **faqat** ota-onasidan tadqiqot uchun yozma rozilik olingan o'quvchilar chiqadi. Rozilikni belgilash (SQL Editor):
 
