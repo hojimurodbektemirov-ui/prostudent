@@ -21,7 +21,7 @@
 
 **Tez yozish** (`#tezyozish`): 10 barmoq bilan yozish, 24 dars: asosiy, yuqori va pastki qator, o'zbekcha matn (o', g', sh, ch), katta harflar, raqamlar va 1 daqiqalik sinov. Ekrandagi klaviatura har bir barmoq zonasini rangda ko'rsatadi. Tezlik (so'z/daqiqa), aniqlik, yulduz va XP. Kod: `assets/js/typing.js`.
 
-**Jonli viktorina** (`#viktorina`): boshlovchi PIN va QR kod ko'rsatadi, o'quvchilar telefon yoki kompyuterdan kiradi. Emoji-avatar, reaksiyalar, ketma-ket to'g'ri javob bonusi, yordamlar (50/50, x2, qalqon), 2–4 jamoa, reyting va shohsupa. Sozlamalar oynasi: musiqa, kontrast, cheksiz vaqt, qulflash, aralashtirish, avtomatik o'tish. Yakunda boshlovchiga savollar bo'yicha hisobot, o'quvchiga o'z xatolari. Kod: `assets/js/arena.js` (o'yin), `assets/js/live.js` (tahrirlovchi), baza: `supabase/v15_viktorina.sql`.
+**Jonli viktorina** (`#viktorina`): boshlovchi PIN va QR kod ko'rsatadi, o'quvchilar telefon yoki kompyuterdan kiradi. O'quvchi o'z qahramonini yig'adi (14 qahramon, rang, yuz, bosh kiyim, ko'zoynak, kiyim, buyum), reaksiyalar, ketma-ket to'g'ri javob bonusi, yordamlar (50/50, x2, qalqon), 2–4 jamoa, reyting va shohsupa. Sozlamalar oynasi: musiqa, kontrast, cheksiz vaqt, qulflash, aralashtirish, avtomatik o'tish. Yakunda boshlovchiga savollar bo'yicha hisobot, o'quvchiga o'z xatolari. Kod: `assets/js/arena.js` (o'yin), `assets/js/live.js` (tahrirlovchi), baza: `supabase/v15_viktorina.sql`.
 
 Materiallar va Topshiriqlar bo'limlari olib tashlangan (2026-dekabr). Bazadagi eski yozuvlar o'chirilmagan.
 
@@ -129,7 +129,8 @@ assets/js/admin.js     admin panel
 assets/js/staff.js     o'qituvchilar, sozlamalar (Telegram, zaxira), davomat, hisobot, ota-ona kabineti, sertifikatni tekshirish
 assets/js/savod.js     Savodxonlik amaliyotlari
 assets/js/typing.js    Tez yozish darslari
-assets/js/live.js      jonli viktorina (PIN, Supabase Realtime)
+assets/js/live.js      jonli viktorina: bosh sahifa va tahrirlovchi (rasmli, bir nechta javobli, to'g'ri/noto'g'ri savollar)
+assets/js/heroes.js    viktorina qahramonlari (SVG)
 assets/js/python.js    Python brauzerda (Pyodide), py-worker.js alohida oqimda ishlatadi
 assets/js/vendor/      qrcode.js (MIT, Kazuhiko Arase)
 sw.js, manifest.webmanifest  oflayn rejim va telefonga o'rnatish (PWA)
