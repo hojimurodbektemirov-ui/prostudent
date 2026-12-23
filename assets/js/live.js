@@ -29,7 +29,7 @@
       const B = bank().find(x => x.id === b.dataset.ready); if (!B) return; b.disabled = true;
       try {
         /* Oldin saqlangan nusxa faqat tayyor savollar bilan aynan bir xil bo'lsa ishlatiladi: eskirgan yoki tahrirlangan nusxa o'rniga yangisi saqlanadi */
-        const sig = qs => qs.map(q => JSON.stringify([q.q, q.o[q.a], q.o.slice().sort()])).sort().join('\n'), now = sig(toLive(B.qs));
+        const sig = qs => qs.map(q => JSON.stringify([q.q, q.o[q.a], q.o.slice().sort(), q.m || 0, q.x == null ? 1 : q.x, !!q.pic])).sort().join('\n'), now = sig(toLive(B.qs));
         const mine = (await Q().list()).find(z => z.mine && z.title === B.t && sig(z.questions) === now);
         const id = mine ? mine.id : (await Q().save(null, B.t, toLive(B.qs))).id;
         const g = await Q().create(id); location.hash = 'oyin-' + g.id;
@@ -53,11 +53,25 @@
   }
   const alertMsg = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4000); };
 
+  /* Savol rasmi: eng uzun tomoni 900 px, JPEG, taxminan 60 KB gacha kichraytiriladi */
+  async function shrink(file) {
+    const u = URL.createObjectURL(file), im = new Image(); im.src = u;
+    try { await im.decode(); } catch (x) { throw new Error('Bu fayl rasm emas yoki ochilmadi. JPG yoki PNG tanlang.'); } finally { setTimeout(() => URL.revokeObjectURL(u), 1000); }
+    let side = 900;
+    for (let n = 0; n < 6; n++, side *= .8) {
+      const k = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      for (const q of [.82, .7, .58]) { const d = c.toDataURL('image/jpeg', q); if (d.length <= 85000) return d; }
+    }
+    throw new Error('Rasm juda katta. Kichikroq rasm tanlang.');
+  }
+  const PTS = [[1, 'Oddiy ball'], [2, 'Ball x2'], [0, 'Ballsiz']], MAXPIC = 15;
+
   /* ---------- Tahrirlovchi ---------- */
   async function editor(app, id, from) {
-    let title = '', qs = [{ q: '', o: ['', '', '', ''], a: 0, t: 20 }];
+    let more = false, title = '', qs = [{ q: '', o: ['', '', '', ''], a: 0, t: 20 }];
     if (from) { const B = bank().find(b => b.id === from); if (!B) return KM.notFound(); title = B.t; qs = toLive(B.qs); }
-    if (id) { try { const z = (await Q().list()).find(z => z.id === id); if (!z) return KM.notFound(); title = z.title; qs = JSON.parse(JSON.stringify(z.questions)); } catch (x) { return KM.notFound(); } }
+    if (id) { try { const z = await Q().get(id); if (!z) return KM.notFound(); title = z.title; qs = JSON.parse(JSON.stringify(z.questions)); } catch (x) { return KM.notFound(); } }
     const myInf = (me().groups || []).find(g => g.kind === 'sinf' && (g.courses || []).includes('informatika'));
     const grades = KM.infGrades.filter(g => isAdmin() || (myInf && g.n === myInf.grade));
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#viktorina">← Viktorina</a><h1>' + (id ? 'Viktorinani tahrirlash' : 'Yangi viktorina') + '</h1></div></section>' +
@@ -68,7 +82,7 @@
         SECS.map(([k, t]) => { const L = bank().filter(b => b.sec === k); return L.length ? '<optgroup label="Tayyor to\'plam: ' + e(t) + '">' + L.map(b => '<option value="b:' + e(b.id) + '">' + e(b.t) + ' (' + b.qs.length + ')</option>').join('') + '</optgroup>' : ''; }).join('') +
         trackLessons().map(g => '<optgroup label="' + e(g.t) + ' darslari">' + g.ls.map(l => '<option value="l:' + e(l.k) + '">' + e(l.t.slice(0, 70)) + ' (' + l.n + ')</option>').join('') + '</optgroup>').join('') +
       '</select></div><div class="acts" style="margin:0"><button type="button" class="btn" id="badd">Savollarni qo\'shish</button></div></div></details>' +
-      '</div><div id="qs"></div><div class="acts sticky-save"><button type="button" class="btn" id="qadd">+ Savol</button><button class="btn pri" id="qsave">Saqlash</button><button class="btn" id="qplay">Saqlash va boshlash ▶</button><span class="msg" id="qm" role="status"></span></div></div></section>';
+      '</div><div id="qs"></div><div class="acts sticky-save"><button type="button" class="btn" id="qadd">+ Savol</button><button type="button" class="btn" id="qtf">+ To\'g\'ri/noto\'g\'ri</button><button class="btn pri" id="qsave">Saqlash</button><button class="btn" id="qplay">Saqlash va boshlash ▶</button><span class="msg" id="qm" role="status"></span></div></div></section>';
     const fillLessons = () => { const g = KM.infGrades.find(g => g.n === +$('#ig').value); $('#il').innerHTML = g.lessons.filter(l => l.quiz.length).map(l => '<option value="' + l.n + '">' + l.n + '. ' + e(l.t.slice(0, 70)) + ' (' + l.quiz.length + ')</option>').join(''); };
     if (grades.length) { fillLessons(); $('#ig').onchange = fillLessons; $('#iadd').onclick = () => { sync(); const L = KM.infLesson($('#ig').value + '-' + $('#il').value); qs = qs.filter(q => q.q.trim()); L.l.quiz.forEach(q => qs.push({ q: q[0], o: q[1].slice(0, 4), a: q[2], t: 20 })); if (!$('#qt').value) $('#qt').value = L.l.t.slice(0, 80); draw(); }; }
     const addFrom = v => {
@@ -82,26 +96,39 @@
     };
     $('#badd').onclick = () => addFrom($('#bk').value);
     $$('[data-bank]').forEach(b => b.onclick = () => { addFrom('b:' + b.dataset.bank); b.classList.add('on'); const q = $$('.qe').pop(); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    const yes = (q, j) => q.m ? !!(q.m >> j & 1) : q.a === j;
     const draw = () => {
-      $('#qs').innerHTML = qs.map((q, i) => '<div class="qe" data-i="' + i + '"><div class="qe-h"><b>' + (i + 1) + '-savol</b><label class="vh" for="t' + i + '">Vaqt</label><select class="inp sm2" id="t' + i + '" data-f="t">' + TIMES.map(t => '<option value="' + t + '"' + (t === (q.t || 20) ? ' selected' : '') + '>' + t + ' soniya</option>').join('') + '</select><button type="button" class="ib" data-a="up" aria-label="Yuqoriga">↑</button><button type="button" class="ib" data-a="dup" aria-label="Nusxa">⧉</button><button type="button" class="ib del" data-a="rm" aria-label="O\'chirish">×</button></div>' +
-        '<label class="vh" for="q' + i + '">Savol matni</label><textarea class="inp" id="q' + i + '" data-f="q" rows="2" maxlength="300" placeholder="Savolni yozing">' + e(q.q) + '</textarea><div class="qe-o">' +
-        [0, 1, 2, 3].map(j => '<label class="qo c' + j + (q.a === j ? ' ok' : '') + '"><input type="radio" name="a' + i + '" value="' + j + '"' + (q.a === j ? ' checked' : '') + ' aria-label="' + LET[j] + ' to\'g\'ri javob"><span class="qo-l">' + LET[j] + '</span><input class="qo-i" data-o="' + j + '" maxlength="120" placeholder="' + (j < 2 ? 'Javob (majburiy)' : 'Javob (ixtiyoriy)') + '" value="' + e(q.o[j] || '') + '"></label>').join('') + '</div><p class="muted qe-hint">To\'g\'ri javob yonidagi doirachani belgilang.</p></div>').join('');
+      $('#qs').innerHTML = qs.map((q, i) => '<div class="qe" data-i="' + i + '"><div class="qe-h"><b>' + (i + 1) + '-savol</b><label class="vh" for="t' + i + '">Vaqt</label><select class="inp sm2" id="t' + i + '" data-f="t">' + TIMES.map(t => '<option value="' + t + '"' + (t === (q.t || 20) ? ' selected' : '') + '>' + t + ' soniya</option>').join('') + '</select>' + (more ? '<label class="vh" for="x' + i + '">Ball</label><select class="inp sm2" id="x' + i + '" data-f="x">' + PTS.map(p => '<option value="' + p[0] + '"' + (p[0] === (q.x == null ? 1 : q.x) ? ' selected' : '') + '>' + p[1] + '</option>').join('') + '</select>' : '') + '<button type="button" class="ib" data-a="up" aria-label="Yuqoriga">↑</button><button type="button" class="ib" data-a="dup" aria-label="Nusxa">⧉</button><button type="button" class="ib del" data-a="rm" aria-label="O\'chirish">×</button></div>' +
+        '<label class="vh" for="q' + i + '">Savol matni</label><textarea class="inp" id="q' + i + '" data-f="q" rows="2" maxlength="300" placeholder="Savolni yozing">' + e(q.q) + '</textarea>' + (more ? '<div class="qe-m">' + (q.img ? '<img src="' + e(q.img) + '" alt="Savol rasmi"><button type="button" class="btn sm" data-a="noimg">Rasmni olib tashlash</button>' : '<label class="btn sm qe-f">Rasm qo\'shish<input type="file" accept="image/*" data-f="img"></label>') + '<label class="qe-c"><input type="checkbox" data-f="multi"' + (q.m ? ' checked' : '') + '> Bir nechta to\'g\'ri javob</label></div>' : '') + '<div class="qe-o">' +
+        [0, 1, 2, 3].map(j => '<label class="qo c' + j + (yes(q, j) ? ' ok' : '') + '"><input type="' + (q.m ? 'checkbox' : 'radio') + '" data-r name="a' + i + '" value="' + j + '"' + (yes(q, j) ? ' checked' : '') + ' aria-label="' + LET[j] + ' to\'g\'ri javob"><span class="qo-l">' + LET[j] + '</span><input class="qo-i" data-o="' + j + '" maxlength="120" placeholder="' + (j < 2 ? 'Javob (majburiy)' : 'Javob (ixtiyoriy)') + '" value="' + e(q.o[j] || '') + '"></label>').join('') + '</div><p class="muted qe-hint">' + (q.m ? 'Hamma to\'g\'ri javoblarni belgilang. O\'quvchi hammasini topsa ball oladi.' : 'To\'g\'ri javob yonidagi doirachani belgilang.') + '</p></div>').join('');
     };
     const sync = () => {
-      $$('.qe').forEach(el => { const i = +el.dataset.i, q = qs[i]; q.q = $('[data-f=q]', el).value; q.t = +$('[data-f=t]', el).value; q.o = $$('[data-o]', el).map(x => x.value); const c = $('input[type=radio]:checked', el); q.a = c ? +c.value : 0; });
+      $$('.qe').forEach(el => { const i = +el.dataset.i, q = qs[i]; q.q = $('[data-f=q]', el).value; q.t = +$('[data-f=t]', el).value; q.o = $$('[data-o]', el).map(x => x.value); const on = $$('[data-r]:checked', el).map(x => +x.value); q.a = on.length ? on[0] : 0; if (q.m) q.m = on.reduce((t, j) => t | 1 << j, 0) || 1; const x = $('[data-f=x]', el); if (x) q.x = +x.value; });
     };
     $('#qs').addEventListener('click', ev => {
       const b = ev.target.closest('[data-a]'); if (!b) return; sync(); const i = +b.closest('.qe').dataset.i;
       if (b.dataset.a === 'rm') { qs.splice(i, 1); if (!qs.length) qs.push({ q: '', o: ['', '', '', ''], a: 0, t: 20 }); }
+      else if (b.dataset.a === 'noimg') delete qs[i].img;
       else if (b.dataset.a === 'dup') qs.splice(i + 1, 0, JSON.parse(JSON.stringify(qs[i])));
       else if (b.dataset.a === 'up' && i > 0) [qs[i - 1], qs[i]] = [qs[i], qs[i - 1]];
       draw();
     });
-    $('#qs').addEventListener('change', ev => { if (ev.target.type === 'radio') { sync(); draw(); } });
+    $('#qs').addEventListener('change', async ev => {
+      const t = ev.target, box = t.closest('.qe'); if (!box) return; const q = qs[+box.dataset.i];
+      if (t.dataset.f === 'multi') { sync(); if (t.checked) q.m = 1 << q.a; else delete q.m; draw(); }
+      else if ('r' in t.dataset) { sync(); draw(); }
+      else if (t.dataset.f === 'img' && t.files[0]) {
+        if (qs.filter(x => x.img).length >= MAXPIC) return err($('#qm'), { message: 'Bitta viktorinada ko\'pi bilan ' + MAXPIC + ' ta rasm bo\'ladi' });
+        try { const d = await shrink(t.files[0]); sync(); q.img = d; $('#qm').textContent = ''; draw(); } catch (x) { t.value = ''; err($('#qm'), x); }
+      }
+    });
+    $('#qtf').onclick = () => { sync(); if (qs.length === 1 && !qs[0].q.trim() && !qs[0].o.some(o => o.trim())) qs = []; qs.push({ q: '', o: ['To\'g\'ri', 'Noto\'g\'ri', '', ''], a: 0, t: qs.length ? qs[qs.length - 1].t : 20 }); draw(); $$('.qe').pop().querySelector('textarea').focus(); };
     $('#qadd').onclick = () => { sync(); qs.push({ q: '', o: ['', '', '', ''], a: 0, t: qs.length ? qs[qs.length - 1].t : 20 }); draw(); $$('.qe').pop().querySelector('textarea').focus(); };
     const save = async play => {
       sync();
-      const clean = qs.map(q => { const opts = [], map = {}; q.o.forEach((o, j) => { if (String(o).trim()) { map[j] = opts.length; opts.push(String(o).trim()); } }); return { q: q.q.trim(), o: opts, a: map[q.a] == null ? -1 : map[q.a], t: q.t || 20 }; }).filter(q => q.q || q.o.length);
+      const clean = qs.map(q => { const opts = [], map = {}; q.o.forEach((o, j) => { if (String(o).trim()) { map[j] = opts.length; opts.push(String(o).trim()); } }); const n = { q: q.q.trim(), o: opts, a: map[q.a] == null ? -1 : map[q.a], t: q.t || 20 };
+        if (q.m) { const on = [0, 1, 2, 3].filter(j => q.m >> j & 1); if (on.some(j => map[j] == null)) n.a = -1; else n.m = on.reduce((t, j) => t | 1 << map[j], 0); }
+        if (q.x != null && q.x !== 1) n.x = q.x; if (q.img) n.img = q.img; return n; }).filter(q => q.q || q.o.length || q.img);
       const bad = clean.findIndex(q => !q.q || q.o.length < 2 || q.a < 0);
       if (bad >= 0) return err($('#qm'), { message: (bad + 1) + '-savolda: matn, kamida 2 ta javob va belgilangan to\'g\'ri javob bo\'lishi kerak' + (clean[bad].a < 0 && clean[bad].o.length >= 2 ? ' (to\'g\'ri deb belgilangan javob bo\'sh)' : '') });
       try { const r = await Q().save(id, $('#qt').value, clean); if (play) { const g = await Q().create(r.id); location.hash = 'oyin-' + g.id; } else location.hash = 'viktorina'; }
@@ -109,10 +136,25 @@
     };
     $('#qsave').onclick = () => save(false); $('#qplay').onclick = () => save(true);
     draw();
+    /* Rasm, bir nechta javob va ball turi bazada v16 bo'lsa ochiladi */
+    Q().v16().then(ok => { if (ok && $('#qs')) { sync(); more = true; draw(); } });
+  }
+
+  /* Sayt yangilangan bo'lsa-yu, sahifa eski holda ochiq tursa, viktorinaga kirishda bir marta o'zi yangilanadi */
+  let fresh = false;
+  async function refresh() {
+    if (fresh) return; fresh = true;
+    try {
+      const v = t => (/arena\.js\?v=(\d+)/.exec(t) || [])[1], mine = v(($('script[src*="arena.js"]') || {}).src || ''), now = v(await (await fetch('index.html', { cache: 'no-store' })).text());
+      if (!mine || !now || +now <= +mine || sessionStorage.getItem('km-fresh') === now) return;
+      if (!/^#(viktorina(-pin-\d+)?$|oyin-)/.test(location.hash)) { fresh = false; return; }
+      sessionStorage.setItem('km-fresh', now); location.reload();
+    } catch (x) {}
   }
 
   KM.live = {
     route(h, app) {
+      if (h !== 'viktorina-yangi') refresh();
       if (h === 'viktorina') return hub(app);
       if (/^viktorina-pin-\d{6}$/.test(h)) return hub(app, h.slice(14));
       if (h === 'viktorina-yangi') return editor(app, null);
