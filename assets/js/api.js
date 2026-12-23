@@ -252,6 +252,7 @@
     km_file_ticket: () => fail('demo'),
     km_admin_storage_trash: () => [],
     km_admin_storage_purged: () => null,
+    km_practice: a => { const u = dauth(a.p_token, 'student'), c = db.classes.find(c => c.id === u.class_id); return c ? KM.bilim.demoOwn(c, groupStudents([c.id]), u.id) : { rows: [], items: [] }; },
     km_admin_knowledge: a => { const me = dauth(a.p_token, 'admin'); if (!myStaffGroups(me).includes(a.p_group)) fail('Bu guruh sizga biriktirilmagan'); return KM.bilim.demoData(db.classes.find(c => c.id === a.p_group), groupStudents([a.p_group])); },
     km_admin_attendance: a => { dauth(a.p_token, 'admin'); return { students: groupStudents([a.p_group]).map(u => ({ id: u.id, full_name: u.full_name })), marks: (db.attendance || []).filter(x => x.group_id === a.p_group && x.day >= a.p_from && x.day <= a.p_to).map(x => ({ u: x.user_id, day: x.day, s: x.status })) }; },
     km_admin_attendance_set: a => { dauth(a.p_token, 'admin'); db.attendance = db.attendance || []; Object.keys(a.p_marks || {}).forEach(id => { db.attendance = db.attendance.filter(x => !(x.group_id === a.p_group && x.user_id === id && x.day === a.p_day)); if (a.p_marks[id]) db.attendance.push({ group_id: a.p_group, user_id: id, day: a.p_day, status: a.p_marks[id] }); }); dsave(); },
@@ -470,6 +471,7 @@
       noticesSeen: ids => call('km_life_notices_seen', { p_token: T(), p_ids: ids })
     },
     saveProgress: (p, xp, done, keepalive) => call('km_save_progress', { p_token: T(), p_progress: p, p_xp: xp, p_done: done }, { keepalive }),
+    practice: lessons => call('km_practice', { p_token: T(), p_lessons: lessons }),
     logResponses: (rows, keepalive) => call('km_log_responses', { p_token: T(), p_rows: rows }, { keepalive }),
     setMyStickers: s => call('km_set_my_stickers', { p_token: T(), p_stickers: s }),
     setMyAvatar: p => call('km_set_my_avatar', { p_token: T(), p_photo: p }),

@@ -43,6 +43,56 @@
     return pos && neg ? (sum - pos * (pos + 1) / 2) / (pos * neg) : null;
   }
 
-  const M = { run, auc, DEF };
+  /* Savol qiyinligi: n o'quvchidan ok tasi birinchi urinishda to'g'ri. Javob kam bo'lsa, o'rtacha qiyinlikka (0) tortiladi */
+  function difficulty(n, ok, g) {
+    const w = 4, p = (ok + w * (1 + g) / 2) / (n + w), q = Math.min(.95, Math.max(.05, (p - g) / (1 - g)));
+    return Math.log((1 - q) / q);
+  }
+
+  /* Bitta o'quvchi: savol qiyinligi o'zgarmas, faqat o'quvchi baholari yangilanadi.
+     lessons: Map(dars → [{ i, g, d }]). Oldin ko'rilgan savolga javob yarim vaznda olinadi: uni eslab qolgan bo'lishi mumkin */
+  function learner(lessons, opt) {
+    const o = Object.assign({}, DEF, opt), U = { v: 0, n: 0 }, S = new Map(), seen = new Map(), I = new Map();
+    lessons.forEach((it, l) => it.forEach(x => I.set(l + '/' + x.i, x)));
+    const s = l => { let x = S.get(l); if (!x) S.set(l, x = { v: 0, n: 0 }); return x; };
+    const prob = (l, x) => x.g + (1 - x.g) * sig(U.v + s(l).v - x.d);
+    return {
+      lessons: () => [...lessons.keys()], items: l => lessons.get(l), size: () => I.size, count: l => s(l).n,
+      seen: (l, i) => seen.get(l + '/' + i) || null,
+      p: (l, i) => prob(l, I.get(l + '/' + i)),
+      mastery: l => lessons.get(l).reduce((a, x) => a + prob(l, x), 0) / lessons.get(l).length,
+      update(l, i, c, at) {
+        const key = l + '/' + i, x = I.get(key); if (!x) return;
+        const e = (c - prob(l, x)) * (seen.has(key) ? .5 : 1), t = s(l);
+        U.v += o.kUser / (1 + o.decay * U.n) * e; t.v += o.kSkill / (1 + o.decay * t.n) * e; U.n++; t.n++;
+        seen.set(key, { c, at });
+      }
+    };
+  }
+
+  /* Keyingi savol. used: shu mashqda berilganlar [{l, i}].
+     1) Dars: bilim eng past; shu mashqda ko'p berilgan dars orqaga suriladi (mavzular aralashsin).
+     2) Savol: to'g'ri javob ehtimoli TARGET ga eng yaqin; yaqinda to'g'ri topilgani orqaga suriladi, xato qilingani biroz oldinga. */
+  const TARGET = .75, WEEK = 7 * 86400;
+  function choose(L, used, now, rnd) {
+    rnd = rnd || Math.random;
+    const was = new Set(used.map(x => x.l + '/' + x.i)), cnt = l => used.filter(x => x.l === l).length;
+    let best = null;
+    L.lessons().forEach(l => {
+      const it = L.items(l).filter(x => !was.has(l + '/' + x.i)); if (!it.length) return;
+      const s = L.mastery(l) + .03 * cnt(l);
+      if (!best || s < best.s) best = { s, l, it };
+    });
+    if (!best) return null;
+    let out = null;
+    best.it.forEach(x => {
+      const p = L.p(best.l, x.i), h = L.seen(best.l, x.i);
+      const s = Math.abs(p - TARGET) + (!h ? 0 : h.c ? (now - h.at < WEEK ? .4 : .1) : -.05) + rnd() * .03;
+      if (!out || s < out.s) out = { s, l: best.l, i: x.i, p, again: !!h };
+    });
+    return { l: out.l, i: out.i, p: out.p, again: out.again };
+  }
+
+  const M = { run, auc, difficulty, learner, choose, TARGET, DEF };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.KM.bilimModel = M;
 })(typeof window !== 'undefined' ? window : globalThis);
