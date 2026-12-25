@@ -6,6 +6,7 @@
   const e = KM.esc, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const G = [];
   const BANDS = { b: ['1–4-sinf', 'Boshlang\'ich sinflar'], o: ['5–7-sinf', 'O\'rta sinflar'], y: ['8–11-sinf', 'Yuqori sinflar'] };
+  const bandOf = g => g.gr ? g.gr + '-sinf' : BANDS[g.band][0];
   const st = () => KM.store, S = () => KM.store.s;
   const prog = id => { const g = S().games = S().games || {}; return g[id] = g[id] || {}; };
   const starsOf = g => Object.values(prog(g.id)).reduce((a, b) => a + (+b || 0), 0);
@@ -50,7 +51,7 @@
 
   const canSee = () => KM.games.public || KM.isStaff();
   const unlocked = (g, k) => KM.isStaff() || k === 1 || !!prog(g.id)[k - 1];
-  const card = g => { const s = starsOf(g), mx = g.levels * 3; return '<a class="gm-card-l" href="#' + (g.sec || 'oyinlar') + '-' + g.id + '" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><span class="gm-art" aria-hidden="true"><span>' + g.ic + '</span></span><span class="gm-meta"><span class="gm-tag">' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</span><b>' + e(g.t) + '</b><span class="gm-d">' + e(g.d) + '</span><span class="gm-st"><span class="gm-bar"><i style="width:' + Math.round(s / mx * 100) + '%"></i></span><span>★ ' + s + '/' + mx + '</span></span></span></a>'; };
+  const card = g => { const s = starsOf(g), mx = g.levels * 3; return '<a class="gm-card-l" href="#' + (g.sec || 'oyinlar') + '-' + g.id + '" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><span class="gm-art" aria-hidden="true"><span>' + g.ic + '</span></span><span class="gm-meta"><span class="gm-tag">' + bandOf(g) + ' · ' + e(g.skill) + '</span><b>' + e(g.t) + '</b><span class="gm-d">' + e(g.d) + '</span><span class="gm-st"><span class="gm-bar"><i style="width:' + Math.round(s / mx * 100) + '%"></i></span><span>★ ' + s + '/' + mx + '</span></span></span></a>'; };
   const testBar = () => KM.games.public ? '' : '<div class="gm-test" role="note"><b>TEST REJIMI</b> · Bu bo\'limni hozircha faqat adminlar va o\'qituvchilar ko\'radi. Yoqsa, o\'quvchilar uchun ochamiz.</div>';
 
   /* ---------- Bosh sahifa ---------- */
@@ -71,9 +72,9 @@
   let stop = null;
   function page(app, id, lv0) {
     const g = G.find(x => x.id === id); if (!g) return KM.notFound();
-    const P = prog(g.id), base = 'savodxonlik', baseT = 'Savodxonlik';
+    const P = prog(g.id), base = g.sec || 'savodxonlik', baseT = KM.games.secName[g.sec] || 'Savodxonlik';
     let lv = lv0 && lv0 <= g.levels && unlocked(g, lv0) ? lv0 : (() => { for (let k = 1; k <= g.levels; k++) if (!P[k]) return unlocked(g, k) ? k : 1; return 1; })();
-    app.innerHTML = '<section class="gm-top" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><div class="wrap gm-top-in"><a class="back" href="#' + base + '">← ' + e(baseT) + '</a><div class="gm-title"><span class="gm-art sm" aria-hidden="true"><span>' + g.ic + '</span></span><div><h1>' + e(g.t) + '</h1><p>' + BANDS[g.band][0] + ' · ' + e(g.skill) + '</p></div></div>' +
+    app.innerHTML = '<section class="gm-top" style="--g1:' + g.c1 + ';--g2:' + g.c2 + '"><div class="wrap gm-top-in"><a class="back" href="#' + base + '">← ' + e(baseT) + '</a><div class="gm-title"><span class="gm-art sm" aria-hidden="true"><span>' + g.ic + '</span></span><div><h1>' + e(g.t) + '</h1><p>' + bandOf(g) + ' · ' + e(g.skill) + '</p></div></div>' +
       '<button class="gm-mute" id="gmute" aria-pressed="' + muted() + '" title="Tovush">' + (muted() ? '🔇' : '🔊') + '</button></div></section>' +
       '<section class="band gm-band"><div class="wrap gm-wrap">' + testBar() + '<div class="gm-lv" role="tablist" aria-label="Bosqichlar"></div>' +
       '<div class="gm-box"><div class="gm-how"><p id="gmsay" aria-live="polite"></p>' + (VOICE ? '<button class="gm-voice" id="gmvoice" title="Ovoz bilan eshitish">🔈</button>' : '') + '</div>' +
