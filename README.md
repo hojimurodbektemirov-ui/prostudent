@@ -13,6 +13,15 @@
 - **"Sinfda ko'rsatish"**: darsni proyektorga katta shriftda, to'liq ekranda chiqarish.
 - O'quvchi faqat o'z sinfi dasturini ko'radi. O'qituvchi hamma sinflarni ko'radi.
 
+**Informatika ichidagi bo'limlar** (Informatika sahifasi tepasidagi yorliqlar, `#informatika-…`):
+- **Elektron doska** (`doska`): qalam, marker, o'chirg'ich, shakllar, jadval, matn, lazer, parda, sahifalar, PNG. Doskalar serverga emas, shu brauzerga saqlanadi (12 tagacha).
+- **Informatika asboblari** (`asboblar`): Sanoq sistemalari, Mantiq elementlari, Formula jadvali, Fayl hajmi, Kod izi (Python kodini qadamlab bajarish, internetsiz ishlaydi, faqat asosiy buyruqlar).
+- **Amaliy ishlar** (`amaliy`, 19 ta) va **Boshqotirmalar** (`boshqotirma`, 17 ta): 5–11-sinf, har birida 3 bosqich va yulduzlar.
+- **Jamoaviy o'yinlar** (`jamoa`): Arqon tortish, Raketa poygasi, Sirli sandiqlar, Bilim blitsi. Bitta ekranda 2–4 jamoa (arqonda 2 ta), savollar tanlangan darslardan olinadi.
+- **Testlar** (`testlar`): bir nechta darsdan aralash test. XP berilmaydi va javoblar jurnaliga yozilmaydi.
+- **Ish varaqlari** (`varaqlar`, faqat o'qituvchi va admin): variantlar va javoblar kaliti bilan chop etish.
+- Kod: `assets/js/inflab.js` (yo'naltirish, test, varaq), `doska.js`, `asbob.js`, `jamoa.js`, `content/amaliy.js`, `content/boshqotirma.js`, `assets/css/inflab.css`. Bazaga o'zgartirish kerak emas.
+
 **Dasturlash** (to'garaklar uchun): 1–11-daraja, 33 dars, kod avtomatik tekshiriladi, robot o'yini, sertifikat.
 
 **Robototexnika** (`#robototexnika`): 1–11-sinf ish rejasi (haftasiga 1 soat, 374 dars), CSTA 2026, ISTE, NGSS, UK D&T, Cambridge, WRO 2026 va FLL asosida. Interaktiv laboratoriya: Robot yo'li, Sensor yoki aktuator, Tishli uzatma, LED va Om qonuni, Chiziq kuzatuvchi (P/PD). Katta ekranda chap va o'ng tomonda uzun robotlar, telefonda pastki burchakda robot tugmasi. Ma'lumot: `content/robo-reja.js`.
@@ -129,6 +138,8 @@ assets/js/admin.js     admin panel
 assets/js/staff.js     o'qituvchilar, sozlamalar (Telegram, zaxira), davomat, hisobot, ota-ona kabineti, sertifikatni tekshirish
 assets/js/savod.js     Savodxonlik amaliyotlari
 assets/js/typing.js    Tez yozish darslari
+assets/js/inflab.js    Informatika ichidagi bo'limlar (+ doska.js, asbob.js, jamoa.js)
+content/amaliy.js, content/boshqotirma.js  5–11-sinf amaliy ishlari va boshqotirmalari
 assets/js/live.js      jonli viktorina: bosh sahifa va tahrirlovchi (rasmli, bir nechta javobli, to'g'ri/noto'g'ri savollar)
 assets/js/heroes.js    viktorina qahramonlari (SVG)
 assets/js/python.js    Python brauzerda (Pyodide), py-worker.js alohida oqimda ishlatadi

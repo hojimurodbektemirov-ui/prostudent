@@ -63,7 +63,7 @@
     const share = COURSES.map(c => ({ c, n: totals.reduce((t, x) => t + x[c.k], 0) }));
     const act = [['Bugun', seen => seen < 1], ['2–7 kun', s => s >= 1 && s < 7], ['8–30 kun', s => s >= 7 && s < 30], ['30 kundan ko\'p / kirmagan', s => s >= 30]].map(([t, fn]) => ({ t, n: S.filter(s => fn(seen(s))).length }));
     const gstats = groups.map(g => { const fn = inGroup(D, g.id), ss = totals.filter(x => fn(x.s)); return { g, n: ss.length, xp: ss.length ? Math.round(ss.reduce((t, x) => t + x.xp, 0) / ss.length) : 0, ls: ss.length ? Math.round(ss.reduce((t, x) => t + x.dast + x.inf + x.off + x.ai, 0) / ss.length * 10) / 10 : 0 }; }).filter(x => x.n);
-    const games = KM.games ? KM.games.list.map(g => { let n = 0, pl = 0; S.forEach(s => { const v = (s.gb || {})[g.id] || 0; n += v; if (v) pl++; }); return { t: g.t, ic: g.ic, n, p: pl, band: ({ b: '1–4-sinf', o: '5–7-sinf', y: '8–11-sinf' })[g.band] }; }).sort((a, b) => b.n - a.n) : [];
+    const games = KM.games ? KM.games.list.map(g => { let n = 0, pl = 0; S.forEach(s => { const v = (s.gb || {})[g.id] || 0; n += v; if (v) pl++; }); return { t: g.t, ic: g.ic, n, p: pl, band: ({ b: '1–4-sinf', o: '5–7-sinf', y: '8–11-sinf' })[g.band], sec: g.sec || '' }; }).filter(g => g.n || !/^informatika-/.test(g.sec)).sort((a, b) => b.n - a.n) : [];
     const TABS = [['xp', 'Umumiy XP', null], ['dast', 'Dasturlash', '--c1'], ['inf', 'Informatika', '--c2'], ['off', 'Office', '--c3'], ['ai', 'AI', '--c4'], ['gs', 'O\'yinlar ⭐', null], ['vk', 'Viktorina', null], ['pct', 'Topshiriqlar (%)', null]];
     app.innerHTML = head('Statistika', 'O\'quvchilar faolligi va natijalari grafiklarda: kim eng faol, qaysi kurs ko\'proq o\'qilmoqda, kim yordamga muhtoj.') +
       '<section class="band st"><div class="wrap">' +

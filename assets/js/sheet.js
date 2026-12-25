@@ -496,7 +496,7 @@
           let t = show(v, f);
           const cf = cfStyle(c, r);
           let al = f.al || (isE(v) || typeof v === 'boolean' ? 'c' : typeof v === 'number' ? 'r' : 'l');
-          td.className = 'a' + al + (isE(v) ? ' xe' : '');
+          td.className = 'xa-' + al + (isE(v) ? ' xe' : '');
           td.style.background = cf ? cf[0] : f.bg || '';
           d.style.cssText = (f.b ? 'font-weight:700;' : '') + (f.i ? 'font-style:italic;' : '') + (f.u ? 'text-decoration:underline;' : '') + ((cf && cf[1]) || f.fc ? 'color:' + ((cf && cf[1]) || f.fc) + ';' : '');
           if (typeof v === 'number' && t.length * 7.2 > W(c) - 6) t = fit(v, f, Math.floor((W(c) - 6) / 7.2));

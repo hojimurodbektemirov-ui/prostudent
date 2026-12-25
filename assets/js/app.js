@@ -379,10 +379,11 @@
   const infDone = id => !!S().inf[id];
   /* O'qituvchi ochgan oxirgi dars raqami (null — hammasi ochiq) */
   const infOpen = n => { if (isAdmin()) return null; const c = groups().find(g => g.kind === 'sinf' && g.grade === n && (g.courses || []).includes('informatika')); return c && c.inf_open != null ? c.inf_open : null; };
+  KM.infInfo = { grade: infGradeOf, open: infOpen };
   function infIndex() {
     if (!isAdmin()) { const g = infGradeOf(); if (g && KM.infGrades.some(x => x.n === g)) { location.replace('#inf-' + g); return; } }
-    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><p class="pill-tag"><i></i>Fan darslari · taqvim-mavzu rejasi asosida</p><h1>Informatika</h1><p class="lead">Har bir mavzu: nazariya, "Esda tuting", test va uyga vazifa. Darsni sinfda proyektorga "Sinfda ko\'rsatish" tugmasi bilan chiqaring.</p></div></section>' +
-      '<section class="band"><div class="wrap"><div class="inf-grid">' + Array.from({ length: 11 }, (_, i) => i + 1).map(n => {
+    app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><p class="pill-tag"><i></i>Fan darslari · taqvim-mavzu rejasi asosida</p><h1>Informatika</h1><p class="lead">Har bir mavzu: nazariya, "Esda tuting", test va uyga vazifa. Darsni sinfda proyektorga "Sinfda ko\'rsatish" tugmasi bilan chiqaring.</p></div></section>' + KM.inflab.strip('') +
+      '<section class="band"><div class="wrap">' + KM.inflab.hub() + '<h2 class="sub0">Sinf darslari</h2><div class="inf-grid">' + Array.from({ length: 11 }, (_, i) => i + 1).map(n => {
         const g = KM.infGrades.find(x => x.n === n);
         if (!g) return '<div class="infc off"><span class="infc-n">' + n + '<small>-sinf</small></span><span class="muted">Reja hali yuklanmagan</span></div>';
         const parts = [...new Set(g.lessons.map(l => l.part))].length;
@@ -402,7 +403,7 @@
       html += '<li class="il' + (d ? ' done' : '') + '"><a href="#infdars-' + id + '"><span class="il-n">' + (d ? '✓' : l.n) + '</span><span class="il-b"><b>' + e(l.t) + (ctrl ? ' <em class="tag-c">nazorat</em>' : proj ? ' <em class="tag-p">loyiha</em>' : '') + '</b><small>' + e(l.hw) + '</small></span><span class="il-s">' + (q != null ? (m => m ? '<em class="mst m-' + m[0] + '">' + m[1] + '</em> ' : '')(KM.quiz.mastery(q, (S().inf[id] && S().inf[id].n) || l.quiz.length)) + q + '/' + ((S().inf[id] && S().inf[id].n) || l.quiz.length) : '') + '</span></a></li>';
     });
     html += '</ol>';
-    app.innerHTML = '<section class="ghead grid-bg st-orta"><div class="wrap ghead-in"><div><a class="back" href="#informatika">← Informatika</a><h1>' + n + '-sinf: Informatika</h1><p class="lead">' + g.lessons.length + ' dars · ' + g.hours + ' soat. Rejadagi mavzu va uyga vazifalar asosida.</p></div><div class="gring">' + ring(done / g.lessons.length, 88) + '<span><b>' + done + ' / ' + g.lessons.length + '</b>dars o\'qildi</span></div></div></section>' +
+    app.innerHTML = '<section class="ghead grid-bg st-orta"><div class="wrap ghead-in"><div><a class="back" href="#informatika">← Informatika</a><h1>' + n + '-sinf: Informatika</h1><p class="lead">' + g.lessons.length + ' dars · ' + g.hours + ' soat. Rejadagi mavzu va uyga vazifalar asosida.</p></div><div class="gring">' + ring(done / g.lessons.length, 88) + '<span><b>' + done + ' / ' + g.lessons.length + '</b>dars o\'qildi</span></div></div></section>' + KM.inflab.strip(isAdmin() ? null : '') +
       '<section class="band"><div class="wrap narrow">' + html + '</div></section>';
   }
   function infLessonPage(id) {
@@ -616,7 +617,7 @@
     else if (p[0] === 'olimpiada') { nav = 'olimpiada'; KM.olymp.route(h, app); }
     else if (p[0] === 'office') { nav = 'office'; p[1] ? grade(p[1]) : officeHub(); }
     else if (p[0] === 'dars') { const L = KM.lesson(p[1] + '-' + p[2]); nav = L && L.g.sec ? L.g.sec : 'dasturlash'; lesson(p[1] + '-' + p[2], p[3] || ''); }
-    else if (p[0] === 'informatika') { nav = 'informatika'; infIndex(); }
+    else if (p[0] === 'informatika') { nav = 'informatika'; p[1] ? KM.inflab.route(h, app) : infIndex(); }
     else if (p[0] === 'inf') { nav = 'informatika'; infGradePage(+p[1]); }
     else if (p[0] === 'infdars') { nav = 'informatika'; infLessonPage(p[1] + '-' + p[2]); }
     else if (p[0] === 'viktorina' || p[0] === 'oyin') { nav = 'viktorina'; KM.live.route(h, app); }
@@ -638,6 +639,8 @@
     $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === nav));
     app.classList.remove('pg-in'); void app.offsetWidth; app.classList.add('pg-in');
     window.scrollTo(0, 0);
+    /* Tor ekranda faol bo'lim yorlig'i ko'rinib tursin */
+    $$('.ix-tabs a.on, .as-l.sm a.on', app).forEach(a => { const b = a.parentNode; b.scrollLeft += a.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - a.offsetWidth) / 2; });
   }
   KM.route = route;
   window.addEventListener('hashchange', route);
