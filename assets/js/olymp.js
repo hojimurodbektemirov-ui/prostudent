@@ -27,10 +27,10 @@
 
   function card(g, small) {
     const d = data(g.n), st = starsOf(d), mine = myGrade() === g.n;
-    const meta = g.ready ? (ready(d) ? '🏅 Sertifikat ochildi · ★ ' + st + ' / 21' : d ?'★ ' + st + ' / 21 · ' + (d.xp || 0) + ' XP' : 'Boshlash uchun bosing') : 'Tez orada';
+    const meta = g.ready ? (ready(d) ? 'Sertifikat ochildi · ★ ' + st + ' / 21' : d ?'★ ' + st + ' / 21 · ' + (d.xp || 0) + ' XP' : 'Boshlanmagan') : 'Tez orada';
     return '<a class="ol-card' + (g.ready ? '' : ' soon') + (mine ? ' mine' : '') + (small ? ' sm' : '') + '" href="#olimpiada-' + g.n + '" style="--oc:' + g.c + '">' +
       '<span class="ol-n">' + g.n + '<small>-sinf</small></span>' + (mine ? '<em class="ol-me">Sizning sinfingiz</em>' : '') +
-      '<span class="ol-ic" aria-hidden="true">' + g.ic + '</span><b>' + e(g.t) + '</b>' + (small ? '' : '<span class="muted">' + e(g.d) + '</span>') +
+      (small ? '' : '<span class="ol-ic" aria-hidden="true">' + g.ic + '</span>') + '<b>' + e(g.t) + '</b>' + (small ? '' : '<span class="muted">' + e(g.d) + '</span>') +
       '<span class="ol-m">' + meta + '</span></a>';
   }
   function section() {
@@ -69,7 +69,7 @@
     const gain = (c.xp || 0) - prev;
     if (gain > 0 && gain < 1000) KM.store.addXP(gain); else KM.store.save();
     const box = document.getElementById('olc');
-    if (box) { const was = box.dataset.r === '1', now = ready(c); box.innerHTML = certBox(n); box.dataset.r = now ? '1' : ''; if (now && !was) toast('🏅 Tabriklaymiz! Sertifikat ochildi — tepadagi tugmani bosing.'); }
+    if (box) { const was = box.dataset.r === '1', now = ready(c); box.innerHTML = certBox(n); box.dataset.r = now ? '1' : ''; if (now && !was) toast('Tabriklaymiz! Sertifikat ochildi — tepadagi tugmani bosing.'); }
   }
   function toast(t) {
     const d = document.createElement('div'); d.className = 'ol-toast'; d.setAttribute('role', 'status'); d.textContent = t;
