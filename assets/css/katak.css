@@ -232,3 +232,6 @@ h2.sub{background:none;border:0;padding:0;border-radius:0;display:block}
 :root[data-theme=eye] .grid-bg .hl{-webkit-text-fill-color:currentColor}
 @media(max-width:560px){.rr-fab{width:44px;height:44px}.rr-fab svg{width:34px;height:34px}}
 .gm-title p{color:var(--mut)}
+/* Past ekran (noutbuk): sarlavha sahnaga tushib qolmasin */
+@media(min-width:901px) and (max-height:860px){.login{padding-block:32px}.login .logo.light.big{margin-bottom:28px}.login h1{font-size:36px;max-width:24ch}.login .lead{max-width:60ch}}
+@media(min-width:901px) and (max-height:720px){.login-sc{bottom:-110px}.login .lead{max-width:36ch}.login h1{font-size:32px}.login .logo.light.big{margin-bottom:20px}}
