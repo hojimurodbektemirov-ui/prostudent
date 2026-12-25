@@ -110,15 +110,15 @@
     document.title = 'Robototexnika 1–11-sinf | ZIS ProStudent';
     app.innerHTML =
       '<section class="ahead grid-bg ro-hero"><div class="wrap ro-hero-in"><div>' +
-        '<p class="pill-tag"><i></i>Yangi fan · 1–11-sinf · haftasiga 1 soat</p>' +
+        '<p class="pill-tag"><i></i>Robototexnika fani · 1–11-sinf · haftasiga 1 soat</p>' +
         '<h1>Roboto<span class="hl">texnika</span></h1>' +
         '<p class="lead">Qur, dasturla, sina. Bee-Bot dan ROS 2 gacha: dunyo standartlari asosidagi 11 yillik yo\'l, interaktiv laboratoriya va musobaqalar.</p>' +
         '<div class="ro-stats"><div><b>11</b><span>sinf</span></div><div><b>' + total + '</b><span>dars</span></div><div><b>5</b><span>simulyator</span></div><div><b>' + R.standart.length + '</b><span>xalqaro manba</span></div></div>' +
         '<div class="acts"><a class="btn pri big" href="#ro-lab" data-jump="ro-lab">Laboratoriyaga kirish</a><a class="btn ghost big" href="#ro-reja" data-jump="ro-reja">Ish rejasi</a></div>' +
       '</div><div class="ro-hero-art" aria-hidden="true"><div class="ro-orb"></div>' + BOT_TALL + BOT_ARM + '</div></div></section>' +
 
-      '<section class="band" id="ro-lab"><div class="wrap"><div class="ro-sh"><div><p class="ro-k">Interaktiv laboratoriya</p><h2>O\'yna va o\'rgan</h2></div><p class="muted">Haqiqiy robotdan oldin shu yerda sinab ko\'ring. Hammasi brauzerda ishlaydi.</p></div>' +
-        '<div class="ro-tabs" role="tablist">' + LABS.map((L, i) => '<button role="tab" class="ro-tab" data-lab="' + L.id + '" aria-selected="false"><span class="ro-ti">' + L.ic + '</span><span><b>' + e(L.t) + '</b><small>' + e(L.s) + '</small></span></button>').join('') + '</div>' +
+      '<section class="band" id="ro-lab"><div class="wrap"><div class="ro-sh"><div><p class="ro-k">Interaktiv laboratoriya</p><h2>Simulyatorlar</h2></div><p class="muted">Haqiqiy robotdan oldin shu yerda sinab ko\'ring. Hammasi brauzerda ishlaydi.</p></div>' +
+        '<div class="ro-tabs" role="tablist">' + LABS.map((L, i) => '<button role="tab" class="ro-tab" data-lab="' + L.id + '" aria-selected="false"><span class="ro-ti">' + KM.ic(L.ic) + '</span><span><b>' + e(L.t) + '</b><small>' + e(L.s) + '</small></span></button>').join('') + '</div>' +
         '<div class="ro-labbox" id="ro-labbox" role="tabpanel"></div></div></section>' +
 
       '<section class="band alt" id="ro-reja"><div class="wrap"><div class="ro-sh"><div><p class="ro-k">Ish rejasi · 34 soatdan</p><h2>1–11-sinf yo\'l xaritasi</h2></div><p class="muted">Sinfni bosing: haftama-hafta mavzular, metodlar, jihozlar va standartlar.</p></div>' +

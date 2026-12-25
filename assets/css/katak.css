@@ -42,7 +42,7 @@ h3{font-size:16px;letter-spacing:0}
 :root:not([data-theme=eye]) .top{background:var(--navy);border-bottom-color:rgba(255,255,255,.08)}
 .logo{font-weight:600;font-size:16px;gap:10px}
 .logo small{font:400 13px Manrope,sans-serif}
-.logo .logo-em,.foot .logo .logo-em{width:32px;height:32px}
+.logo .logo-em,.foot .logo .logo-em{width:40px;height:40px}
 .top nav{gap:2px}
 .top nav a,.top nav a.on{font-size:14px;font-weight:500;padding:8px;border-radius:8px}
 :root:not([data-theme=eye]) .top nav a{color:#b4c6be}:root:not([data-theme=eye]) .top nav a.on{background:rgba(255,255,255,.1);color:#fff}
@@ -151,3 +151,84 @@ h3{font-size:16px;letter-spacing:0}
 @media(max-width:760px){.top{padding-inline:16px}}
 .px-lv{position:fixed;inset:0;z-index:10030;display:grid;place-content:center;justify-items:center;gap:12px;background:rgba(6,30,23,.86);color:#fff;cursor:pointer;animation:dlin .2s var(--ease)}.px-lv b{font:500 28px/1.2 var(--hf)}
 :root[data-theme=eye] .login .term{background:#3f382f;border:1px solid rgba(236,222,190,.16);border-radius:16px;box-shadow:none}:root[data-theme=eye] .login .hint-s,:root[data-theme=eye] .login form label,:root[data-theme=eye] .login .eye{color:#d9ccb4}
+
+/* ---------- Qolgan sahifalar ---------- */
+@media(max-width:1519px){.logo:not(.big) small{display:none}.rr-fab span{display:none}.rr-fab{padding:0 6px;width:56px;justify-content:center}}
+@media(min-width:761px) and (max-width:1440px){.top nav a,.top nav a.on{font-size:13px;padding:8px 7px}}
+.back{display:table;font-weight:500;font-size:14px}.grid-bg .back,.lbar .back{color:#b4c6be}
+h2.sub{background:none;border:0;padding:0;border-radius:0;display:block}
+.li{flex:none}
+.btn .li,.dk-b .li,.sv-mods .li,.mb-tab .li{display:inline-block;vertical-align:-4px}
+.gm-tag,.act-spot-k,.act-day,.thm-h,.sh-w span,.pl-wk span,.pl-soon b,.pl-lab,.ro-k,.ro-tb th,.vb-t,.ai-card-k{text-transform:none;letter-spacing:0;font-family:Manrope,sans-serif;font-weight:500}
+.ro-k{font-size:14px;color:var(--mut)}.ro-hero .ro-k{color:var(--em)}
+
+/* O'yin, savodxonlik va tez yozish tepasi: doskaning o'zi */
+:root:not([data-theme=eye]) :is(.gm-hero,.ty-hero,.sv-hero){background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:32px 32px}
+:is(.gm-hero,.ty-hero,.sv-hero){padding-block:36px}
+:is(.gm-hero,.ty-hero,.sv-hero) h1{font:500 clamp(28px,3.4vw,44px)/1.14 var(--hf);margin:0 0 12px}
+:is(.gm-hero,.ty-hero,.sv-hero) .lead{font-size:16px;color:#b4c6be}
+:is(.gm-hero,.ty-hero,.sv-hero) .pill-tag{padding:0;border:0;background:none;font-size:14px;font-weight:500;color:#5ee0ae;margin-bottom:12px}:is(.gm-hero,.ty-hero,.sv-hero) .pill-tag i{display:none}
+:root:not([data-theme=eye]) :is(.gm-hero,.ty-hero,.sv-hero) .btn.pri{background:#34d399;color:#06261d}
+.gm-chips li,.sv-mods a{border:0;border-radius:8px;background:rgba(255,255,255,.07);font-weight:500;font-size:14px;color:#d5e2dc}
+.sv-mods a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px}
+.gm-hero-st{border-radius:14px;border-color:rgba(255,255,255,.1);text-align:left}
+.gm-hero-st b,.ty-stats b{font:500 28px/1.2 var(--hf);font-variant-numeric:tabular-nums}.ty-stats b{color:#fff}.gm-hero-st span,.ty-stats span{color:#b4c6be}
+.ty-stats div{border-radius:14px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+
+/* O'yin kartalari: tekis fon, chiziqli belgi */
+.gm-card-l{border-width:1px;border-radius:14px;transition:border-color .15s var(--ease)}
+.gm-card-l:hover{transform:none;box-shadow:none;border-color:var(--blueT)}
+.gm-art{height:96px;background:color-mix(in srgb,var(--g2) 13%,var(--card));color:color-mix(in srgb,var(--g2) 72%,var(--ink))}
+.gm-art::after{display:none}.gm-art span{filter:none;transition:none;font-size:40px}.gm-card-l:hover .gm-art span{transform:none}
+.gm-art .li{width:36px;height:36px}.gm-art.sm .li{width:26px;height:26px}.gm-art.sm{border-radius:12px}
+.gm-sec h2{font-size:20px}.gm-st{color:light-dark(#8a5a00,#ffc83d);font-weight:600}
+.gm-mute,.gm-voice{display:grid;place-items:center;border-radius:10px;color:#10172a}.gm-voice{color:var(--ink)}
+.gm-pill .li{width:16px;height:16px;margin:auto}
+.st-tab{border-width:1px;border-radius:8px;font-weight:500;min-height:36px;padding:0 12px}
+.st-tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sv-sh .sv-ic{border:0;border-radius:12px;width:44px;height:44px;color:var(--blueT);background:var(--tb)}.sv-ic .li{width:22px;height:22px}
+.ty-tool,.ty-card{border-width:1px;border-radius:14px}.ty-tool-g{background:var(--card)}.ty-n{border-radius:8px;font-weight:500;width:36px;height:36px;font-size:16px}
+.ty-tool h2{font-size:16px}
+
+/* Office, AI, asboblar, jamoaviy o'yin, robototexnika */
+.of-card{border-width:1px;border-radius:14px;transition:border-color .15s var(--ease)}.of-card:hover{transform:none}
+.of-ic{width:44px;height:44px;border-radius:10px;font:500 18px/1 var(--hf)}
+.as-l a,.as-c,.jm-c{border-width:1px!important;border-radius:14px}.as-c h2{font-size:18px}
+.jm-c .li{width:28px;height:28px;color:var(--blueT)}
+.ro-orb{display:none}.ro-hero h1{font-size:clamp(28px,3.4vw,44px)}.ro-hero-art{height:300px}
+.ro-tab{border-width:1px;border-radius:12px;transition:border-color .15s var(--ease)}.ro-tab:hover{transform:none}.ro-tab.on{box-shadow:none;border-color:var(--blueT);background:var(--tb)}
+.ro-ti{color:var(--blueT);border-radius:10px}.ro-ti .li{width:22px;height:22px}.ro-tab b{font-weight:600}
+.dk-tools button .li{width:20px;height:20px}.dk-b{font-weight:500}
+.ai-mod span .li{width:26px;height:26px;color:var(--blueT)}
+.act-ic{border-radius:10px;color:var(--blueT)}[data-act] .li{width:14px;height:14px;display:inline-block;vertical-align:-2px}
+.sh-ic{border:0;border-radius:14px}.sh-ic .px-i{width:48px;height:48px}.sh-pop .px-i{width:32px;height:32px}.stat2 .px-i{width:24px;height:24px}
+
+/* Dars qadamlari */
+.steps a{border:0;border-radius:8px;font-weight:500;color:#b4c6be;background:none;padding:0 12px 0 6px}
+.steps a i{width:26px;height:26px;border-radius:6px}.steps a.on{background:rgba(255,255,255,.1);color:#fff}
+.steps a.ok i{background:#34d399;color:#06261d}
+
+/* O'qituvchi va admin paneli */
+.kpis{margin-top:24px}.kpis div{border-radius:14px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.kpis b{font:500 clamp(24px,2.6vw,32px)/1.2 var(--hf);font-variant-numeric:tabular-nums}.kpis span{color:#b4c6be}
+.ahead .kpis+.acts{margin-top:20px}
+.st-kpi{border-width:1px;border-radius:14px}.st-kpi b{font:500 26px/1.2 var(--hf);font-variant-numeric:tabular-nums}
+.st{--c1:light-dark(#0b7a5f,#34b98c);--c2:light-dark(#8a9a92,#6f7f77);--cm:light-dark(#c9c4b4,#3a4640);--gl:light-dark(#e6e2d6,#232a26)}
+.act{--c1:light-dark(#0b7a5f,#34b98c)}
+.cls,.panel{border-width:1px}
+.inp.sm{background:var(--card);color:var(--ink);border-color:var(--line)}
+.grid-bg .inp.sm{background:#123a30;color:#fff;border-color:rgba(255,255,255,.18)}
+.st-filters .cseg .btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sh-price b{color:var(--ink)}
+/* .top nomi yuqori panel bilan bir xil: kartada qora fonda qora yozuv chiqardi */
+:root .act-spot.top{position:static;display:grid;gap:10px;min-height:0;flex-wrap:wrap;background:var(--card);padding:16px 18px}
+.act-spot{border-width:1px;border-radius:14px}.act-spot:hover{transform:none}.act-spot-b b{font:600 16px/1.3 Manrope,sans-serif}
+.act .cseg .btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cls-n{font:500 26px/1.15 var(--hf);letter-spacing:-.015em}.cls.togarak .cls-n{font-size:18px}
+.gm-top{background:color-mix(in srgb,var(--g2) 13%,var(--card));color:var(--ink);border-bottom:1px solid var(--line)}
+.gm-top .back,.gm-top h1{color:var(--ink)}.gm-top h1{font-size:24px}.gm-top .gm-art.sm,.gm-top .gm-mute{background:var(--card);color:color-mix(in srgb,var(--g2) 72%,var(--ink))}
+:root[data-theme=eye] :is(.gm-hero,.ty-hero,.sv-hero){background:#38322a}
+:root[data-theme=eye] :is(.gm-hero,.ty-hero,.sv-hero) .pill-tag,:root[data-theme=eye] .ro-hero .ro-k{color:#ecd6a4}
+:root[data-theme=eye] .grid-bg .hl{-webkit-text-fill-color:currentColor}
+@media(max-width:560px){.rr-fab{width:44px;height:44px}.rr-fab svg{width:34px;height:34px}}
+.gm-title p{color:var(--mut)}

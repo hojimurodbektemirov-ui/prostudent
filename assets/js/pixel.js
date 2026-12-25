@@ -71,6 +71,7 @@
     const r = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.translate(ox, 0); W -= ox;
     const desk = 82, floor = 108;
+    const code = (x, y, c, a) => { for (let i = 0; i < 4; i++) { r(x + 3 - i, y + i, 2, 1, c); r(x + i, y + 3 + i, 2, 1, c); r(x + 11 + i, y + i, 2, 1, c); r(x + 14 - i, y + 3 + i, 2, 1, c); } for (let i = 0; i < 7; i++) r(x + 9 - (i >> 1), y + i, 2, 1, a); };
     /* Oyna: tun, oy, maktab va shahar chiroqlari */
     const wx = 92, wy = 14;
     r(wx - 3, wy - 3, 58, 54, '#071c16'); r(wx - 2, wy - 2, 56, 52, '#5b7d70'); r(wx - 2, wy - 2, 56, 1, '#86a89a');
@@ -114,7 +115,7 @@
     r(bx + 2, by + 13, 13, 8, '#a9bcb5'); r(bx + 2, by + 13, 13, 1, '#dfe9e5'); r(bx + 6, by + 15, 5, 3, '#ffc83d'); r(bx - 2, by + 14, 3, 6, '#8ba39a'); r(bx + 16, by + 14 - (f % 60 < 14 ? 4 : 0), 3, 6, '#8ba39a');
     r(bx + 1, desk - 4, 6, 4, '#34403c'); r(bx + 10, desk - 4, 6, 4, '#34403c');
     /* Uzoqdagi qism: ikkinchi monitor va kitoblar (keng ekranda ko'rinadi) */
-    for (let x = 250; x < W; x += 92) { r(x + 16, desk - 5, 10, 3, '#3b4654'); r(x + 10, desk - 2, 22, 2, '#566375'); r(x - 2, desk - 36, 46, 31, '#3b4654'); r(x, desk - 34, 42, 27, '#0a2f25'); r(x + 15, desk - 28, 8, 15, '#dff7ec'); r(x + 23, desk - 26, 3, 6, '#dff7ec'); r(x + 18, desk - 25, 3, 3, '#0a2f25'); if (f % 10 < 6) r(x + 22, desk - 15, 5, 2, '#34d399'); }
+    for (let x = 250; x < W; x += 92) { r(x + 16, desk - 5, 10, 3, '#3b4654'); r(x + 10, desk - 2, 22, 2, '#566375'); r(x - 2, desk - 36, 46, 31, '#3b4654'); r(x, desk - 34, 42, 27, '#0a2f25'); code(x + 13, desk - 25, '#dff7ec', f % 10 < 6 ? '#34d399' : '#1f7a5c'); }
     /* O'quvchi: orqadan, klaviaturada yozyapti */
     const bob = f % 24 < 12 ? 0 : 1, ty = T < sum / .9 ? f % 2 : 0, px = 40, py = 54 + bob;
     r(38, desk - 2, 34, 2, '#1b2430'); r(39, desk - 2, 32, 1, '#66758a');
@@ -122,7 +123,7 @@
     r(px + 2, py + 9, 2, 4, '#e2a884'); r(px + 24, py + 9, 2, 4, '#e2a884'); r(px + 7, py + 15, 14, 2, '#2b1a14'); r(px + 10, py + 16, 8, 3, '#e2a884');
     r(px + 1, py + 19, 26, 3, '#ffd766'); r(px - 2, py + 21, 32, 27, '#f2b92e'); r(px + 6, py + 19, 16, 5, '#d99a1f'); r(px + 8, py + 20, 12, 3, '#b87a12'); r(px - 2, py + 21, 1, 24, '#ffe491'); r(px + 29, py + 21, 1, 24, '#b87a12');
     r(px - 6, py + 25 - ty, 5, 10, '#f2b92e'); r(px + 29, py + 24 + ty, 5, 10, '#d99a1f'); r(px - 5, py + 23 - ty, 4, 3, '#e2a884'); r(px + 29, py + 22 + ty, 4, 3, '#e2a884');
-    r(px + 10, py + 28, 5, 9, '#0c2b23'); r(px + 15, py + 29, 2, 4, '#0c2b23'); r(px + 12, py + 30, 2, 2, '#f2b92e'); r(px + 15, py + 36, 3, 1, '#0c2b23');
+code(px + 6, py + 28, '#0c2b23', '#0b7a5f');
     /* Stul suyanchig'i */
     r(px - 4, py + 43, 36, 3, '#2f5a4b'); r(px - 4, py + 46, 36, 20, '#214437'); r(px - 4, py + 43, 36, 1, '#4d8370');
   }

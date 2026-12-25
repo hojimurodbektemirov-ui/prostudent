@@ -101,7 +101,7 @@
   function loginView(setup) {
     $('#top').hidden = true;
     const demo = KM.api.mode === 'demo';
-    app.innerHTML = '<section class="login grid-bg"><div class="login-sc" data-px-scene data-px-mid></div><div class="login-in"><div class="login-t"><a class="logo light big" href="#kirish"><img class="logo-em" src="assets/img/ps-belgi-och.svg?v=1" alt="" width="48" height="48"><span>ProStudent<small>Zafar International School</small></span></a>' +
+    app.innerHTML = '<section class="login grid-bg"><div class="login-sc" data-px-scene data-px-mid></div><div class="login-in"><div class="login-t"><a class="logo light big" href="#kirish"><img class="logo-em" src="assets/img/zis-it-green.svg?v=1" alt="" width="120" height="120"><span>' + e(KM.config.schoolName || 'ZIS ProStudent') + '<small><span class="lf">Zafar International School · </span>IT Department</small></span></a>' +
       '<h1>Informatika va dasturlashni o\'ynab o\'rganamiz</h1><p class="lead">2–11-sinf uchun darslar, testlar va kod mashqlari. Login va parolni o\'qituvchingiz beradi.</p></div>' +
       '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>prostudent: ~/' + (setup ? 'sozlash' : 'kirish') + '</span></div><form class="term-b" id="lf" novalidate>' +
       (setup ? '<p class="cmd"><b>$</b> prostudent --birinchi-sozlash</p><p class="cmt"># Admin (o\'qituvchi) hisobini yarating</p>' +
@@ -210,7 +210,7 @@
         const meta = x.l.min + ' daqiqa · ' + (x.l.prac.type === 'robot' ? "Robot o'yini" : OFF[x.l.prac.type] ? OFF[x.l.prac.type] + ' amaliyoti' : x.l.prac.type === 'lab' ? 'Interaktiv mashq' : x.l.demo ? 'Loyiha' : 'Kod yozish') + (q != null ? ' · Test: ' + q + '/' + x.l.quiz.length : '') + (d && S().done[x.id].stars ? ' · ' + '★'.repeat(S().done[x.id].stars) : '');
         return '<li class="ls ' + (d ? 'done' : u ? 'open' : 'lock') + '"><span class="ls-dot">' + (d ? '✓' : u ? x.i : ICON.lock) + '</span><div class="ls-b"><h3>' + e(x.l.t) + '</h3><p>' + meta + '</p></div>' + (u ? '<a class="btn' + (d ? '' : ' pri') + '" href="#dars-' + x.id + '">' + (d ? 'Takrorlash' : 'Boshlash') + '</a>' : '<span class="ls-lk">Avvalgi darsni tugating</span>') + '</li>';
       }).join('') + '</ol>' +
-      (p.d === p.n && !isAdmin() ? '<div class="cert-cta"><div><h3>Tabriklaymiz! ' + e(g.kurs ? g.t : g.n + '-sinf') + ' kursi tugadi.</h3><p>Sertifikatni chop etish yoki PDF qilib saqlash mumkin.</p></div><a class="btn pri" href="#sertifikat-' + g.n + '">Sertifikatni ochish</a></div>' : '') +
+      (p.d === p.n && !isAdmin() ? '<div class="cert-cta"><div><h3>Tabriklaymiz. ' + e(g.kurs ? g.t : g.n + '-sinf') + ' kursi tugadi.</h3><p>Sertifikatni chop etish yoki PDF qilib saqlash mumkin.</p></div><a class="btn pri" href="#sertifikat-' + g.n + '">Sertifikatni ochish</a></div>' : '') +
       '<div class="gnav">' + (pg ? '<a class="btn" href="' + gHref(pg) + '">← ' + e(gName(pg)) + '</a>' : '<span></span>') + (ng ? '<a class="btn" href="' + gHref(ng) + '">' + e(gName(ng)) + ' →</a>' : '') + '</div></div></section>';
   }
 
@@ -277,7 +277,7 @@
     if (r && r.stop) cleanup.push(r.stop);
   }
   function win(box, L, xp) {
-    box.innerHTML = '<div class="win" role="status"><div><b>Dars tugadi!</b>' + (xp ? '<span class="xpb">+' + xp + ' XP</span>' : '') + '</div><a class="btn pri" href="' + nextHref(L) + '">' + (L.i < L.g.lessons.length ? 'Keyingi dars →' : 'Bo\'limga qaytish') + '</a></div>';
+    box.innerHTML = '<div class="win" role="status"><div><b>Dars tugadi</b>' + (xp ? '<span class="xpb">+' + xp + ' XP</span>' : '') + '</div><a class="btn pri" href="' + nextHref(L) + '">' + (L.i < L.g.lessons.length ? 'Keyingi dars →' : 'Bo\'limga qaytish') + '</a></div>';
   }
   /* ---------- Office dasturlari ---------- */
   const OFF = { sheet: 'Excel', doc: 'Word', slides: 'PowerPoint', db: 'Access' };
@@ -427,7 +427,7 @@
       if (!isAdmin() && first) st.addXP(5); else st.save();
       chips();
     };
-    if (l.quiz.length) KM.quiz.box($('#qz'), l.quiz, { key: 'i' + id, title: n + '-sinf: ' + l.t, href: '#infdars-' + n + '-' + l.n, onFinish: sc => { mark(sc); $('#rd').innerHTML = '<div class="win" role="status"><div><b>Dars o\'qildi!</b></div>' + (next ? '<a class="btn pri" href="#infdars-' + n + '-' + next.n + '">Keyingi dars →</a>' : '<a class="btn pri" href="#inf-' + n + '">Sinf darslari</a>') + '</div>'; } });
+    if (l.quiz.length) KM.quiz.box($('#qz'), l.quiz, { key: 'i' + id, title: n + '-sinf: ' + l.t, href: '#infdars-' + n + '-' + l.n, onFinish: sc => { mark(sc); $('#rd').innerHTML = '<div class="win" role="status"><div><b>Dars o\'qildi</b></div>' + (next ? '<a class="btn pri" href="#infdars-' + n + '-' + next.n + '">Keyingi dars →</a>' : '<a class="btn pri" href="#inf-' + n + '">Sinf darslari</a>') + '</div>'; } });
     else { $('#qz').innerHTML = '<p class="muted">Bu darsda test yo\'q.</p>'; $('#rd').innerHTML = '<button class="btn pri" id="readbtn">O\'qidim</button>'; $('#readbtn').onclick = () => { mark(null); $('#rd').innerHTML = '<p class="ok-t">Belgilandi ✓</p>'; }; }
     $('#present').onclick = () => {
       document.body.classList.toggle('present');
@@ -499,7 +499,7 @@
       '<section class="band" id="edsec" hidden><div class="wrap"><div class="panel"><h2>Rasmimni bezash</h2><div id="sted"></div><div class="acts"><button class="btn pri" id="stksave">Saqlash</button><button class="btn" id="stkcancel">Bekor qilish</button><span id="stkmsg" class="muted" role="status"></span></div></div></div></section>' +
       '<section class="band slim"><div class="wrap narrow"><div class="panel thm-panel"><h2>Ko\'rinish rejimi</h2><p class="muted">Ekran ranglarini o\'zingizga qulay qilib tanlang. Tanlov shu qurilmada saqlanadi.</p>' + KM.theme.seg(false) + '</div></div></section>' +
       '<section class="band" id="pwsec" hidden><div class="wrap narrow"><form class="panel" id="pwf"><h2>Parolni o\'zgartirish</h2><label class="lab" for="op">Hozirgi parol</label><input class="inp" id="op" type="password" autocomplete="current-password"><label class="lab" for="np">Yangi parol (kamida 6 belgi)</label><input class="inp" id="np" type="password" autocomplete="new-password"><div class="acts"><button class="btn pri">Saqlash</button><span id="pwmsg" role="status"></span></div></form></div></section>' +
-      '<section class="band"><div class="wrap"><div class="stats4"><div class="stat2"><b>' + TXP() + '</b><span>XP</span></div><div class="stat2"><b>' + dc + ' / ' + tl + '</b><span>dars tugatildi</span></div><div class="stat2"><b>🔥 ' + (u.login_streak != null ? u.login_streak : S().streak.n) + '</b><span>kun ketma-ket' + (u.login_best ? ' · rekord ' + u.login_best : '') + '</span></div><a class="stat2 sh-stat" href="#dokon" title="XP ni jonga almashtirish"><b>❤️ ' + (u.lives || 0) + '</b><span>jon · do\'kon →</span></a><div class="stat2"><b>' + S().projects.length + '</b><span>loyiha</span></div></div>' +
+      '<section class="band"><div class="wrap"><div class="stats4"><div class="stat2"><b>' + TXP() + '</b><span>XP</span></div><div class="stat2"><b>' + dc + ' / ' + tl + '</b><span>dars tugatildi</span></div><div class="stat2"><b>' + KM.px.icon('olov') + ' ' + (u.login_streak != null ? u.login_streak : S().streak.n) + '</b><span>kun ketma-ket' + (u.login_best ? ' · rekord ' + u.login_best : '') + '</span></div><a class="stat2 sh-stat" href="#dokon" title="XP ni jonga almashtirish"><b>' + KM.px.icon('yurak') + ' ' + (u.lives || 0) + '</b><span>jon · do\'kon →</span></a><div class="stat2"><b>' + S().projects.length + '</b><span>loyiha</span></div></div>' +
       '<h2 class="sub">Nishonlar</h2><div class="badges">' + BADGES.map(b => { const got = b[3](); return '<div class="bd' + (got ? ' got' : '') + '"><span class="bd-i">' + e(b[0]) + '</span><b>' + e(b[1]) + '</b><small>' + e(b[2]) + '</small></div>'; }).join('') + '</div>' +
       '<h2 class="sub">Dasturlash darajalari</h2><div class="gp">' + G().map(g => { const p = gradeProg(g); return '<a class="gp-r st-' + g.stage + '" href="#' + (p.d === p.n ? 'sertifikat-' : 'sinf-') + g.n + '"><span class="gp-n">' + g.n + '-daraja</span><span class="bar"><b style="width:' + p.p * 100 + '%"></b></span><span class="gp-v">' + p.d + '/' + p.n + '</span><span class="gp-c">' + (p.d === p.n ? 'Sertifikat' : '') + '</span></a>'; }).join('') + '</div></div></section>';
     $('#outbtn').onclick = logout;

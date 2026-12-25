@@ -37,14 +37,14 @@ const matcher = pairs => (host, done, u) => {
   };
 };
 
-KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: 'Yangi bo\'lim', t: `Sun'iy intellekt`,
+KM.kurs({ n: 'ai', sec: 'ai', o: 10, stage: 'orta', ic: 'AI', tag: '17 ta dars', t: `Sun'iy intellekt`,
   d: `Noldan boshlaymiz: AI nima, mashina qanday o'rganadi, rasm va matnni qanday tushunadi, ChatGPT qanday ishlaydi va AI dan qanday to'g'ri foydalanish kerak.`,
   intro: () => '<section class="band ai-intro"><div class="wrap"><div class="ai-mods">' + [
     ['🤖', '1. AI bilan tanishuv', '1–3-darslar: AI nima, u qayerda bor, qoidali dastur va o\'rganadigan dastur farqi.'],
     ['🧠', '2. Mashina qanday o\'rganadi', '4–8-darslar: ma\'lumot, misollardan o\'rganish, belgilar, neyron va xatoni kamaytirish.'],
     ['👀', '3. AI ko\'radi, o\'qiydi, gapiradi', '9–13-darslar: rasmni tanish, matn kayfiyati, chatbot, ChatGPT va prompt yozish.'],
     ['🛡️', '4. Aqlli va xavfsiz foydalanish', '14–17-darslar: AI xatolari, odob va xavfsizlik, kasblar va o\'z AI loyihangiz.']
-  ].map(m => '<div class="ai-mod"><span>' + m[0] + '</span><b>' + m[1] + '</b><p>' + m[2] + '</p></div>').join('') + '</div><p class="muted ai-how">Har darsda: qisqa nazariya → 10 ta oson test → interaktiv mashq (kod yozish shart emas, hammasi sichqoncha bilan).</p></div></section>',
+  ].map(m => '<div class="ai-mod"><span>' + KM.ic(m[0]) + '</span><b>' + m[1] + '</b><p>' + m[2] + '</p></div>').join('') + '</div><p class="muted ai-how">Har darsda: qisqa nazariya → 10 ta oson test → interaktiv mashq (kod yozish shart emas, hammasi sichqoncha bilan).</p></div></section>',
   lessons: [
 {
   t: `Sun'iy intellekt nima?`, min: 20,

@@ -43,8 +43,8 @@
       '<div class="sh-wallet"><div class="sh-w"><span>Mavjud XP</span><b id="sh-bal">' + fmt(s.balance) + '</b><small>jami ' + fmt(s.xp_total) + ' · sarflangan ' + fmt(s.xp_spent) + '</small></div>' +
       '<div class="sh-w"><span>Jonlaringiz</span><b>' + s.lives + ' <small>/ ' + s.max_lives + '</small></b>' + hearts(s.lives, s.max_lives) + '</div></div></div></section>' +
       '<section class="band"><div class="wrap narrow">' +
-      (flash ? '<div class="sh-flash" role="status"><span class="sh-pop" aria-hidden="true">❤️</span><div><b>+' + flash.bought + ' jon!</b><span>' + fmt(flash.cost) + ' XP sarflandi. Endi sizda ' + s.lives + ' ta jon bor.</span></div></div>' : '') +
-      '<div class="panel sh-item"><div class="sh-ic" aria-hidden="true">❤️</div><div class="sh-body"><h2>Jon</h2><p class="sh-price"><b>' + fmt(price) + ' XP</b> = 1 ta jon</p>' +
+      (flash ? '<div class="sh-flash" role="status"><span class="sh-pop" aria-hidden="true">' + KM.px.icon('yurak') + '</span><div><b>+' + flash.bought + ' jon</b><span>' + fmt(flash.cost) + ' XP sarflandi. Endi sizda ' + s.lives + ' ta jon bor.</span></div></div>' : '') +
+      '<div class="panel sh-item"><div class="sh-ic" aria-hidden="true">' + KM.px.icon('yurak') + '</div><div class="sh-body"><h2>Jon</h2><p class="sh-price"><b>' + fmt(price) + ' XP</b> = 1 ta jon</p>' +
       '<p class="muted">Kunlik kirishni bir kun o\'tkazib yuborsangiz, jon olovni o\'chirmaydi. Bir vaqtda ko\'pi bilan ' + s.max_lives + ' ta jon saqlanadi.</p>' +
       (can >= 1
         ? '<div class="sh-buy"><div class="sh-qty" role="group" aria-label="Miqdor"><button class="btn sm" id="sh-m" aria-label="Kamaytirish"' + (qty <= 1 ? ' disabled' : '') + '>−</button><b id="sh-q">' + qty + '</b><button class="btn sm" id="sh-p" aria-label="Ko\'paytirish"' + (qty >= can ? ' disabled' : '') + '>+</button></div>' +
@@ -80,13 +80,13 @@
 
   /* ---------- Admin: o'quvchi sahifasidagi "Jonlar" paneli ---------- */
   function adminPanel(el, uid, onChange) {
-    el.innerHTML = '<h2>❤️ Jonlar</h2><p class="muted">Yuklanmoqda…</p>';
-    KM.api.admin.lives(uid).then(L => adminDraw(el, uid, L, null, onChange), x => { el.innerHTML = '<h2>❤️ Jonlar</h2><p class="bad-t">' + e(x.message) + '</p>'; });
+    el.innerHTML = '<h2>Jonlar</h2><p class="muted">Yuklanmoqda…</p>';
+    KM.api.admin.lives(uid).then(L => adminDraw(el, uid, L, null, onChange), x => { el.innerHTML = '<h2>Jonlar</h2><p class="bad-t">' + e(x.message) + '</p>'; });
   }
   function adminDraw(el, uid, L, okMsg, onChange) {
     const lives = N(L.lives), max = N(L.max_lives) || 15, hist = cleanHist(L.history);
     const bought = hist.filter(h => h.kind === 'buy').reduce((t, h) => t + h.qty, 0), taken = hist.filter(h => h.kind === 'take').reduce((t, h) => t + h.qty, 0);
-    el.innerHTML = '<h2>❤️ Jonlar</h2>' +
+    el.innerHTML = '<h2>Jonlar</h2>' +
       '<div class="sh-adm"><div><b class="sh-adm-n">' + lives + ' <small>/ ' + max + '</small></b>' + hearts(lives, max) + '</div>' +
       '<div class="sh-adm-k"><span>Sotib olgan: <b>' + bought + '</b></span><span>Olib qo\'yilgan: <b>' + taken + '</b></span><span>Sarflagan XP: <b>' + fmt(L.xp_spent) + '</b></span></div></div>' +
       (lives > 0
