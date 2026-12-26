@@ -89,6 +89,8 @@ Keyin: **Admin panel → Yangi sinf → O'quvchi qo'shish → Login kartochkalar
 ## Bazani yangilash
 Avvalgi versiyadan yangilayotgan bo'lsangiz: Supabase → **SQL Editor** → `supabase/schema.sql` ni yana to'liq joylashtirib **Run** bosing. Fayl qayta ishga tushirishga mo'ljallangan: mavjud o'quvchilar, parollar va progress o'chmaydi, faqat yangi jadvallar (to'garaklar, materiallar, fayllar) qo'shiladi.
 
+**Natijalar himoyasi (v20):** `supabase/v20_himoya.sql` saqlashda eski va yangi natijani birlashtiradi (bo'sh brauzer to'la natijani o'chira olmaydi) hamda yo'qolgan darslarni `km.completions` va javoblar jurnalidan qaytaradi. O'zgartirishdan oldingi holat `km.progress_backup` jadvalida saqlanadi. Fayl oxirida kimga nima qaytgani chiqadi.
+
 ## Yangi sinf rejasini qo'shish (7–11-sinflar)
 1. Rejani `content/informatika/plans/07-sinf.xlsx` nomi bilan qo'ying. Ustunlar avvalgi rejalardagi kabi: dars raqami, mavzu, uyga vazifa.
 2. Nazariya va testlarni `content/informatika/text/07.txt` ga yozing (format fayl boshida tushuntirilgan, 05.txt dan namuna oling).

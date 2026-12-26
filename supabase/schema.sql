@@ -457,16 +457,63 @@ select u.id, k from km.users u, jsonb_object_keys(case when jsonb_typeof(u.progr
  where u.role = 'student' and k ~ '^[a-z0-9]{1,10}-[0-9]{1,3}$'
 on conflict do nothing;
 
+create or replace function km.to_int(t text, lo int, hi int) returns int
+language sql immutable as $$
+  select case when t ~ '^-?[0-9]{1,15}(\.[0-9]+)?$' then least(hi, greatest(lo, t::numeric))::int end
+$$;
+
+-- v20: natijalarni birlashtirish. Qoida assets/js/store.js dagi merge() bilan bir xil.
+create or replace function km.deep_keep(a jsonb, b jsonb) returns jsonb
+language plpgsql immutable set search_path = km, public as $$
+declare r jsonb := b || a; k text; x jsonb; y jsonb;
+begin
+  for k in select z from jsonb_object_keys(b) z where a ? z loop
+    x := a->k; y := b->k;
+    if jsonb_typeof(x) = 'object' and jsonb_typeof(y) = 'object' then r := jsonb_set(r, array[k], km.deep_keep(x, y));
+    elsif jsonb_typeof(x) = 'number' and jsonb_typeof(y) = 'number' and y::numeric > x::numeric then r := jsonb_set(r, array[k], y); end if;
+  end loop;
+  return r;
+end $$;
+
+create or replace function km.merge_progress(old jsonb, new jsonb) returns jsonb
+language plpgsql immutable set search_path = km, public as $$
+declare r jsonb; k text;
+begin
+  if jsonb_typeof(old) is distinct from 'object' then return new; end if;
+  r := old || new;
+  foreach k in array array['done', 'inf', 'code', 'sol'] loop
+    if jsonb_typeof(old->k) = 'object' and jsonb_typeof(new->k) = 'object' then r := jsonb_set(r, array[k], (old->k) || (new->k)); end if;
+  end loop;
+  foreach k in array array['quiz', 'games', 'typing', 'qx', 'gx', 'cyber'] loop
+    if jsonb_typeof(old->k) = 'object' and jsonb_typeof(new->k) = 'object' then r := jsonb_set(r, array[k], km.deep_keep(new->k, old->k)); end if;
+  end loop;
+  -- Kod maydoni loyihalari: ro'yxat butunlay bo'shab, XP ham kamaygan bo'lsa, bu o'chirish emas, yo'qolish
+  if jsonb_typeof(old->'projects') = 'array' and jsonb_array_length(old->'projects') > 0 and coalesce(new->'projects', '[]') = '[]'
+     and coalesce(km.to_int(new->>'xp', 0, 2147483647), 0) < coalesce(km.to_int(old->>'xp', 0, 2147483647), 0) then
+    r := jsonb_set(r, '{projects}', old->'projects');
+  end if;
+  return r;
+end $$;
+
+create or replace function km.count_done(p jsonb) returns int
+language sql immutable set search_path = km, public as $$
+  select least(5000, (select count(*) from jsonb_object_keys(case when jsonb_typeof(p->'done') = 'object' then p->'done' else '{}' end))
+                   + (select count(*) from jsonb_object_keys(case when jsonb_typeof(p->'inf') = 'object' then p->'inf' else '{}' end)))::int
+$$;
+
 create or replace function public.km_save_progress(p_token text, p_progress jsonb, p_xp int, p_done int) returns void
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token); ws timestamptz; wb int; nx int; quota int;
+declare v km.users := km.auth(p_token); ws timestamptz; wb int; nx int; quota int; old jsonb;
 begin
   if jsonb_typeof(p_progress) <> 'object' or octet_length(p_progress::text) > 2000000 then perform km.fail('Progress hajmi juda katta'); end if;
+  -- v20: yangi nusxa eskisini o'chirmaydi, ular birlashtiriladi (bo'sh brauzer to'la natijani o'chirib yubormasin)
+  select progress, xp, xp_win_start, xp_win_base into old, v.xp, v.xp_win_start, v.xp_win_base from km.users where id = v.id for update;
+  p_progress := km.merge_progress(old, p_progress);
   -- XP: bir soatda ko'pi bilan 800 ta qo'shiladi (konsoldan XP yozib qo'yishga qarshi)
   ws := v.xp_win_start; wb := v.xp_win_base;
   if ws is null or ws < now() - interval '1 hour' then ws := now(); wb := coalesce(v.xp, 0); end if;
-  nx := least(greatest(0, coalesce(p_xp, 0)), wb + 800);
-  if nx < coalesce(p_xp, 0) then p_progress := jsonb_set(p_progress, '{xp}', to_jsonb(nx)); end if;
+  nx := greatest(coalesce(v.xp, 0), least(greatest(0, coalesce(p_xp, 0)), wb + 800));
+  p_progress := jsonb_set(p_progress, '{xp}', to_jsonb(nx));
   -- Tugatilgan darslar: 10 daqiqada ko'pi bilan 20 ta, sutkada 200 ta qayd etiladi; qolganlari keyingi saqlashda yoziladi
   if jsonb_typeof(p_progress->'done') = 'object' then
     quota := least(20 - (select count(*) from km.completions where user_id = v.id and at > now() - interval '10 minutes'),
@@ -479,9 +526,12 @@ begin
       on conflict do nothing;
     end if;
   end if;
-  update km.users set progress = p_progress, xp = nx, lessons_done = greatest(0, least(coalesce(p_done, 0), 5000)), last_seen = now(),
+  update km.users set progress = p_progress, xp = nx, lessons_done = km.count_done(p_progress), last_seen = now(),
          xp_win_start = ws, xp_win_base = wb
    where id = v.id;
+end $$;
+do $$ begin
+  revoke all on function km.deep_keep(jsonb, jsonb), km.merge_progress(jsonb, jsonb), km.count_done(jsonb), km.to_int(text, int, int) from public;
 end $$;
 
 create or replace function public.km_set_my_stickers(p_token text, p_stickers jsonb) returns void

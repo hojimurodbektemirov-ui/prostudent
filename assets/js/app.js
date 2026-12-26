@@ -150,8 +150,8 @@
   const loadMe = () => { try { const u = JSON.parse(localStorage.getItem(ME) || 'null'); return u && u.id && u.role ? u : null; } catch (x) { return null; } };
   const dropMe = () => { try { localStorage.removeItem(ME); } catch (x) {} };
   KM.loginView = () => loginView(KM._needSetup);
-  function start(user, progress, quiet) {
-    KM.session = { user }; KM._needSetup = false; st.bind(user, progress); KM.saveMe(user); header();
+  function start(user, progress, quiet, pending) {
+    KM.session = { user }; KM._needSetup = false; st.bind(user, progress, pending); KM.saveMe(user); header();
     if (!quiet && KM.daily) setTimeout(() => KM.daily.claim(), 700);
   }
   KM.startSession = (u, p) => start(u, p, true);
@@ -663,17 +663,26 @@
       const cached = KM.api.mode === 'supabase' ? loadMe() : null;
       if (cached) {
         /* Darhol ochamiz, server bilan fonda tekshiramiz */
-        start(cached, null, true); route();
-        KM.api.me().then(r => {
-          const fresh = (r.progress && r.progress.xp || 0) > (st.s.xp || 0);
-          KM.session.user = r.user; KM.saveMe(r.user);
-          if (fresh) { st.bind(r.user, r.progress); route(); }
-          else { if ((st.s.xp || 0) > (r.progress && r.progress.xp || 0)) st.save(); header(); } // internet yo'qligida to'plangan natija serverga yuborilsin
-          if (KM.daily) KM.daily.claim();
-        }, x => {
-          if (x.code === 'SESSION') { KM.api.clearToken(); dropMe(); KM.session = null; st.unbind(); location.hash = 'kirish'; route(); }
-          else if (KM.daily) KM.daily.claim();
-        });
+        start(cached, null, true, true); route();
+        const u0 = KM.session;
+        let n = 0, wait = 0, busy = false, ok = false;
+        const check = () => {
+          if (ok || busy || KM.session !== u0) return;
+          busy = true; clearTimeout(wait);
+          KM.api.me().then(r => {
+            busy = false; if (KM.session !== u0) return; ok = true;
+            KM.session.user = r.user; KM.saveMe(r.user);
+            if (st.bind(r.user, r.progress)) route(); else header();
+            if (KM.daily) KM.daily.claim();
+          }, x => {
+            busy = false; if (KM.session !== u0) return;
+            if (x.code === 'SESSION') { ok = true; KM.api.clearToken(); dropMe(); KM.session = null; st.unbind(); location.hash = 'kirish'; route(); }
+            /* Internet yo'q yoki sust: natija shu qurilmada yig'iladi, server javob bergach birlashtiriladi */
+            else wait = setTimeout(check, Math.min(60000, 5000 * Math.pow(2, n++)));
+          });
+        };
+        window.addEventListener('online', check);
+        check();
         return;
       }
       try { const r = await KM.api.me(); start(r.user, r.progress); route(); return; }
