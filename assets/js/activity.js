@@ -37,6 +37,7 @@
     if (kind === 'inf') { const i = infInfo(id); return { ic: i.ic, c: i.c, v: 'darsini o\'qidi', x: i.x, k: 'les' }; }
     if (kind === 'oyin') { const g = KM.games && KM.games.list.find(x => x.id === id); return { ic: '🎮', c: 'O\'yinlar', v: 'o\'yinini o\'ynadi', x: (g ? g.t : id) + (ev.s ? ' · ' + ev.s + '-bosqich' : ''), k: 'game' }; }
     if (kind === 'olimp') { const g = KM.olymp && KM.olymp.grades.find(x => String(x.n) === id); return { ic: '🏅', c: 'Olimpiada', v: 'olimpiadaga tayyorlandi', x: id + '-sinf' + (g ? ': ' + g.t : ''), k: 'game' }; }
+    if (kind === 'cyber') { const l = KM.cyber && KM.cyber.lesson(id); return { ic: '🛡️', c: 'Cyber bilim', v: 'darsini o\'qidi', x: l ? l.t : id, k: 'les' }; }
     if (kind === 'python') return { ic: '🐍', c: 'Python', v: 'Python maydonida ishladi', x: '', k: 'les' };
     if (kind === 'maydon') return { ic: '🧩', c: 'Kod maydoni', v: 'o\'z loyihasi ustida ishladi', x: '', k: 'les' };
     return { ic: '•', c: kind, v: 'faol bo\'ldi', x: id, k: 'les' };

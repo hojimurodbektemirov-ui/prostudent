@@ -87,9 +87,12 @@
     top.hidden = !u; if (!u) return;
     const guest = u.role === 'guest';
     const nav = guest ? [['viktorina', 'Viktorina']] : KM.isStaff()
-      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
-      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['olimpiada', 'Olimpiada'], (KM.savod || KM.games && KM.games.public) && ['savodxonlik', 'Savodxonlik'], KM.typing && ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
-    $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '">' + n[1] + '</a>').join('');
+      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], KM.cyber && ['cyber', 'Cyber bilim'], ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
+      : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['olimpiada', 'Olimpiada'], (KM.savod || KM.games && KM.games.public) && ['savodxonlik', 'Savodxonlik'], KM.cyber && ['cyber', 'Cyber bilim'], KM.typing && ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
+    /* XP yangilanganda ham faol bo'lim belgisi va menyuning surilgan joyi saqlansin */
+    const on = ($('#nav a.on') || { dataset: {} }).dataset.r, sx = $('#nav').scrollLeft;
+    $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '"' + (n[0] === on ? ' class="on"' : '') + '>' + n[1] + '</a>').join('');
+    $('#nav').scrollLeft = sx;
     $('#xp').hidden = $('#streak').hidden = KM.isStaff() || guest;
     $('#xp').textContent = TXP() + ' XP';
     $('#streak').textContent = S().streak.n + ' kun';
@@ -627,6 +630,7 @@
     else if (p[0] === 'infdars') { nav = 'informatika'; infLessonPage(p[1] + '-' + p[2]); }
     else if (p[0] === 'viktorina' || p[0] === 'oyin') { nav = 'viktorina'; KM.live.route(h, app); }
     else if (p[0] === 'savodxonlik' && KM.savod) { nav = 'savodxonlik'; KM.savod.route(h, app); }
+    else if (p[0] === 'cyber' && KM.cyber) { nav = 'cyber'; KM.cyber.route(h, app); }
     else if (p[0] === 'tezyozish' && KM.typing) { nav = 'tezyozish'; KM.typing.route(h, app); }
     else if (p[0] === 'robototexnika' && KM.robo && KM.robo.route) { nav = 'robototexnika'; KM.robo.route(h, app); }
     else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
@@ -645,7 +649,7 @@
     app.classList.remove('pg-in'); void app.offsetWidth; app.classList.add('pg-in');
     window.scrollTo(0, 0);
     /* Tor ekranda faol bo'lim yorlig'i ko'rinib tursin */
-    $$('.ix-tabs a.on, .as-l.sm a.on', app).forEach(a => { const b = a.parentNode; b.scrollLeft += a.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - a.offsetWidth) / 2; });
+    $$('.ix-tabs a.on, .as-l.sm a.on', app).concat($$('#nav a.on')).forEach(a => { const b = a.parentNode; b.scrollLeft += a.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - a.offsetWidth) / 2; });
   }
   KM.route = route;
   window.addEventListener('hashchange', route);
