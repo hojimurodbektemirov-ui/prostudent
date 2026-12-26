@@ -53,7 +53,7 @@
   /* ---------- Sahifa ---------- */
   let seq = 0;
   async function page(app, D, gid) {
-    const my = ++seq;
+    const my = ++seq, here = KM.here();
     const groups = D.classes.slice().sort((a, b) => (a.kind > b.kind ? 1 : -1) || a.grade - b.grade || a.name.localeCompare(b.name));
     if (!groups.length) { app.innerHTML = head(['admin', 'Admin panel'], 'Bilim tahlili', LEAD) + band('<div class="panel empty-s"><h3>Hali guruh yo\'q</h3><p class="muted">Avval sinf yoki to\'garak yarating.</p></div>'); return; }
     if (!gid) return pick(app, groups);
@@ -61,8 +61,8 @@
     app.innerHTML = head(['admin-sinf-' + gid, c.name], 'Bilim tahlili: ' + e(c.name), LEAD, '<button class="btn ghost" id="blcsv" disabled>Excel\'ga yuklab olish</button>') + band('<div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div>');
     let R;
     try { R = await KM.api.admin.knowledge(gid); }
-    catch (x) { if (my === seq && $('#blv')) $('#blv').innerHTML = needSql(x) ? '<div class="panel st-warn"><h2>Bazani yangilash kerak</h2><p>Supabase saytida <b>SQL Editor</b> ni oching, <code>supabase/v18_bilim.sql</code> fayli matnini joylashtirib <b>Run</b> bosing. Keyin sahifani yangilang.</p></div>' : '<div class="panel"><p>' + e(x.message) + '</p></div>'; return; }
-    if (my !== seq || !$('#blv')) return;
+    catch (x) { if (my === seq && here() && $('#blv')) $('#blv').innerHTML = needSql(x) ? '<div class="panel st-warn"><h2>Bazani yangilash kerak</h2><p>Supabase saytida <b>SQL Editor</b> ni oching, <code>supabase/v18_bilim.sql</code> fayli matnini joylashtirib <b>Run</b> bosing. Keyin sahifani yangilang.</p></div>' : '<div class="panel"><p>' + e(x.message) + '</p></div>'; return; }
+    if (my !== seq || !here() || !$('#blv')) return;
     draw(c, groups, R);
   }
   function pick(app, groups) {

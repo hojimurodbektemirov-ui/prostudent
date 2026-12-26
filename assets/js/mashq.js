@@ -36,13 +36,13 @@
 
   let seq = 0;
   async function page(app) {
-    const my = ++seq;
+    const my = ++seq, here = KM.here();
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#bosh">← Bosh sahifa</a><h1>Menga mos mashq</h1><p class="lead" id="mslead">Savollar sizning bilimingizga qarab tanlanadi: ko\'proq bilmagan mavzularingizdan, juda oson ham, juda qiyin ham emas.</p></div></section><section class="band"><div class="wrap narrow" id="ms"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i></div></div></section>';
     await KM.jurnal.flush();
     let R = { rows: [], items: [] }, net = true;
     try { R = await KM.api.practice(Object.keys(S().qx || {}).filter(l => /^[ik]/.test(l))); }
     catch (x) { net = false; }
-    if (my !== seq || !$('#ms')) return;
+    if (my !== seq || !here() || !$('#ms')) return;
     const L = build(R), host = $('#ms');
     if (!L.lessons().length) { host.innerHTML = '<div class="empty-s"><h3>Hali mashq uchun ma\'lumot yo\'q</h3><p>Avval bitta darsning testini yeching. Shundan keyin savollar sizga moslab tanlanadi.</p><a class="btn pri" href="#bosh">Darsni tanlash</a></div>'; return; }
     intro(host, L, R, net);

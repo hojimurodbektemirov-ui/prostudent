@@ -48,7 +48,7 @@
     const cv = document.createElement('canvas'), cx = cv.getContext('2d');
     const sub = document.createElement('div'); sub.className = 'intro-sub'; sub.textContent = 'Zafar International School · IT Department';
     el.append(cv, sub, skip);
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = 1; // zarrachalar uchun yetarli, sayt yuklanishini sekinlashtirmaydi
     let W = innerWidth, H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cx.scale(dpr, dpr);
     const img = new Image();
@@ -72,12 +72,13 @@
       g.fillStyle = '#34d399'; g.fillText('Student', x0 + w1, ty);
       sub.style.top = (ty + fs * .9) + 'px';
       const d = g.getImageData(0, 0, W, H).data;
-      const step = W < 600 ? 2 : 3;
+      const step = W < 600 ? 3 : 4, MAX = 2600;
       for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
         const i = (y * W + x) * 4;
         if (d[i + 3] > 140) P.push({ tx: x, ty: y, c: 'rgb(' + d[i] + ',' + d[i + 1] + ',' + d[i + 2] + ')', sx: 0, sy: 0, dl: 0, vx: 0, vy: 0 });
       }
-      if (P.length > 7000) { const k = P.length / 7000; P = P.filter((_, i) => i % Math.ceil(k) === 0); }
+      if (P.length > MAX) { const k = P.length / MAX; P = P.filter((_, i) => i % k < 1); }
+      P.sort((a, b) => a.c < b.c ? -1 : a.c > b.c ? 1 : 0); // bir xil ranglar ketma-ket: rang kamroq almashadi
       const R = Math.hypot(W, H) * .6;
       P.forEach(p => {
         const a = Math.random() * Math.PI * 2, r = R * (.5 + Math.random() * .7);
@@ -85,21 +86,26 @@
         p.dl = Math.random() * .45;
         const ea = Math.atan2(p.ty - H / 2, p.tx - W / 2), sp = 300 + Math.random() * 900;
         p.vx = Math.cos(ea) * sp; p.vy = Math.sin(ea) * sp - 80;
-        p.sz = W < 600 ? (Math.random() < .15 ? 2 : 1.5) : (Math.random() < .15 ? 2.8 : 2);
+        p.sz = W < 600 ? 2.2 : 3.2;
       });
       const t0 = performance.now();
       const ease = t => 1 - Math.pow(1 - t, 4);
+      let prev = 0;
       (function frame(now) {
+        if (prev && now - prev < 30) { raf = requestAnimationFrame(frame); return; } // 30 kadr yetarli: qolgan vaqt sayt fayllariga
+        prev = now;
         const t = (now - t0) / 1000;
         cx.clearRect(0, 0, W, H);
         const boom = t > 2.65 ? t - 2.65 : 0;
         cx.globalAlpha = boom ? Math.max(0, 1 - boom * 1.8) : 1;
+        let col = '';
         for (const p of P) {
           let k = Math.min(1, Math.max(0, (t - p.dl) / 1.35)); k = ease(k);
           let x = p.sx + (p.tx - p.sx) * k, y = p.sy + (p.ty - p.sy) * k;
           if (k === 1 && !boom) { x += Math.sin(now / 260 + p.tx) * .5; y += Math.cos(now / 300 + p.ty) * .5; }
           if (boom) { x += p.vx * boom * boom * .9; y += p.vy * boom * boom * .9 + 200 * boom * boom; }
-          cx.fillStyle = p.c; cx.fillRect(x, y, p.sz, p.sz);
+          if (p.c !== col) cx.fillStyle = col = p.c;
+          cx.fillRect(x, y, p.sz, p.sz);
         }
         if (t > 1.75 && !sub.classList.contains('ix-on')) sub.classList.add('ix-on');
         if (t > 2.65) sub.classList.remove('ix-on');

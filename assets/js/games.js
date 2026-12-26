@@ -87,18 +87,19 @@
       if (KM.store.act) KM.store.act('oyin', g.id, String(lv));
       if (stop) { try { stop(); } catch (x) {} stop = null; }
       pills();
-      const stage = $('#gmstage'), res = $('#gmres'); res.hidden = true; res.innerHTML = ''; stage.innerHTML = ''; stage.className = 'gm-stage gm-' + g.id;
+      /* Har safar yangi sahna: oldingi bosqichdan qolgan taymerlar yangi o'yinga tegmasin */
+      const old = $('#gmstage'), stage = old.cloneNode(false), res = $('#gmres'); old.replaceWith(stage); res.hidden = true; res.innerHTML = ''; stage.className = 'gm-stage gm-' + g.id;
       let misses = 0, finished = false;
       const upd = () => { $('#gmmiss').textContent = misses ? 'Xato: ' + misses : ''; };
       const flash = (el, cls) => { if (!el || !el.classList) return; el.classList.remove('gm-ok', 'gm-bad'); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 650); };
       const api = {
         lv, n: g.levels, u: U,
-        ok(el) { SND.ok(); flash(el, 'gm-ok'); },
-        miss(el) { misses++; upd(); SND.miss(); flash(el, 'gm-bad'); },
+        ok(el) { if (!stage.isConnected) return; SND.ok(); flash(el, 'gm-ok'); },
+        miss(el) { if (!stage.isConnected) return; misses++; upd(); SND.miss(); flash(el, 'gm-bad'); },
         tap() { SND.tap(); },
         get misses() { return misses; },
-        step(i, n) { $('#gmbar').style.width = Math.round(i / n * 100) + '%'; $('#gmstep').textContent = i + ' / ' + n; },
-        say(t, voice) { $('#gmsay').innerHTML = t; if (voice) speak($('#gmsay').textContent); },
+        step(i, n) { if (!stage.isConnected) return; $('#gmbar').style.width = Math.round(i / n * 100) + '%'; $('#gmstep').textContent = i + ' / ' + n; },
+        say(t, voice) { if (!stage.isConnected) return; $('#gmsay').innerHTML = t; if (voice) speak($('#gmsay').textContent); },
         done(stars) {
           if (finished || !stage.isConnected) return; finished = true;
           const s = stars || (misses === 0 ? 3 : misses <= 2 ? 2 : 1);

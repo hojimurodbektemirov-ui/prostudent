@@ -24,6 +24,7 @@
     tipEl.style.left = Math.max(8, x) + 'px'; tipEl.style.top = y + 'px';
   }
   const bindTips = root => {
+    if (root._tips) return; root._tips = true; // sahifa har ochilganda tinglovchi qayta qo'shilmasin
     root.addEventListener('pointermove', ev => { const t = ev.target.closest('[data-tip]'); tip(ev, t ? t.dataset.tip : null); });
     root.addEventListener('pointerleave', () => tip(null, null));
   };
@@ -39,8 +40,10 @@
   let cache = null, curRO = null;
   async function page(app, D) {
     app.innerHTML = head('Statistika', 'O\'quvchilar faolligi va natijalari grafiklarda: kim eng faol, qaysi kurs ko\'proq o\'qilmoqda, kim yordamga muhtoj.') + '<section class="band"><div class="wrap"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
+    const here = KM.here(), dn = state.days;
     let R;
-    try { R = await api().stats(state.days); } catch (x) { app.innerHTML = head('Statistika', '') + '<section class="band"><div class="wrap">' + (needSql(x) ? sqlHint : '<div class="panel"><p>' + e(x.message) + '</p></div>') + '</div></section>'; return; }
+    try { R = await api().stats(dn); } catch (x) { if (!here()) return; app.innerHTML = head('Statistika', '') + '<section class="band"><div class="wrap">' + (needSql(x) ? sqlHint : '<div class="panel"><p>' + e(x.message) + '</p></div>') + '</div></section>'; return; }
+    if (!here() || dn !== state.days) return;
     cache = { R, D }; draw(app);
   }
   function inGroup(D, gid) {
@@ -83,6 +86,7 @@
     $$('[data-days]').forEach(b => b.onclick = () => { state.days = +b.dataset.days; remember(); page(app, D); });
     $$('.st-tab').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; state.all = false; remember(); $$('.st-tab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); rank(totals, TABS); });
     const render = () => {
+      if (!$('#ch-daily')) return;
       stacked($('#ch-daily'), days, daily);
       donut($('#ch-share'), share);
       hbars($('#ch-act'), act.map((a, i) => ({ t: a.t, n: a.n, v: '--c' + (i === 3 ? 'm' : '1'), op: [1, .75, .5, 1][i] })), { unit: 'o\'quvchi' });
@@ -93,7 +97,7 @@
     bindTips(app);
     if (curRO) curRO.disconnect();
     const ro = curRO = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(render, 120); }); ro.observe($('#ch-daily'));
-    if (KM.onLeave) KM.onLeave(() => { ro.disconnect(); tip(null, null); });
+    if (KM.onLeave) KM.onLeave(() => { ro.disconnect(); clearTimeout(ro.t); tip(null, null); });
   }
   const legend = items => '<ul class="st-leg">' + items.map(([t, v, n]) => '<li><i style="background:var(' + v + ')"></i>' + e(t) + (n != null ? ' <b>' + fmtN(n) + '</b>' : '') + '</li>').join('') + '</ul>';
 
@@ -165,8 +169,10 @@
   /* ================= ADMINLAR ================= */
   async function admins(app, D) {
     if (!KM.isOwner()) { app.innerHTML = head('Adminlar', 'Bu bo\'limni faqat bosh admin ko\'radi.'); return; }
+    const here = KM.here();
     let A;
-    try { [A] = await Promise.all([api().admins(), KM.pw.load()]); } catch (x) { app.innerHTML = head('Adminlar', '') + '<section class="band"><div class="wrap">' + (needSql(x) ? sqlHint : '<div class="panel"><p>' + e(x.message) + '</p></div>') + '</div></section>'; return; }
+    try { [A] = await Promise.all([api().admins(), KM.pw.load()]); } catch (x) { if (!here()) return; app.innerHTML = head('Adminlar', '') + '<section class="band"><div class="wrap">' + (needSql(x) ? sqlHint : '<div class="panel"><p>' + e(x.message) + '</p></div>') + '</div></section>'; return; }
+    if (!here()) return;
     const T = D.teachers || [];
     const siteUrl = location.origin + location.pathname.replace(/index\.html$/, '');
     const cred = r => '<div class="cred"><p class="cred-l"><span>Sayt</span><code>' + e(siteUrl) + '</code></p><p class="cred-l"><span>login</span><code>' + e(r.user.login) + '</code></p><p class="cred-l"><span>parol</span><code>' + e(r.password) + '</code></p><p class="muted">Parolni hozir yozib oling: u boshqa ko\'rsatilmaydi.</p></div>';
