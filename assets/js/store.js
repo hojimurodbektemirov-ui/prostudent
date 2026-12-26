@@ -82,6 +82,25 @@
       if (KM.jurnal) KM.jurnal.bind(user);
       return changed;
     },
+    /* Shu brauzerda turgan natija nusxalari (boshqa yoki eski hisoblar bilan ishlangan). #tiklash sahifasi uchun */
+    copies() {
+      const r = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i); if (!k.startsWith('kodmaktab-v2-') || k === key) continue;
+          let d = null; try { d = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+          if (isObj(d) && (Object.keys(d.done || {}).length || Object.keys(d.inf || {}).length || d.xp > 0)) r.push({ k, d });
+        }
+      } catch (e) {}
+      return r;
+    },
+    /* Tanlangan nusxani joriy hisobga qo'shadi: hozirgi natija o'chmaydi, nusxa ham joyida qoladi */
+    absorb(k) {
+      const c = this.copies().find(x => x.k === k); if (!c) return false;
+      const { name, lock } = s;
+      s = Object.assign(def(), (c.d.xp || 0) > (s.xp || 0) ? merge(c.d, s) : merge(s, c.d), { name, lock });
+      save(); return true;
+    },
     unbind() { if (KM.jurnal) KM.jurnal.unbind(); s = def(); key = 'kodmaktab-v2-guest'; sync = student = ready = false; clearTimeout(timer); timer = null; lastSent = ''; again = false; },
     touch() {
       const t = day(new Date()), y = day(new Date(Date.now() - 864e5));
