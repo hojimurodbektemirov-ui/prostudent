@@ -75,7 +75,7 @@
     const slots = $$('[data-act]'); if (!slots.length) return;
     try {
       const R = await load(7), L = lastOf(R);
-      slots.forEach(el => { const ev = L[el.dataset.act]; if (!ev) return; const d = describe(ev); el.innerHTML = '<span aria-hidden="true">' + KM.ic(d.ic) + '</span> ' + e(d.c) + (d.x ? ': ' + e(d.x) : '') + ' <em>' + e(d.v) + '</em>'; el.title = full(ev.at); });
+      slots.forEach(el => { const ev = L[el.dataset.act]; if (!ev) return; const d = describe(ev); el.innerHTML = '<span aria-hidden="true">' + d.ic + '</span> ' + e(d.c) + (d.x ? ': ' + e(d.x) : '') + ' <em>' + e(d.v) + '</em>'; el.title = full(ev.at); });
     } catch (x) { /* server yangilanmagan: oddiy ro'yxat qoladi */ }
   }
 
@@ -104,8 +104,8 @@
     const first = sorted.find(s => latest(s, L)), last = sorted.length > 1 ? sorted[sorted.length - 1] : null;
     const face = s => KM.stk.face(Object.assign({ full_name: s.n }, byId[s.id] || {}));
     const cls = s => (byId[s.id] && byId[s.id].class_name) || (D.classes.find(c => c.id === s.cid) || {}).name || 'Sinfsiz';
-    const lastLine = s => { const ev = L[s.id]; if (!ev) return s.ls ? 'saytga kirdi' : 'hali hech narsa qilmagan'; const d = describe(ev); return (d.x ? d.c + ': ' + d.x : d.c) + ' · ' + d.v; };
-    const spot = (s, k) => !s ? '' : '<a class="act-spot ' + k + '" href="#admin-oquvchi-' + e(s.id) + '"><span class="act-spot-k">' + (k === 'top' ? 'Eng so\'nggi faol' : 'Eng uzoq kirmagan') + '</span><span class="act-spot-b"><span class="fc">' + face(s) + '</span><span><b>' + e(s.n) + '</b><small>' + e(cls(s)) + ' · ' + rel(latest(s, L) ? new Date(latest(s, L)).toISOString() : null) + '</small><span class="act-spot-x">' + e(lastLine(s)) + '</span></span></span></a>';
+    const lastLine = s => { const ev = L[s.id]; if (!ev) return s.ls ? '👋 saytga kirdi' : 'hali hech narsa qilmagan'; const d = describe(ev); return d.ic + ' ' + (d.x ? d.c + ': ' + d.x : d.c) + ' · ' + d.v; };
+    const spot = (s, k) => !s ? '' : '<a class="act-spot ' + k + '" href="#admin-oquvchi-' + e(s.id) + '"><span class="act-spot-k">' + (k === 'top' ? '🥇 Eng so\'nggi faol' : '⏳ Eng uzoq kirmagan') + '</span><span class="act-spot-b"><span class="fc">' + face(s) + '</span><span><b>' + e(s.n) + '</b><small>' + e(cls(s)) + ' · ' + rel(latest(s, L) ? new Date(latest(s, L)).toISOString() : null) + '</small><span class="act-spot-x">' + e(lastLine(s)) + '</span></span></span></a>';
     // soatlar bo'yicha (kirishlardan tashqari mazmunli voqealar)
     const hours = Array(24).fill(0); F.filter(ev => ev.t !== 'seen').forEach(ev => { hours[new Date(ev.at).getHours()]++; });
     const hmx = Math.max(1, ...hours);
@@ -123,7 +123,7 @@
       const dk = dayKey(new Date(ev.at));
       if (dk !== lastDay) { lastDay = dk; feedHtml += '<li class="act-day">' + (dk === today ? 'Bugun' : dk === yest ? 'Kecha' : dk.split('-').reverse().join('.')) + '</li>'; }
       const s = byId[ev.u] || {}, n = (R.students.find(x => x.id === ev.u) || {}).n || s.full_name || '—';
-      feedHtml += '<li class="act-ev k-' + ev.d.k + (ev.d.good ? ' good' : '') + '"><span class="act-ic" aria-hidden="true">' + KM.ic(ev.d.ic) + '</span><div><p><a href="#admin-oquvchi-' + e(ev.u) + '"><b>' + e(n) + '</b></a> <span class="act-cls">' + e(s.class_name || 'Sinfsiz') + '</span></p><p class="act-what">' + (ev.t === 'seen' ? 'saytga kirdi' : ev.items.length > 1 ? e(ev.d.c) + ': <b>' + ev.items.length + ' ta ' + (ev.t === 'open' ? 'mashg\'ulot' : 'dars') + '</b> — ' + e(ev.d.v.replace('darsni ', '').replace('darsini ', '')) : e(ev.d.c) + (ev.d.x ? ': <b>' + e(ev.d.x) + '</b>' : '') + ' — ' + e(ev.d.v)) + '</p>' + (ev.items.length > 1 ? '<details class="act-more"><summary>Ro\'yxat</summary><ul>' + ev.items.map(x => '<li>' + e(x.d.x || x.d.c) + ' <time title="' + full(x.at) + '">' + hm(new Date(x.at)) + '</time></li>').join('') + '</ul></details>' : '') + '</div><time datetime="' + e(ev.at) + '" title="' + full(ev.at) + '">' + rel(ev.at) + '</time></li>';
+      feedHtml += '<li class="act-ev k-' + ev.d.k + (ev.d.good ? ' good' : '') + '"><span class="act-ic" aria-hidden="true">' + ev.d.ic + '</span><div><p><a href="#admin-oquvchi-' + e(ev.u) + '"><b>' + e(n) + '</b></a> <span class="act-cls">' + e(s.class_name || 'Sinfsiz') + '</span></p><p class="act-what">' + (ev.t === 'seen' ? 'saytga kirdi' : ev.items.length > 1 ? e(ev.d.c) + ': <b>' + ev.items.length + ' ta ' + (ev.t === 'open' ? 'mashg\'ulot' : 'dars') + '</b> — ' + e(ev.d.v.replace('darsni ', '').replace('darsini ', '')) : e(ev.d.c) + (ev.d.x ? ': <b>' + e(ev.d.x) + '</b>' : '') + ' — ' + e(ev.d.v)) + '</p>' + (ev.items.length > 1 ? '<details class="act-more"><summary>Ro\'yxat</summary><ul>' + ev.items.map(x => '<li>' + e(x.d.x || x.d.c) + ' <time title="' + full(x.at) + '">' + hm(new Date(x.at)) + '</time></li>').join('') + '</ul></details>' : '') + '</div><time datetime="' + e(ev.at) + '" title="' + full(ev.at) + '">' + rel(ev.at) + '</time></li>';
     });
     // sinflar
     const groups = (st.g ? [grp] : D.classes.filter(c => c.kind === 'sinf').concat(S.some(s => !s.cid) ? [{ id: '', name: 'Sinfsiz', kind: 'sinf' }] : [])).filter(Boolean);
