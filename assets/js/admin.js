@@ -50,20 +50,21 @@
             D.students.forEach(s => { if (got[s.id]) { put(s.id, { v: s.photo_v, p: got[s.id] }); s.photo = got[s.id]; } });
           }
           const h = decodeURIComponent(location.hash.slice(1));
-          if (/^admin/.test(h) && !document.querySelector('#app input:focus, #app textarea:focus, #app select:focus')) render(h, document.getElementById('app'));
+          /* Rasmlar kelgach faqat ular ko'rinadigan sahifa yangilanadi: o'qilayotgan joy va belgilangan o'quvchilar yo'qolmasin */
+          if (/^admin(-sinf-.+)?$/.test(h) && !document.querySelector('#app input:focus, #app textarea:focus, #app select:focus, #app input:checked, #app details[open]')) { const y = window.scrollY; render(h, document.getElementById('app')); window.scrollTo(0, y); }
         } catch (x) {} finally { busy = false; }
       }
     };
   })();
 
   async function route(h, app) {
-    const my = ++seq;
+    const my = ++seq, here = KM.here();
     if (h === 'admin-dastur') { app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#admin">← Admin panel</a><h1>Dasturlash kursi tarkibi</h1><p class="lead">1–11-daraja darslari va yangi dars qo\'shish tartibi.</p></div></section><section class="band"><div class="wrap narrow">' + KM.curriculum() + '</div></section>'; return; }
     if (h === 'admin-kartochkalar') return cards(app);
     if (fresh()) { render(h, app); if (Date.now() - loadedAt > 30000) reload().catch(() => {}); return; }
     app.innerHTML = '<section class="band"><div class="wrap"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
-    try { await reload(); } catch (x) { return fail(app, x); }
-    if (my !== seq) return;
+    try { await reload(); } catch (x) { return here() && my === seq ? fail(app, x) : undefined; }
+    if (my !== seq || !here()) return;
     render(h, app);
   }
   function render(h, app) {
@@ -214,7 +215,9 @@
   /* ---------- O'quvchi sahifasi ---------- */
   async function student(app, id) {
     const s0 = D.students.find(s => s.id === id); if (!s0) return KM.notFound();
-    let full; try { full = await api.student(id); } catch (x) { return fail(app, x); }
+    const here = KM.here();
+    let full; try { full = await api.student(id); } catch (x) { return here() ? fail(app, x) : undefined; }
+    if (!here()) return;
     const s = full.user, P = full.progress || {}, done = P.done || {}, inf = P.inf || {};
     const myClubs = togaraklar().filter(c => (c.member_ids || []).includes(id));
     const IG = KM.infGrades.find(g => g.n === s.grade);

@@ -37,7 +37,7 @@
     const leave = () => { clean(); document.body.classList.remove('jm-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
     KM.onLeave(leave); document.body.classList.add('jm-on');
     app.innerHTML = '<section class="jm" id="jm"><div class="jm-top"><button type="button" class="dk-b" id="jmX">← Chiqish</button><b>' + g[1] + ' ' + g[2] + '</b><button type="button" class="dk-b" id="jmF">⛶ To\'liq ekran</button></div><div class="jm-b" id="jmB"></div></section>';
-    $('#jmX').onclick = () => { leave(); exit(); }; $('#jmF').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#jm').requestFullscreen(); } catch (x) {} };
+    $('#jmX').onclick = () => { leave(); exit(); }; $('#jmF').onclick = () => { try { const r = document.fullscreenElement ? document.exitFullscreen() : $('#jm').requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (x) {} };
     const Bx = $('#jmB'), qhtml = (q, keys) => '<p class="jm-q">' + e(q.q) + '</p><div class="jm-o">' + q.o.map((t, k) => '<button type="button" data-k="' + k + '"><i>' + (keys ? keys[k] : 'ABCD'[k]) + '</i><span>' + e(t) + '</span></button>').join('') + '</div>';
     const mark = (el, q, k) => { $$('[data-k]', el).forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('no'); }); k === q.a ? SND.ok() : SND.miss(); };
     const board = cur => '<div class="jm-sc">' + T.map(t => '<div class="' + (t.i === cur ? 'on' : '') + '" style="--c:' + t.c + '"><b>' + e(t.n) + '</b><span>' + t.s + '</span></div>').join('') + '</div>';

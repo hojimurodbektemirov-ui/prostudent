@@ -23,7 +23,9 @@
   /* ---------- O'quvchi: do'kon sahifasi ---------- */
   function page(app) {
     app.innerHTML = '<section class="band"><div class="wrap narrow empty"><p class="muted">Do\'kon ochilmoqda…</p></div></section>';
-    KM.api.shop.state().then(s => draw(app, s, 1, null), x => {
+    const here = KM.here();
+    KM.api.shop.state().then(s => { if (here()) draw(app, s, 1, null); }, x => {
+      if (!here()) return;
       app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Do\'kon hozircha ochilmadi</h1><p>' + e(x.message) + '</p><button class="btn pri" onclick="location.reload()">Qayta urinish</button></div></section>';
     });
   }
@@ -64,13 +66,14 @@
     m.onclick = () => draw(app, s, qty - 1, null);
     p.onclick = () => draw(app, s, qty + 1, null);
     KM.ui.confirmBtn(go, 'Tasdiqlang: ' + fmt(price * qty) + ' XP sarflanadi', async () => {
+      const here = KM.here();
       go.disabled = true; go.textContent = 'Sotib olinmoqda…';
       try {
         const r = await KM.api.shop.buy('life', qty);
         const u = me(); if (u) { u.lives = N(r.lives); u.xp_spent = N(r.xp_spent); if (KM.saveMe) KM.saveMe(u); }
         if (KM.header) KM.header();
         if (KM.games && KM.games.SND) KM.games.SND.win();
-        draw(app, r, 1, r);
+        if (here()) draw(app, r, 1, r);
       } catch (x) {
         go.disabled = false; go.textContent = qty + ' ta jon sotib olish';
         app.querySelector('#sh-msg').textContent = x.message;

@@ -1583,7 +1583,7 @@ select.ac-in{min-width:130px}
 .act-spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:16px}
 .act-spot{display:grid;gap:10px;padding:16px 18px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
 .act-spot:hover{transform:translateY(-2px);border-color:var(--ink)}
-.act-spot.top{border-color:color-mix(in srgb,#16a34a 45%,var(--line))}.act-spot.low{border-color:color-mix(in srgb,#ef4444 40%,var(--line))}
+.act-spot.s-top{border-color:color-mix(in srgb,#16a34a 45%,var(--line))}.act-spot.low{border-color:color-mix(in srgb,#ef4444 40%,var(--line))}
 .act-spot-k{font:700 13px Manrope,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .act-spot-b{display:flex;gap:12px;align-items:center}.act-spot-b .fc{width:52px;height:52px;flex:none}.act-spot-b b{display:block;font:800 18px/1.2 var(--hf)}.act-spot-b small{color:var(--mut)}
 .act-spot-x{display:block;margin-top:4px;font-size:14px}
@@ -1834,3 +1834,15 @@ a.sh-stat:hover{border-color:var(--bad);transform:translateY(-2px)}
 .ms-why{font-size:15px;color:var(--mut)}.ms-why summary{cursor:pointer;padding:6px 0}.ms-why p{margin:4px 0 0}
 #ms:focus{outline:0}
 @media(max-width:640px){.ms-list li{grid-template-columns:1fr auto}.ms-list li>div{grid-column:1/-1}}
+
+/* 2026-12-26: tekshiruvda topilgan kamchiliklar */
+.theory .note code{color:inherit;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.demo .obar{background:var(--card);color:var(--ink)}
+.ol-card{--ocT:color-mix(in srgb,var(--oc) 62%,var(--ink))}
+.ol-card .ol-n{color:var(--ocT)}.ol-card:not(.soon) .ol-m{color:var(--ocT)}
+.ol-card .ol-n small{color:var(--mut)}
+.ol-me{background:color-mix(in srgb,var(--oc) 62%,#0b1736)}
+:root[data-theme=eye] .st-filters .inp.sm,:root[data-theme=eye] .act-filters .inp.sm{background:var(--card);color:var(--ink);border-color:var(--line)}
+/* Uzun formula va manzillar telefonda sahifani yon tomonga cho'zmasin */
+.theory,.present-b,.key,.qz-b,.wrap.narrow{overflow-wrap:break-word}
+#cqz,#cqz button,.qz-q{overflow-wrap:anywhere;min-width:0}

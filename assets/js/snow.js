@@ -18,7 +18,7 @@
   cv.setAttribute('data-snow', '');
   function mount() { document.head.appendChild(css); document.body.appendChild(cv); size(); requestAnimationFrame(tick); }
 
-  var W, H, D = Math.min(window.devicePixelRatio || 1, 2), F = [], mouse = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0 };
+  var W, H, D = .75, WEAK = (navigator.hardwareConcurrency || 4) <= 4, LIM = WEAK ? .6 : 1, F = [], mouse = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0 };
   // Qor parchasi va nuqta rasmlari bir marta chiziladi. Yengil soya: oq fonda ham ko'rinadi.
   function sprite(S, draw) {
     var c = document.createElement('canvas'); c.width = c.height = S; var g = c.getContext('2d');
@@ -45,7 +45,7 @@
   // Odatiy sahifa ustida bo'lgani uchun texnik ishlar sahifasidagidan kamroq parcha.
   function size() {
     W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0);
-    var n = Math.round(Math.min(110, Math.max(35, W * H / 11000)));
+    var n = Math.round(Math.min(70, Math.max(24, W * H / 16000)) * LIM);
     while (F.length < n) F.push(make(false)); F.length = n;
   }
   addEventListener('resize', size);
@@ -63,10 +63,31 @@
   document.addEventListener('visibilitychange', function () { var was = run; run = !document.hidden; if (run && !was) { last = 0; requestAnimationFrame(tick); } });
   if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) { run = false; cv.remove(); } });
 
+  /* Qor sahifani qotirmasin: soniyasiga ko'pi bilan 24 kadr (kuchsiz qurilmada 20). Qurilma ulgurmasa parchalar ikki barobar kamayadi,
+     shunda ham ulgurmasa qor shu sahifa yopilguncha to'xtaydi. Yozish, o'yin va to'liq ekran paytida, hamda o'z animatsiyasi bor sahifalarda (Kundalik, Robototexnika) to'xtab turadi. */
+  var STEP = 1000 / (WEAK ? 20 : 24), cnt = 0, sum = 0;
+  function slow(dt) {
+    if (dt > 1000) return true; // tab yashirin bo'lgan yoki uzoq to'xtagan
+    sum += dt; if (++cnt < 45) return true;
+    var avg = sum / cnt; cnt = sum = 0;
+    if (avg < STEP * 1.6) return true;
+    if (LIM > .4) { LIM = .4; size(); return true; }
+    run = false; cv.remove(); return false;
+  }
+  var wasBusy = false, typed = -1e9;
+  document.addEventListener('input', function () { typed = performance.now(); }, true);
+  function busy() {
+    return /^#(kundalik|robototexnika)/.test(location.hash) || !!document.fullscreenElement || document.body.classList.contains('full') || performance.now() - typed < 3000 || !!document.querySelector('.gm-stage,.intro');
+  }
   // Tezlik ekran chastotasiga bog'liq emas: 60 Hz, 120 Hz yoki 144 Hz ekranda bir xil sekin yog'adi.
   function tick(t) {
     if (!run || !cv.isConnected) return;
-    var k = last ? Math.min((t - last) / 16.667, 3) : 1; last = t;
+    var dt = last ? t - last : STEP;
+    if (dt < STEP - 2) { requestAnimationFrame(tick); return; }
+    if (busy()) { if (!wasBusy) { wasBusy = true; cv.style.display = 'none'; } last = 0; cnt = sum = 0; setTimeout(function () { requestAnimationFrame(tick); }, 400); return; }
+    if (wasBusy) { wasBusy = false; cv.style.display = ''; }
+    if (last && !slow(dt)) return;
+    var k = Math.min(dt / 16.667, 3); last = t;
     cx.clearRect(0, 0, W, H);
     mouse.vx *= Math.pow(.9, k); mouse.vy *= Math.pow(.9, k);
     for (var i = 0; i < F.length; i++) {

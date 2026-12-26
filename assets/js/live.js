@@ -45,12 +45,13 @@
     /* QR koddan kelganda (#viktorina-pin-123456) PIN o'zi yoziladi va kiriladi */
     if (pin) { $('#pin').value = pin.slice(0, 3) + ' ' + pin.slice(3); history.replaceState(null, '', '#viktorina'); $('#pf').requestSubmit(); }
     else $('#pin').focus();
-    let list; try { list = await Q().list(); } catch (x) { $('#ql').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
-    const el = $('#ql'); if (!el) return;
+    const here = KM.here();
+    let list; try { list = await Q().list(); } catch (x) { if (here()) $('#ql').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
+    const el = $('#ql'); if (!el || !here()) return;
     el.innerHTML = list.length ? list.map(z => '<div class="qz"><b>' + e(z.title) + '</b><span class="muted">' + z.questions.length + ' ta savol' + (z.mine ? '' : ' · ' + e(z.owner || '')) + '</span><div class="acts"><button class="btn pri sm" data-play="' + e(z.id) + '">▶ Boshlash</button><a class="btn sm" href="#viktorina-tahrir-' + e(z.id) + '">Tahrirlash</a><button class="btn sm" data-del="' + e(z.id) + '">O\'chirish</button></div></div>').join('')
       : '<div class="empty-s"><p>Hali viktorina yo\'q. "Yangi viktorina" ni bosing: savollarni o\'zingiz yozasiz yoki Informatika, Office va AI darslaridan tayyor savollarni olasiz. Pastdagi tayyor viktorinalarni ham darhol boshlash mumkin.</p></div>';
     $$('[data-play]', el).forEach(b => b.onclick = async () => { b.disabled = true; try { const g = await Q().create(b.dataset.play); location.hash = 'oyin-' + g.id; } catch (x) { b.disabled = false; alertMsg(x.message); } });
-    $$('[data-del]', el).forEach(b => KM.ui.confirmBtn(b, 'Yana bosing', async () => { await Q().del(b.dataset.del); hub(app); }));
+    $$('[data-del]', el).forEach(b => KM.ui.confirmBtn(b, 'Yana bosing', async () => { try { await Q().del(b.dataset.del); if (here()) hub(app); } catch (x) { alertMsg(x.message); } }));
   }
   /* ---------- Mehmon: login va parolsiz, PIN va ism bilan (kahoot uslubida) ---------- */
   function guest(app, pin) {
@@ -115,9 +116,10 @@
 
   /* ---------- Tahrirlovchi ---------- */
   async function editor(app, id, from) {
+    const here = KM.here();
     let more = false, title = '', qs = [{ q: '', o: ['', '', '', ''], a: 0, t: 20 }];
     if (from) { const B = bank().find(b => b.id === from); if (!B) return KM.notFound(); title = B.t; qs = toLive(B.qs); }
-    if (id) { try { const z = await Q().get(id); if (!z) return KM.notFound(); title = z.title; qs = JSON.parse(JSON.stringify(z.questions)); } catch (x) { return KM.notFound(); } }
+    if (id) { try { const z = await Q().get(id); if (!here()) return; if (!z) return KM.notFound(); title = z.title; qs = JSON.parse(JSON.stringify(z.questions)); } catch (x) { return here() ? KM.notFound() : undefined; } }
     const myInf = (me().groups || []).find(g => g.kind === 'sinf' && (g.courses || []).includes('informatika'));
     const grades = KM.infGrades.filter(g => isAdmin() || (myInf && g.n === myInf.grade));
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap"><a class="back" href="#viktorina">← Viktorina</a><h1>' + (id ? 'Viktorinani tahrirlash' : 'Yangi viktorina') + '</h1></div></section>' +
@@ -183,7 +185,7 @@
     $('#qsave').onclick = () => save(false); $('#qplay').onclick = () => save(true);
     draw();
     /* Rasm, bir nechta javob va ball turi bazada v16 bo'lsa ochiladi */
-    Q().v16().then(ok => { if (ok && $('#qs')) { sync(); more = true; draw(); } });
+    Q().v16().then(ok => { if (ok && here() && $('#qs')) { sync(); more = true; draw(); } });
   }
 
   /* Sayt yangilangan bo'lsa-yu, sahifa eski holda ochiq tursa, viktorinaga kirishda bir marta o'zi yangilanadi */

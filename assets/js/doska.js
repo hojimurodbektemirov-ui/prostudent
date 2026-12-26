@@ -106,7 +106,7 @@
     $('#dkAdd').onclick = () => { if (B.p.length >= 30) return; B.p.splice(pg + 1, 0, []); pg++; undo = []; redo = []; draw(); soon(); };
     KM.ui.confirmBtn($('#dkDel'), 'O\'chirilsinmi?', () => { B.p.splice(pg, 1); if (!B.p.length) B.p.push([]); pg = Math.min(pg, B.p.length - 1); undo = []; redo = []; draw(); soon(); });
     $('#dkPng').onclick = () => C.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = B.t.replace(/[\\/:*?"<>|]/g, '') + ' ' + (pg + 1) + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
-    $('#dkFs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#dk').requestFullscreen(); } catch (x) {} };
+    $('#dkFs').onclick = () => { try { const r = document.fullscreenElement ? document.exitFullscreen() : $('#dk').requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (x) {} };
     /* Parda: doskaning pastki qismini yopadi, surilganda ochiladi */
     const cu = $('#dkCur'); let cy = 12;
     const setCu = () => { cu.style.top = cy + '%'; };

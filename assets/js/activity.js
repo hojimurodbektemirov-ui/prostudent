@@ -85,11 +85,11 @@
     const head = '<section class="ahead grid-bg"><div class="wrap ahead-in"><div><a class="back" href="#admin">← Panel</a><h1>So\'nggi faollik</h1><p class="lead">Kim qachon kirdi, qaysi darsni ochdi, Office yoki o\'yinda ishladimi, nimani tugatdi. Sinflar kesimida va soatlar bo\'yicha.</p></div>' +
       '<button class="btn ghost" id="actr" title="Yangilash">↻ Yangilash</button></div></section>';
     app.innerHTML = head + '<section class="band"><div class="wrap"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
+    const here = KM.here();
     let R;
     try { R = await load(st.days); }
-    catch (x) { app.innerHTML = head + '<section class="band"><div class="wrap"><div class="panel st-warn"><h2>' + (/km_admin_activity|could not find|schema cache|404/i.test(x.message) ? 'Bazani yangilash kerak' : 'Ma\'lumot yuklanmadi') + '</h2><p>' + (/km_admin_activity|could not find|schema cache|404/i.test(x.message) ? 'Supabase → SQL Editor da <code>supabase/v9_faollik.sql</code> faylini Run qiling, keyin sahifani yangilang.' : e(x.message)) + '</p></div></div></section>'; return; }
-    draw(app, D, R);
-    $('#actr').onclick = async () => { $('#actr').disabled = true; try { draw(app, D, await load(st.days, true)); } catch (x) {} };
+    catch (x) { if (!here()) return; app.innerHTML = head + '<section class="band"><div class="wrap"><div class="panel st-warn"><h2>' + (/km_admin_activity|could not find|schema cache|404/i.test(x.message) ? 'Bazani yangilash kerak' : 'Ma\'lumot yuklanmadi') + '</h2><p>' + (/km_admin_activity|could not find|schema cache|404/i.test(x.message) ? 'Supabase → SQL Editor da <code>supabase/v9_faollik.sql</code> faylini Run qiling, keyin sahifani yangilang.' : e(x.message)) + '</p></div></div></section>'; return; }
+    if (here()) draw(app, D, R);
   }
   function draw(app, D, R) {
     const byId = {}; (D.students || []).forEach(s => { byId[s.id] = s; });
@@ -105,7 +105,7 @@
     const face = s => KM.stk.face(Object.assign({ full_name: s.n }, byId[s.id] || {}));
     const cls = s => (byId[s.id] && byId[s.id].class_name) || (D.classes.find(c => c.id === s.cid) || {}).name || 'Sinfsiz';
     const lastLine = s => { const ev = L[s.id]; if (!ev) return s.ls ? '👋 saytga kirdi' : 'hali hech narsa qilmagan'; const d = describe(ev); return d.ic + ' ' + (d.x ? d.c + ': ' + d.x : d.c) + ' · ' + d.v; };
-    const spot = (s, k) => !s ? '' : '<a class="act-spot ' + k + '" href="#admin-oquvchi-' + e(s.id) + '"><span class="act-spot-k">' + (k === 'top' ? '🥇 Eng so\'nggi faol' : '⏳ Eng uzoq kirmagan') + '</span><span class="act-spot-b"><span class="fc">' + face(s) + '</span><span><b>' + e(s.n) + '</b><small>' + e(cls(s)) + ' · ' + rel(latest(s, L) ? new Date(latest(s, L)).toISOString() : null) + '</small><span class="act-spot-x">' + e(lastLine(s)) + '</span></span></span></a>';
+    const spot = (s, k) => !s ? '' : '<a class="act-spot ' + (k === 'top' ? 's-top' : k) + '" href="#admin-oquvchi-' + e(s.id) + '"><span class="act-spot-k">' + (k === 'top' ? '🥇 Eng so\'nggi faol' : '⏳ Eng uzoq kirmagan') + '</span><span class="act-spot-b"><span class="fc">' + face(s) + '</span><span><b>' + e(s.n) + '</b><small>' + e(cls(s)) + ' · ' + rel(latest(s, L) ? new Date(latest(s, L)).toISOString() : null) + '</small><span class="act-spot-x">' + e(lastLine(s)) + '</span></span></span></a>';
     // soatlar bo'yicha (kirishlardan tashqari mazmunli voqealar)
     const hours = Array(24).fill(0); F.filter(ev => ev.t !== 'seen').forEach(ev => { hours[new Date(ev.at).getHours()]++; });
     const hmx = Math.max(1, ...hours);
@@ -148,11 +148,11 @@
         '<article class="panel"><div class="st-h"><h2>Sinflar</h2><span class="muted">kim qachon kirgan</span></div>' + (groupHtml || '<p class="muted">O\'quvchi yo\'q.</p>') + '<p class="act-legend"><span><i class="act-dot on"></i>onlayn</span><span><i class="act-dot today"></i>bugun</span><span><i class="act-dot week"></i>shu hafta</span><span><i class="act-dot old"></i>7+ kun</span><span><i class="act-dot never"></i>kirmagan</span></p></article></aside></div>' +
       '</div></section>';
     $('#actg').onchange = ev => { st.g = ev.target.value; ls('km-act-g', st.g); draw(app, D, R); };
-    $$('[data-d]', app).forEach(b => b.onclick = async () => { st.days = +b.dataset.d; ls('km-act-d', String(st.days)); st.more = 50; try { draw(app, D, await load(st.days)); } catch (x) {} });
+    $$('[data-d]', app).forEach(b => b.onclick = async () => { st.days = +b.dataset.d; ls('km-act-d', String(st.days)); st.more = 50; const here = KM.here(), dn = st.days; try { const r = await load(dn); if (here() && dn === st.days) draw(app, D, r); } catch (x) {} });
     $$('[data-f]', app).forEach(b => b.onclick = () => { st.f = b.dataset.f; st.more = 50; draw(app, D, R); });
     let tm; $('#actq').oninput = ev => { clearTimeout(tm); tm = setTimeout(() => { st.q = ev.target.value; draw(app, D, R); const i = $('#actq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
     const mb = $('#actm'); if (mb) mb.onclick = () => { st.more += 100; draw(app, D, R); };
-    $('#actr').onclick = async () => { $('#actr').disabled = true; try { draw(app, D, await load(st.days, true)); } catch (x) { $('#actr').disabled = false; } };
+    $('#actr').onclick = async () => { const b = $('#actr'), here = KM.here(); b.disabled = true; try { const r = await load(st.days, true); if (here()) draw(app, D, r); } catch (x) { b.disabled = false; } };
   }
 
   KM.activity = { page, fillDash, describe, rel };

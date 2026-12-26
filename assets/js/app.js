@@ -8,6 +8,10 @@
   let cleanup = [];
   KM.session = null;
   KM.onLeave = f => cleanup.push(f);
+  /* Sekin internet: server javobi kelguncha foydalanuvchi boshqa sahifaga o'tgan bo'lsa, eski sahifa yangisining ustiga chizilmasin.
+     Ishlatish: const here = KM.here(); ... await ...; if (!here()) return; */
+  let visit = 0;
+  KM.here = () => { const v = visit; return () => v === visit; };
 
   /* ---------- yordamchilar ---------- */
   const lessonsOf = g => g.lessons.map((l, i) => ({ l, i: i + 1, id: g.n + '-' + (i + 1), g }));
@@ -433,7 +437,7 @@
       document.body.classList.toggle('present');
       const on = document.body.classList.contains('present');
       $('#present').textContent = on ? 'Ko\'rsatishni tugatish' : 'Sinfda ko\'rsatish';
-      try { on ? document.documentElement.requestFullscreen && document.documentElement.requestFullscreen() : document.fullscreenElement && document.exitFullscreen(); } catch (x) {}
+      try { const r = on ? document.documentElement.requestFullscreen && document.documentElement.requestFullscreen() : document.fullscreenElement && document.exitFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (x) {}
     };
     const onFs = () => { if (!document.fullscreenElement && document.body.classList.contains('present')) { document.body.classList.remove('present'); const b = $('#present'); if (b) b.textContent = 'Sinfda ko\'rsatish'; } };
     document.addEventListener('fullscreenchange', onFs);
@@ -581,8 +585,9 @@
     $('#pr').onclick = () => { try { window.print(); } catch (err) {} };
     draw();
     /* Avval progress serverga yoziladi, keyin kod so'raladi */
+    const here = KM.here();
     if (!isAdmin()) issue().then(c => {
-      if (!c || !c.code || !$('#zcw')) return;
+      if (!c || !c.code || !here() || !$('#zcw')) return;
       const url = location.origin + location.pathname.replace(/index\.html$/, '') + '#tekshirish-' + c.code;
       D.code = c.code;
       try { const q = qrcode(0, 'M'); q.addData(url); q.make(); D.qr = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (x) {}
@@ -595,7 +600,7 @@
 
   /* ---------- Router ---------- */
   function route() {
-    cleanup.forEach(f => f()); cleanup = []; document.body.classList.remove('full');
+    visit++; cleanup.forEach(f => { try { f(); } catch (x) { console.error(x); } }); cleanup = []; document.body.classList.remove('full');
     const h = decodeURIComponent(location.hash.slice(1)) || '', p = h.split('-');
     if (KM.robo && KM.robo.rails) KM.robo.rails(!!KM.session && !/^(ota-ona|tekshirish)-/.test(h), p[0] === 'robototexnika');
     if (/^ota-ona-[0-9a-f]{16}$/.test(h) || /^tekshirish-[0-9A-Za-z]{4,20}$/.test(h)) {
@@ -658,7 +663,8 @@
         KM.api.me().then(r => {
           const fresh = (r.progress && r.progress.xp || 0) > (st.s.xp || 0);
           KM.session.user = r.user; KM.saveMe(r.user);
-          if (fresh) { st.bind(r.user, r.progress); route(); } else header();
+          if (fresh) { st.bind(r.user, r.progress); route(); }
+          else { if ((st.s.xp || 0) > (r.progress && r.progress.xp || 0)) st.save(); header(); } // internet yo'qligida to'plangan natija serverga yuborilsin
           if (KM.daily) KM.daily.claim();
         }, x => {
           if (x.code === 'SESSION') { KM.api.clearToken(); dropMe(); KM.session = null; st.unbind(); location.hash = 'kirish'; route(); }

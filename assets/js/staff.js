@@ -61,7 +61,9 @@
   async function settings(app, D) {
     if (!KM.isOwner()) return onlyOwner(app);
     let S = { tg_token_set: false, site_url: '', pg_net: false, tg_errors: [] };
+    const here = KM.here();
     try { S = await api().settings(); } catch (x) {}
+    if (!here()) return;
     const groups = D.classes;
     app.innerHTML = head('admin', 'Admin panel', 'Sozlamalar', 'Telegram xabarlari va ma\'lumotlarning zaxira nusxasi.') +
       '<section class="band"><div class="wrap two-col">' +
@@ -81,11 +83,11 @@
       '<label class="btn"><input type="file" id="rf" accept=".json,application/json" hidden>Faylni tanlash</label> <span id="rfn" class="muted"></span><div class="acts"><button class="btn" id="rs" disabled>Tiklash</button></div><p class="msg" id="rm" role="status"></p></div></div>' +
       '</div></section>';
     $('#tsv').onclick = async () => {
-      const su = $('#su').value.trim(), d = {}, suOk = !su || /^https:\/\//i.test(su);
+      const here = KM.here(), su = $('#su').value.trim(), d = {}, suOk = !su || /^https:\/\//i.test(su);
       if (suOk) d.site_url = su; if ($('#tk').value.trim()) d.tg_token = $('#tk').value.trim();
-      try { await api().saveSettings(d); msg($('#tmsg'), suOk ? 'Saqlandi' : 'Token saqlandi. Sayt manzili https:// bilan boshlanmagani uchun saqlanmadi.', suOk); setTimeout(() => settings(app, D), suOk ? 600 : 2500); } catch (x) { msg($('#tmsg'), x.message); }
+      try { await api().saveSettings(d); msg($('#tmsg'), suOk ? 'Saqlandi' : 'Token saqlandi. Sayt manzili https:// bilan boshlanmagani uchun saqlanmadi.', suOk); setTimeout(() => { if (here()) settings(app, D); }, suOk ? 600 : 2500); } catch (x) { msg($('#tmsg'), x.message); }
     };
-    if ($('#toff')) KM.ui.confirmBtn($('#toff'), 'Bot uzilsinmi? Yana bosing', async () => { try { await api().saveSettings({ tg_token: '' }); settings(app, D); } catch (x) { msg($('#tmsg'), x.message); } });
+    if ($('#toff')) KM.ui.confirmBtn($('#toff'), 'Bot uzilsinmi? Yana bosing', async () => { const here = KM.here(); try { await api().saveSettings({ tg_token: '' }); if (here()) settings(app, D); } catch (x) { msg($('#tmsg'), x.message); } });
     $('#tscan').onclick = async () => {
       const b = $('#tscan'); b.disabled = true; msg($('#tmsg'), 'Telegram\'dan so\'ralmoqda…', true);
       try {
@@ -131,7 +133,8 @@
     app.innerHTML = head('admin-sinf-' + gid, e(c.name), 'Davomat: ' + e(c.name), 'Har dars boshida belgilang. Ota-onalar havolasida ham ko\'rinadi.', '<button class="btn ghost" id="acsv">Excel\'ga yuklab olish</button>') +
       '<section class="band"><div class="wrap" id="av"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
     let day = today(), A;
-    const load = async () => { A = await api().attendance(gid, daysAgo(60), today()); draw(); };
+    const here = KM.here();
+    const load = async () => { A = await api().attendance(gid, daysAgo(60), today()); if (here()) draw(); };
     const mark = (u, d) => (A.marks.find(m => m.u === u && m.day === d) || {}).s || '';
     function draw() {
       const days = [...new Set(A.marks.map(m => m.day))].sort().reverse().slice(0, 20).reverse();
@@ -155,15 +158,17 @@
       const rows = [['O\'quvchi', ...days]].concat(A.students.map(u => [u.full_name, ...days.map(d => { const s = mark(u.id, d); return s ? ST[s][0] : ''; })]));
       KM.ui.download('davomat-' + c.name.replace(/[^\w-]+/g, '_') + '-' + today() + '.csv', '﻿' + rows.map(r => r.map(KM.csvCell).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
     };
-    try { await load(); } catch (x) { $('#av').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; }
+    try { await load(); } catch (x) { if (here()) $('#av').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; }
   }
 
   /* ---------- Hisobot ---------- */
   async function report(app) {
     app.innerHTML = head('admin', 'Admin panel', 'Hisobot', 'Sinf va to\'garaklar bo\'yicha o\'zlashtirish, faollik va davomat. Ma\'muriyatga ko\'rsatish uchun.', '<button class="btn ghost" id="rcsv">Excel\'ga yuklab olish</button><button class="btn ghost" id="rpr">Chop etish</button>') +
       '<section class="band"><div class="wrap" id="rv"><div class="skel" role="status" aria-label="Yuklanmoqda"><i></i><i></i><i></i></div></div></section>';
+    const here = KM.here();
     let R;
-    try { R = await api().report(); } catch (x) { $('#rv').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
+    try { R = await api().report(); } catch (x) { if (here()) $('#rv').innerHTML = '<p class="bad-t">' + e(x.message) + '</p>'; return; }
+    if (!here()) return;
     const pct = (a, b) => b ? Math.round(a * 100 / b) : null;
     const rows = R.map(g => ({ g, sub: pct(g.submitted, g.assignments * g.students), att: pct(g.att_present, g.att_total), act: pct(g.active7, g.students) }));
     const tot = k => R.reduce((s, g) => s + (g[k] || 0), 0);
@@ -211,7 +216,9 @@
   /* ---------- Kirishsiz: ota-ona kabineti ---------- */
   async function parentPage(app, code) {
     app.innerHTML = '<div class="splash grid-bg"><span class="caret"></span></div>';
-    let P; try { P = await KM.api.parentView(code); } catch (x) { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Havola ishlamayapti</h1><p>' + e(x.message) + '</p></div></section>'; return; }
+    const here = KM.here();
+    let P; try { P = await KM.api.parentView(code); } catch (x) { if (!here()) return; app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Havola ishlamayapti</h1><p>' + e(x.message) + '</p></div></section>'; return; }
+    if (!here()) return;
     const u = P.user, a = P.attendance || {}, n = Object.values(a).reduce((s, x) => s + x, 0), pres = (a.bor || 0) + (a.kech || 0);
     const graded = P.assignments.filter(x => x.score != null), avg = graded.length ? Math.round(graded.reduce((s, x) => s + x.score * 100 / x.max_score, 0) / graded.length) : null;
     app.innerHTML = '<section class="ahead grid-bg"><div class="wrap par-h"><span class="fc big">' + KM.stk.face(u) + '</span><div><p class="pill-tag"><i></i>Ota-ona kabineti</p><h1>' + e(u.full_name) + '</h1><p class="lead">' + e([u.class_name, ...P.groups.filter(g => g !== u.class_name)].filter(Boolean).join(' · ')) + '</p></div></div></section>' +
@@ -226,7 +233,9 @@
   /* ---------- Kirishsiz: sertifikatni tekshirish ---------- */
   async function verifyPage(app, code) {
     app.innerHTML = '<div class="splash grid-bg"><span class="caret"></span></div>';
+    const here = KM.here();
     let r; try { r = await KM.api.certVerify(code); } catch (x) { r = { valid: false, err: x.message }; }
+    if (!here()) return;
     app.innerHTML = '<section class="band"><div class="wrap narrow"><div class="panel verify ' + (r.valid ? 'ok' : 'no') + '"><div class="v-i">' + (r.valid ? '✓' : '✗') + '</div>' +
       (r.valid ? '<h1>Sertifikat haqiqiy</h1><p class="lead"><b>' + e(r.full_name) + '</b>' + (r.class_name ? ' (' + e(r.class_name) + ')' : '') + '</p><p>' + e(r.title) + '</p><p class="muted">Berilgan sana: ' + fmt(r.issued_at) + ' · Kod: <code>' + e(r.code) + '</code></p>'
         : '<h1>Sertifikat topilmadi</h1><p class="lead">Kod: <code>' + e(code) + '</code></p><p class="muted">' + e(r.err || 'Bunday kodli sertifikat ZIS ProStudent platformasida berilmagan.') + '</p>') +
