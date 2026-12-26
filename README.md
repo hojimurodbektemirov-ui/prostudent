@@ -169,9 +169,3 @@ tools/build_informatika.py  rejalar + nazariyadan darslarni yig'adi
 - **Python** brauzerda: Kod maydoni → Python maydoni, Informatika darslaridagi Python misollarida "Sinab ko'rish".
 - **Oflayn rejim**: sayt bir marta ochilgandan keyin internet sust bo'lsa ham darslar ochiladi; telefonga ilova sifatida o'rnatiladi.
 - **Jonli viktorina** Supabase Realtime orqali darhol yangilanadi.
-
-## Dizayn: yangi uslub va eskisiga qaytarish
-
-2026-yil 25-dekabrdan yangi uslub ishlaydi: `assets/css/katak.css` (oxirida ulanadi), `assets/js/pixel.js` (sahna va effektlar), `assets/js/ikon.js` (chiziqli ikonlar). Baza va natijalarni saqlash kodi (`api.js`, `store.js`, `supabase/`) o'zgarmagan.
-
-Eski uslub to'liq holda `eski-uslub-2026-12-25` branch'ida turadi. Qaytarish uchun yangi uslub PR'ini GitHub'da **Revert** qiling va `sw.js` dagi `VERSION` ni yangilang. O'quvchilar natijalari serverda, qaytarish ularga ta'sir qilmaydi.

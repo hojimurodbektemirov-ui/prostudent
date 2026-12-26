@@ -46,12 +46,8 @@
       if (o.log !== false) KM.jurnal.add(Object.assign({ r: run, k: o.review ? 'review' : 'test', l: it.src, i: itemId(it.q, it.o), n: it.tries.length, c: j === it.a, a: hash(it.o[j]), p: cur + 1 }, it.clock()));
       if (j === it.a) it.res = it.tries.length;
       else if (it.tries.length >= 2) it.res = 0;
-      const lv0 = KM.store.level();
       if (it.res !== null) { it.got = award(it); logWrong(it); }
       draw();
-      const key = host.querySelector('.opt[data-j="' + j + '"] .opt-k');
-      if (KM.px && key) KM.px.play(j === it.a ? 'zarba' : 'bulut', key, { scale: j === it.a ? 2 : 1, ay: .5 });
-      if (KM.px && KM.store.level() > lv0) setTimeout(() => KM.px.levelUp(KM.store.level()), 450);
     }
     function draw() {
       const it = items[cur], n = total();
@@ -59,7 +55,7 @@
       if (!it.clock) it.clock = KM.jurnal.clock(host);
       const prog = '<div class="qz-prog" aria-hidden="true">' + items.map((x, i) => '<i class="' + (x.res === 1 ? 'g' : x.res === 2 ? 'h' : x.res === 0 ? 'b' : i === cur ? 'c' : '') + '"></i>').join('') + '</div>';
       let fb = '';
-      if (it.res === 1) fb = '<p class="why ok">To\'g\'ri.' + (it.got ? ' <b class="xpb">+' + it.got + ' XP</b>' : '') + (it.why ? ' ' + e(it.why) : '') + '</p>';
+      if (it.res === 1) fb = '<p class="why ok">To\'g\'ri!' + (it.got ? ' <b class="xpb">+' + it.got + ' XP</b>' : '') + (it.why ? ' ' + e(it.why) : '') + '</p>';
       else if (it.res === 2) fb = '<p class="why ok">To\'g\'ri, ikkinchi urinishda.' + (it.got ? ' <b class="xpb">+' + it.got + ' XP</b>' : '') + (it.why ? ' ' + e(it.why) : '') + '</p>';
       else if (it.res === 0) fb = '<p class="why bad">To\'g\'ri javob: <b>' + e(it.o[it.a]) + '</b>.' + (it.why ? ' ' + e(it.why) : '') + '</p>';
       else if (it.tries.length) fb = '<p class="why warn">Noto\'g\'ri. Yana bir urinib ko\'ring' + (o.xp === false || staff() || earnedMap()[it.id] != null ? '' : ': to\'g\'ri javob uchun ' + XP2 + ' XP') + '.</p>';
@@ -75,10 +71,9 @@
     function result() {
       const f = firstOk(), s2 = items.filter(x => x.res === 2).length, n = total(), xp = items.reduce((a, x) => a + x.got, 0), m = mastery(f, n);
       host.innerHTML = '<div class="qres2"><div class="qr-score"><b>' + f + ' / ' + n + '</b><span>birinchi urinishda to\'g\'ri</span></div>' +
-        '<div class="qr-info"><p>' + (m ? '<span class="mst m-' + m[0] + '">' + m[1] + '</span> ' : '') + (f === n ? 'Hammasi birinchi urinishda.' : s2 ? s2 + ' ta savolni ikkinchi urinishda topdingiz.' : 'Xatolar ustida ishlash sahifasida mashq qiling.') + '</p>' +
+        '<div class="qr-info"><p>' + (m ? '<span class="mst m-' + m[0] + '">' + m[1] + '</span> ' : '') + (f === n ? 'A\'lo natija!' : s2 ? s2 + ' ta savolni ikkinchi urinishda topdingiz.' : 'Xatolar ustida ishlash sahifasida mashq qiling.') + '</p>' +
         (xp ? '<p class="xpb big">+' + xp + ' XP</p>' : o.xp === false || staff() ? '' : '<p class="muted">Bu savollar uchun XP avval olingan.</p>') +
         '<div class="acts"><button class="btn" data-re="1">Qayta yechish</button>' + (o.xp !== false && !staff() && Object.keys(S().wrong || {}).length ? '<a class="btn" href="#takrorlash">Xatolar ustida ishlash</a>' : '') + '</div></div></div>' + (o.extra || '');
-      if (KM.px && f / n >= .6) { const b = host.getBoundingClientRect(); KM.px.play('konfetti', { x: b.left + b.width / 2, y: Math.max(b.top - 28, 200) }, { scale: b.width < 560 ? 2 : 4 }); }
       if (o.onFinish && !sent) { sent = true; o.onFinish({ first: f, total: n, xp }); }
     }
     host.onclick = ev => {

@@ -368,18 +368,18 @@
   const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   function gamesBlock() {
     const B = KM.games.BANDS; let f = lsg('km-g-band') || ''; if (f && !B[f]) f = '';
-    return '<div class="sv-sec" id="sv-oyinlar"><div class="sv-sh"><span class="sv-ic" aria-hidden="true">' + KM.ic('🎮') + '</span><div><h2>O\'yinlar</h2><p class="muted">Algoritm, ikkilik sanoq, mantiq, xavfsizlik va klaviatura: sinflar bo\'yicha ' + games().length + ' ta o\'yin</p></div></div>' +
+    return '<div class="sv-sec" id="sv-oyinlar"><div class="sv-sh"><span class="sv-ic" aria-hidden="true">🎮</span><div><h2>O\'yinlar</h2><p class="muted">Algoritm, ikkilik sanoq, mantiq, xavfsizlik va klaviatura: sinflar bo\'yicha ' + games().length + ' ta o\'yin</p></div></div>' +
       '<div class="gm-filter" role="tablist" aria-label="Sinflar">' + [['', 'Hammasi']].concat(Object.entries(B).map(([k, v]) => [k, v[0]])).map(([k, t]) => '<button role="tab" class="st-tab' + (f === k ? ' on' : '') + '" data-b="' + k + '" aria-selected="' + (f === k) + '">' + t + '</button>').join('') + '</div>' +
       Object.entries(B).filter(([k]) => !f || f === k).map(([k, v]) => { const gs = games().filter(g => g.band === k); return gs.length ? '<div class="gm-sec"><h3 class="sv-band">' + v[1] + ' <span>' + v[0] + '</span></h3><div class="gm-grid">' + gs.map(KM.games.card).join('') + '</div></div>' : ''; }).join('') + '</div>';
   }
   function hub(app, focus) {
     const all = KM.games.list, st = all.reduce((a, g) => a + KM.games.starsOf(g), 0), mx = all.reduce((a, g) => a + g.levels * 3, 0);
     app.innerHTML = '<section class="sv-hero"><div class="wrap sv-hero-in"><div><p class="pill-tag"><i></i>Kompyuter savodxonligi va o\'yinlar</p><h1>Savodxonlik</h1><p class="lead">Kompyuterni yig\'ish, portlar, tezkor tugmalar, kuchli parol, firibgarlarni tanish, tarmoq qurish, ranglar va informatika o\'yinlari. Hammasi brauzerda, qo\'l bilan bajariladigan amaliyot.</p>' +
-      '<nav class="sv-mods" aria-label="Modullar">' + MODS.map(m => '<a href="#savodxonlik" data-m="' + m[0] + '">' + KM.ic(m[1]) + ' ' + e(m[2]) + '</a>').join('') + '<a href="#savodxonlik" data-m="oyinlar">' + KM.ic('🎮') + ' O\'yinlar</a><a href="#tezyozish">' + KM.ic('⌨️') + ' Tez yozish</a></nav></div>' +
+      '<nav class="sv-mods" aria-label="Modullar">' + MODS.map(m => '<a href="#savodxonlik" data-m="' + m[0] + '">' + m[1] + ' ' + e(m[2]) + '</a>').join('') + '<a href="#savodxonlik" data-m="oyinlar">🎮 O\'yinlar</a><a href="#tezyozish">⌨️ Tez yozish</a></nav></div>' +
       '<div class="ty-stats"><div><b>★ ' + st + '</b><span>' + mx + ' ta<br>yulduzdan</span></div><div><b>' + mine().length + '</b><span>interaktiv<br>amaliyot</span></div><div><b>' + games().length + '</b><span>informatika<br>o\'yini</span></div></div></div></section>' +
       '<section class="band"><div class="wrap">' + MODS.map(m => {
         const list = mine().filter(g => g.mod === m[0]);
-        return list.length ? '<div class="sv-sec" id="sv-' + m[0] + '"><div class="sv-sh"><span class="sv-ic" aria-hidden="true">' + KM.ic(m[1]) + '</span><div><h2>' + e(m[2]) + '</h2><p class="muted">' + e(m[3]) + '</p></div></div><div class="gm-grid">' + list.map(KM.games.card).join('') + '</div></div>' : '';
+        return list.length ? '<div class="sv-sec" id="sv-' + m[0] + '"><div class="sv-sh"><span class="sv-ic" aria-hidden="true">' + m[1] + '</span><div><h2>' + e(m[2]) + '</h2><p class="muted">' + e(m[3]) + '</p></div></div><div class="gm-grid">' + list.map(KM.games.card).join('') + '</div></div>' : '';
       }).join('') + '<div id="sv-gm">' + gamesBlock() + '</div></div></section>';
     $$('.sv-mods [data-m]', app).forEach(a => a.onclick = ev => { ev.preventDefault(); const t = $('#sv-' + a.dataset.m); if (t) t.scrollIntoView({ behavior: smooth() }); });
     const wire = () => $$('#sv-gm .gm-filter [data-b]').forEach(b => b.onclick = () => { lsg('km-g-band', b.dataset.b); $('#sv-gm').innerHTML = gamesBlock(); wire(); });

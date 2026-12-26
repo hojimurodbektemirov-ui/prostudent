@@ -101,8 +101,8 @@
   function loginView(setup) {
     $('#top').hidden = true;
     const demo = KM.api.mode === 'demo';
-    app.innerHTML = '<section class="login grid-bg"><div class="login-sc" data-px-scene data-px-mid></div><div class="login-in"><div class="login-t"><a class="logo light big" href="#kirish"><img class="logo-em" src="assets/img/zis-it-green.svg?v=1" alt="" width="120" height="120"><span>' + e(KM.config.schoolName || 'ZIS ProStudent') + '<small><span class="lf">Zafar International School · </span>IT Department</small></span></a>' +
-      '<h1>Informatika va dasturlashni o\'ynab o\'rganamiz</h1><p class="lead">2–11-sinf uchun darslar, testlar va kod mashqlari. Login va parolni o\'qituvchingiz beradi.</p></div>' +
+    app.innerHTML = '<section class="login grid-bg"><div class="login-in"><div class="login-t"><a class="logo light big" href="#kirish"><img class="logo-em" src="assets/img/zis-it-green.svg?v=1" alt="" width="120" height="120"><span>' + e(KM.config.schoolName || 'ZIS ProStudent') + '<small><span class="lf">Zafar International School · </span>IT Department</small></span></a>' +
+      '<p class="pill-tag"><i></i>Informatika · Dasturlash · Viktorina</p><h1>O\'rgan. <span class="hl">Yarat.</span> G\'olib bo\'l.</h1><p class="lead">Nazariya, amaliyot va o\'yin bitta platformada. Login va parolni o\'qituvchingiz beradi.</p></div>' +
       '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>prostudent: ~/' + (setup ? 'sozlash' : 'kirish') + '</span></div><form class="term-b" id="lf" novalidate>' +
       (setup ? '<p class="cmd"><b>$</b> prostudent --birinchi-sozlash</p><p class="cmt"># Admin (o\'qituvchi) hisobini yarating</p>' +
         '<label for="fn">Ismingiz</label><input id="fn" autocomplete="name" placeholder="Masalan: Xojimurod Temirov" required>' +
@@ -113,7 +113,7 @@
         '<label for="lg">Login</label><input id="lg" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ism.familiya" required>' +
         '<label for="pw">Parol</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Parolni ko\'rsatish">' + ICON.eye + '</button></div>' +
         '<button class="btn pri wide" id="go">Kirish</button><p class="hint-s">Parolni unutdingizmi? O\'qituvchingiz bir zumda yangisini beradi.</p>') +
-      (setup ? '' : '<a class="btn ghost wide gj-link" href="#viktorina">Viktorinaga PIN bilan kirish</a>') +
+      (setup ? '' : '<a class="btn ghost wide gj-link" href="#viktorina">🎮 Viktorinaga PIN bilan kirish <small>login shart emas</small></a>') +
       '<p class="err" id="err" role="alert" hidden></p></form>' +
       (demo && !setup ? '<div class="demo-box"><p><b>Demo rejim.</b> Server ulanmagan: ma\'lumotlar shu brauzerda saqlanadi. Namuna hisoblar:</p><button type="button" class="demo-acc" data-l="ustoz" data-p="ustoz2026"><span>Admin</span><code>ustoz / ustoz2026</code></button><button type="button" class="demo-acc" data-l="aziza.rahimova" data-p="olma-2026"><span>O\'quvchi</span><code>aziza.rahimova / olma-2026</code></button></div>' : '') +
       '<div class="login-thm"><span class="muted">Ko\'rinish</span>' + KM.theme.seg(true) + '</div>' +
@@ -166,19 +166,19 @@
     const u = me(), first = u.full_name.split(' ')[0], ig = infGradeOf(), IG = ig && KM.infGrades.find(g => g.n === ig);
     const infNext = IG && IG.lessons.find(l => !S().inf[ig + '-' + l.n]), infDone = IG ? IG.lessons.filter(l => S().inf[ig + '-' + l.n]).length : 0;
     const nx = hasCourse('dasturlash') ? nextLesson() : null;
-    const tg = groups().filter(g => g.kind === 'togarak'), dx = S().day && S().day.d === new Date().toDateString() ? S().day.xp : 0, nw = Object.keys(S().wrong || {}).length, lv = KM.quiz.level(TXP());
-    const quiet = (href, t, n) => '<a href="#' + href + '">' + t + (n ? ' <b>' + n + '</b>' : '') + '</a>';
     app.innerHTML = '<section class="hero grid-bg"><div class="wrap hero-in"><div class="hero-t">' +
-      '<p class="hero-k">' + (u.class_name ? e(u.class_name) + ' sinf' : 'O\'quvchi') + (infNext ? ' · Informatika, ' + infNext.n + '-dars' : nx ? ' · Dasturlash' : '') + '</p>' +
-      '<h1>' + e(infNext ? infNext.t : nx ? nx.l.t : 'Savodxonlik amaliyotlari') + '</h1><div class="acts">' +
-      '<a class="btn pri big" href="#' + (infNext ? 'infdars-' + ig + '-' + infNext.n : nx ? 'dars-' + nx.id : 'savodxonlik') + '">Darsni boshlash</a>' +
-      (infNext && nx ? '<a class="btn ghost big" href="#dars-' + nx.id + '">Dasturlash: ' + e(nx.l.t) + '</a>' : '') + '</div>' +
-      '<p class="hero-q">' + quiet('mashq', 'Menga mos mashq') + quiet('viktorina', 'Viktorinaga kirish') + (nw ? quiet('takrorlash', 'Xatolar ustida ishlash', nw) : '') + '</p></div>' +
-      '<div class="hero-v"><div class="hero-sc" data-px-scene></div><div class="hero-me">' + KM.stk.face(u) + '<div class="hero-n"><b>' + e(u.full_name) + '</b><span>' + (tg.length ? tg.map(g => e(g.name)).join(', ') + ' to\'garagi' : e(u.login)) + '</span></div><div class="hero-l"><b>' + lvl() + '-daraja</b><span>' + TXP() + ' / ' + lv.to + ' XP</span></div></div></div></div>' +
-      '<div class="wrap hero-b"><div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' +
-      '<div class="hero-p">' + (IG ? '<div><p><span>Informatika</span><b>' + infDone + ' / ' + IG.lessons.length + ' dars</b></p>' + KM.px.cells(infDone, IG.lessons.length) + '</div>' : '') +
-      (hasCourse('dasturlash') ? '<div><p><span>Dasturlash</span><b>' + doneCount() + ' / ' + total() + ' dars</b></p>' + KM.px.cells(doneCount(), total()) + '</div>' : '') +
-      '<div><p><span>Bugungi maqsad</span><b>' + Math.min(dx, 50) + ' / 50 XP</b></p>' + KM.px.cells(Math.floor(Math.min(dx, 50) / 5), 10, 'xp') + '</div></div></div></section>' +
+      '<p class="pill-tag"><i></i>' + (u.class_name ? e(u.class_name) + ' sinf' : 'O\'quvchi') + (groups().filter(g => g.kind === 'togarak').length ? ' · ' + groups().filter(g => g.kind === 'togarak').map(g => e(g.name)).join(', ') : '') + '</p>' +
+      '<h1>Salom, ' + e(first) + '! Bugun nimani <span class="hl">o\'rganamiz?</span></h1><p class="lead">Darslar, testlar, o\'yinlar va kod yozish — hammasi shu yerda. Boshqa saytga o\'tish shart emas.</p><div class="acts">' +
+      (infNext ? '<a class="btn pri big" href="#infdars-' + ig + '-' + infNext.n + '">Informatika: ' + infNext.n + '-dars <span aria-hidden="true">→</span></a>' : '') +
+      (nx ? '<a class="btn ' + (infNext ? 'ghost' : 'pri') + ' big" href="#dars-' + nx.id + '">Dasturlash: ' + e(nx.l.t) + '</a>' : '') +
+      (!infNext && !nx ? '<a class="btn pri big" href="#savodxonlik">Savodxonlik amaliyotlari</a>' : '') + '<a class="btn ghost big" href="#mashq">🎯 Menga mos mashq</a><a class="btn ghost big" href="#viktorina">Viktorinaga kirish (PIN)</a>' + (Object.keys(S().wrong || {}).length ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + Object.keys(S().wrong).length + ')</a>' : '') + '</div>' +
+      '<div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' + (d => '<div class="goal"><div class="goal-h"><span>Bugungi maqsad</span><b>' + Math.min(d, 50) + ' / 50 XP</b></div><div class="goal-t"><i style="width:' + Math.min(100, d * 2) + '%"></i></div>' + (d >= 50 ? '<small>Bugungi maqsad bajarildi! 🎯</small>' : '') + '</div>')(S().day && S().day.d === new Date().toDateString() ? S().day.xp : 0) + '</div>' +
+      '<div class="hero-v"><div class="polaroid tilt-r">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + (u.class_name ? ' · ' + e(u.class_name) : '') + '</span></div>' +
+      '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>' + e(u.login) + '@prostudent: ~</span></div><div class="term-b mono"><p class="cmd"><b>$</b> prostudent --men</p><p class="cmt"># ' + e(u.full_name) + '</p>' +
+      '<p><span class="k">sinf       </span>: <span class="v">"' + e(u.class_name || '—') + '"</span></p><p><span class="k">xp         </span>: <span class="v">' + TXP() + '</span> <span class="cmt">(' + lvl() + '-daraja)</span></p>' +
+      (IG ? '<p><span class="k">informatika</span>: <span class="v">' + infDone + ' / ' + IG.lessons.length + '</span></p>' : '') + (hasCourse('dasturlash') ? '<p><span class="k">dasturlash </span>: <span class="v">' + doneCount() + ' / ' + total() + '</span></p>' : '') +
+      '<p class="cur-l"><b>$</b> <i class="caret"></i></p></div></div>' +
+      '<div class="sticker-tag">' + lvl() + '-daraja<small>' + TXP() + ' XP</small></div></div></div></section>' +
       '<section class="band"><div class="wrap"><h2 class="sub0">Mening guruhlarim</h2><div class="grp-grid">' + (groups().length ? groups().map(g => {
         const links = (g.courses || []).map(c => c === 'informatika' && g.kind === 'sinf' && KM.infGrades.some(x => x.n === g.grade) ? '<a class="btn sm" href="#inf-' + g.grade + '">Informatika</a>' : c === 'dasturlash' ? '<a class="btn sm" href="#dasturlash">Dasturlash</a>' : '').join('');
         return '<div class="grp ' + g.kind + '"><span class="grp-k">' + (g.kind === 'sinf' ? 'Sinf' : 'To\'garak') + '</span><b>' + e(g.name) + '</b><span class="muted">' + (g.kind === 'sinf' ? g.grade + '-sinf dasturi' : g.grade + '-daraja') + '</span><div class="acts">' + links + '</div></div>';
@@ -210,7 +210,7 @@
         const meta = x.l.min + ' daqiqa · ' + (x.l.prac.type === 'robot' ? "Robot o'yini" : OFF[x.l.prac.type] ? OFF[x.l.prac.type] + ' amaliyoti' : x.l.prac.type === 'lab' ? 'Interaktiv mashq' : x.l.demo ? 'Loyiha' : 'Kod yozish') + (q != null ? ' · Test: ' + q + '/' + x.l.quiz.length : '') + (d && S().done[x.id].stars ? ' · ' + '★'.repeat(S().done[x.id].stars) : '');
         return '<li class="ls ' + (d ? 'done' : u ? 'open' : 'lock') + '"><span class="ls-dot">' + (d ? '✓' : u ? x.i : ICON.lock) + '</span><div class="ls-b"><h3>' + e(x.l.t) + '</h3><p>' + meta + '</p></div>' + (u ? '<a class="btn' + (d ? '' : ' pri') + '" href="#dars-' + x.id + '">' + (d ? 'Takrorlash' : 'Boshlash') + '</a>' : '<span class="ls-lk">Avvalgi darsni tugating</span>') + '</li>';
       }).join('') + '</ol>' +
-      (p.d === p.n && !isAdmin() ? '<div class="cert-cta"><div><h3>Tabriklaymiz. ' + e(g.kurs ? g.t : g.n + '-sinf') + ' kursi tugadi.</h3><p>Sertifikatni chop etish yoki PDF qilib saqlash mumkin.</p></div><a class="btn pri" href="#sertifikat-' + g.n + '">Sertifikatni ochish</a></div>' : '') +
+      (p.d === p.n && !isAdmin() ? '<div class="cert-cta"><div><h3>Tabriklaymiz! ' + e(g.kurs ? g.t : g.n + '-sinf') + ' kursi tugadi.</h3><p>Sertifikatni chop etish yoki PDF qilib saqlash mumkin.</p></div><a class="btn pri" href="#sertifikat-' + g.n + '">Sertifikatni ochish</a></div>' : '') +
       '<div class="gnav">' + (pg ? '<a class="btn" href="' + gHref(pg) + '">← ' + e(gName(pg)) + '</a>' : '<span></span>') + (ng ? '<a class="btn" href="' + gHref(ng) + '">' + e(gName(ng)) + ' →</a>' : '') + '</div></div></section>';
   }
 
@@ -277,7 +277,7 @@
     if (r && r.stop) cleanup.push(r.stop);
   }
   function win(box, L, xp) {
-    box.innerHTML = '<div class="win" role="status"><div><b>Dars tugadi</b>' + (xp ? '<span class="xpb">+' + xp + ' XP</span>' : '') + '</div><a class="btn pri" href="' + nextHref(L) + '">' + (L.i < L.g.lessons.length ? 'Keyingi dars →' : 'Bo\'limga qaytish') + '</a></div>';
+    box.innerHTML = '<div class="win" role="status"><div><b>Dars tugadi!</b>' + (xp ? '<span class="xpb">+' + xp + ' XP</span>' : '') + '</div><a class="btn pri" href="' + nextHref(L) + '">' + (L.i < L.g.lessons.length ? 'Keyingi dars →' : 'Bo\'limga qaytish') + '</a></div>';
   }
   /* ---------- Office dasturlari ---------- */
   const OFF = { sheet: 'Excel', doc: 'Word', slides: 'PowerPoint', db: 'Access' };
@@ -403,7 +403,7 @@
       html += '<li class="il' + (d ? ' done' : '') + '"><a href="#infdars-' + id + '"><span class="il-n">' + (d ? '✓' : l.n) + '</span><span class="il-b"><b>' + e(l.t) + (ctrl ? ' <em class="tag-c">nazorat</em>' : proj ? ' <em class="tag-p">loyiha</em>' : '') + '</b><small>' + e(l.hw) + '</small></span><span class="il-s">' + (q != null ? (m => m ? '<em class="mst m-' + m[0] + '">' + m[1] + '</em> ' : '')(KM.quiz.mastery(q, (S().inf[id] && S().inf[id].n) || l.quiz.length)) + q + '/' + ((S().inf[id] && S().inf[id].n) || l.quiz.length) : '') + '</span></a></li>';
     });
     html += '</ol>';
-    app.innerHTML = '<section class="ghead grid-bg st-orta"><div class="wrap ghead-in"><div><a class="back" href="#informatika">← Informatika</a><h1>' + n + '-sinf: Informatika</h1><p class="lead">' + g.lessons.length + ' dars · ' + g.hours + ' soat. Rejadagi mavzu va uyga vazifalar asosida.</p></div><div class="gcells"><p><b>' + done + '</b> / ' + g.lessons.length + ' dars o\'qildi</p>' + KM.px.cells(done, g.lessons.length) + '</div></div></section>' + KM.inflab.strip(isAdmin() ? null : '') +
+    app.innerHTML = '<section class="ghead grid-bg st-orta"><div class="wrap ghead-in"><div><a class="back" href="#informatika">← Informatika</a><h1>' + n + '-sinf: Informatika</h1><p class="lead">' + g.lessons.length + ' dars · ' + g.hours + ' soat. Rejadagi mavzu va uyga vazifalar asosida.</p></div><div class="gring">' + ring(done / g.lessons.length, 88) + '<span><b>' + done + ' / ' + g.lessons.length + '</b>dars o\'qildi</span></div></div></section>' + KM.inflab.strip(isAdmin() ? null : '') +
       '<section class="band"><div class="wrap narrow">' + html + '</div></section>';
   }
   function infLessonPage(id) {
@@ -427,7 +427,7 @@
       if (!isAdmin() && first) st.addXP(5); else st.save();
       chips();
     };
-    if (l.quiz.length) KM.quiz.box($('#qz'), l.quiz, { key: 'i' + id, title: n + '-sinf: ' + l.t, href: '#infdars-' + n + '-' + l.n, onFinish: sc => { mark(sc); $('#rd').innerHTML = '<div class="win" role="status"><div><b>Dars o\'qildi</b></div>' + (next ? '<a class="btn pri" href="#infdars-' + n + '-' + next.n + '">Keyingi dars →</a>' : '<a class="btn pri" href="#inf-' + n + '">Sinf darslari</a>') + '</div>'; } });
+    if (l.quiz.length) KM.quiz.box($('#qz'), l.quiz, { key: 'i' + id, title: n + '-sinf: ' + l.t, href: '#infdars-' + n + '-' + l.n, onFinish: sc => { mark(sc); $('#rd').innerHTML = '<div class="win" role="status"><div><b>Dars o\'qildi!</b></div>' + (next ? '<a class="btn pri" href="#infdars-' + n + '-' + next.n + '">Keyingi dars →</a>' : '<a class="btn pri" href="#inf-' + n + '">Sinf darslari</a>') + '</div>'; } });
     else { $('#qz').innerHTML = '<p class="muted">Bu darsda test yo\'q.</p>'; $('#rd').innerHTML = '<button class="btn pri" id="readbtn">O\'qidim</button>'; $('#readbtn').onclick = () => { mark(null); $('#rd').innerHTML = '<p class="ok-t">Belgilandi ✓</p>'; }; }
     $('#present').onclick = () => {
       document.body.classList.toggle('present');
@@ -499,7 +499,7 @@
       '<section class="band" id="edsec" hidden><div class="wrap"><div class="panel"><h2>Rasmimni bezash</h2><div id="sted"></div><div class="acts"><button class="btn pri" id="stksave">Saqlash</button><button class="btn" id="stkcancel">Bekor qilish</button><span id="stkmsg" class="muted" role="status"></span></div></div></div></section>' +
       '<section class="band slim"><div class="wrap narrow"><div class="panel thm-panel"><h2>Ko\'rinish rejimi</h2><p class="muted">Ekran ranglarini o\'zingizga qulay qilib tanlang. Tanlov shu qurilmada saqlanadi.</p>' + KM.theme.seg(false) + '</div></div></section>' +
       '<section class="band" id="pwsec" hidden><div class="wrap narrow"><form class="panel" id="pwf"><h2>Parolni o\'zgartirish</h2><label class="lab" for="op">Hozirgi parol</label><input class="inp" id="op" type="password" autocomplete="current-password"><label class="lab" for="np">Yangi parol (kamida 6 belgi)</label><input class="inp" id="np" type="password" autocomplete="new-password"><div class="acts"><button class="btn pri">Saqlash</button><span id="pwmsg" role="status"></span></div></form></div></section>' +
-      '<section class="band"><div class="wrap"><div class="stats4"><div class="stat2"><b>' + TXP() + '</b><span>XP</span></div><div class="stat2"><b>' + dc + ' / ' + tl + '</b><span>dars tugatildi</span></div><div class="stat2"><b>' + KM.px.icon('olov') + ' ' + (u.login_streak != null ? u.login_streak : S().streak.n) + '</b><span>kun ketma-ket' + (u.login_best ? ' · rekord ' + u.login_best : '') + '</span></div><a class="stat2 sh-stat" href="#dokon" title="XP ni jonga almashtirish"><b>' + KM.px.icon('yurak') + ' ' + (u.lives || 0) + '</b><span>jon · do\'kon →</span></a><div class="stat2"><b>' + S().projects.length + '</b><span>loyiha</span></div></div>' +
+      '<section class="band"><div class="wrap"><div class="stats4"><div class="stat2"><b>' + TXP() + '</b><span>XP</span></div><div class="stat2"><b>' + dc + ' / ' + tl + '</b><span>dars tugatildi</span></div><div class="stat2"><b>🔥 ' + (u.login_streak != null ? u.login_streak : S().streak.n) + '</b><span>kun ketma-ket' + (u.login_best ? ' · rekord ' + u.login_best : '') + '</span></div><a class="stat2 sh-stat" href="#dokon" title="XP ni jonga almashtirish"><b>❤️ ' + (u.lives || 0) + '</b><span>jon · do\'kon →</span></a><div class="stat2"><b>' + S().projects.length + '</b><span>loyiha</span></div></div>' +
       '<h2 class="sub">Nishonlar</h2><div class="badges">' + BADGES.map(b => { const got = b[3](); return '<div class="bd' + (got ? ' got' : '') + '"><span class="bd-i">' + e(b[0]) + '</span><b>' + e(b[1]) + '</b><small>' + e(b[2]) + '</small></div>'; }).join('') + '</div>' +
       '<h2 class="sub">Dasturlash darajalari</h2><div class="gp">' + G().map(g => { const p = gradeProg(g); return '<a class="gp-r st-' + g.stage + '" href="#' + (p.d === p.n ? 'sertifikat-' : 'sinf-') + g.n + '"><span class="gp-n">' + g.n + '-daraja</span><span class="bar"><b style="width:' + p.p * 100 + '%"></b></span><span class="gp-v">' + p.d + '/' + p.n + '</span><span class="gp-c">' + (p.d === p.n ? 'Sertifikat' : '') + '</span></a>'; }).join('') + '</div></div></section>';
     $('#outbtn').onclick = logout;
