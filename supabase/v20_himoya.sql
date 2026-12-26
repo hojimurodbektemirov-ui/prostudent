@@ -98,7 +98,7 @@ alter table km.progress_backup enable row level security;
 revoke all on km.progress_backup from public;
 
 drop table if exists pg_temp.tiklash;
-create temp table tiklash (oquvchi text, sinf text, darslar_oldin int, darslar_endi int, xp_oldin int, xp_endi int);
+create temp table tiklash (id uuid, darslar_oldin int, darslar_endi int, xp_oldin int, xp_endi int);
 
 do $$
 declare u record; p jsonb; c jsonb; i jsonb; q jsonb; fl int; nx int; has_r boolean := to_regclass('km.responses') is not null;
@@ -132,7 +132,7 @@ begin
     p := jsonb_set(p, '{xp}', to_jsonb(nx));
     if km.count_done(p) > km.count_done(u.progress) or nx > coalesce(u.xp, 0) then
       update km.users set progress = p, xp = nx, lessons_done = km.count_done(p) where id = u.id;
-      insert into tiklash values (u.full_name, u.cname, km.count_done(u.progress), km.count_done(p), coalesce(u.xp, 0), nx);
+      insert into tiklash values (u.id, km.count_done(u.progress), km.count_done(p), coalesce(u.xp, 0), nx);
     end if;
   end loop;
 end $$;
@@ -141,5 +141,14 @@ commit;
 
 notify pgrst, 'reload schema';
 
--- Natija: kimga nima qaytdi. Bo'sh chiqsa, bazada yo'qolgan natija topilmagan.
-select * from tiklash order by darslar_endi - darslar_oldin desc, sinf, oquvchi;
+-- Hisobot: har bir hisob, tiklashdan oldin va keyin. Hech narsani o'zgartirmaydi.
+-- qayd = bazaning alohida ro'yxatidagi tugatilgan darslar.
+select u.role as turi, u.full_name as ism, k.name as sinf,
+       to_char(u.created_at at time zone 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') as hisob_ochilgan,
+       to_char(u.last_seen at time zone 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') as oxirgi_kirish,
+       coalesce(t.darslar_oldin, km.count_done(u.progress)) as darslar_oldin, km.count_done(u.progress) as darslar_endi,
+       (select count(*) from km.completions c where c.user_id = u.id) as qayd,
+       coalesce(t.xp_oldin, u.xp) as xp_oldin, u.xp as xp_endi
+  from km.users u left join km.classes k on k.id = u.class_id left join tiklash t on t.id = u.id
+ where u.role <> 'guest'
+ order by u.role = 'student', km.count_done(u.progress) - coalesce(t.darslar_oldin, km.count_done(u.progress)) desc, k.name, u.full_name;

@@ -601,6 +601,25 @@
   function notFound() { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Sahifa topilmadi</h1><p>Bunday sahifa yo\'q yoki o\'chirilgan.</p><a class="btn pri" href="#bosh">Bosh sahifaga</a></div></section>'; }
   KM.notFound = notFound;
 
+  /* ---------- Natijani tiklash (o'qituvchi va admin): shu brauzerdagi boshqa nusxalardan ---------- */
+  function restorePage() {
+    const line = d => {
+      const n = {}, inf = Object.keys(d.inf || {}).length;
+      Object.keys(d.done || {}).forEach(id => { const L = KM.lesson(id), t = L ? (L.g.sec || L.g.kurs ? L.g.t : 'Dasturlash') : 'Boshqa'; n[t] = (n[t] || 0) + 1; });
+      if (inf) n.Informatika = inf;
+      return (Object.keys(n).map(t => e(t) + ': ' + n[t]).join(' · ') || 'Tugatilgan dars yo\'q') + ' · ' + (+d.xp || 0) + ' XP';
+    };
+    const cs = st.copies();
+    app.innerHTML = '<section class="band"><div class="wrap narrow"><h1>Natijani tiklash</h1><p class="lead">Bu sahifa shu brauzerda saqlanib qolgan natijalarni ko\'rsatadi.</p>' +
+      '<div class="panel"><h2>Hozirgi hisobingiz</h2><p>' + line(S()) + '</p></div>' +
+      (cs.length ? cs.map((c, i) => '<div class="panel"><h2>' + e(c.d.name || 'Ismsiz nusxa') + '</h2><p>' + line(c.d) + '</p><button class="btn pri" data-c="' + i + '">O\'z hisobimga qo\'shish</button></div>').join('') + '<p class="muted">Faqat o\'zingiz ishlagan nusxani qo\'shing. Hozirgi natijangiz o\'chmaydi.</p>'
+        : '<div class="panel"><h2>Boshqa nusxa topilmadi</h2><p>Avval ishlagan boshqa brauzer yoki kompyuteringizda ham shu sahifani ochib ko\'ring.</p></div>') + '</div></section>';
+    $$('[data-c]', app).forEach(b => b.onclick = () => {
+      const c = cs[+b.dataset.c];
+      if (confirm('"' + (c.d.name || 'Ismsiz nusxa') + '" natijasi sizning hisobingizga qo\'shilsinmi?') && st.absorb(c.k)) { header(); restorePage(); }
+    });
+  }
+
   /* ---------- Router ---------- */
   function route() {
     visit++; cleanup.forEach(f => { try { f(); } catch (x) { console.error(x); } }); cleanup = []; document.body.classList.remove('full');
@@ -637,6 +656,7 @@
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }
     else if (p[0] === 'mashq') { if (isAdmin()) { location.hash = 'admin'; return; } nav = 'bosh'; KM.mashq.page(app); }
     else if (p[0] === 'takrorlash') { nav = 'bosh'; KM.quiz.review(app); }
+    else if (p[0] === 'tiklash') { if (!isAdmin()) { location.hash = 'bosh'; return; } nav = 'admin'; restorePage(); }
     else if (p[0] === 'maydon') { nav = 'maydon'; p[1] ? maydonEd(p[1]) : maydon(); }
     else if (p[0] === 'profil') { if (isAdmin()) { location.hash = 'admin'; return; } profil(); }
     else if (p[0] === 'dokon' && KM.shop) { if (isAdmin()) { location.hash = 'admin'; return; } nav = 'dokon'; KM.shop.page(app); }
