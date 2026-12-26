@@ -12,7 +12,7 @@
   function merge(a, b) {
     const r = Object.assign({}, b, a);
     ['done', 'inf', 'code', 'sol'].forEach(k => { if (isObj(a[k]) && isObj(b[k])) r[k] = Object.assign({}, b[k], a[k]); });
-    ['quiz', 'games', 'typing', 'qx', 'gx'].forEach(k => { if (isObj(a[k]) && isObj(b[k])) r[k] = deep(a[k], b[k]); });
+    ['quiz', 'games', 'typing', 'qx', 'gx', 'cyber'].forEach(k => { if (isObj(a[k]) && isObj(b[k])) r[k] = deep(a[k], b[k]); });
     if (Array.isArray(b.projects) && b.projects.length && !(a.projects || []).length) r.projects = b.projects;
     r.xp = Math.max(a.xp || 0, b.xp || 0);
     return r;

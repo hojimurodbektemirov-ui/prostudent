@@ -14,7 +14,7 @@
     return { q: String(q[0]).trim(), o: ord.map(j => String(q[1][j]).trim()), a: ord.indexOf(q[2]), t: String(q[0]).length > 90 ? 30 : 20 };
   }).filter(q => q.q && q.q.length <= 300 && q.o.length >= 2 && q.o.every(o => o && o.length <= 120));
   const bank = () => KM.vikBank || [];
-  const SECS = [['office', 'Office'], ['ai', 'AI dasturlash']];
+  const SECS = [['office', 'Office'], ['ai', 'AI dasturlash'], ['cyber', 'Cyber bilim']];
   /* Office va AI kurslarining dars testlari */
   const trackLessons = () => KM.tracks.filter(t => t.sec === 'office' || t.sec === 'ai').map(t => ({ t: t.t, ls: (t.lessons || []).map((l, i) => ({ k: t.n + '-' + (i + 1), t: l.t, n: (l.quiz || []).length })).filter(l => l.n) })).filter(g => g.ls.length);
 

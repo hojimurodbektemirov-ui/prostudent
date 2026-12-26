@@ -32,7 +32,7 @@ begin
   foreach k in array array['done', 'inf', 'code', 'sol'] loop
     if jsonb_typeof(old->k) = 'object' and jsonb_typeof(new->k) = 'object' then r := jsonb_set(r, array[k], (old->k) || (new->k)); end if;
   end loop;
-  foreach k in array array['quiz', 'games', 'typing', 'qx', 'gx'] loop
+  foreach k in array array['quiz', 'games', 'typing', 'qx', 'gx', 'cyber'] loop
     if jsonb_typeof(old->k) = 'object' and jsonb_typeof(new->k) = 'object' then r := jsonb_set(r, array[k], km.deep_keep(new->k, old->k)); end if;
   end loop;
   -- Kod maydoni loyihalari: ro'yxat butunlay bo'shab, XP ham kamaygan bo'lsa, bu o'chirish emas, yo'qolish
