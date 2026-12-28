@@ -24,6 +24,12 @@
   const me = () => KM.session && KM.session.user;
   const isAdmin = () => !!me() && (me().role === 'admin' || me().role === 'teacher');
   KM.isStaff = () => isAdmin(); KM.isOwner = () => !!me() && me().role === 'admin';
+  /* Ustoz ham o'quvchi kabi o'rganadi: XP, kunlik mukofot, profil va do'kon. Darslar unga to'liq ochiq (isAdmin). */
+  const isTeacher = () => !!me() && me().role === 'teacher';
+  KM.learns = () => !!me() && (me().role === 'student' || me().role === 'teacher');
+  /* Panel: admin va guruh biriktirilgan ustoz uchun. teaches yo'q bo'lsa, bazaga v21 hali o'rnatilmagan */
+  const hasPanel = () => isAdmin() && !(isTeacher() && me().teaches === 0);
+  const homeHash = () => KM.isOwner() ? 'admin' : 'bosh';
   const TXP = () => S().xp + ((me() && me().bonus_xp) || 0), lvl = () => KM.quiz.level(TXP()).lv;
   const groups = () => (me() && me().groups) || [];
   const hasCourse = c => isAdmin() || groups().some(g => (g.courses || []).includes(c));
@@ -87,18 +93,18 @@
     top.hidden = !u; if (!u) return;
     const guest = u.role === 'guest';
     const nav = guest ? [['viktorina', 'Viktorina']] : KM.isStaff()
-      ? [['admin', 'Panel'], ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], KM.cyber && ['cyber', 'Cyber bilim'], ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik']].filter(Boolean)
+      ? [isTeacher() && ['bosh', 'Bosh'], hasPanel() && ['admin', 'Panel'], hasPanel() && ['admin-statistika', 'Statistika'], ['informatika', 'Informatika'], ['dasturlash', 'Dasturlash'], ['ai', 'AI'], ['office', 'Office'], ['olimpiada', 'Olimpiada'], ['savodxonlik', 'Savodxonlik'], KM.cyber && ['cyber', 'Cyber bilim'], ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], isTeacher() && KM.shop && ['dokon', 'Do\'kon']].filter(Boolean)
       : [['bosh', 'Bosh'], hasCourse('informatika') && ['informatika', 'Informatika'], hasCourse('dasturlash') && ['dasturlash', 'Dasturlash'], KM.tracks.some(t => t.sec === 'ai') && ['ai', 'AI'], KM.tracks.some(t => t.sec === 'office') && ['office', 'Office'], ['olimpiada', 'Olimpiada'], (KM.savod || KM.games && KM.games.public) && ['savodxonlik', 'Savodxonlik'], KM.cyber && ['cyber', 'Cyber bilim'], KM.typing && ['tezyozish', 'Tez yozish'], ['viktorina', 'Viktorina'], KM.reja && ['kundalik', 'Kundalik'], KM.shop && ['dokon', 'Do\'kon']].filter(Boolean);
     /* XP yangilanganda ham faol bo'lim belgisi va menyuning surilgan joyi saqlansin */
     const on = ($('#nav a.on') || { dataset: {} }).dataset.r, sx = $('#nav').scrollLeft;
     $('#nav').innerHTML = nav.map(n => '<a href="#' + n[0] + '" data-r="' + n[0] + '"' + (n[0] === on ? ' class="on"' : '') + '>' + n[1] + '</a>').join('');
     $('#nav').scrollLeft = sx;
-    $('#xp').hidden = $('#streak').hidden = KM.isStaff() || guest;
+    $('#xp').hidden = $('#streak').hidden = !KM.learns();
     $('#xp').textContent = TXP() + ' XP';
     $('#streak').textContent = S().streak.n + ' kun';
     $('#who').textContent = u.full_name.split(' ')[0];
     $('#meph').innerHTML = KM.stk.face(u);
-    $('#me').href = guest ? '#viktorina' : KM.isStaff() ? '#admin' : '#profil';
+    $('#me').href = guest ? '#viktorina' : KM.isOwner() ? '#admin' : '#profil';
     if (KM.daily) KM.daily.chip();
   }
   const chips = header;
@@ -138,8 +144,8 @@
         start(r.user, r.progress || {});
         /* Viktorina QR kodi orqali kelgan o'quvchi kirgach to'g'ri o'yinga tushadi */
         if (/^#viktorina-pin-\d{6}$/.test(location.hash)) { route(); return; }
-        location.hash = r.user.role !== 'student' ? 'admin' : 'bosh';
-        if (location.hash === '#' + (r.user.role !== 'student' ? 'admin' : 'bosh')) route();
+        location.hash = homeHash();
+        if (location.hash === '#' + homeHash()) route();
       } catch (x) { err.textContent = x.message; err.hidden = false; go.disabled = false; go.textContent = setup ? 'Admin yaratish' : 'Kirish'; }
     };
     $('#lg').focus();
@@ -168,6 +174,30 @@
     const p = gradeProg(t), mins = t.lessons.reduce((a, l) => a + l.min, 0);
     return '<a class="tc st-' + t.stage + (p.d === p.n ? ' full' : '') + '" href="#kurs-' + t.n + '"><span class="tc-i">' + e(t.ic || t.t.slice(0, 2)) + '</span><span class="tc-b"><b>' + e(t.t) + '</b><span class="muted">' + e(t.d) + '</span><span class="gc-m">' + t.lessons.length + (t.free ? ' loyiha' : ' dars') + ' · ' + mins + ' daqiqa</span><span class="bar"><b style="width:' + (p.p * 100) + '%"></b></span><span class="gc-p">' + (p.d === p.n ? 'Tugatildi ✓' : p.d + ' / ' + p.n) + '</span></span></a>';
   }
+  const goalBar = () => { const d = S().day && S().day.d === new Date().toDateString() ? S().day.xp : 0; return '<div class="goal"><div class="goal-h"><span>Bugungi maqsad</span><b>' + Math.min(d, 50) + ' / 50 XP</b></div><div class="goal-t"><i style="width:' + Math.min(100, d * 2) + '%"></i></div>' + (d >= 50 ? '<small>Bugungi maqsad bajarildi! 🎯</small>' : '') + '</div>'; };
+  /* Ustoz bosh sahifasi: davom ettirish, kunlik mukofot va hamma bo'limlar */
+  function teacherHome() {
+    const u = me(), L0 = S().last && KM.lesson(S().last), wrong = Object.keys(S().wrong || {}).length;
+    const nx = L0 ? lessonsOf(L0.g).find(x => !isDone(x.id)) || nextLesson() : null;
+    const sum = gs => gs.reduce((a, g) => { const p = gradeProg(g); return { d: a.d + p.d, n: a.n + p.n }; }, { d: 0, n: 0 }), sec = k => sum(KM.tracks.filter(t => t.sec === k));
+    const cards = [
+      ['office', '📊', 'Office', 'Word, Excel, PowerPoint va Access amaliyotda', sec('office')],
+      ['ai', '🤖', 'Sun\'iy intellekt', 'AI bilan ishlash va dasturlash', sec('ai')],
+      ['savodxonlik', '💡', 'Savodxonlik', 'Kompyuter savodxonligi amaliyotlari va o\'yinlar'],
+      ['cyber', '🛡️', 'Cyber bilim', 'Kiberxavfsizlik va tarmoqlar'],
+      ['tezyozish', '⌨️', 'Tez yozish', '10 barmoq bilan yozish'],
+      ['informatika', '📘', 'Informatika', '2–8-sinf fan darslari', { d: Object.keys(S().inf || {}).length, n: KM.infGrades.reduce((a, g) => a + g.lessons.length, 0) }],
+      ['dasturlash', '💻', 'Dasturlash', 'HTML, CSS, JavaScript va Python', { d: doneCount(), n: total() }],
+      ['olimpiada', '🏅', 'Olimpiada', '5–11-sinf olimpiada tayyorlovi']
+    ];
+    app.innerHTML = '<section class="hero grid-bg"><div class="wrap hero-in"><div class="hero-t"><p class="pill-tag"><i></i>O\'qituvchi</p>' +
+      '<h1>Salom, ' + e(u.full_name.split(' ')[0]) + '! Bugun nimani <span class="hl">o\'rganamiz?</span></h1><p class="lead">Barcha darslar sizga ochiq. Natijangizni faqat siz va maktab admini ko\'radi, o\'quvchilarga ko\'rinmaydi.</p><div class="acts">' +
+      (nx ? '<a class="btn pri big" href="#dars-' + nx.id + '">Davom etish: ' + e(nx.l.t) + ' <span aria-hidden="true">→</span></a>' : '<a class="btn pri big" href="#office">Office darslarini boshlash <span aria-hidden="true">→</span></a>') +
+      (hasPanel() ? '<a class="btn ghost big" href="#admin">Sinflarim paneli</a>' : '') + (wrong ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + wrong + ')</a>' : '') + '</div>' +
+      '<div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' + goalBar() + '</div>' +
+      '<div class="hero-v"><div class="polaroid tilt-r">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + '</span></div><div class="sticker-tag">' + lvl() + '-daraja<small>' + TXP() + ' XP</small></div></div></div></section>' +
+      '<section class="band"><div class="wrap"><h2 class="sub0">Bo\'limlar</h2><div class="tr-grid">' + cards.map(([h, ic, t, d, p]) => '<a class="tc" href="#' + h + '"><span class="tc-i" aria-hidden="true">' + ic + '</span><span class="tc-b"><b>' + t + '</b><span class="muted">' + d + '</span>' + (p ? '<span class="bar"><b style="width:' + (p.n ? p.d / p.n * 100 : 0) + '%"></b></span><span class="gc-p">' + p.d + ' / ' + p.n + ' dars</span>' : '') + '</span></a>').join('') + '</div></div></section>';
+  }
   /* O'quvchi bosh sahifasi: sinf, to'garaklar, keyingi darslar, yangi materiallar */
   function home() {
     const u = me(), first = u.full_name.split(' ')[0], ig = infGradeOf(), IG = ig && KM.infGrades.find(g => g.n === ig);
@@ -179,7 +209,7 @@
       (infNext ? '<a class="btn pri big" href="#infdars-' + ig + '-' + infNext.n + '">Informatika: ' + infNext.n + '-dars <span aria-hidden="true">→</span></a>' : '') +
       (nx ? '<a class="btn ' + (infNext ? 'ghost' : 'pri') + ' big" href="#dars-' + nx.id + '">Dasturlash: ' + e(nx.l.t) + '</a>' : '') +
       (!infNext && !nx ? '<a class="btn pri big" href="#savodxonlik">Savodxonlik amaliyotlari</a>' : '') + '<a class="btn ghost big" href="#mashq">🎯 Menga mos mashq</a><a class="btn ghost big" href="#viktorina">Viktorinaga kirish (PIN)</a>' + (Object.keys(S().wrong || {}).length ? '<a class="btn ghost big" href="#takrorlash">Xatolar ustida ishlash (' + Object.keys(S().wrong).length + ')</a>' : '') + '</div>' +
-      '<div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' + (d => '<div class="goal"><div class="goal-h"><span>Bugungi maqsad</span><b>' + Math.min(d, 50) + ' / 50 XP</b></div><div class="goal-t"><i style="width:' + Math.min(100, d * 2) + '%"></i></div>' + (d >= 50 ? '<small>Bugungi maqsad bajarildi! 🎯</small>' : '') + '</div>')(S().day && S().day.d === new Date().toDateString() ? S().day.xp : 0) + '</div>' +
+      '<div id="dl-home">' + (KM.daily ? KM.daily.card() : '') + '</div>' + goalBar() + '</div>' +
       '<div class="hero-v"><div class="polaroid tilt-r">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + (u.class_name ? ' · ' + e(u.class_name) : '') + '</span></div>' +
       '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>' + e(u.login) + '@prostudent: ~</span></div><div class="term-b mono"><p class="cmd"><b>$</b> prostudent --men</p><p class="cmt"># ' + e(u.full_name) + '</p>' +
       '<p><span class="k">sinf       </span>: <span class="v">"' + e(u.class_name || '—') + '"</span></p><p><span class="k">xp         </span>: <span class="v">' + TXP() + '</span> <span class="cmt">(' + lvl() + '-daraja)</span></p>' +
@@ -431,7 +461,7 @@
       const cur = S().inf[id], first = !cur;
       const best = Math.max(r ? r.first : -1, cur && cur.q != null ? cur.q : -1);
       S().inf[id] = { at: (cur && cur.at) || Date.now() }; if (best >= 0) { S().inf[id].q = best; S().inf[id].n = r ? r.total : cur.n; }
-      if (!isAdmin() && first) st.addXP(5); else st.save();
+      if (KM.learns() && first) st.addXP(5); else st.save();
       chips();
     };
     if (l.quiz.length) KM.quiz.box($('#qz'), l.quiz, { key: 'i' + id, title: n + '-sinf: ' + l.t, href: '#infdars-' + n + '-' + l.n, onFinish: sc => { mark(sc); $('#rd').innerHTML = '<div class="win" role="status"><div><b>Dars o\'qildi!</b></div>' + (next ? '<a class="btn pri" href="#infdars-' + n + '-' + next.n + '">Keyingi dars →</a>' : '<a class="btn pri" href="#inf-' + n + '">Sinf darslari</a>') + '</div>'; } });
@@ -502,13 +532,13 @@
   /* ---------- Profil ---------- */
   function profil() {
     const u = me(), LV = KM.quiz.level(TXP()), lv = LV.lv, dc = doneCount(), tl = total();
-    app.innerHTML = '<section class="phead grid-bg"><div class="wrap phead-in"><div class="polaroid tilt-l big">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + (u.class_name ? ' · ' + e(u.class_name) : '') + '</span></div><div><p class="pill-tag"><i></i>' + (u.class_name ? e(u.class_name) + ' sinf' : 'O\'quvchi') + '</p><h1>' + e(u.full_name) + '</h1><p class="lead">' + lv + '-daraja · keyingi darajaga ' + (LV.to - TXP()) + ' XP qoldi</p><div class="lvbar"><i style="width:' + Math.round((TXP() - LV.from) * 100 / (LV.to - LV.from)) + '%"></i></div><div class="acts"><button class="btn pri" id="stkbtn">Stikerlarni o\'zgartirish</button><button class="btn ghost" id="pwbtn">Parolni o\'zgartirish</button><button class="btn ghost" id="outbtn">Chiqish</button></div></div></div></section>' +
+    app.innerHTML = '<section class="phead grid-bg"><div class="wrap phead-in"><div class="polaroid tilt-l big">' + KM.stk.face(u) + '<span class="pol-cap">' + e(u.login) + (u.class_name ? ' · ' + e(u.class_name) : '') + '</span></div><div><p class="pill-tag"><i></i>' + (u.class_name ? e(u.class_name) + ' sinf' : isTeacher() ? 'O\'qituvchi' : 'O\'quvchi') + '</p><h1>' + e(u.full_name) + '</h1><p class="lead">' + lv + '-daraja · keyingi darajaga ' + (LV.to - TXP()) + ' XP qoldi</p><div class="lvbar"><i style="width:' + Math.round((TXP() - LV.from) * 100 / (LV.to - LV.from)) + '%"></i></div><div class="acts"><button class="btn pri" id="stkbtn">Stikerlarni o\'zgartirish</button><button class="btn ghost" id="pwbtn">Parolni o\'zgartirish</button><button class="btn ghost" id="outbtn">Chiqish</button></div></div></div></section>' +
       '<section class="band" id="edsec" hidden><div class="wrap"><div class="panel"><h2>Rasmimni bezash</h2><div id="sted"></div><div class="acts"><button class="btn pri" id="stksave">Saqlash</button><button class="btn" id="stkcancel">Bekor qilish</button><span id="stkmsg" class="muted" role="status"></span></div></div></div></section>' +
       '<section class="band slim"><div class="wrap narrow"><div class="panel thm-panel"><h2>Ko\'rinish rejimi</h2><p class="muted">Ekran ranglarini o\'zingizga qulay qilib tanlang. Tanlov shu qurilmada saqlanadi.</p>' + KM.theme.seg(false) + '</div></div></section>' +
       '<section class="band" id="pwsec" hidden><div class="wrap narrow"><form class="panel" id="pwf"><h2>Parolni o\'zgartirish</h2><label class="lab" for="op">Hozirgi parol</label><input class="inp" id="op" type="password" autocomplete="current-password"><label class="lab" for="np">Yangi parol (kamida 6 belgi)</label><input class="inp" id="np" type="password" autocomplete="new-password"><div class="acts"><button class="btn pri">Saqlash</button><span id="pwmsg" role="status"></span></div></form></div></section>' +
       '<section class="band"><div class="wrap"><div class="stats4"><div class="stat2"><b>' + TXP() + '</b><span>XP</span></div><div class="stat2"><b>' + dc + ' / ' + tl + '</b><span>dars tugatildi</span></div><div class="stat2"><b>🔥 ' + (u.login_streak != null ? u.login_streak : S().streak.n) + '</b><span>kun ketma-ket' + (u.login_best ? ' · rekord ' + u.login_best : '') + '</span></div><a class="stat2 sh-stat" href="#dokon" title="XP ni jonga almashtirish"><b>❤️ ' + (u.lives || 0) + '</b><span>jon · do\'kon →</span></a><div class="stat2"><b>' + S().projects.length + '</b><span>loyiha</span></div></div>' +
       '<h2 class="sub">Nishonlar</h2><div class="badges">' + BADGES.map(b => { const got = b[3](); return '<div class="bd' + (got ? ' got' : '') + '"><span class="bd-i">' + e(b[0]) + '</span><b>' + e(b[1]) + '</b><small>' + e(b[2]) + '</small></div>'; }).join('') + '</div>' +
-      '<h2 class="sub">Dasturlash darajalari</h2><div class="gp">' + G().map(g => { const p = gradeProg(g); return '<a class="gp-r st-' + g.stage + '" href="#' + (p.d === p.n ? 'sertifikat-' : 'sinf-') + g.n + '"><span class="gp-n">' + g.n + '-daraja</span><span class="bar"><b style="width:' + p.p * 100 + '%"></b></span><span class="gp-v">' + p.d + '/' + p.n + '</span><span class="gp-c">' + (p.d === p.n ? 'Sertifikat' : '') + '</span></a>'; }).join('') + '</div></div></section>';
+      '<h2 class="sub">Dasturlash darajalari</h2><div class="gp">' + G().map(g => { const p = gradeProg(g); return '<a class="gp-r st-' + g.stage + '" href="#' + (p.d === p.n && !isAdmin() ? 'sertifikat-' : 'sinf-') + g.n + '"><span class="gp-n">' + g.n + '-daraja</span><span class="bar"><b style="width:' + p.p * 100 + '%"></b></span><span class="gp-v">' + p.d + '/' + p.n + '</span><span class="gp-c">' + (p.d === p.n ? (isAdmin() ? '✓' : 'Sertifikat') : '') + '</span></a>'; }).join('') + '</div></div></section>';
     $('#outbtn').onclick = logout;
     $('#pwbtn').onclick = () => { $('#pwsec').hidden = !$('#pwsec').hidden; if (!$('#pwsec').hidden) $('#op').focus(); };
     $('#pwf').onsubmit = async ev => {
@@ -633,9 +663,9 @@
     document.body.classList.remove('public');
     if (!KM.session) { if (/^(viktorina|oyin)$/.test(p[0]) && !KM._needSetup) { KM.live.guest(app, /^viktorina-pin-\d{6}$/.test(h) ? p[2] : ''); return; } loginView(KM._needSetup); return; }
     if (me().role === 'guest' && !/^(viktorina|oyin)$/.test(p[0])) { location.hash = 'viktorina'; return; }
-    if (p[0] === 'kirish') { location.hash = isAdmin() ? 'admin' : 'bosh'; return; }
+    if (p[0] === 'kirish') { location.hash = homeHash(); return; }
     let nav = p[0] || 'bosh';
-    if (p[0] === 'admin') { if (!isAdmin()) { location.hash = 'bosh'; return; } nav = h === 'admin-statistika' ? 'admin-statistika' : 'admin'; KM.admin.route(h, app); }
+    if (p[0] === 'admin') { if (!hasPanel()) { location.hash = 'bosh'; return; } nav = h === 'admin-statistika' ? 'admin-statistika' : 'admin'; KM.admin.route(h, app); }
     else if (p[0] === 'dasturlash') { nav = 'dasturlash'; codingHome(); }
     else if (p[0] === 'sinf') { nav = 'dasturlash'; grade(+p[1]); }
     else if (p[0] === 'kurs') { nav = 'dasturlash'; grade(p[1]); }
@@ -654,16 +684,16 @@
     else if (p[0] === 'robototexnika' && KM.robo && KM.robo.route) { nav = 'robototexnika'; KM.robo.route(h, app); }
     else if (p[0] === 'kundalik' && KM.reja) { nav = 'kundalik'; KM.reja.route(h, app); }
     else if (p[0] === 'python') { nav = 'dasturlash'; pythonPage(); }
-    else if (p[0] === 'mashq') { if (isAdmin()) { location.hash = 'admin'; return; } nav = 'bosh'; KM.mashq.page(app); }
+    else if (p[0] === 'mashq') { if (isAdmin()) { location.hash = homeHash(); return; } nav = 'bosh'; KM.mashq.page(app); }
     else if (p[0] === 'takrorlash') { nav = 'bosh'; KM.quiz.review(app); }
     else if (p[0] === 'tiklash') { if (!isAdmin()) { location.hash = 'bosh'; return; } nav = 'admin'; restorePage(); }
     else if (p[0] === 'maydon') { nav = 'maydon'; p[1] ? maydonEd(p[1]) : maydon(); }
-    else if (p[0] === 'profil') { if (isAdmin()) { location.hash = 'admin'; return; } profil(); }
-    else if (p[0] === 'dokon' && KM.shop) { if (isAdmin()) { location.hash = 'admin'; return; } nav = 'dokon'; KM.shop.page(app); }
+    else if (p[0] === 'profil') { if (KM.isOwner()) { location.hash = 'admin'; return; } profil(); }
+    else if (p[0] === 'dokon' && KM.shop) { if (KM.isOwner()) { location.hash = 'admin'; return; } nav = 'dokon'; KM.shop.page(app); }
     else if (p[0] === 'sertifikat' && p[1] === 'olimp') { nav = 'olimpiada'; KM.olymp.cert(+p[2]); }
     else if (p[0] === 'sertifikat') cert(/^\d+$/.test(p[1]) ? +p[1] : p[1]);
-    else if (isAdmin()) { location.hash = 'admin'; return; }
-    else { nav = 'bosh'; home(); }
+    else if (KM.isOwner()) { location.hash = 'admin'; return; }
+    else { nav = 'bosh'; isTeacher() ? teacherHome() : home(); }
     header();
     $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === nav));
     app.classList.remove('pg-in'); void app.offsetWidth; app.classList.add('pg-in');

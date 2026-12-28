@@ -4,7 +4,7 @@
   const e = KM.esc;
   const cyc = n => n > 0 ? ((n - 1) % 30) + 1 : 0;
   const me = () => KM.session && KM.session.user;
-  const isStudent = () => !!me() && me().role === 'student';
+  const learns = () => KM.learns();
   let busy = false;
 
   function track(day, claimedToday) {
@@ -19,7 +19,7 @@
 
   function chip() {
     const el = document.getElementById('day'); if (!el) return;
-    if (!isStudent() || me().login_streak == null) { el.hidden = true; return; }
+    if (!learns() || me().login_streak == null) { el.hidden = true; return; }
     const u = me(); el.hidden = false;
     el.innerHTML = '<span class="dl-fire' + (u.login_streak ? '' : ' off') + '">🔥</span><b>' + (u.login_streak || 0) + '</b><span class="dl-sep"></span><span>❤️</span><b>' + (u.lives || 0) + '</b>';
     el.title = (u.login_streak || 0) + ' kun ketma-ket · ' + (u.lives || 0) + ' ta jon';
@@ -28,7 +28,7 @@
 
   /* Uydagi kartochka (bosh sahifa) */
   function card() {
-    if (!isStudent() || me().login_streak == null) return '';
+    if (!learns() || me().login_streak == null) return '';
     const u = me(), today = KM.daily.todayKey(), claimed = String(u.login_last || '').slice(0, 10) === today, n = u.login_streak || 0;
     const day = claimed ? cyc(n) : cyc(n + 1) || 1, next = claimed ? cyc(n) % 30 + 1 : day;
     return '<div class="dl-card"><div class="dl-card-h"><div class="dl-big"><span class="dl-fire' + (n ? '' : ' off') + '">🔥</span><div><b>' + n + ' kun</b><small>ketma-ket kirish</small></div></div><div class="dl-lives">' + hearts(u.lives || 0) + '<small>' + (u.lives || 0) + ' ta jon</small></div></div>' +
@@ -66,7 +66,7 @@
   }
 
   async function claim() {
-    if (!isStudent() || busy) return; busy = true;
+    if (!learns() || busy) return; busy = true;
     try {
       const r = await KM.api.daily();
       const u = me(); if (!u || !r) return;

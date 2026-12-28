@@ -18,6 +18,7 @@
   const ST = { bor: ['Bor', 'b'], yoq: ['Yo\'q', 'y'], kech: ['Kech qoldi', 'k'], sababli: ['Sababli', 's'] };
 
   function route(h, app, D) {
+    if (h === 'admin-ustozlar') { KM.teachers.page(app, D); return true; }
     if (h === 'admin-oqituvchilar') { teachers(app, D); return true; }
     if (h === 'admin-statistika') { KM.stats.page(app, D); return true; }
     if (h === 'admin-bilim' || h.startsWith('admin-bilim-')) { KM.bilim.page(app, D, h.slice(12)); return true; }
@@ -33,7 +34,7 @@
   function teachers(app, D) {
     if (!KM.isOwner()) return onlyOwner(app);
     const T = D.teachers || [], gname = id => (D.classes.find(c => c.id === id) || {}).name;
-    app.innerHTML = head('admin', 'Admin panel', 'O\'qituvchilar', 'Boshqa o\'qituvchilar ham platformadan foydalanadi. Har biri faqat o\'ziga biriktirilgan sinf va to\'garaklarni ko\'radi va boshqaradi.') +
+    app.innerHTML = head('admin', 'Admin panel', 'O\'qituvchilar', 'Har bir ustoz o\'z login va paroli bilan kiradi, hamma darslarni ko\'radi va XP yig\'adi. Sinf biriktirilsa, o\'sha sinfni boshqaradi. Biriktirilmasa, faqat o\'zi o\'rganadi va o\'quvchilar ma\'lumotini ko\'rmaydi.', '<a class="btn pri" href="#admin-ustozlar">Ustozlar natijasi</a>') +
       '<section class="band"><div class="wrap two-col">' +
       '<div><div class="t-list">' + (T.length ? T.map(t => '<div class="panel t-card" data-t="' + e(t.id) + '"><div class="t-h"><div><h3>' + e(t.full_name) + '</h3><p class="muted">login: <code>' + e(t.login) + '</code> · ' + (KM.pw.html(t) ? KM.pw.html(t) + ' · ' : '') + (t.last_seen ? 'oxirgi kirish ' + fmt(t.last_seen) : 'hali kirmagan') + '</p></div></div>' +
         '<p class="lab">Biriktirilgan guruhlar</p><div class="chks">' + D.classes.map(c => '<label class="chk"><input type="checkbox" name="tg-' + e(t.id) + '" value="' + e(c.id) + '"' + (t.group_ids.includes(c.id) ? ' checked' : '') + '><span>' + e(c.name) + '</span></label>').join('') + '</div>' +

@@ -91,6 +91,8 @@ Avvalgi versiyadan yangilayotgan bo'lsangiz: Supabase → **SQL Editor** → `su
 
 **Natijalar himoyasi (v20):** `supabase/v20_himoya.sql` saqlashda eski va yangi natijani birlashtiradi (bo'sh brauzer to'la natijani o'chira olmaydi) hamda yo'qolgan darslarni `km.completions` va javoblar jurnalidan qaytaradi. O'zgartirishdan oldingi holat `km.progress_backup` jadvalida saqlanadi. Fayl oxirida kimga nima qaytgani chiqadi.
 
+**Ustozlar ham o'rganadi (v21):** `supabase/v21_ustozlar.sql` ustozga ham kunlik mukofot (XP, ketma-ketlik, jon) va do'konni ochadi. Ustozlar natijasini faqat bosh admin ko'radi (`#admin-ustozlar`, `km_admin_teachers`). Guruh biriktirilmagan ustoz o'quvchilar ma'lumotini ko'rmaydi va guruh yaratmaydi.
+
 ## Yangi sinf rejasini qo'shish (7–11-sinflar)
 1. Rejani `content/informatika/plans/07-sinf.xlsx` nomi bilan qo'ying. Ustunlar avvalgi rejalardagi kabi: dars raqami, mavzu, uyga vazifa.
 2. Nazariya va testlarni `content/informatika/text/07.txt` ga yozing (format fayl boshida tushuntirilgan, 05.txt dan namuna oling).
@@ -140,6 +142,7 @@ assets/js/store.js     progress: brauzer + server sinxronizatsiyasi
 assets/js/jurnal.js    javoblar jurnali: har bir test javobi va kod tekshiruvi (docs/JURNAL.md)
 assets/js/admin.js     admin panel
 assets/js/staff.js     o'qituvchilar, sozlamalar (Telegram, zaxira), davomat, hisobot, ota-ona kabineti, sertifikatni tekshirish
+assets/js/teachers.js  Ustozlar natijasi (faqat bosh admin)
 assets/js/savod.js     Savodxonlik amaliyotlari
 assets/js/typing.js    Tez yozish darslari
 assets/js/inflab.js    Informatika ichidagi bo'limlar (+ doska.js, asbob.js, jamoa.js)

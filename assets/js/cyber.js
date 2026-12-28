@@ -327,15 +327,15 @@
     const startDrill = () => {
       $('#cbdr').innerHTML = '';
       drill($('#cbd'), l.m, miss => {
-        const p = save(), first = !p.m; p.m = 1; if (first && !KM.isStaff()) st.addXP(XPM); else st.save(); KM.header();
-        $('#cbdr').innerHTML = '<div class="win" role="status"><div><b>Mashq bajarildi!</b>' + (miss ? 'Xatolar: ' + miss : 'Xatosiz') + (first && !KM.isStaff() ? ' · +' + XPM + ' XP' : '') + '</div><div class="acts" style="margin:0"><button type="button" class="btn" id="cbag">Qayta</button><button type="button" class="btn pri" id="cbq">Testga o\'tish</button></div></div>';
+        const p = save(), first = !p.m; p.m = 1; if (first && KM.learns()) st.addXP(XPM); else st.save(); KM.header();
+        $('#cbdr').innerHTML = '<div class="win" role="status"><div><b>Mashq bajarildi!</b>' + (miss ? 'Xatolar: ' + miss : 'Xatosiz') + (first && KM.learns() ? ' · +' + XPM + ' XP' : '') + '</div><div class="acts" style="margin:0"><button type="button" class="btn" id="cbag">Qayta</button><button type="button" class="btn pri" id="cbq">Testga o\'tish</button></div></div>';
         $('#cbag').onclick = startDrill; $('#cbq').onclick = () => $('#q').scrollIntoView({ behavior: smooth() });
       });
     };
     startDrill();
     /* log: false: bilim tahlili (jurnal) faqat dastur darslari uchun */
     KM.quiz.box($('#qz'), l.q, { key: 'cyber-' + l.id, title: 'Cyber bilim: ' + l.t, href: '#cyber-' + l.id, log: false, onFinish: r => {
-      const p = save(), first = p.q == null; if (first || r.first > p.q) p.q = r.first; p.n = r.total; if (first && !KM.isStaff()) st.addXP(XPL); else st.save(); KM.header();
+      const p = save(), first = p.q == null; if (first || r.first > p.q) p.q = r.first; p.n = r.total; if (first && KM.learns()) st.addXP(XPL); else st.save(); KM.header();
       $('#rd').innerHTML = '<div class="win" role="status"><div><b>Dars tugadi!</b></div>' + (next ? '<a class="btn pri" href="#cyber-' + next.id + '">Keyingi: ' + e(next.t) + '</a>' : '<a class="btn pri" href="#cyber">Hamma darslar</a>') + '</div>';
     } });
     const pr = $('#cbpr'), set = on => { document.body.classList.toggle('present', on); pr.textContent = on ? 'Ko\'rsatishni tugatish' : 'Sinfda ko\'rsatish'; };

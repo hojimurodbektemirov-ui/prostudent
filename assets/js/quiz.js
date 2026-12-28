@@ -12,7 +12,7 @@
   /* Jurnal uchun savol kodi: matn + variantlar (tartibiga bog'liq emas). tools/savollar.js da ham xuddi shunday */
   const itemId = (q, o) => hash(q + '\n' + o.slice().sort().join('\n'));
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const staff = () => KM.isStaff && KM.isStaff();
+  const staff = () => !KM.learns();  /* admin: XP va xatolar ro'yxati yuritilmaydi */
   const mastery = (first, total) => !total ? null : first / total >= .9 ? ['usta', 'Usta'] : first / total >= .6 ? ['yaxshi', 'Yaxshi'] : ['oqilgan', 'O\'qilgan'];
 
   /* host: element; Q: [[savol, variantlar, to'g'ri indeks, izoh?], ...]

@@ -1,7 +1,7 @@
 /* O'quvchi progressi: brauzerda (har bir foydalanuvchi uchun alohida) va serverda saqlanadi. */
 (function () {
   const def = () => ({ name: '', xp: 0, done: {}, inf: {}, quiz: {}, code: {}, projects: [], streak: { last: '', n: 0 }, fails: {}, last: '', lock: true });
-  let s = def(), key = 'kodmaktab-v2-guest', sync = false, student = false, timer = null, status = '';
+  let s = def(), key = 'kodmaktab-v2-guest', sync = false, learner = false, timer = null, status = '';
   /* ready: serverdagi natija olindi va birlashtirildi. Undan oldin hech narsa yuborilmaydi —
      aks holda bo'sh brauzerdagi natija serverdagi to'la natijaning ustiga yozilib ketardi. */
   let ready = false;
@@ -68,7 +68,7 @@
        Qaytaradi: ekrandagi natija o'zgardimi (sahifani qayta chizish kerakmi). */
     bind(user, server, pending) {
       const again1 = key === 'kodmaktab-v2-' + user.id && !ready, shown = again1 ? s : null;
-      key = 'kodmaktab-v2-' + user.id; sync = user.role !== 'guest'; student = user.role === 'student'; ready = !pending;
+      key = 'kodmaktab-v2-' + user.id; sync = user.role !== 'guest'; learner = user.role === 'student' || user.role === 'teacher'; ready = !pending;
       let loc = shown; if (!loc) try { loc = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
       const srv = server && Object.keys(server).length ? server : null;
       const next = Object.assign(def(), loc && srv ? ((loc.xp || 0) > (srv.xp || 0) ? merge(loc, srv) : merge(srv, loc)) : (srv || loc || {}));
@@ -101,7 +101,7 @@
       s = Object.assign(def(), (c.d.xp || 0) > (s.xp || 0) ? merge(c.d, s) : merge(s, c.d), { name, lock });
       save(); return true;
     },
-    unbind() { if (KM.jurnal) KM.jurnal.unbind(); s = def(); key = 'kodmaktab-v2-guest'; sync = student = ready = false; clearTimeout(timer); timer = null; lastSent = ''; again = false; },
+    unbind() { if (KM.jurnal) KM.jurnal.unbind(); s = def(); key = 'kodmaktab-v2-guest'; sync = learner = ready = false; clearTimeout(timer); timer = null; lastSent = ''; again = false; },
     touch() {
       const t = day(new Date()), y = day(new Date(Date.now() - 864e5));
       if (s.streak.last === t) return;
@@ -110,9 +110,9 @@
     },
     addXP(n) { s.xp += n; const d = new Date().toDateString(); if (!s.day || s.day.d !== d) s.day = { d, xp: 0 }; s.day.xp += n; this.touch(); save(); },
     level() { return KM.quiz ? KM.quiz.level(s.xp).lv : 1; },
-    /* Faollik tarixi (o'qituvchi «So'nggi faollik»da ko'radi): nima ochildi va qachon. Oxirgi 30 tasi saqlanadi */
+    /* Faollik tarixi (o'quvchinikini o'qituvchi «So'nggi faollik»da, ustoznikini faqat admin «Ustozlar natijasi»da ko'radi): nima ochildi va qachon. Oxirgi 30 tasi saqlanadi */
     act(k, id, st) {
-      if (!student) return;
+      if (!learner) return;
       const now = Date.now(); s.acts = Array.isArray(s.acts) ? s.acts : [];
       const a = s.acts[0], sv = String(st || '');
       if (a && a.k === k && a.id === String(id) && a.s === sv && now - a.at < 15 * 60e3) a.at = now;
