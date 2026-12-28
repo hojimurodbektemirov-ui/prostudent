@@ -271,9 +271,10 @@
   }
 
   /* ---------- Chop etiladigan login kartochkalari ---------- */
+  KM.setCards = r => { lastCreds = r; };
   function cards(app) {
     if (!lastCreds.length) { app.innerHTML = '<section class="band"><div class="wrap narrow empty"><h1>Kartochkalar yo\'q</h1><p>Parollar faqat yaratilganda yoki yangilanganda ko\'rinadi. Sinf sahifasida "Tanlash" → o\'quvchilarni belgilang → "Parollarni yangilash".</p><a class="btn pri" href="#admin">Admin panel</a></div></section>'; return; }
-    app.innerHTML = '<section class="band"><div class="wrap"><div class="sec-h noprint"><div><h1>Login kartochkalari</h1><p class="lead">' + lastCreds.length + ' ta o\'quvchi. Chop eting va qaychi bilan kesib, har biriga bering. Bu sahifadan chiqsangiz, parollar boshqa ko\'rinmaydi.</p></div><div class="acts"><button class="btn pri big" id="pr">Chop etish</button><a class="btn" href="#admin">Admin panel</a></div></div>' +
+    app.innerHTML = '<section class="band"><div class="wrap"><div class="sec-h noprint"><div><h1>Login kartochkalari</h1><p class="lead">' + lastCreds.length + ' ta hisob. Chop eting va qaychi bilan kesib, har biriga bering. Bu sahifadan chiqsangiz, parollar boshqa ko\'rinmaydi.</p></div><div class="acts"><button class="btn pri big" id="pr">Chop etish</button><a class="btn" href="#admin">Admin panel</a></div></div>' +
       '<div class="cut-grid">' + lastCreds.map(r => '<div class="cut"><div class="cut-h"><span class="fc">' + face(r.user) + '</span><div><b>' + e(r.user.full_name) + '</b><small>' + e(r.user.class_name || '') + '</small></div></div><p class="cut-u">' + e(siteUrl()) + '</p><p class="cut-l"><span>login</span><code>' + e(r.user.login) + '</code></p><p class="cut-l"><span>parol</span><code>' + e(r.password) + '</code></p></div>').join('') + '</div></div></section>';
     $('#pr').onclick = () => { try { window.print(); } catch (x) {} };
   }
