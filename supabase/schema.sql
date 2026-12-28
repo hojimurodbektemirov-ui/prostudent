@@ -362,11 +362,24 @@ begin
          lpad(((get_byte(b, 1)::bigint * 16777216 + get_byte(b, 2) * 65536 + get_byte(b, 3) * 256 + get_byte(b, 4)) % 1000000)::text, 6, '0');
 end $$;
 
--- O'qituvchi va adminlar uchun kuchliroq parol: "kitob-lola-482193"
+-- Adminlar uchun kuchliroq parol: "kitob-lola-482193"
 create or replace function km.gen_password_strong() returns text
 language plpgsql volatile set search_path = km, extensions, public as $$
 begin
   return split_part(km.gen_password(), '-', 1) || '-' || km.gen_password();
+end $$;
+
+-- Ustozlar uchun juda oson parol: bitta qisqa so'z va 3 raqam, masalan "olma482".
+-- Taxmin qilib topishdan km_login dagi cheklov saqlaydi: 10 daqiqada 10 ta, kuniga 50 ta urinish.
+create or replace function km.gen_password_easy() returns text
+language plpgsql volatile set search_path = km, extensions, public as $$
+declare
+  w text[] := array['olma','anor','nok','gilos','uzum','behi','kitob','qalam','daftar','robot',
+                    'quyosh','bulut','daryo','lola','sher','kema','bodom','gul','non','choy',
+                    'asal','limon','banan','tarvuz','qovun','maktab','bahor','osmon','dengiz','archa'];
+  b bytea := gen_random_bytes(3);
+begin
+  return w[1 + get_byte(b, 0) % array_length(w, 1)] || (100 + (get_byte(b, 1) * 256 + get_byte(b, 2)) % 900);
 end $$;
 
 create or replace function km.unique_login(base text) returns text
@@ -1582,7 +1595,7 @@ end $$;
 -- ---------- O'qituvchilar (faqat bosh admin boshqaradi) ----------
 create or replace function public.km_admin_create_teacher(p_token text, p_name text, p_login text) returns jsonb
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_strong(); l text;
+declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_easy(); l text;
 begin
   if length(trim(coalesce(p_name, ''))) = 0 then perform km.fail('O''qituvchi ismini yozing'); end if;
   l := lower(trim(coalesce(nullif(p_login, ''), p_name)));
@@ -1594,7 +1607,7 @@ end $$;
 
 create or replace function public.km_admin_teacher_password(p_token text, p_id uuid) returns jsonb
 language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_strong();
+declare v km.users := km.auth(p_token, 'owner'); t km.users; pw text := km.gen_password_easy();
 begin
   update km.users set pass_hash = km.pw_hash(pw) where id = p_id and role = 'teacher' returning * into t;
   if not found then perform km.fail('O''qituvchi topilmadi'); end if;

@@ -33,8 +33,8 @@
   /* ---------- O'qituvchilar ---------- */
   function teachers(app, D) {
     if (!KM.isOwner()) return onlyOwner(app);
-    const T = D.teachers || [], gname = id => (D.classes.find(c => c.id === id) || {}).name;
-    app.innerHTML = head('admin', 'Admin panel', 'O\'qituvchilar', 'Har bir ustoz o\'z login va paroli bilan kiradi, hamma darslarni ko\'radi va XP yig\'adi. Sinf biriktirilsa, o\'sha sinfni boshqaradi. Biriktirilmasa, faqat o\'zi o\'rganadi va o\'quvchilar ma\'lumotini ko\'rmaydi.', '<a class="btn pri" href="#admin-ustozlar">Ustozlar natijasi</a>') +
+    const T = D.teachers || [], known = T.filter(t => KM.pw.get(t.id)), gname = id => (D.classes.find(c => c.id === id) || {}).name;
+    app.innerHTML = head('admin', 'Admin panel', 'O\'qituvchilar', 'Har bir ustoz o\'z login va paroli bilan kiradi, hamma darslarni ko\'radi va XP yig\'adi. Sinf biriktirilsa, o\'sha sinfni boshqaradi. Biriktirilmasa, faqat o\'zi o\'rganadi va o\'quvchilar ma\'lumotini ko\'rmaydi.', '<a class="btn pri" href="#admin-ustozlar">Ustozlar natijasi</a>' + (known.length ? '<button class="btn ghost" id="tcards">Kartochkalar (' + known.length + ')</button>' : '')) +
       '<section class="band"><div class="wrap two-col">' +
       '<div><div class="t-list">' + (T.length ? T.map(t => '<div class="panel t-card" data-t="' + e(t.id) + '"><div class="t-h"><div><h3>' + e(t.full_name) + '</h3><p class="muted">login: <code>' + e(t.login) + '</code> · ' + (KM.pw.html(t) ? KM.pw.html(t) + ' · ' : '') + (t.last_seen ? 'oxirgi kirish ' + fmt(t.last_seen) : 'hali kirmagan') + '</p></div></div>' +
         '<p class="lab">Biriktirilgan guruhlar</p><div class="chks">' + D.classes.map(c => '<label class="chk"><input type="checkbox" name="tg-' + e(t.id) + '" value="' + e(c.id) + '"' + (t.group_ids.includes(c.id) ? ' checked' : '') + '><span>' + e(c.name) + '</span></label>').join('') + '</div>' +
@@ -45,7 +45,8 @@
       '<div class="acts"><button class="btn pri">Qo\'shish</button></div><p class="msg" id="tm" role="status"></p><div id="tcred"></div></form>' +
       '<form class="panel" id="tmf"><h2>Ro\'yxat bilan qo\'shish</h2><p class="muted">Har qatorga bitta ustozning ism-familiyasini yozing yoki Excel ustunidan ko\'chirib joylang. Ko\'pi bilan 60 ta. Login va parollar o\'zi yaratiladi, oxirida chop etiladigan kartochkalar chiqadi.</p>' +
       '<label class="lab" for="tns">Ustozlar</label><textarea class="inp" id="tns" rows="10" placeholder="Dilnoza Karimova&#10;Rustam Olimov&#10;Nodira Saidova"></textarea><div class="acts"><button class="btn pri" id="tmgo">Hammasini qo\'shish</button><span class="muted" id="tmc"></span></div><p class="msg" id="tmm" role="status"></p><div id="tmr"></div></form></div></div></section>';
-    const cred = r => '<div class="cred"><p class="cred-l"><span>Sayt</span><code>' + e(siteUrl()) + '</code></p><p class="cred-l"><span>login</span><code>' + e(r.user.login) + '</code></p><p class="cred-l"><span>parol</span><code>' + e(r.password) + '</code></p><p class="muted">Parolni hozir yozib oling: u boshqa ko\'rinmaydi.</p></div>';
+    if ($('#tcards')) $('#tcards').onclick = () => { KM.setCards(known.map(t => ({ user: t, password: KM.pw.get(t.id) }))); location.hash = 'admin-kartochkalar'; };
+    const cred = r => '<div class="cred"><p class="cred-l"><span>Sayt</span><code>' + e(siteUrl()) + '</code></p><p class="cred-l"><span>login</span><code>' + e(r.user.login) + '</code></p><p class="cred-l"><span>parol</span><code>' + e(r.password) + '</code></p></div>';
     $('#tn').oninput = () => { $('#tl').placeholder = KM.translit($('#tn').value) || 'dilnoza.karimova'; };
     $('#tf').onsubmit = async ev => {
       ev.preventDefault();

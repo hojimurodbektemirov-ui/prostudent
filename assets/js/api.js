@@ -39,6 +39,8 @@
   const now = () => new Date().toISOString();
   const WORDS = ['olma', 'anor', 'nok', 'gilos', 'uzum', 'kitob', 'qalam', 'daftar', 'robot', 'yulduz', 'quyosh', 'bulut', 'daryo', 'lola', 'burgut', 'lochin', 'sher', 'kema', 'raketa', 'sayyora', 'kompas', 'piksel', 'ekran', 'kod', 'chinor', 'bodom'];
   const genPw = () => WORDS[Math.floor(Math.random() * WORDS.length)] + '-' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+  /* Ustozlarga osonroq: bitta so'z va 3 raqam (serverdagi km.gen_password_easy) */
+  const genEasy = () => ['olma', 'anor', 'nok', 'gilos', 'uzum', 'kitob', 'qalam', 'lola', 'sher', 'gul', 'non', 'choy', 'asal', 'limon', 'banan', 'bahor'][Math.floor(Math.random() * 16)] + (100 + Math.floor(Math.random() * 900));
   function seed() {
     const G = (id, name, grade, kind, courses, about) => ({ id, name, grade, kind, courses, about: about || null, created_at: now() });
     const c = [G('c3a', '3-A', 3, 'sinf', ['informatika']), G('c5a', '5-A', 5, 'sinf', ['informatika']), G('c6b', '6-B', 6, 'sinf', ['informatika', 'dasturlash']),
@@ -156,7 +158,7 @@
       const att = {}; (db.attendance || []).filter(x => x.user_id === u.id).forEach(x => att[x.status] = (att[x.status] || 0) + 1);
       return { user: pub(u), progress: u.progress, parent_code: u.parent_code || null, attendance: att, awards: db.awards.filter(x => x.user_id === u.id).slice(-20).reverse() }; },
     /* ---------- v5 (demo: soddalashtirilgan) ---------- */
-    km_admin_create_teacher: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail("O'qituvchi ismini yozing"); const pw = genPw(); const t = { id: uid(), role: 'teacher', login: uniq(a.p_login || KM.translit(n)), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, lessons_done: 0, created_at: now(), last_seen: null }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
+    km_admin_create_teacher: a => { dauth(a.p_token, 'owner'); const n = String(a.p_name || '').trim(); if (!n) fail("O'qituvchi ismini yozing"); const pw = genEasy(); const t = { id: uid(), role: 'teacher', login: uniq(a.p_login || KM.translit(n)), pw, full_name: n.slice(0, 80), class_id: null, photo: null, stickers: [], progress: {}, xp: 0, lessons_done: 0, created_at: now(), last_seen: null }; db.users.push(t); dsave(); return { user: pub(t), password: pw }; },
     km_daily_claim: a => {
       const u = dauth(a.p_token), dk = t => { const d = new Date(t + (new Date().getTimezoneOffset() + 300) * 6e4); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
       const today = dk(Date.now()), cy = n => n > 0 ? ((n - 1) % 30) + 1 : 0;
@@ -259,7 +261,7 @@
       });
       return { days, students, daily: Object.entries(daily).map(([k, n]) => { const [d, p] = k.split('|'); return { d, p, n }; }), active: Object.entries(active).map(([d, set]) => ({ d, u: set.size })) };
     },
-    km_admin_teacher_password: a => { dauth(a.p_token, 'owner'); const t = db.users.find(u => u.id === a.p_id && u.role === 'teacher'); if (!t) fail("O'qituvchi topilmadi"); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
+    km_admin_teacher_password: a => { dauth(a.p_token, 'owner'); const t = db.users.find(u => u.id === a.p_id && u.role === 'teacher'); if (!t) fail("O'qituvchi topilmadi"); t.pw = genEasy(); dsave(); return { user: pub(t), password: t.pw }; },
     km_admin_delete_teacher: a => { dauth(a.p_token, 'owner'); db.classes.forEach(c => c.teacher_ids = (c.teacher_ids || []).filter(x => x !== a.p_id)); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'teacher')); dsave(); },
     km_admin_set_teacher_groups: a => { dauth(a.p_token, 'owner'); db.classes.forEach(c => { const has = (c.teacher_ids || []).includes(a.p_id), want = (a.p_groups || []).includes(c.id); c.teacher_ids = (c.teacher_ids || []).filter(x => x !== a.p_id); if (want) c.teacher_ids.push(a.p_id); }); dsave(); },
     km_file_ticket: () => fail('demo'),
