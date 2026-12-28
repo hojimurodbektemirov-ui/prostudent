@@ -81,7 +81,7 @@
   const dsave = () => { try { localStorage.setItem(DK, JSON.stringify(db)); } catch (e) { throw new ApiError("Brauzer xotirasi to'ldi (demo rejim). Kichikroq fayl tanlang."); } };
   const fail = m => { throw new ApiError(m, m === 'SESSION' ? 'SESSION' : 'ERR'); };
   const groupsOf = u => db.classes.filter(c => c.id === u.class_id || db.members.some(m => m.group_id === c.id && m.user_id === u.id)).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name)).map(c => ({ id: c.id, name: c.name, grade: c.grade, kind: c.kind, courses: c.courses, inf_open: c.inf_open == null ? null : c.inf_open }));
-  const pub = u => { const c = dload().classes.find(c => c.id === u.class_id); return { id: u.id, role: u.role, login: u.login, full_name: u.full_name, class_id: u.class_id, class_name: c ? c.name : null, grade: c ? c.grade : null, photo: u.photo, photo_kind: u.photo_kind || null, stickers: u.stickers, xp: u.xp, bonus_xp: u.bonus_xp || 0, lessons_done: u.lessons_done, last_seen: u.last_seen, login_streak: u.login_streak || 0, login_best: u.login_best || 0, login_last: u.login_last || null, lives: u.lives || 0, created_at: u.created_at, groups: groupsOf(u) }; };
+  const pub = u => { const c = dload().classes.find(c => c.id === u.class_id); return { id: u.id, role: u.role, login: u.login, full_name: u.full_name, class_id: u.class_id, class_name: c ? c.name : null, grade: c ? c.grade : null, photo: u.photo, photo_kind: u.photo_kind || null, stickers: u.stickers, xp: u.xp, bonus_xp: u.bonus_xp || 0, lessons_done: u.lessons_done, last_seen: u.last_seen, login_streak: u.login_streak || 0, login_best: u.login_best || 0, login_last: u.login_last || null, lives: u.lives || 0, teaches: u.role === 'teacher' ? myStaffGroups(u).length : null, created_at: u.created_at, groups: groupsOf(u) }; };
   /* XP do'koni va jonlar (supabase/v11_dokon.sql bilan bir xil qoidalar) */
   const SHOP_PRICE = 4000, LIFE_CAP = 15;
   const shopBal = u => Math.max(0, (u.xp || 0) + (u.bonus_xp || 0) - (u.xp_spent || 0));
@@ -93,7 +93,7 @@
   const dauth = (t, role) => { const id = dload().sessions[t], u = db.users.find(u => u.id === id); if (!u) fail('SESSION');
     if (u.role === 'guest' && role !== 'any') fail('SESSION');
     if (role === 'owner') { if (u.role !== 'admin') fail('Bu amalni faqat bosh admin bajara oladi'); }
-    else if (role === 'admin') { if (u.role !== 'admin' && u.role !== 'teacher') fail("Bu amal uchun ruxsat yo'q"); }
+    else if (role === 'admin') { if (u.role !== 'admin' && u.role !== 'teacher') fail("Bu amal uchun ruxsat yo'q"); if (u.role === 'teacher' && !myStaffGroups(u).length) fail('Sizga guruh biriktirilmagan. Bosh adminga ayting.'); }
     else if (role && role !== 'any' && u.role !== role) fail("Bu amal uchun ruxsat yo'q"); return u; };
   const myStaffGroups = u => u.role === 'admin' ? db.classes.map(c => c.id) : db.classes.filter(c => (c.teacher_ids || []).includes(u.id)).map(c => c.id);
   const hex = n => Array.from({ length: n }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
@@ -161,7 +161,7 @@
       const u = dauth(a.p_token), dk = t => { const d = new Date(t + (new Date().getTimezoneOffset() + 300) * 6e4); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
       const today = dk(Date.now()), cy = n => n > 0 ? ((n - 1) % 30) + 1 : 0;
       u.login_streak = u.login_streak || 0; u.lives = u.lives || 0; u.login_best = u.login_best || 0;
-      if (u.role !== 'student') return { claimed: false, streak: u.login_streak, lives: u.lives, day: 0 };
+      if (u.role !== 'student' && u.role !== 'teacher') return { claimed: false, streak: u.login_streak, lives: u.lives, day: 0 };
       if (u.login_last === today) return { claimed: false, streak: u.login_streak, lives: u.lives, day: cy(u.login_streak), best: u.login_best };
       const gap = u.login_last ? Math.round((Date.parse(today) - Date.parse(u.login_last)) / 864e5) : null; let st, used = 0;
       if (gap === 1) st = u.login_streak + 1; else if (gap > 1 && u.login_streak > 0 && gap - 1 <= u.lives) { used = gap - 1; st = u.login_streak + 1; } else st = 1;
@@ -174,7 +174,7 @@
     km_shop_state: a => shopJson(dauth(a.p_token)),
     km_shop_buy: a => {
       const u = dauth(a.p_token), q = +a.p_qty;
-      if (u.role !== 'student') fail("Do'kon faqat o'quvchilar uchun");
+      if (u.role !== 'student' && u.role !== 'teacher') fail("Do'kon faqat o'quvchilar va ustozlar uchun");
       if (a.p_item !== 'life') fail("Bunday mahsulot yo'q");
       if (!Number.isInteger(q) || q < 1 || q > LIFE_CAP) fail('Miqdor 1 dan ' + LIFE_CAP + " gacha bo'lsin");
       if ((u.lives || 0) + q > LIFE_CAP) fail("Ko'pi bilan " + LIFE_CAP + ' ta jon saqlash mumkin. Hozir sizda ' + (u.lives || 0) + ' ta jon bor');
@@ -203,6 +203,19 @@
     km_admin_admin_password: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z parolingizni «Parolni o'zgartirish» orqali almashtiring"); const t = db.users.find(u => u.id === a.p_id && u.role === 'admin'); if (!t) fail('Admin topilmadi'); t.pw = genPw(); dsave(); return { user: pub(t), password: t.pw }; },
     km_admin_delete_admin: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'zingizni o'chira olmaysiz"); db.users = db.users.filter(u => !(u.id === a.p_id && u.role === 'admin')); dsave(); },
     km_admin_set_role: a => { const me = dauth(a.p_token, 'owner'); if (a.p_id === me.id) fail("O'z rolingizni o'zgartira olmaysiz"); const t = db.users.find(u => u.id === a.p_id && (u.role === 'admin' || u.role === 'teacher')); if (!t) fail('Xodim topilmadi'); t.role = a.p_role === 'admin' ? 'admin' : 'teacher'; dsave(); },
+    km_admin_teachers: a => {
+      dauth(a.p_token, 'owner'); const days = Math.max(1, Math.min(60, a.p_days || 7)), since = Date.now() - days * 864e5, feed = [], n = o => Object.keys(o || {}).length;
+      const teachers = db.users.filter(u => u.role === 'teacher').map(u => {
+        const pr = u.progress || {}, by = {}, add = (t, l, s, at) => { if (at > since) feed.push({ u: u.id, t, l, s: s || null, at: new Date(at).toISOString() }); };
+        Object.entries(pr.done || {}).forEach(([k, v]) => { const p = k.split('-')[0]; by[p] = (by[p] || 0) + 1; add('done', k, null, v.at); });
+        Object.entries(pr.inf || {}).forEach(([k, v]) => add('infdone', k, null, v.at));
+        (pr.acts || []).forEach(x => add('open', x.k + ':' + x.id, x.s, x.at));
+        if (u.last_seen) add('seen', null, null, Date.parse(u.last_seen));
+        return { id: u.id, full_name: u.full_name, login: u.login, stickers: u.stickers, photo: u.photo, photo_kind: u.photo_kind, xp: (u.xp || 0) + (u.bonus_xp || 0), last_seen: u.last_seen, streak: u.login_streak || 0, best: u.login_best || 0, login_last: u.login_last || null, lives: u.lives || 0, by, inf: n(pr.inf), cyber: n(pr.cyber), typing: n((pr.typing || {}).done) };
+      });
+      feed.sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
+      return { days, now: now(), teachers, feed: feed.slice(0, 600) };
+    },
     km_admin_activity: a => {
       const me = dauth(a.p_token, 'admin'), days = Math.max(1, Math.min(60, a.p_days || 7)), now = Date.now(), since = now - days * 864e5;
       const ss = me.role === 'admin' ? db.users.filter(u => u.role === 'student') : groupStudents(myStaffGroups(me));
@@ -547,6 +560,7 @@
       setRole: (id, role) => call('km_admin_set_role', { p_token: T(), p_id: id, p_role: role }),
       stats: days => call('km_admin_stats', { p_token: T(), p_days: days || 30 }),
       photos: ids => call('km_admin_photos', { p_token: T(), p_ids: ids }),
+      teachers: days => call('km_admin_teachers', { p_token: T(), p_days: days || 7 }),
       activity: days => call('km_admin_activity', { p_token: T(), p_days: days || 7 }),
       setTeacherGroups: (id, groups) => call('km_admin_set_teacher_groups', { p_token: T(), p_id: id, p_groups: groups }),
       knowledge: gid => call('km_admin_knowledge', { p_token: T(), p_group: gid }),

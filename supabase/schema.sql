@@ -244,6 +244,8 @@ begin
     if v.role <> 'admin' then perform km.fail('Bu amalni faqat bosh admin bajara oladi'); end if;
   elsif p_role = 'admin' then
     if v.role not in ('admin', 'teacher') then perform km.fail('Bu amal uchun ruxsat yo''q'); end if;
+    -- v21: guruh biriktirilmagan ustoz faqat o'rganadi: o'quvchilar ma'lumoti va boshqaruv unga yopiq
+    if v.role = 'teacher' and not exists (select 1 from km.classes where v.id = any(teacher_ids)) then perform km.fail('Sizga guruh biriktirilmagan. Bosh adminga ayting.'); end if;
   elsif p_role is not null and v.role <> p_role then perform km.fail('Bu amal uchun ruxsat yo''q'); end if;
   return v;
 end $$;
@@ -335,6 +337,7 @@ language sql stable set search_path = km, public as $$
     'photo', v.photo, 'photo_kind', v.photo_kind, 'stickers', v.stickers, 'xp', v.xp, 'bonus_xp', v.bonus_xp, 'lessons_done', v.lessons_done,
     'last_seen', v.last_seen, 'created_at', v.created_at,
     'login_streak', v.login_streak, 'login_best', v.login_best, 'login_last', v.login_last, 'lives', v.lives,
+    'teaches', case when v.role = 'teacher' then (select count(*) from km.classes c where v.id = any(c.teacher_ids)) end,
     'groups', coalesce((select jsonb_agg(jsonb_build_object('id', g.id, 'name', g.name, 'grade', g.grade, 'kind', g.kind, 'courses', g.courses, 'inf_open', g.inf_open) order by g.kind, g.name)
                         from km.classes g where g.id = v.class_id or g.id in (select m.group_id from km.members m where m.user_id = v.id)), '[]'))
 $$;
@@ -2048,7 +2051,7 @@ language plpgsql security definer set search_path = km, extensions, public as $$
 declare v km.users := km.auth(p_token); today date := (now() at time zone 'Asia/Tashkent')::date;
         gap int; missed int; st int; used int := 0; cday int; gain int; got_life boolean := false;
 begin
-  if v.role <> 'student' then
+  if v.role not in ('student', 'teacher') then
     return jsonb_build_object('claimed', false, 'streak', v.login_streak, 'lives', v.lives, 'day', 0);
   end if;
   -- bir vaqtda ikki so'rov kelsa, ikki marta berilmasin
@@ -2088,20 +2091,10 @@ end $$;
 
 
 -- ---------- v9: So'nggi faollik ----------
-create or replace function public.km_admin_activity(p_token text, p_days int default 7) returns jsonb
-language plpgsql security definer set search_path = km, extensions, public as $$
-declare v km.users := km.auth(p_token, 'admin'); ids uuid[];
-        d int := greatest(1, least(coalesce(p_days, 7), 60));
-        since timestamptz := now() - make_interval(days => greatest(1, least(coalesce(p_days, 7), 60)));
-begin
-  if v.role = 'admin' then ids := array(select id from km.users where role = 'student');
-  else ids := array(select u.id from km.group_students(km.my_groups(v)) u); end if;
-  return jsonb_build_object(
-    'days', d, 'now', now(),
-    'students', coalesce((select jsonb_agg(jsonb_build_object(
-        'id', u.id, 'n', u.full_name, 'cid', u.class_id, 'ls', u.last_seen, 'st', u.login_streak,
-        'done', (select count(*) from km.completions c where c.user_id = u.id and c.at > since))) from km.users u where u.id = any(ids)), '[]'),
-    'feed', coalesce((select jsonb_agg(jsonb_build_object('u', q.uid, 't', q.t, 'l', q.l, 's', q.s, 'at', q.at) order by q.at desc) from (
+-- Voqealar lentasi: berilgan foydalanuvchilar nima qildi (faqat ichki funksiyalar chaqiradi)
+create or replace function km.activity_feed(ids uuid[], since timestamptz) returns jsonb
+language sql stable set search_path = km, extensions, public as $$
+  select coalesce((select jsonb_agg(jsonb_build_object('u', q.uid, 't', q.t, 'l', q.l, 's', q.s, 'at', q.at) order by q.at desc) from (
         select * from (
           select c.user_id uid, 'done' t, c.lesson l, null::text s, c.at from km.completions c where c.user_id = any(ids) and c.at > since
           union all
@@ -2122,7 +2115,51 @@ begin
            where gp.user_id = any(ids) and gp.joined_at > since
           union all
           select u.id, 'seen', null, null, u.last_seen from km.users u where u.id = any(ids) and u.last_seen > since
-        ) z order by z.at desc limit 600) q), '[]'));
+        ) z order by z.at desc limit 600) q), '[]')
+$$;
+
+create or replace function km.count_keys(p jsonb) returns int
+language sql immutable as $$
+  select (select count(*) from jsonb_object_keys(case when jsonb_typeof(p) = 'object' then p else '{}' end))::int
+$$;
+
+create or replace function public.km_admin_activity(p_token text, p_days int default 7) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'admin'); ids uuid[];
+        d int := greatest(1, least(coalesce(p_days, 7), 60));
+        since timestamptz := now() - make_interval(days => greatest(1, least(coalesce(p_days, 7), 60)));
+begin
+  if v.role = 'admin' then ids := array(select id from km.users where role = 'student');
+  else ids := array(select u.id from km.group_students(km.my_groups(v)) u); end if;
+  return jsonb_build_object(
+    'days', d, 'now', now(),
+    'students', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', u.id, 'n', u.full_name, 'cid', u.class_id, 'ls', u.last_seen, 'st', u.login_streak,
+        'done', (select count(*) from km.completions c where c.user_id = u.id and c.at > since))) from km.users u where u.id = any(ids)), '[]'),
+    'feed', km.activity_feed(ids, since));
+end $$;
+
+-- ---------- v21: ustozlar natijasi (faqat bosh admin) ----------
+-- Ustozlarning XP, ketma-ketlik, oxirgi kirish va tugatgan darslari. O'quvchi ham, oddiy ustoz ham buni chaqira olmaydi.
+create or replace function public.km_admin_teachers(p_token text, p_days int default 7) returns jsonb
+language plpgsql security definer set search_path = km, extensions, public as $$
+declare v km.users := km.auth(p_token, 'owner'); ids uuid[];
+        d int := greatest(1, least(coalesce(p_days, 7), 60));
+        since timestamptz := now() - make_interval(days => greatest(1, least(coalesce(p_days, 7), 60)));
+begin
+  ids := array(select id from km.users where role = 'teacher');
+  return jsonb_build_object(
+    'days', d, 'now', now(),
+    'teachers', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', u.id, 'full_name', u.full_name, 'login', u.login, 'stickers', u.stickers,
+        'photo', case when length(u.photo) < 20000 then u.photo end, 'photo_kind', u.photo_kind,
+        'xp', u.xp + u.bonus_xp, 'last_seen', u.last_seen,
+        'streak', u.login_streak, 'best', u.login_best, 'login_last', u.login_last, 'lives', u.lives,
+        'by', coalesce((select jsonb_object_agg(x.p, x.n) from (select split_part(c.lesson, '-', 1) p, count(*) n
+                         from km.completions c where c.user_id = u.id group by 1) x), '{}'),
+        'inf', km.count_keys(u.progress->'inf'), 'cyber', km.count_keys(u.progress->'cyber'), 'typing', km.count_keys(u.progress->'typing'->'done'))
+        order by u.full_name) from km.users u where u.id = any(ids)), '[]'),
+    'feed', km.activity_feed(ids, since));
 end $$;
 
 
@@ -2196,7 +2233,7 @@ create or replace function public.km_shop_buy(p_token text, p_item text, p_qty i
 language plpgsql security definer set search_path = km, extensions, public as $$
 declare v km.users := km.auth(p_token); price constant int := 4000; cap constant int := 15; cost int; bal int;
 begin
-  if v.role <> 'student' then perform km.fail('Do''kon faqat o''quvchilar uchun'); end if;
+  if v.role not in ('student', 'teacher') then perform km.fail('Do''kon faqat o''quvchilar va ustozlar uchun'); end if;
   if p_item is distinct from 'life' then perform km.fail('Bunday mahsulot yo''q'); end if;
   if p_qty is null or p_qty < 1 or p_qty > cap then perform km.fail(format('Miqdor 1 dan %s gacha bo''lsin', cap)); end if;
   select * into v from km.users where id = v.id for update;
@@ -2445,6 +2482,8 @@ begin
     if v.role <> 'admin' then perform km.fail('Bu amalni faqat bosh admin bajara oladi'); end if;
   elsif p_role = 'admin' then
     if v.role not in ('admin', 'teacher') then perform km.fail('Bu amal uchun ruxsat yo''q'); end if;
+    -- v21: guruh biriktirilmagan ustoz faqat o'rganadi: o'quvchilar ma'lumoti va boshqaruv unga yopiq
+    if v.role = 'teacher' and not exists (select 1 from km.classes where v.id = any(teacher_ids)) then perform km.fail('Sizga guruh biriktirilmagan. Bosh adminga ayting.'); end if;
   elsif p_role is not null and p_role <> 'any' and v.role <> p_role then perform km.fail('Bu amal uchun ruxsat yo''q'); end if;
   return v;
 end $$;

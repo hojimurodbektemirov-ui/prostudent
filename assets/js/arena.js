@@ -4,7 +4,7 @@
 (function () {
   const e = KM.esc, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const Q = () => KM.api.quiz, LET = ['A', 'B', 'C', 'D'];
-  const isStaff = () => ['admin', 'teacher'].includes(KM.session.user.role), noXP = () => KM.session.user.role !== 'student';
+  const isStaff = () => ['admin', 'teacher'].includes(KM.session.user.role), noXP = () => !KM.learns();
   const site = () => location.origin + location.pathname.replace(/index\.html$/, '');
   const REACT = ['👏', '🔥', '😂', '😮', '❤️', '💪'];
   const AVA = ['🦁', '🐯', '🦊', '🐼', '🐨', '🐸', '🐵', '🦄', '🐲', '🦅', '🦉', '🐧', '🐬', '🐙', '🦖', '🐢', '🐝', '🦋', '🐱', '🐶', '🐰', '🐺', '🤖', '👾', '👻', '🚀', '⚡', '🌟'];

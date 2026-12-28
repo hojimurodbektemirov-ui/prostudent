@@ -1846,3 +1846,18 @@ a.sh-stat:hover{border-color:var(--bad);transform:translateY(-2px)}
 /* Uzun formula va manzillar telefonda sahifani yon tomonga cho'zmasin */
 .theory,.present-b,.key,.qz-b,.wrap.narrow{overflow-wrap:break-word}
 #cqz,#cqz button,.qz-q{overflow-wrap:anywhere;min-width:0}
+
+/* Admin: ustozlar natijasi */
+.tch-list{padding:6px 18px}
+.tch{border-bottom:1px solid var(--line)}.tch:last-child{border-bottom:0}
+.tch summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) 80px 120px 70px;gap:4px 14px;align-items:center;padding:14px 0}
+.tch summary::-webkit-details-marker{display:none}
+.tch summary>.fc{width:44px;height:44px}
+.tch-n,.tch-v{display:grid;gap:2px;min-width:0}.tch-n b{overflow-wrap:anywhere}
+.tch-n small,.tch-v small{color:var(--mut);font-size:13px}.tch-n small{display:flex;align-items:center;gap:7px}
+.tch-v{text-align:right}.tch-v b{font:800 17px var(--hf);white-space:nowrap}
+.tch-l{grid-column:2/-1;font-size:14px;overflow-wrap:anywhere}
+.tch-b{padding:0 0 16px 58px;font-size:14px}.tch-b p{margin:0 0 10px;color:var(--mut)}
+.tch-p{display:flex;flex-wrap:wrap;gap:8px}.tch-p span{background:var(--zone);color:var(--ink);border-radius:9px;padding:4px 10px}
+.tch-e{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tch-e li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}.tch-e time{color:var(--mut)}
+@media(max-width:640px){.tch summary{grid-template-columns:44px repeat(3,minmax(0,1fr))}.tch-n{grid-column:2/-1}.tch-v{text-align:left}.tch-v:nth-of-type(3){grid-column:2}.tch-b{padding-left:0}.tch-e li{grid-template-columns:1fr;gap:0}}

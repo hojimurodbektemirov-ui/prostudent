@@ -38,6 +38,7 @@
     if (kind === 'oyin') { const g = KM.games && KM.games.list.find(x => x.id === id); return { ic: '🎮', c: 'O\'yinlar', v: 'o\'yinini o\'ynadi', x: (g ? g.t : id) + (ev.s ? ' · ' + ev.s + '-bosqich' : ''), k: 'game' }; }
     if (kind === 'olimp') { const g = KM.olymp && KM.olymp.grades.find(x => String(x.n) === id); return { ic: '🏅', c: 'Olimpiada', v: 'olimpiadaga tayyorlandi', x: id + '-sinf' + (g ? ': ' + g.t : ''), k: 'game' }; }
     if (kind === 'cyber') { const l = KM.cyber && KM.cyber.lesson(id); return { ic: '🛡️', c: 'Cyber bilim', v: 'darsini o\'qidi', x: l ? l.t : id, k: 'les' }; }
+    if (kind === 'tezyozish') return { ic: '⌨️', c: 'Tez yozish', v: 'mashq qildi', x: ev.s || '', k: 'les' };
     if (kind === 'python') return { ic: '🐍', c: 'Python', v: 'Python maydonida ishladi', x: '', k: 'les' };
     if (kind === 'maydon') return { ic: '🧩', c: 'Kod maydoni', v: 'o\'z loyihasi ustida ishladi', x: '', k: 'les' };
     return { ic: '•', c: kind, v: 'faol bo\'ldi', x: id, k: 'les' };
@@ -156,5 +157,5 @@
     $('#actr').onclick = async () => { const b = $('#actr'), here = KM.here(); b.disabled = true; try { const r = await load(st.days, true); if (here()) draw(app, D, r); } catch (x) { b.disabled = false; } };
   }
 
-  KM.activity = { page, fillDash, describe, rel };
+  KM.activity = { page, fillDash, describe, rel, status, full, dayKey };
 })();

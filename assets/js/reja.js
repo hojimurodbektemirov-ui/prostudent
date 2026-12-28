@@ -396,7 +396,7 @@
     const mins = Math.round(x.dur / 60000), k = today(); r.run = null;
     r.f.sum[k] = (r.f.sum[k] || 0) + mins; r.f.n = (r.f.n || 0) + 1;
     const keys = Object.keys(r.f.sum).sort(); while (keys.length > 60) delete r.f.sum[keys.shift()];
-    let xp = 0; if (!KM.isStaff() && mins >= 15) { r.f.xd = r.f.xd && r.f.xd.d === k ? r.f.xd : { d: k, n: 0 }; if (r.f.xd.n < 4) { r.f.xd.n++; xp = 5; } }
+    let xp = 0; if (KM.learns() && mins >= 15) { r.f.xd = r.f.xd && r.f.xd.d === k ? r.f.xd : { d: k, n: 0 }; if (r.f.xd.n < 4) { r.f.xd.n++; xp = 5; } }
     if (x.note) { const n = find(x.note); if (n && !n.done) n.done = true; }
     save(); if (xp) { KM.store.addXP(xp); if (KM.header) KM.header(); }
     chime(); toast('Fokus tugadi: ' + mins + ' daqiqa' + (xp ? ' · +' + xp + ' XP' : '') + '. Endi 5 daqiqa dam oling!');
@@ -422,7 +422,7 @@
         '<label class="pl-lab" for="pl-fnote">Nimaga e\'tibor qaratasiz?</label><select id="pl-fnote" class="inp"><option value="">Tanlanmagan</option>' + open.map(n => '<option value="' + e(n.id) + '">' + e(n.t) + '</option>').join('') + '</select>') +
       '<div class="pl-stats"><div><b>' + todayMin + '</b><small>daqiqa bugun</small></div><div><b>' + (r.f.n || 0) + '</b><small>fokus jami</small></div></div>' +
       '<div class="pl-bars" aria-label="Oxirgi 7 kun">' + days7.map(d => '<span><i style="height:' + Math.max(3, d[1] / mx * 100) + '%" title="' + d[1] + ' daqiqa"></i><small>' + d[0] + '</small></span>').join('') + '</div>' +
-      (KM.isStaff() ? '' : '<p class="muted pl-fx">15 daqiqa va undan uzun fokus uchun +5 XP (kuniga 4 marta).</p>') + '</div></div>';
+      (!KM.learns() ? '' : '<p class="muted pl-fx">15 daqiqa va undan uzun fokus uchun +5 XP (kuniga 4 marta).</p>') + '</div></div>';
     const dial = $('#pl-dial', el), knob = $('#pl-knob', el);
     const setMin = m => { m = Math.max(1, Math.min(60, Math.round(m))); if (m === R().f.min) return; R().f.min = m; save(); render(); };
     if (knob) {

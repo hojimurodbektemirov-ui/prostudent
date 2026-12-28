@@ -18,6 +18,7 @@
   const ST = { bor: ['Bor', 'b'], yoq: ['Yo\'q', 'y'], kech: ['Kech qoldi', 'k'], sababli: ['Sababli', 's'] };
 
   function route(h, app, D) {
+    if (h === 'admin-ustozlar') { KM.teachers.page(app, D); return true; }
     if (h === 'admin-oqituvchilar') { teachers(app, D); return true; }
     if (h === 'admin-statistika') { KM.stats.page(app, D); return true; }
     if (h === 'admin-bilim' || h.startsWith('admin-bilim-')) { KM.bilim.page(app, D, h.slice(12)); return true; }
@@ -33,21 +34,54 @@
   function teachers(app, D) {
     if (!KM.isOwner()) return onlyOwner(app);
     const T = D.teachers || [], gname = id => (D.classes.find(c => c.id === id) || {}).name;
-    app.innerHTML = head('admin', 'Admin panel', 'O\'qituvchilar', 'Boshqa o\'qituvchilar ham platformadan foydalanadi. Har biri faqat o\'ziga biriktirilgan sinf va to\'garaklarni ko\'radi va boshqaradi.') +
+    app.innerHTML = head('admin', 'Admin panel', 'O\'qituvchilar', 'Har bir ustoz o\'z login va paroli bilan kiradi, hamma darslarni ko\'radi va XP yig\'adi. Sinf biriktirilsa, o\'sha sinfni boshqaradi. Biriktirilmasa, faqat o\'zi o\'rganadi va o\'quvchilar ma\'lumotini ko\'rmaydi.', '<a class="btn pri" href="#admin-ustozlar">Ustozlar natijasi</a>') +
       '<section class="band"><div class="wrap two-col">' +
       '<div><div class="t-list">' + (T.length ? T.map(t => '<div class="panel t-card" data-t="' + e(t.id) + '"><div class="t-h"><div><h3>' + e(t.full_name) + '</h3><p class="muted">login: <code>' + e(t.login) + '</code> · ' + (KM.pw.html(t) ? KM.pw.html(t) + ' · ' : '') + (t.last_seen ? 'oxirgi kirish ' + fmt(t.last_seen) : 'hali kirmagan') + '</p></div></div>' +
         '<p class="lab">Biriktirilgan guruhlar</p><div class="chks">' + D.classes.map(c => '<label class="chk"><input type="checkbox" name="tg-' + e(t.id) + '" value="' + e(c.id) + '"' + (t.group_ids.includes(c.id) ? ' checked' : '') + '><span>' + e(c.name) + '</span></label>').join('') + '</div>' +
         '<div class="acts"><button class="btn pri sm" data-a="save">Guruhlarni saqlash</button><button class="btn sm" data-a="pw">Yangi parol</button><button class="btn sm" data-a="del">O\'chirish</button></div><p class="msg" role="status"></p><div class="cred-box"></div></div>').join('')
         : '<div class="panel empty-s"><h3>Hali o\'qituvchi qo\'shilmagan</h3><p class="muted">O\'ng tomondagi forma orqali qo\'shing.</p></div>') + '</div></div>' +
-      '<form class="panel" id="tf"><h2>Yangi o\'qituvchi</h2><label class="lab" for="tn">Ism familiya</label><input class="inp" id="tn" required maxlength="80" placeholder="Masalan: Dilnoza Karimova">' +
+      '<div><form class="panel" id="tf"><h2>Yangi o\'qituvchi</h2><label class="lab" for="tn">Ism familiya</label><input class="inp" id="tn" required maxlength="80" placeholder="Masalan: Dilnoza Karimova">' +
       '<label class="lab" for="tl">Login <small class="muted">(ixtiyoriy)</small></label><input class="inp" id="tl" maxlength="40" placeholder="dilnoza.karimova" autocomplete="off">' +
-      '<div class="acts"><button class="btn pri">Qo\'shish</button></div><p class="msg" id="tm" role="status"></p><div id="tcred"></div></form></div></section>';
+      '<div class="acts"><button class="btn pri">Qo\'shish</button></div><p class="msg" id="tm" role="status"></p><div id="tcred"></div></form>' +
+      '<form class="panel" id="tmf"><h2>Ro\'yxat bilan qo\'shish</h2><p class="muted">Har qatorga bitta ustozning ism-familiyasini yozing yoki Excel ustunidan ko\'chirib joylang. Ko\'pi bilan 60 ta. Login va parollar o\'zi yaratiladi, oxirida chop etiladigan kartochkalar chiqadi.</p>' +
+      '<label class="lab" for="tns">Ustozlar</label><textarea class="inp" id="tns" rows="10" placeholder="Dilnoza Karimova&#10;Rustam Olimov&#10;Nodira Saidova"></textarea><div class="acts"><button class="btn pri" id="tmgo">Hammasini qo\'shish</button><span class="muted" id="tmc"></span></div><p class="msg" id="tmm" role="status"></p><div id="tmr"></div></form></div></div></section>';
     const cred = r => '<div class="cred"><p class="cred-l"><span>Sayt</span><code>' + e(siteUrl()) + '</code></p><p class="cred-l"><span>login</span><code>' + e(r.user.login) + '</code></p><p class="cred-l"><span>parol</span><code>' + e(r.password) + '</code></p><p class="muted">Parolni hozir yozib oling: u boshqa ko\'rinmaydi.</p></div>';
     $('#tn').oninput = () => { $('#tl').placeholder = KM.translit($('#tn').value) || 'dilnoza.karimova'; };
     $('#tf').onsubmit = async ev => {
       ev.preventDefault();
       try { const r = await api().createTeacher($('#tn').value.trim(), ($('#tl').value.trim() || KM.translit($('#tn').value)).toLowerCase()); $('#tcred').innerHTML = cred(r); msg($('#tm'), r.user.full_name + ' qo\'shildi. Endi unga guruh biriktiring.', true); $('#tn').value = $('#tl').value = ''; setTimeout(() => KM.route(), 15000); }
       catch (x) { msg($('#tm'), x.message); }
+    };
+    /* Ro'yxat bilan: ustozlar bittadan yaratiladi. Shu ismli ustoz bor bo'lsa o'tkazib yuboriladi, qo'shilmaganlari ro'yxatda qoladi */
+    const names = () => $('#tns').value.split('\n').map(s => s.replace(/^\s*\d+[.)]?\s+|^\s*\d+[.)]/, '').replace(/\s+/g, ' ').trim().slice(0, 80)).filter(Boolean);
+    const same = s => s.toLowerCase().replace(/[ʻʼ'’‘`]/g, '');
+    const count = () => { const n = names().length; $('#tmc').textContent = n ? n + ' ta ustoz' : ''; };
+    $('#tns').oninput = count;
+    async function createOne(name) {
+      const base = KM.translit(name);
+      for (let i = 1; ; i++) {
+        try { return await api().createTeacher(name, base + (i > 1 ? i : '')); }
+        catch (x) { if (!/login band/i.test(x.message) || i >= 20) throw x; }
+      }
+    }
+    $('#tmf').onsubmit = async ev => {
+      ev.preventDefault(); const L = names(), m = $('#tmm'), b = $('#tmgo'), area = $('#tns'), here = KM.here();
+      if (!L.length) { msg(m, 'Ro\'yxat bo\'sh'); return; }
+      if (L.length > 60) { msg(m, 'Bir martada ko\'pi bilan 60 ta ustoz'); return; }
+      const have = new Set(T.map(t => same(t.full_name))), done = [], dup = [], left = []; let err = '';
+      b.disabled = area.disabled = true;
+      for (let i = 0; i < L.length; i++) {
+        if (err) { left.push(L[i]); continue; }
+        if (have.has(same(L[i]))) { dup.push(L[i]); continue; }
+        if (here()) { m.className = 'msg'; m.textContent = 'Qo\'shilmoqda: ' + (i + 1) + ' / ' + L.length + '…'; }
+        try { done.push(await createOne(L[i])); have.add(same(L[i])); } catch (x) { err = x.message; left.push(L[i]); }
+      }
+      if (done.length) KM.setCards(done);
+      if (!here()) { toast(done.length + ' ta ustoz qo\'shildi' + (left.length ? ', ' + left.length + ' tasi qo\'shilmadi' : ''), !left.length); return; }
+      if (done.length && !dup.length && !left.length) { location.hash = 'admin-kartochkalar'; return; }
+      b.disabled = area.disabled = false; area.value = left.join('\n'); count();
+      msg(m, done.length + ' ta ustoz qo\'shildi.' + (dup.length ? ' Ro\'yxatda bor, o\'tkazib yuborildi: ' + dup.join(', ') + '.' : '') + (left.length ? ' ' + left.length + ' tasi qo\'shilmadi: ' + err + ' Qayta urinishdan oldin sahifani yangilab, ro\'yxatni tekshiring.' : ''), !left.length);
+      $('#tmr').innerHTML = done.length ? '<div class="acts"><a class="btn pri" href="#admin-kartochkalar">Login kartochkalari (' + done.length + ')</a></div>' : '';
     };
     $$('.t-card').forEach(card => {
       const id = card.dataset.t, m = $('.msg', card);
