@@ -93,6 +93,8 @@ Avvalgi versiyadan yangilayotgan bo'lsangiz: Supabase → **SQL Editor** → `su
 
 **Ustozlar ham o'rganadi (v21):** `supabase/v21_ustozlar.sql` ustozga ham kunlik mukofot (XP, ketma-ketlik, jon) va do'konni ochadi. Ustozlar natijasini faqat bosh admin ko'radi (`#admin-ustozlar`, `km_admin_teachers`). Guruh biriktirilmagan ustoz o'quvchilar ma'lumotini ko'rmaydi va guruh yaratmaydi.
 
+**Ustozlarga oson parol (v22):** `supabase/v22_oson_parol.sql` ustozlarga "olma482" ko'rinishidagi parol beradi va tizim avval yaratgan qiyin parollarni bir marta almashtiradi. O'quvchi va admin parollari o'zgarmaydi.
+
 ## Yangi sinf rejasini qo'shish (7–11-sinflar)
 1. Rejani `content/informatika/plans/07-sinf.xlsx` nomi bilan qo'ying. Ustunlar avvalgi rejalardagi kabi: dars raqami, mavzu, uyga vazifa.
 2. Nazariya va testlarni `content/informatika/text/07.txt` ga yozing (format fayl boshida tushuntirilgan, 05.txt dan namuna oling).

@@ -124,7 +124,7 @@
         '<button class="btn pri wide" id="go">Admin yaratish</button>'
         : '<p class="cmd"><b>$</b> prostudent --kirish</p>' +
         '<label for="lg">Login</label><input id="lg" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ism.familiya" required>' +
-        '<label for="pw">Parol</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Parolni ko\'rsatish">' + ICON.eye + '</button></div>' +
+        '<label for="pw">Parol</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button type="button" class="eye" aria-label="Parolni ko\'rsatish">' + ICON.eye + '</button></div>' +
         '<button class="btn pri wide" id="go">Kirish</button><p class="hint-s">Parolni unutdingizmi? O\'qituvchingiz bir zumda yangisini beradi.</p>') +
       (setup ? '' : '<a class="btn ghost wide gj-link" href="#viktorina">🎮 Viktorinaga PIN bilan kirish <small>login shart emas</small></a>') +
       '<p class="err" id="err" role="alert" hidden></p></form>' +
